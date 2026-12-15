@@ -1,0 +1,856 @@
+{
+ "course": "土木工程技師備考講義",
+ "exam": "專門職業及技術人員高等考試 土木工程技師",
+ "subjects": [
+  "結構分析",
+  "結構設計",
+  "大地工程學",
+  "施工法",
+  "營建管理",
+  "工程測量"
+ ],
+ "minutesPerDay": 60,
+ "note": "第一輪：六科依序從零打底。順序與標題可調整；調整後排程會照新順序接著做。",
+ "days": [
+  {
+   "id": "d001",
+   "day": 1,
+   "subject": "結構分析",
+   "chapter": 1,
+   "title": "力、自由體圖與支承反力"
+  },
+  {
+   "id": "d002",
+   "day": 2,
+   "subject": "結構分析",
+   "chapter": 2,
+   "title": "內力與斷面法：軸力、剪力、彎矩"
+  },
+  {
+   "id": "d003",
+   "day": 3,
+   "subject": "結構分析",
+   "chapter": 3,
+   "title": "剪力圖與彎矩圖（一）：集中與均布載重"
+  },
+  {
+   "id": "d004",
+   "day": 4,
+   "subject": "結構分析",
+   "chapter": 4,
+   "title": "剪力圖與彎矩圖（二）：載重–剪力–彎矩關係與三角形載重"
+  },
+  {
+   "id": "d005",
+   "day": 5,
+   "subject": "結構分析",
+   "chapter": 5,
+   "title": "桁架（一）：節點法"
+  },
+  {
+   "id": "d006",
+   "day": 6,
+   "subject": "結構分析",
+   "chapter": 6,
+   "title": "桁架（二）：斷面法與零桿判別"
+  },
+  {
+   "id": "d007",
+   "day": 7,
+   "subject": "結構分析",
+   "chapter": 7,
+   "title": "纜索與三鉸拱"
+  },
+  {
+   "id": "d008",
+   "day": 8,
+   "subject": "結構分析",
+   "chapter": 8,
+   "title": "應力與應變：軸向載重、虎克定律、蒲松比"
+  },
+  {
+   "id": "d009",
+   "day": 9,
+   "subject": "結構分析",
+   "chapter": 9,
+   "title": "軸向變形、靜不定軸力構件與溫度應力"
+  },
+  {
+   "id": "d010",
+   "day": 10,
+   "subject": "結構分析",
+   "chapter": 10,
+   "title": "扭轉：圓軸剪應力、扭轉角與複合軸"
+  },
+  {
+   "id": "d011",
+   "day": 11,
+   "subject": "結構分析",
+   "chapter": 11,
+   "title": "斷面性質：形心、慣性矩與平行軸定理"
+  },
+  {
+   "id": "d012",
+   "day": 12,
+   "subject": "結構分析",
+   "chapter": 12,
+   "title": "梁的彎曲應力"
+  },
+  {
+   "id": "d013",
+   "day": 13,
+   "subject": "結構分析",
+   "chapter": 13,
+   "title": "梁的剪應力、剪力流與剪力中心"
+  },
+  {
+   "id": "d014",
+   "day": 14,
+   "subject": "結構分析",
+   "chapter": 14,
+   "title": "組合應力：軸力加彎矩與偏心載重"
+  },
+  {
+   "id": "d015",
+   "day": 15,
+   "subject": "結構分析",
+   "chapter": 15,
+   "title": "應力轉換與莫爾圓"
+  },
+  {
+   "id": "d016",
+   "day": 16,
+   "subject": "結構分析",
+   "chapter": 16,
+   "title": "柱的挫屈：尤拉公式與有效長度"
+  },
+  {
+   "id": "d017",
+   "day": 17,
+   "subject": "結構分析",
+   "chapter": 17,
+   "title": "梁的變位（一）：雙重積分法"
+  },
+  {
+   "id": "d018",
+   "day": 18,
+   "subject": "結構分析",
+   "chapter": 18,
+   "title": "梁的變位（二）：彎矩面積法與共軛梁法"
+  },
+  {
+   "id": "d019",
+   "day": 19,
+   "subject": "結構分析",
+   "chapter": 19,
+   "title": "能量法（一）：應變能與卡氏定理"
+  },
+  {
+   "id": "d020",
+   "day": 20,
+   "subject": "結構分析",
+   "chapter": 20,
+   "title": "能量法（二）：單位載重法（虛功法）"
+  },
+  {
+   "id": "d021",
+   "day": 21,
+   "subject": "結構分析",
+   "chapter": 21,
+   "title": "靜不定結構（一）：諧合變位法"
+  },
+  {
+   "id": "d022",
+   "day": 22,
+   "subject": "結構分析",
+   "chapter": 22,
+   "title": "靜不定結構（二）：桁架、施工誤差與溫度效應"
+  },
+  {
+   "id": "d023",
+   "day": 23,
+   "subject": "結構分析",
+   "chapter": 23,
+   "title": "傾角變位法（一）：基本公式與無側移構架"
+  },
+  {
+   "id": "d024",
+   "day": 24,
+   "subject": "結構分析",
+   "chapter": 24,
+   "title": "傾角變位法（二）：有側移剛架"
+  },
+  {
+   "id": "d025",
+   "day": 25,
+   "subject": "結構分析",
+   "chapter": 25,
+   "title": "彎矩分配法"
+  },
+  {
+   "id": "d026",
+   "day": 26,
+   "subject": "結構分析",
+   "chapter": 26,
+   "title": "影響線（一）：梁的影響線與 Müller-Breslau 原理"
+  },
+  {
+   "id": "d027",
+   "day": 27,
+   "subject": "結構分析",
+   "chapter": 27,
+   "title": "影響線（二）：桁架影響線與移動載重"
+  },
+  {
+   "id": "d028",
+   "day": 28,
+   "subject": "結構分析",
+   "chapter": 28,
+   "title": "勁度法（矩陣法）入門"
+  },
+  {
+   "id": "d029",
+   "day": 29,
+   "subject": "結構分析",
+   "chapter": 29,
+   "title": "結構分析綜合複習：題型總整理"
+  },
+  {
+   "id": "d030",
+   "day": 30,
+   "subject": "結構分析",
+   "chapter": 30,
+   "title": "結構分析歷屆試題實戰"
+  },
+  {
+   "id": "d031",
+   "day": 31,
+   "subject": "結構設計",
+   "chapter": 1,
+   "title": "RC 材料性質與強度設計法、載重組合"
+  },
+  {
+   "id": "d032",
+   "day": 32,
+   "subject": "結構設計",
+   "chapter": 2,
+   "title": "RC 梁撓曲（一）：單筋矩形梁與等值應力塊"
+  },
+  {
+   "id": "d033",
+   "day": 33,
+   "subject": "結構設計",
+   "chapter": 3,
+   "title": "RC 梁撓曲（二）：拉力控制、壓力控制與鋼筋比限制"
+  },
+  {
+   "id": "d034",
+   "day": 34,
+   "subject": "結構設計",
+   "chapter": 4,
+   "title": "RC 梁撓曲（三）：雙筋梁"
+  },
+  {
+   "id": "d035",
+   "day": 35,
+   "subject": "結構設計",
+   "chapter": 5,
+   "title": "RC 梁撓曲（四）：T 形梁"
+  },
+  {
+   "id": "d036",
+   "day": 36,
+   "subject": "結構設計",
+   "chapter": 6,
+   "title": "RC 梁剪力設計：剪力強度與箍筋"
+  },
+  {
+   "id": "d037",
+   "day": 37,
+   "subject": "結構設計",
+   "chapter": 7,
+   "title": "RC 扭力設計"
+  },
+  {
+   "id": "d038",
+   "day": 38,
+   "subject": "結構設計",
+   "chapter": 8,
+   "title": "鋼筋伸展長度、搭接與彎鉤"
+  },
+  {
+   "id": "d039",
+   "day": 39,
+   "subject": "結構設計",
+   "chapter": 9,
+   "title": "RC 使用性：撓度與裂縫控制"
+  },
+  {
+   "id": "d040",
+   "day": 40,
+   "subject": "結構設計",
+   "chapter": 10,
+   "title": "單向版設計"
+  },
+  {
+   "id": "d041",
+   "day": 41,
+   "subject": "結構設計",
+   "chapter": 11,
+   "title": "雙向版設計概念"
+  },
+  {
+   "id": "d042",
+   "day": 42,
+   "subject": "結構設計",
+   "chapter": 12,
+   "title": "RC 柱（一）：短柱與 P–M 交互圖"
+  },
+  {
+   "id": "d043",
+   "day": 43,
+   "subject": "結構設計",
+   "chapter": 13,
+   "title": "RC 柱（二）：細長柱與彎矩放大"
+  },
+  {
+   "id": "d044",
+   "day": 44,
+   "subject": "結構設計",
+   "chapter": 14,
+   "title": "基腳設計：獨立基腳的剪力與彎矩"
+  },
+  {
+   "id": "d045",
+   "day": 45,
+   "subject": "結構設計",
+   "chapter": 15,
+   "title": "RC 耐震設計：韌性與特殊抗彎矩構架細則"
+  },
+  {
+   "id": "d046",
+   "day": 46,
+   "subject": "結構設計",
+   "chapter": 16,
+   "title": "預力混凝土概念"
+  },
+  {
+   "id": "d047",
+   "day": 47,
+   "subject": "結構設計",
+   "chapter": 17,
+   "title": "鋼結構材料與設計方法（LRFD／ASD）"
+  },
+  {
+   "id": "d048",
+   "day": 48,
+   "subject": "結構設計",
+   "chapter": 18,
+   "title": "鋼結構拉力構件"
+  },
+  {
+   "id": "d049",
+   "day": 49,
+   "subject": "結構設計",
+   "chapter": 19,
+   "title": "鋼結構壓力構件與挫屈"
+  },
+  {
+   "id": "d050",
+   "day": 50,
+   "subject": "結構設計",
+   "chapter": 20,
+   "title": "鋼結構梁：撓曲與側向扭轉挫屈"
+  },
+  {
+   "id": "d051",
+   "day": 51,
+   "subject": "結構設計",
+   "chapter": 21,
+   "title": "鋼結構梁柱：組合受力"
+  },
+  {
+   "id": "d052",
+   "day": 52,
+   "subject": "結構設計",
+   "chapter": 22,
+   "title": "鋼結構接合：螺栓與銲接"
+  },
+  {
+   "id": "d053",
+   "day": 53,
+   "subject": "結構設計",
+   "chapter": 23,
+   "title": "鋼結構耐震設計概念"
+  },
+  {
+   "id": "d054",
+   "day": 54,
+   "subject": "結構設計",
+   "chapter": 24,
+   "title": "結構設計綜合複習與歷屆試題實戰"
+  },
+  {
+   "id": "d055",
+   "day": 55,
+   "subject": "大地工程學",
+   "chapter": 1,
+   "title": "土壤的組成與三相關係"
+  },
+  {
+   "id": "d056",
+   "day": 56,
+   "subject": "大地工程學",
+   "chapter": 2,
+   "title": "土壤分類：粒徑分析、阿太堡限度與統一土壤分類法"
+  },
+  {
+   "id": "d057",
+   "day": 57,
+   "subject": "大地工程學",
+   "chapter": 3,
+   "title": "土壤夯實與工地品管"
+  },
+  {
+   "id": "d058",
+   "day": 58,
+   "subject": "大地工程學",
+   "chapter": 4,
+   "title": "土壤中的水：滲透係數與達西定律"
+  },
+  {
+   "id": "d059",
+   "day": 59,
+   "subject": "大地工程學",
+   "chapter": 5,
+   "title": "滲流、流線網與管湧"
+  },
+  {
+   "id": "d060",
+   "day": 60,
+   "subject": "大地工程學",
+   "chapter": 6,
+   "title": "有效應力原理"
+  },
+  {
+   "id": "d061",
+   "day": 61,
+   "subject": "大地工程學",
+   "chapter": 7,
+   "title": "土中應力分布：Boussinesq 解與 2:1 法"
+  },
+  {
+   "id": "d062",
+   "day": 62,
+   "subject": "大地工程學",
+   "chapter": 8,
+   "title": "壓密理論（一）：壓密試驗與沉陷量"
+  },
+  {
+   "id": "d063",
+   "day": 63,
+   "subject": "大地工程學",
+   "chapter": 9,
+   "title": "壓密理論（二）：壓密時間與預壓工法"
+  },
+  {
+   "id": "d064",
+   "day": 64,
+   "subject": "大地工程學",
+   "chapter": 10,
+   "title": "剪力強度：莫爾–庫倫準則、直剪與三軸試驗"
+  },
+  {
+   "id": "d065",
+   "day": 65,
+   "subject": "大地工程學",
+   "chapter": 11,
+   "title": "排水與不排水強度、孔隙水壓參數"
+  },
+  {
+   "id": "d066",
+   "day": 66,
+   "subject": "大地工程學",
+   "chapter": 12,
+   "title": "側向土壓力：Rankine 與 Coulomb 理論"
+  },
+  {
+   "id": "d067",
+   "day": 67,
+   "subject": "大地工程學",
+   "chapter": 13,
+   "title": "擋土牆穩定分析"
+  },
+  {
+   "id": "d068",
+   "day": 68,
+   "subject": "大地工程學",
+   "chapter": 14,
+   "title": "淺基礎承載力：Terzaghi 公式"
+  },
+  {
+   "id": "d069",
+   "day": 69,
+   "subject": "大地工程學",
+   "chapter": 15,
+   "title": "淺基礎沉陷與容許承載力"
+  },
+  {
+   "id": "d070",
+   "day": 70,
+   "subject": "大地工程學",
+   "chapter": 16,
+   "title": "深基礎：單樁承載力"
+  },
+  {
+   "id": "d071",
+   "day": 71,
+   "subject": "大地工程學",
+   "chapter": 17,
+   "title": "群樁效應與負摩擦力"
+  },
+  {
+   "id": "d072",
+   "day": 72,
+   "subject": "大地工程學",
+   "chapter": 18,
+   "title": "邊坡穩定分析"
+  },
+  {
+   "id": "d073",
+   "day": 73,
+   "subject": "大地工程學",
+   "chapter": 19,
+   "title": "深開挖與擋土支撐（含連續壁）"
+  },
+  {
+   "id": "d074",
+   "day": 74,
+   "subject": "大地工程學",
+   "chapter": 20,
+   "title": "地盤改良工法"
+  },
+  {
+   "id": "d075",
+   "day": 75,
+   "subject": "大地工程學",
+   "chapter": 21,
+   "title": "土壤液化與大地耐震"
+  },
+  {
+   "id": "d076",
+   "day": 76,
+   "subject": "大地工程學",
+   "chapter": 22,
+   "title": "工程地質與地質調查（鑽探、SPT）"
+  },
+  {
+   "id": "d077",
+   "day": 77,
+   "subject": "施工法",
+   "chapter": 1,
+   "title": "施工法總論與施工計畫"
+  },
+  {
+   "id": "d078",
+   "day": 78,
+   "subject": "施工法",
+   "chapter": 2,
+   "title": "土方工程與施工機具"
+  },
+  {
+   "id": "d079",
+   "day": 79,
+   "subject": "施工法",
+   "chapter": 3,
+   "title": "基樁施工法"
+  },
+  {
+   "id": "d080",
+   "day": 80,
+   "subject": "施工法",
+   "chapter": 4,
+   "title": "連續壁與深開挖施工"
+  },
+  {
+   "id": "d081",
+   "day": 81,
+   "subject": "施工法",
+   "chapter": 5,
+   "title": "擋土支撐與降水工法"
+  },
+  {
+   "id": "d082",
+   "day": 82,
+   "subject": "施工法",
+   "chapter": 6,
+   "title": "混凝土工程（一）：材料與配比"
+  },
+  {
+   "id": "d083",
+   "day": 83,
+   "subject": "施工法",
+   "chapter": 7,
+   "title": "混凝土工程（二）：拌和、澆置、養護與品管"
+  },
+  {
+   "id": "d084",
+   "day": 84,
+   "subject": "施工法",
+   "chapter": 8,
+   "title": "模板與支撐工程"
+  },
+  {
+   "id": "d085",
+   "day": 85,
+   "subject": "施工法",
+   "chapter": 9,
+   "title": "鋼筋工程施工"
+  },
+  {
+   "id": "d086",
+   "day": 86,
+   "subject": "施工法",
+   "chapter": 10,
+   "title": "鋼構工程施工"
+  },
+  {
+   "id": "d087",
+   "day": 87,
+   "subject": "施工法",
+   "chapter": 11,
+   "title": "預力混凝土施工"
+  },
+  {
+   "id": "d088",
+   "day": 88,
+   "subject": "施工法",
+   "chapter": 12,
+   "title": "隧道工程：NATM 與潛盾工法"
+  },
+  {
+   "id": "d089",
+   "day": 89,
+   "subject": "施工法",
+   "chapter": 13,
+   "title": "橋梁施工法：支撐、懸臂、推進與預鑄"
+  },
+  {
+   "id": "d090",
+   "day": 90,
+   "subject": "施工法",
+   "chapter": 14,
+   "title": "道路與瀝青混凝土鋪面施工"
+  },
+  {
+   "id": "d091",
+   "day": 91,
+   "subject": "施工法",
+   "chapter": 15,
+   "title": "工程材料：鋼材、瀝青與骨材試驗"
+  },
+  {
+   "id": "d092",
+   "day": 92,
+   "subject": "施工法",
+   "chapter": 16,
+   "title": "施工安全與職業安全衛生"
+  },
+  {
+   "id": "d093",
+   "day": 93,
+   "subject": "營建管理",
+   "chapter": 1,
+   "title": "營建管理總論與專案生命週期"
+  },
+  {
+   "id": "d094",
+   "day": 94,
+   "subject": "營建管理",
+   "chapter": 2,
+   "title": "政府採購法：招標與決標"
+  },
+  {
+   "id": "d095",
+   "day": 95,
+   "subject": "營建管理",
+   "chapter": 3,
+   "title": "工程契約、變更設計與爭議處理"
+  },
+  {
+   "id": "d096",
+   "day": 96,
+   "subject": "營建管理",
+   "chapter": 4,
+   "title": "工程估價與成本控制"
+  },
+  {
+   "id": "d097",
+   "day": 97,
+   "subject": "營建管理",
+   "chapter": 5,
+   "title": "要徑法（CPM）排程"
+  },
+  {
+   "id": "d098",
+   "day": 98,
+   "subject": "營建管理",
+   "chapter": 6,
+   "title": "PERT 與資源平準"
+  },
+  {
+   "id": "d099",
+   "day": 99,
+   "subject": "營建管理",
+   "chapter": 7,
+   "title": "實獲值管理（EVM）"
+  },
+  {
+   "id": "d100",
+   "day": 100,
+   "subject": "營建管理",
+   "chapter": 8,
+   "title": "工程品質管理制度（三級品管）"
+  },
+  {
+   "id": "d101",
+   "day": 101,
+   "subject": "營建管理",
+   "chapter": 9,
+   "title": "營建安全衛生管理"
+  },
+  {
+   "id": "d102",
+   "day": 102,
+   "subject": "營建管理",
+   "chapter": 10,
+   "title": "工程經濟分析：現值、IRR 與益本比"
+  },
+  {
+   "id": "d103",
+   "day": 103,
+   "subject": "營建管理",
+   "chapter": 11,
+   "title": "價值工程與風險管理"
+  },
+  {
+   "id": "d104",
+   "day": 104,
+   "subject": "營建管理",
+   "chapter": 12,
+   "title": "BIM 與營建資訊管理"
+  },
+  {
+   "id": "d105",
+   "day": 105,
+   "subject": "營建管理",
+   "chapter": 13,
+   "title": "永續營建與營建廢棄物管理"
+  },
+  {
+   "id": "d106",
+   "day": 106,
+   "subject": "營建管理",
+   "chapter": 14,
+   "title": "營建管理歷屆試題實戰"
+  },
+  {
+   "id": "d107",
+   "day": 107,
+   "subject": "工程測量",
+   "chapter": 1,
+   "title": "測量學基礎與誤差理論"
+  },
+  {
+   "id": "d108",
+   "day": 108,
+   "subject": "工程測量",
+   "chapter": 2,
+   "title": "距離測量與電子測距"
+  },
+  {
+   "id": "d109",
+   "day": 109,
+   "subject": "工程測量",
+   "chapter": 3,
+   "title": "水準測量"
+  },
+  {
+   "id": "d110",
+   "day": 110,
+   "subject": "工程測量",
+   "chapter": 4,
+   "title": "角度測量：經緯儀與全站儀"
+  },
+  {
+   "id": "d111",
+   "day": 111,
+   "subject": "工程測量",
+   "chapter": 5,
+   "title": "導線測量與閉合差調整"
+  },
+  {
+   "id": "d112",
+   "day": 112,
+   "subject": "工程測量",
+   "chapter": 6,
+   "title": "坐標計算與三角測量"
+  },
+  {
+   "id": "d113",
+   "day": 113,
+   "subject": "工程測量",
+   "chapter": 7,
+   "title": "地形測量與等高線"
+  },
+  {
+   "id": "d114",
+   "day": 114,
+   "subject": "工程測量",
+   "chapter": 8,
+   "title": "GNSS（GPS）測量原理"
+  },
+  {
+   "id": "d115",
+   "day": 115,
+   "subject": "工程測量",
+   "chapter": 9,
+   "title": "坐標系統與 TWD97"
+  },
+  {
+   "id": "d116",
+   "day": 116,
+   "subject": "工程測量",
+   "chapter": 10,
+   "title": "曲線測設（一）：圓曲線"
+  },
+  {
+   "id": "d117",
+   "day": 117,
+   "subject": "工程測量",
+   "chapter": 11,
+   "title": "曲線測設（二）：緩和曲線與豎曲線"
+  },
+  {
+   "id": "d118",
+   "day": 118,
+   "subject": "工程測量",
+   "chapter": 12,
+   "title": "土方計算與斷面測量"
+  },
+  {
+   "id": "d119",
+   "day": 119,
+   "subject": "工程測量",
+   "chapter": 13,
+   "title": "施工測量：放樣、控制與變形監測"
+  },
+  {
+   "id": "d120",
+   "day": 120,
+   "subject": "工程測量",
+   "chapter": 14,
+   "title": "工程測量綜合複習與歷屆試題實戰"
+  }
+ ]
+}
