@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1 力與支承反力</title>
+<meta name="description" content="土木技師備考講義 Day 1｜結構分析：力、自由體圖與支承反力">
+<meta name="theme-color" content="#b4532a">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar"><a href="../index.html">← 講義目錄</a><span class="meta">Day 1 / 120</span></div>
+
+<header class="lesson-head">
+  <div class="kicker">DAY 1 · 結構分析 · 第 1 章</div>
+  <h1>力、自由體圖與支承反力</h1>
+  <div class="meta">約 60 分鐘｜2026-12-15｜對應考科：結構分析（包括材料力學與結構學）</div>
+  <div class="box goal">
+    <div class="box-title">今天學完你要會</div>
+    <ol>
+      <li>把一個力拆成分量，算出它對任一點的力矩（含正負號）。</li>
+      <li>認得滾支承、鉸支承、固定端、纜索各提供幾個反力、方向為何。</li>
+      <li>照固定步驟畫出自由體圖（FBD），不漏力、不多力。</li>
+      <li>用三條平衡方程式求靜定梁的支承反力，包含均布與三角形載重。</li>
+      <li>判斷一個平面結構是靜定、靜不定還是不穩定。</li>
+    </ol>
+  </div>
+  <div class="box">
+    <div class="box-title">時間分配（建議）</div>
+    <ul class="timeplan">
+      <li>§1 力與力矩：10 分鐘</li>
+      <li>§2 支承型式與反力：10 分鐘</li>
+      <li>§3 自由體圖：10 分鐘</li>
+      <li>§4 平衡方程式與分布載重：12 分鐘</li>
+      <li>§5 靜定與穩定判別：8 分鐘</li>
+      <li>綜合例題、重點整理、今日申論：10 分鐘</li>
+    </ul>
+  </div>
+</header>
+
+<div class="box tip">
+  <div class="box-title">為什麼從這裡開始</div>
+  結構分析六題裡，幾乎每一題的第一步都是「畫自由體圖、求反力」。剪力彎矩圖、桁架內力、應力計算、影響線都建立在這一步之上；反力算錯，後面全錯。所以 Day 1 不急著趕進度，把這個基本功練到不會出錯。
+</div>
+
+<!-- ============ §1 ============ -->
+<h2>§1 力與力矩</h2>
+
+<p><strong>力</strong>是向量，有大小、方向、作用點三個要素。平面問題中我們幾乎都把力拆成水平分量 F<sub>x</sub> 與垂直分量 F<sub>y</sub>：</p>
+<span class="eq">F<sub>x</sub> = F cos θ，　F<sub>y</sub> = F sin θ　（θ 自水平軸量起）</span>
+
+<p><strong>力矩</strong>是力使物體繞某點轉動的效果，大小等於「力 × 力臂（垂直距離）」。實務上不必找垂直距離，直接用分量算最不容易錯：</p>
+<span class="eq">M<sub>O</sub> = x · F<sub>y</sub> − y · F<sub>x</sub>　（逆時針為正）</span>
+<p>其中 (x, y) 是力作用點相對於 O 點的座標。這個式子就是二維的外積 r × F，正號代表逆時針、負號代表順時針。</p>
+
+<p><strong>力偶</strong>是一對大小相等、方向相反、不共線的平行力。力偶的合力為零，只產生轉動效果，力偶矩 M = F·d，<strong>對任何點取矩都一樣</strong>。這是它與單一力最大的不同，等下求反力時常用到。</p>
+
+<figure>
+<svg viewBox="0 0 480 280" role="img" aria-label="力的分解與力矩示意圖">
+  <defs>
+    <marker id="a1L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="a1M" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="fill:var(--muted)"/></marker>
+  </defs>
+  <!-- axes -->
+  <line x1="60" y1="240" x2="440" y2="240" class="thin" marker-end="url(#a1M)"/>
+  <line x1="80" y1="260" x2="80" y2="30" class="thin" marker-end="url(#a1M)"/>
+  <text x="446" y="245">x</text><text x="72" y="24">y</text>
+  <text x="62" y="258">O</text>
+  <!-- grid dims -->
+  <line x1="80" y1="140" x2="230" y2="140" class="dim"/>
+  <line x1="230" y1="140" x2="230" y2="240" class="dim"/>
+  <text x="140" y="258" class="mt">x = 3 m</text>
+  <text x="236" y="200" class="mt">y = 2 m</text>
+  <!-- point P -->
+  <circle cx="230" cy="140" r="5" class="ldf"/>
+  <text x="206" y="134">P</text>
+  <!-- components -->
+  <line x1="230" y1="140" x2="317" y2="140" class="ld" stroke-dasharray="5 4" marker-end="url(#a1L)"/>
+  <line x1="230" y1="140" x2="230" y2="92" class="ld" stroke-dasharray="5 4" marker-end="url(#a1L)"/>
+  <text x="282" y="160" class="ldt">F<tspan dy="4" font-size="11">x</tspan><tspan dy="-4"> = 8.66</tspan></text>
+  <text x="150" y="104" class="ldt">F<tspan dy="4" font-size="11">y</tspan><tspan dy="-4"> = 5.00</tspan></text>
+  <!-- resultant force -->
+  <line x1="230" y1="140" x2="317" y2="90" class="ld" stroke-width="3" marker-end="url(#a1L)"/>
+  <text x="322" y="84" class="ldt hd">F = 10 kN</text>
+  <path d="M 270 140 A 40 40 0 0 0 265 120" class="thin"/>
+  <text x="274" y="130" class="mt">30°</text>
+  <text x="300" y="215" class="mt">M<tspan dy="3" font-size="10">O</tspan><tspan dy="-3"> = x·Fy − y·Fx</tspan></text>
+</svg>
+<figcaption>圖 1　把力拆成分量後，對 O 點的力矩 = x·F<sub>y</sub> − y·F<sub>x</sub></figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 1-1　求力矩</div>
+  <p>一個 10 kN 的力作用於 P(3 m, 2 m)，方向為自水平向上 30°（指向右上）。求此力對原點 O 的力矩，並判斷轉向。</p>
+  <details><summary>看解答</summary>
+    <p>① 分量：F<sub>x</sub> = 10 cos30° = 8.66 kN，F<sub>y</sub> = 10 sin30° = 5.00 kN。</p>
+    <p>② 力矩：</p>
+    <span class="eq">M<sub>O</sub> = x·F<sub>y</sub> − y·F<sub>x</sub> = 3(5.00) − 2(8.66) = 15.00 − 17.32 = −2.32 kN·m</span>
+    <p class="ans">答：M<sub>O</sub> = 2.32 kN·m，順時針（負號）。</p>
+    <p>觀念提醒：F<sub>y</sub> 想讓物體逆時針轉、F<sub>x</sub> 想讓它順時針轉，兩者互相抵消一部分，結果由 F<sub>x</sub> 的效果勝出。考試時畫出分量再逐項判斷轉向，比硬背公式可靠。</p>
+  </details>
+</div>
+
+<!-- ============ §2 ============ -->
+<h2>§2 支承型式與反力</h2>
+
+<p>支承限制了結構的哪些運動，就會提供對應的反力。記法只有一句：<strong>限制一個方向的移動 → 一個反力；限制轉動 → 一個反力矩。</strong></p>
+
+<figure>
+<svg viewBox="0 0 640 210" role="img" aria-label="四種支承與其反力">
+  <defs>
+    <marker id="a2R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+  </defs>
+  <!-- roller -->
+  <line x1="30" y1="70" x2="130" y2="70" class="st"/>
+  <polygon points="80,70 66,92 94,92" class="sup"/>
+  <circle cx="71" cy="97" r="5" class="sup"/><circle cx="89" cy="97" r="5" class="sup"/>
+  <line x1="55" y1="103" x2="105" y2="103" class="gnd"/>
+  <line x1="80" y1="150" x2="80" y2="110" class="rx" marker-end="url(#a2R)"/>
+  <text x="86" y="140" class="rxt">R<tspan dy="4" font-size="11">y</tspan></text>
+  <text x="80" y="180" text-anchor="middle" class="hd">滾支承</text>
+  <text x="80" y="200" text-anchor="middle" class="mt">1 個反力（垂直滾動面）</text>
+  <!-- pin -->
+  <line x1="190" y1="70" x2="290" y2="70" class="st"/>
+  <polygon points="240,70 226,92 254,92" class="sup"/>
+  <line x1="215" y1="92" x2="265" y2="92" class="gnd"/>
+  <line x1="218" y1="98" x2="212" y2="106" class="gnd"/><line x1="230" y1="98" x2="224" y2="106" class="gnd"/><line x1="242" y1="98" x2="236" y2="106" class="gnd"/><line x1="254" y1="98" x2="248" y2="106" class="gnd"/><line x1="266" y1="98" x2="260" y2="106" class="gnd"/>
+  <line x1="240" y1="155" x2="240" y2="112" class="rx" marker-end="url(#a2R)"/>
+  <line x1="190" y1="125" x2="230" y2="125" class="rx" marker-end="url(#a2R)"/>
+  <text x="246" y="148" class="rxt">A<tspan dy="4" font-size="11">y</tspan></text>
+  <text x="192" y="118" class="rxt">A<tspan dy="4" font-size="11">x</tspan></text>
+  <text x="240" y="180" text-anchor="middle" class="hd">鉸支承</text>
+  <text x="240" y="200" text-anchor="middle" class="mt">2 個反力（水平＋垂直）</text>
+  <!-- fixed -->
+  <line x1="370" y1="35" x2="370" y2="105" class="st"/>
+  <line x1="370" y1="40" x2="360" y2="50" class="gnd"/><line x1="370" y1="55" x2="360" y2="65" class="gnd"/><line x1="370" y1="70" x2="360" y2="80" class="gnd"/><line x1="370" y1="85" x2="360" y2="95" class="gnd"/><line x1="370" y1="100" x2="360" y2="110" class="gnd"/>
+  <line x1="370" y1="70" x2="450" y2="70" class="st"/>
+  <line x1="395" y1="150" x2="395" y2="80" class="rx" marker-end="url(#a2R)"/>
+  <line x1="440" y1="120" x2="404" y2="120" class="rx" marker-end="url(#a2R)"/>
+  <path d="M 386 46 A 28 28 0 1 0 420 52" class="rx" marker-end="url(#a2R)"/>
+  <text x="401" y="146" class="rxt">A<tspan dy="4" font-size="11">y</tspan></text>
+  <text x="430" y="138" class="rxt">A<tspan dy="4" font-size="11">x</tspan></text>
+  <text x="424" y="44" class="rxt">M<tspan dy="4" font-size="11">A</tspan></text>
+  <text x="400" y="180" text-anchor="middle" class="hd">固定端</text>
+  <text x="400" y="200" text-anchor="middle" class="mt">3 個反力（含反力矩）</text>
+  <!-- cable -->
+  <line x1="510" y1="110" x2="600" y2="110" class="st"/>
+  <line x1="590" y1="110" x2="625" y2="30" class="thin" stroke-dasharray="6 3"/>
+  <line x1="590" y1="110" x2="610" y2="64" class="rx" marker-end="url(#a2R)"/>
+  <text x="614" y="80" class="rxt">T</text>
+  <text x="560" y="180" text-anchor="middle" class="hd">纜索／二力桿</text>
+  <text x="560" y="200" text-anchor="middle" class="mt">1 個反力（沿桿軸、纜索只能拉）</text>
+</svg>
+<figcaption>圖 2　四種常見支承：滾支承 1、鉸支承 2、固定端 3、纜索 1（藍色為反力）</figcaption>
+</figure>
+
+<div class="tablewrap"><table>
+<tr><th>支承</th><th>限制的運動</th><th>反力數</th><th>易錯處</th></tr>
+<tr><td>滾支承（roller）</td><td>垂直滾動面方向的移動</td><td>1</td><td>斜面上的滾支承，反力垂直「斜面」，不是垂直地面。</td></tr>
+<tr><td>鉸支承（pin / hinge）</td><td>兩個方向的移動</td><td>2</td><td>可以自由轉動，所以沒有反力矩。</td></tr>
+<tr><td>固定端（fixed）</td><td>兩方向移動＋轉動</td><td>3</td><td>最常忘記畫反力矩 M<sub>A</sub>。</td></tr>
+<tr><td>纜索、二力桿（link）</td><td>沿桿軸方向</td><td>1</td><td>纜索只能受拉；方向一定沿纜索，指向離開結構。</td></tr>
+</table></div>
+
+<div class="box key">
+  <div class="box-title">二力構件</div>
+  兩端銷接、中間不受力的構件，平衡時兩端的力必定「大小相等、方向相反、沿兩端連線」。看到二力構件就直接知道它的力方向，未知數從 2 個降成 1 個——這是解題省時的關鍵觀念，桁架與纜索題都靠它。
+</div>
+
+<div class="ex">
+  <div class="ex-title">例題 1-2　懸臂梁的固定端反力</div>
+  <p>懸臂梁長 3 m，A 端固定，全長受 2 kN/m 向下均布載重，自由端 B 另受 5 kN 向下集中載重。求 A 端反力。</p>
+  <details><summary>看解答</summary>
+    <p>A 端有 A<sub>x</sub>、A<sub>y</sub>、M<sub>A</sub> 三個未知數。均布載重的合力 = 2 × 3 = 6 kN，作用在梁中點（距 A 1.5 m）。</p>
+    <span class="eq">ΣF<sub>x</sub> = 0：A<sub>x</sub> = 0</span>
+    <span class="eq">ΣF<sub>y</sub> = 0：A<sub>y</sub> − 6 − 5 = 0　→　A<sub>y</sub> = 11 kN（↑）</span>
+    <span class="eq">ΣM<sub>A</sub> = 0：M<sub>A</sub> − 6(1.5) − 5(3) = 0　→　M<sub>A</sub> = 24 kN·m（逆時針）</span>
+    <p class="ans">答：A<sub>x</sub> = 0，A<sub>y</sub> = 11 kN ↑，M<sub>A</sub> = 24 kN·m 逆時針。</p>
+    <p>檢核：載重都想讓梁繞 A 順時針轉，固定端必須提供逆時針的反力矩來抵抗，方向合理。</p>
+  </details>
+</div>
+
+<!-- ============ §3 ============ -->
+<h2>§3 自由體圖（FBD）</h2>
+
+<p>自由體圖是把結構「從支承上拿下來」，畫上所有作用在它身上的力。考試閱卷時，FBD 畫對通常就有基本分。固定照下面五步做：</p>
+<ol>
+  <li><strong>隔離</strong>：把結構從支承、相鄰構件切開，只畫你要分析的那一塊。</li>
+  <li><strong>畫載重</strong>：所有外加載重照原位置、原方向畫上（分布載重可先保留，計算時再換成合力）。</li>
+  <li><strong>換支承為反力</strong>：每個支承依 §2 的表換成對應數量的反力，方向先「假設」，例如向上、向右。</li>
+  <li><strong>標尺寸</strong>：寫上取矩會用到的距離。</li>
+  <li><strong>數未知數</strong>：平面問題只有 3 條平衡方程式，未知數超過 3 就要另想辦法（見 §5）。</li>
+</ol>
+<p>假設方向算出負值，代表實際方向相反，<strong>不用回頭重算</strong>，答案寫清楚實際方向即可。</p>
+
+<figure>
+<svg viewBox="0 0 640 340" role="img" aria-label="外伸梁原結構與自由體圖">
+  <defs>
+    <marker id="a3L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="a3R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+  </defs>
+  <text x="20" y="22" class="hd">(a) 原結構</text>
+  <!-- UDL -->
+  <line x1="60" y1="44" x2="420" y2="44" class="ld"/>
+  <g class="ld">
+    <line x1="60" y1="44" x2="60" y2="76" marker-end="url(#a3L)"/><line x1="105" y1="44" x2="105" y2="76" marker-end="url(#a3L)"/><line x1="150" y1="44" x2="150" y2="76" marker-end="url(#a3L)"/><line x1="195" y1="44" x2="195" y2="76" marker-end="url(#a3L)"/><line x1="240" y1="44" x2="240" y2="76" marker-end="url(#a3L)"/><line x1="285" y1="44" x2="285" y2="76" marker-end="url(#a3L)"/><line x1="330" y1="44" x2="330" y2="76" marker-end="url(#a3L)"/><line x1="375" y1="44" x2="375" y2="76" marker-end="url(#a3L)"/><line x1="420" y1="44" x2="420" y2="76" marker-end="url(#a3L)"/>
+  </g>
+  <text x="200" y="36" class="ldt">3 kN/m</text>
+  <line x1="540" y1="20" x2="540" y2="76" class="ld" stroke-width="3" marker-end="url(#a3L)"/>
+  <text x="548" y="34" class="ldt">6 kN</text>
+  <line x1="60" y1="80" x2="540" y2="80" class="st"/>
+  <polygon points="60,80 48,100 72,100" class="sup"/><line x1="40" y1="100" x2="80" y2="100" class="gnd"/>
+  <polygon points="420,80 408,98 432,98" class="sup"/><circle cx="413" cy="103" r="4" class="sup"/><circle cx="427" cy="103" r="4" class="sup"/><line x1="400" y1="108" x2="440" y2="108" class="gnd"/>
+  <text x="54" y="122">A</text><text x="414" y="126">B</text><text x="536" y="100">C</text>
+  <line x1="60" y1="140" x2="420" y2="140" class="dim"/><line x1="420" y1="140" x2="540" y2="140" class="dim"/>
+  <text x="225" y="156" class="mt">6 m</text><text x="470" y="156" class="mt">2 m</text>
+
+  <text x="20" y="198" class="hd">(b) 自由體圖</text>
+  <line x1="60" y1="264" x2="540" y2="264" class="st"/>
+  <line x1="240" y1="210" x2="240" y2="258" class="ld" stroke-dasharray="6 4" stroke-width="2.5" marker-end="url(#a3L)"/>
+  <text x="248" y="222" class="ldt">合力 18 kN（距 A 3 m）</text>
+  <line x1="540" y1="212" x2="540" y2="258" class="ld" stroke-width="3" marker-end="url(#a3L)"/>
+  <text x="548" y="226" class="ldt">6 kN</text>
+  <line x1="60" y1="318" x2="60" y2="272" class="rx" marker-end="url(#a3R)"/>
+  <line x1="14" y1="264" x2="54" y2="264" class="rx" marker-end="url(#a3R)"/>
+  <line x1="420" y1="318" x2="420" y2="272" class="rx" marker-end="url(#a3R)"/>
+  <text x="68" y="312" class="rxt">A<tspan dy="4" font-size="11">y</tspan></text>
+  <text x="14" y="256" class="rxt">A<tspan dy="4" font-size="11">x</tspan></text>
+  <text x="428" y="312" class="rxt">B<tspan dy="4" font-size="11">y</tspan></text>
+</svg>
+<figcaption>圖 3　外伸梁：(a) 原結構；(b) 拿掉支承、換成反力後的自由體圖（未知數 A<sub>x</sub>、A<sub>y</sub>、B<sub>y</sub> 共 3 個）</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 1-3　外伸梁反力</div>
+  <p>如圖 3，A 為鉸支承、B 為滾支承，AB = 6 m，BC = 2 m。AB 段受 3 kN/m 均布載重，C 端受 6 kN 集中載重。求 A、B 反力。</p>
+  <details><summary>看解答</summary>
+    <p>先對 A 取矩，一次消掉 A<sub>x</sub>、A<sub>y</sub> 兩個未知數：</p>
+    <span class="eq">ΣM<sub>A</sub> = 0：B<sub>y</sub>(6) − 18(3) − 6(8) = 0　→　B<sub>y</sub> = 102 / 6 = 17 kN（↑）</span>
+    <span class="eq">ΣF<sub>y</sub> = 0：A<sub>y</sub> + 17 − 18 − 6 = 0　→　A<sub>y</sub> = 7 kN（↑）</span>
+    <span class="eq">ΣF<sub>x</sub> = 0：A<sub>x</sub> = 0</span>
+    <p><strong>檢核</strong>（對 B 取矩，用沒用過的方程式驗算）：</p>
+    <span class="eq">ΣM<sub>B</sub> = A<sub>y</sub>(6) − 18(3) + 6(2) = 42 − 54 + 12 = 0　✓</span>
+    <p class="ans">答：A<sub>x</sub> = 0，A<sub>y</sub> = 7 kN ↑，B<sub>y</sub> = 17 kN ↑。</p>
+    <p>注意 B<sub>y</sub>（17 kN）比總載重的一半大很多：外伸段 C 的 6 kN 會像槓桿一樣把 B 壓得更重、把 A 的負擔減輕。外伸段更長時，A 甚至可能出現向下的拉力（上拔力）。</p>
+  </details>
+</div>
+
+<!-- ============ §4 ============ -->
+<h2>§4 平衡方程式與分布載重</h2>
+
+<p>平面結構靜止不動，必須同時滿足三條平衡方程式：</p>
+<span class="eq">ΣF<sub>x</sub> = 0，　ΣF<sub>y</sub> = 0，　ΣM<sub>任一點</sub> = 0</span>
+<p>也可以改用「一條力的方程式＋兩條力矩方程式」或「三條力矩方程式（三點不共線）」，數學上等價。<strong>解題訣竅：取矩點選在未知力的交會點</strong>，一條方程式就能直接解出一個未知數，避免聯立。</p>
+
+<h3>分布載重換成等效集中力</h3>
+<p>求反力時（注意：只限求反力與整體平衡），分布載重可用一個合力取代：<strong>合力大小 = 載重圖的面積，作用位置 = 載重圖的形心</strong>。</p>
+
+<figure>
+<svg viewBox="0 0 640 230" role="img" aria-label="均布載重與三角形載重的等效集中力">
+  <defs>
+    <marker id="a4L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+  </defs>
+  <text x="40" y="22" class="hd">均布載重</text>
+  <rect x="40" y="56" width="240" height="40" class="area"/>
+  <line x1="40" y1="56" x2="280" y2="56" class="ld"/>
+  <g class="ld"><line x1="40" y1="56" x2="40" y2="94" marker-end="url(#a4L)"/><line x1="100" y1="56" x2="100" y2="94" marker-end="url(#a4L)"/><line x1="220" y1="56" x2="220" y2="94" marker-end="url(#a4L)"/><line x1="280" y1="56" x2="280" y2="94" marker-end="url(#a4L)"/></g>
+  <text x="44" y="48" class="ldt">w</text>
+  <line x1="160" y1="30" x2="160" y2="94" class="ld" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#a4L)"/>
+  <text x="168" y="42" class="ldt hd">W = wL</text>
+  <line x1="40" y1="100" x2="280" y2="100" class="st"/>
+  <line x1="40" y1="122" x2="160" y2="122" class="dim"/><line x1="160" y1="122" x2="280" y2="122" class="dim"/>
+  <text x="88" y="140" class="mt">L/2</text><text x="208" y="140" class="mt">L/2</text>
+  <text x="160" y="180" text-anchor="middle">合力 wL，作用於中點</text>
+
+  <text x="360" y="22" class="hd">三角形載重</text>
+  <polygon points="360,96 600,46 600,96" class="area"/>
+  <line x1="360" y1="96" x2="600" y2="46" class="ld"/>
+  <g class="ld"><line x1="440" y1="79" x2="440" y2="94" marker-end="url(#a4L)"/><line x1="520" y1="62" x2="520" y2="94" marker-end="url(#a4L)"/><line x1="600" y1="46" x2="600" y2="94" marker-end="url(#a4L)"/></g>
+  <text x="586" y="40" class="ldt">w₀</text>
+  <line x1="520" y1="22" x2="520" y2="60" class="ld" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#a4L)"/>
+  <text x="372" y="66" class="ldt hd">W = w₀L/2</text>
+  <line x1="360" y1="100" x2="600" y2="100" class="st"/>
+  <line x1="360" y1="122" x2="520" y2="122" class="dim"/><line x1="520" y1="122" x2="600" y2="122" class="dim"/>
+  <text x="425" y="140" class="mt">2L/3</text><text x="548" y="140" class="mt">L/3</text>
+  <text x="480" y="180" text-anchor="middle">合力 w₀L/2，距「大端」L/3</text>
+  <text x="320" y="214" text-anchor="middle" class="mt">形心口訣：矩形在中點；三角形在離直角邊（大端）1/3 處</text>
+</svg>
+<figcaption>圖 4　分布載重的等效集中力＝載重圖面積，作用在形心</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 1-4　三角形載重的簡支梁</div>
+  <p>簡支梁 AB 長 6 m（A 鉸、B 滾），受三角形分布載重，A 端為 0、B 端為 4 kN/m。求反力。</p>
+  <details><summary>看解答</summary>
+    <p>合力 W = ½ × 4 × 6 = 12 kN，作用在距大端 B 為 6/3 = 2 m 處，也就是距 A 4 m。</p>
+    <span class="eq">ΣM<sub>A</sub> = 0：B<sub>y</sub>(6) − 12(4) = 0　→　B<sub>y</sub> = 8 kN（↑）</span>
+    <span class="eq">ΣF<sub>y</sub> = 0：A<sub>y</sub> = 12 − 8 = 4 kN（↑）</span>
+    <p class="ans">答：A<sub>y</sub> = 4 kN ↑，B<sub>y</sub> = 8 kN ↑，A<sub>x</sub> = 0。</p>
+    <p>直覺檢核：載重偏向 B，所以 B 分到的反力較大（8 對 4），合理。</p>
+  </details>
+</div>
+
+<div class="box key">
+  <div class="box-title">常見失分點</div>
+  <ul>
+    <li>三角形載重的合力位置寫成「距小端 L/3」——方向反了。</li>
+    <li>求<strong>某斷面內力</strong>時，用整根梁的合力去算。分布載重只能把「切下那一段」上的部分換成合力（Day 2 會練）。</li>
+    <li>力矩正負號前後不一致。整題固定「逆時針為正」，每一項寫出來再代數。</li>
+  </ul>
+</div>
+
+<!-- ============ §5 ============ -->
+<h2>§5 靜定、靜不定與不穩定</h2>
+
+<p>3 條平衡方程式能解幾個未知數，就決定了結構的性質。對單一剛體的平面結構，設支承反力總數為 r：</p>
+<div class="tablewrap"><table>
+<tr><th>條件</th><th>結論</th><th>怎麼解</th></tr>
+<tr><td>r &lt; 3</td><td>不穩定（會移動）</td><td>不能當結構用</td></tr>
+<tr><td>r = 3，且反力不全平行、不共點</td><td>靜定</td><td>平衡方程式即可解</td></tr>
+<tr><td>r &gt; 3，且幾何穩定</td><td>靜不定，度數 = r − 3</td><td>需加變形諧合條件（Day 21 起）</td></tr>
+<tr><td>反力全部平行，或全部交於一點</td><td>幾何不穩定（即使 r ≥ 3）</td><td>不能當結構用</td></tr>
+</table></div>
+<p>多個構件以內鉸相連時，每個內鉸多提供一條條件方程式（該點彎矩為零），判別式改為：<strong>r − 3 − c</strong>（c 為條件方程式數），等於 0 為靜定、大於 0 為靜不定。桁架與剛架另有公式，之後遇到再補。</p>
+
+<figure>
+<svg viewBox="0 0 640 220" role="img" aria-label="四種支承組合的穩定與靜定判別">
+  <defs>
+    <marker id="a5R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+  </defs>
+  <g>
+    <text x="80" y="24" text-anchor="middle" class="hd">(a)</text>
+    <line x1="20" y1="70" x2="140" y2="70" class="st"/>
+    <polygon points="20,70 10,86 30,86" class="sup"/><line x1="4" y1="86" x2="36" y2="86" class="gnd"/>
+    <polygon points="140,70 130,84 150,84" class="sup"/><circle cx="135" cy="89" r="4" class="sup"/><circle cx="145" cy="89" r="4" class="sup"/><line x1="124" y1="94" x2="156" y2="94" class="gnd"/>
+    <text x="80" y="130" text-anchor="middle">鉸＋滾，r = 3</text>
+    <text x="80" y="152" text-anchor="middle" class="rxt hd">靜定・穩定</text>
+  </g>
+  <g>
+    <text x="240" y="24" text-anchor="middle" class="hd">(b)</text>
+    <line x1="180" y1="70" x2="300" y2="70" class="st"/>
+    <polygon points="180,70 170,86 190,86" class="sup"/><line x1="164" y1="86" x2="196" y2="86" class="gnd"/>
+    <polygon points="300,70 290,86 310,86" class="sup"/><line x1="284" y1="86" x2="316" y2="86" class="gnd"/>
+    <text x="240" y="130" text-anchor="middle">鉸＋鉸，r = 4</text>
+    <text x="240" y="152" text-anchor="middle" class="rxt hd">一度靜不定</text>
+  </g>
+  <g>
+    <text x="400" y="24" text-anchor="middle" class="hd">(c)</text>
+    <line x1="340" y1="70" x2="460" y2="70" class="st"/>
+    <polygon points="340,70 330,84 350,84" class="sup"/><circle cx="335" cy="89" r="4" class="sup"/><circle cx="345" cy="89" r="4" class="sup"/><line x1="324" y1="94" x2="356" y2="94" class="gnd"/>
+    <polygon points="460,70 450,84 470,84" class="sup"/><circle cx="455" cy="89" r="4" class="sup"/><circle cx="465" cy="89" r="4" class="sup"/><line x1="444" y1="94" x2="476" y2="94" class="gnd"/>
+    <line x1="380" y1="54" x2="430" y2="54" class="ld" marker-end="url(#a5R)"/>
+    <text x="400" y="130" text-anchor="middle">滾＋滾，r = 2</text>
+    <text x="400" y="152" text-anchor="middle" class="ldt hd">不穩定（會水平滑走）</text>
+  </g>
+  <g>
+    <text x="560" y="24" text-anchor="middle" class="hd">(d)</text>
+    <line x1="500" y1="70" x2="620" y2="70" class="st"/>
+    <polygon points="500,70 490,84 510,84" class="sup"/><circle cx="495" cy="89" r="4" class="sup"/><circle cx="505" cy="89" r="4" class="sup"/>
+    <polygon points="560,70 550,84 570,84" class="sup"/><circle cx="555" cy="89" r="4" class="sup"/><circle cx="565" cy="89" r="4" class="sup"/>
+    <polygon points="620,70 610,84 630,84" class="sup"/><circle cx="615" cy="89" r="4" class="sup"/><circle cx="625" cy="89" r="4" class="sup"/>
+    <line x1="484" y1="94" x2="636" y2="94" class="gnd"/>
+    <text x="560" y="130" text-anchor="middle">三個滾支承，r = 3</text>
+    <text x="560" y="152" text-anchor="middle" class="ldt hd">幾何不穩定</text>
+    <text x="560" y="172" text-anchor="middle" class="mt">反力全部平行（垂直）</text>
+  </g>
+  <text x="320" y="206" text-anchor="middle" class="mt">先數 r，再檢查反力是否全平行或全共點——兩關都過才算穩定</text>
+</svg>
+<figcaption>圖 5　支承組合判別：r 夠不夠是第一關，反力排列（幾何）是第二關</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 1-5　判別</div>
+  <p>判別下列單跨梁：(1) A 固定端、B 滾支承；(2) A 鉸支承、B 滾支承但 B 的滾動面為垂直牆面（反力水平）；(3) 兩端都是固定端。</p>
+  <details><summary>看解答</summary>
+    <p>(1) r = 3 + 1 = 4，幾何穩定 → <span class="ans">一度靜不定</span>（實務上稱「一端固定一端簡支梁」）。</p>
+    <p>(2) r = 2 + 1 = 3。B 的反力為水平，通過 A 嗎？A、B 在同一水平線上，B 的水平反力作用線正好通過 A，三個反力<strong>全部交於 A 點</strong>，無法抵抗繞 A 的轉動 → <span class="ans">幾何不穩定</span>。這是考題愛考的陷阱：r = 3 不代表一定靜定。</p>
+    <p>(3) r = 3 + 3 = 6 → <span class="ans">三度靜不定</span>。若只考慮垂直載重、不計軸向，常簡化為二度，作答時要說明假設。</p>
+  </details>
+</div>
+
+<!-- ============ 綜合例題 ============ -->
+<h2>綜合例題</h2>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 A　纜索支撐的梁（仿 114 年第 2 題型式，數字自編）</div>
+  <p>水平梁 AB 長 6 m，A 端以鉸接固定於牆面，B 端以纜索 BC 拉到牆上 C 點，C 位於 A 正上方 4.5 m。梁全長受 2 kN/m 均布載重，距 A 4 m 處另受 9 kN 集中載重。梁重不計。</p>
+  <p>(1) 求纜索拉力 T 與 A 點反力。(2) 若纜索容許拉力為 25 kN，集中載重最大可增加到多少？</p>
+  <figure>
+  <svg viewBox="0 0 520 300" role="img" aria-label="纜索支撐梁示意圖">
+    <defs>
+      <marker id="a6L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+      <marker id="a6R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+    </defs>
+    <line x1="60" y1="30" x2="60" y2="280" class="st"/>
+    <g class="gnd"><line x1="60" y1="40" x2="48" y2="52"/><line x1="60" y1="80" x2="48" y2="92"/><line x1="60" y1="120" x2="48" y2="132"/><line x1="60" y1="160" x2="48" y2="172"/><line x1="60" y1="200" x2="48" y2="212"/><line x1="60" y1="240" x2="48" y2="252"/><line x1="60" y1="275" x2="48" y2="287"/></g>
+    <line x1="60" y1="250" x2="330" y2="250" class="st"/>
+    <circle cx="60" cy="250" r="6" class="sup"/>
+    <circle cx="60" cy="47.5" r="4" class="sup"/>
+    <line x1="60" y1="47.5" x2="330" y2="250" class="thin" stroke-dasharray="7 4"/>
+    <line x1="80" y1="216" x2="330" y2="216" class="ld"/>
+    <g class="ld"><line x1="80" y1="216" x2="80" y2="246" marker-end="url(#a6L)"/><line x1="130" y1="216" x2="130" y2="246" marker-end="url(#a6L)"/><line x1="180" y1="216" x2="180" y2="246" marker-end="url(#a6L)"/><line x1="280" y1="216" x2="280" y2="246" marker-end="url(#a6L)"/><line x1="330" y1="216" x2="330" y2="246" marker-end="url(#a6L)"/></g>
+    <text x="134" y="210" class="ldt">2 kN/m</text>
+    <line x1="240" y1="160" x2="240" y2="246" class="ld" stroke-width="3" marker-end="url(#a6L)"/>
+    <text x="248" y="172" class="ldt hd">9 kN</text>
+    <line x1="330" y1="250" x2="290" y2="220" class="rx" stroke-width="3" marker-end="url(#a6R)"/>
+    <text x="300" y="206" class="rxt hd">T</text>
+    <text x="40" y="270">A</text><text x="336" y="268">B</text><text x="38" y="44">C</text>
+    <line x1="60" y1="290" x2="240" y2="290" class="dim"/><line x1="240" y1="290" x2="330" y2="290" class="dim"/>
+    <text x="140" y="286" class="mt">4 m</text><text x="276" y="286" class="mt">2 m</text>
+    <line x1="22" y1="47.5" x2="22" y2="250" class="dim"/>
+    <text x="8" y="150" class="mt" transform="rotate(-90 14 150)">4.5 m</text>
+    <text x="350" y="120" class="mt">BC = √(6² + 4.5²) = 7.5 m</text>
+    <text x="350" y="140" class="mt">sin θ = 4.5/7.5 = 0.6</text>
+    <text x="350" y="160" class="mt">cos θ = 6/7.5 = 0.8</text>
+  </svg>
+  <figcaption>圖 6　纜索 BC 是二力構件，拉力方向沿 B→C</figcaption>
+  </figure>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　FBD 與未知數</strong>：A 鉸接 → A<sub>x</sub>、A<sub>y</sub>；纜索是二力構件 → 只有大小 T，方向沿 B→C。共 3 個未知數，靜定。</p>
+    <p>T 的分量（指向牆、向上）：T<sub>x</sub> = 0.8T（←），T<sub>y</sub> = 0.6T（↑）。均布載重合力 = 2 × 6 = 12 kN，作用於距 A 3 m。</p>
+    <p><strong>Step 2　對 A 取矩</strong>（A<sub>x</sub>、A<sub>y</sub> 作用在 A 點；T<sub>x</sub> 的作用線沿梁軸通過 A。三者力臂皆為 0）：</p>
+    <span class="eq">ΣM<sub>A</sub> = 0：0.6T(6) − 12(3) − 9(4) = 0　→　3.6T = 72　→　T = 20 kN</span>
+    <p><strong>Step 3　力平衡</strong>：</p>
+    <span class="eq">ΣF<sub>x</sub> = 0：A<sub>x</sub> − 0.8(20) = 0　→　A<sub>x</sub> = 16 kN（→，牆把梁往外推）</span>
+    <span class="eq">ΣF<sub>y</sub> = 0：A<sub>y</sub> + 0.6(20) − 12 − 9 = 0　→　A<sub>y</sub> = 9 kN（↑）</span>
+    <p><strong>Step 4　檢核</strong>（對 B 取矩）：</p>
+    <span class="eq">ΣM<sub>B</sub> = −A<sub>y</sub>(6) + 12(3) + 9(2) = −54 + 36 + 18 = 0　✓</span>
+    <p class="ans">(1) 答：T = 20 kN（拉），A<sub>x</sub> = 16 kN →，A<sub>y</sub> = 9 kN ↑。</p>
+    <p><strong>(2)</strong> 集中載重設為 P（位置不變）：</p>
+    <span class="eq">3.6T = 36 + 4P　→　T = (36 + 4P) / 3.6 ≤ 25　→　4P ≤ 54　→　P ≤ 13.5 kN</span>
+    <p class="ans">(2) 答：集中載重最大 13.5 kN。</p>
+    <p>延伸：A<sub>x</sub> = 16 kN 代表梁 AB 受到 16 kN 的<strong>軸壓力</strong>。114 年第 2 題問的「最大壓應力」，就是這個軸壓力（P/A）再加上彎曲壓應力（My/I）——Day 12、Day 14 會把它算完。</p>
+  </details>
+</div>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 B　三角形＋集中載重（仿 112 年第 1 題型式，數字自編）</div>
+  <p>簡支梁 AB 長 6 m（A 鉸、B 滾）。左段 0～3 m 受三角形分布載重，由 A 點 0 線性增加到 x = 3 m 處 6 kN/m；距 A 5 m 處受 6 kN 集中載重。求反力。</p>
+  <details><summary>看解答</summary>
+    <p>三角形合力 W = ½ × 6 × 3 = 9 kN，大端在 x = 3 m，作用點距大端 1 m，即 x = 2 m。</p>
+    <span class="eq">ΣM<sub>A</sub> = 0：B<sub>y</sub>(6) − 9(2) − 6(5) = 0　→　B<sub>y</sub> = 48 / 6 = 8 kN（↑）</span>
+    <span class="eq">ΣF<sub>y</sub> = 0：A<sub>y</sub> = 9 + 6 − 8 = 7 kN（↑）</span>
+    <span class="eq">檢核 ΣM<sub>B</sub> = −7(6) + 9(4) + 6(1) = −42 + 36 + 6 = 0　✓</span>
+    <p class="ans">答：A<sub>y</sub> = 7 kN ↑，B<sub>y</sub> = 8 kN ↑，A<sub>x</sub> = 0。</p>
+    <p>112 年第 1 題接下來要畫剪力圖與彎矩圖、找最大值——這正是 Day 3、Day 4 的內容。今天先把反力這一步練到穩。</p>
+  </details>
+</div>
+
+<!-- ============ 重點整理 ============ -->
+<h2>重點整理</h2>
+<div class="box key">
+<ol>
+  <li><strong>力矩</strong>：M<sub>O</sub> = x·F<sub>y</sub> − y·F<sub>x</sub>，逆時針為正；力偶對任何點的力矩都相同。</li>
+  <li><strong>支承反力數</strong>：滾 1、鉸 2、固定 3、纜索／二力桿 1（沿軸向、纜索只能拉）。</li>
+  <li><strong>FBD 五步</strong>：隔離 → 畫載重 → 支承換反力（先假設方向）→ 標尺寸 → 數未知數。</li>
+  <li><strong>平衡</strong>：ΣF<sub>x</sub> = ΣF<sub>y</sub> = ΣM = 0；取矩點選在未知力交會處，一條方程式解一個未知數。</li>
+  <li><strong>分布載重</strong>：合力 = 面積，位置 = 形心；矩形在中點，三角形距大端 L/3。只能用於整體或「切下那一段」。</li>
+  <li><strong>一定要檢核</strong>：用沒用過的方程式（例如對另一點取矩）驗算，等於 0 才交卷。</li>
+  <li><strong>判別</strong>：r &lt; 3 不穩定；r = 3 且反力不全平行、不共點才是靜定；r &gt; 3 為 r − 3 度靜不定；r = 3 也可能幾何不穩定。</li>
+</ol>
+</div>
+
+<!-- ============ 歷屆考題關係 ============ -->
+<h2>與歷屆考題的關係</h2>
+<p>以下為專技高考土木工程技師「結構分析（包括材料力學與結構學）」試題中，第一步就要用到今天內容的題目（題號依考選部試題）：</p>
+<div class="tablewrap"><table>
+<tr><th>年度・題號</th><th>題目要點</th><th>用到今天的哪一段</th></tr>
+<tr><td>112 年第 1 題（20 分）</td><td>A 鉸、B 滾的梁，左段受三角形分布載重（最大 6 kN/m），另有 6 kN 集中載重；畫剪力圖、彎矩圖並求最大值</td><td>§4 三角形載重合力與反力（綜合例題 B 同型）</td></tr>
+<tr><td>112 年第 3 題（30 分）</td><td>纜繩受載重，求距離 y 與纜繩 BC 拉力，限用切過 BC 的斷面法</td><td>§3 自由體圖、§2 纜索只能受拉</td></tr>
+<tr><td>114 年第 2 題（25 分）</td><td>木梁 AD 以 A 鉸接並以水平鋼纜支撐，B、D 受集中載重，求 B、C 點最大壓應力</td><td>§2 二力構件、綜合例題 A 的解法（先求纜力與反力）</td></tr>
+<tr><td>114 年第 4 題（25 分）</td><td>平面桁架（A 鉸、E 滾），繪製指定桿件影響線</td><td>§4 反力是畫影響線的起點（Day 27 詳述）</td></tr>
+<tr><td>113 年第 3 題（25 分）</td><td>矩形桁架含交叉斜桿，因施工誤差，用諧合變位法求桿件內力</td><td>§5 先判別靜不定度數（Day 22 詳述）</td></tr>
+</table></div>
+<div class="box tip">
+  <div class="box-title">出題趨勢觀察</div>
+  112～114 年每年 4 題、每題 20～35 分，全部是申論計算。題目常指定解法（傾角變位法、諧合變位法、斷面法），<strong>沒用指定方法整題零分</strong>。所以每一種方法都要會「照規定的格式寫」，不能只會算出答案。
+</div>
+
+<!-- ============ 今日申論 ============ -->
+<h2>今日申論</h2>
+<div class="ex">
+  <div class="ex-title">練習題（自擬，非歷屆原題）</div>
+  <p>試說明平面結構「靜定」、「靜不定」及「不穩定」之意義，並說明其判別方法（含幾何不穩定之情形），各舉一例繪圖說明。（20 分）</p>
+  <p>建議作答時間：15 分鐘。先自己在紙上寫，再看參考架構。</p>
+  <details><summary>看答題架構與參考答案</summary>
+    <p><strong>一、定義（約 5 分）</strong></p>
+    <ul>
+      <li>靜定：未知反力（及內力）僅用靜力平衡方程式即可全部求得。</li>
+      <li>靜不定：未知數多於可用的平衡方程式，須加入變形諧合條件才能求解；多出的數目為靜不定度數。</li>
+      <li>不穩定：結構在載重作用下無法維持平衡，會產生剛體運動（移動或轉動），不能作為結構使用。</li>
+    </ul>
+    <p><strong>二、判別方法（約 8 分）</strong></p>
+    <ul>
+      <li>平面梁、剛架：令 r 為反力數、c 為條件方程式數（如內鉸）。r &lt; 3 + c 不穩定；r = 3 + c 且幾何穩定為靜定；r &gt; 3 + c 且幾何穩定為靜不定，度數 = r − 3 − c。</li>
+      <li>平面桁架：令 b 為桿件數、r 為反力數、j 為節點數。b + r &lt; 2j 不穩定；b + r = 2j 且幾何穩定為靜定；b + r &gt; 2j 為靜不定。</li>
+      <li>幾何不穩定：即使數量條件滿足，若反力全部平行、或作用線全部交於一點，或內部構件排列成可變形機構，仍屬不穩定。</li>
+    </ul>
+    <p><strong>三、舉例（約 7 分，各附簡圖）</strong></p>
+    <ul>
+      <li>靜定：簡支梁（一鉸一滾），r = 3。</li>
+      <li>靜不定：兩端固定梁 r = 6，三度靜不定；或一端固定一端滾支，一度靜不定。</li>
+      <li>不穩定：兩端皆為滾支承 r = 2；或三個垂直滾支承 r = 3 但反力全平行（幾何不穩定）。</li>
+    </ul>
+    <p><strong>寫作提醒</strong>：申論題以「標題＋條列＋簡圖」最好拿分。每個例子都畫圖並標出 r 值，閱卷老師一眼就能確認你懂。</p>
+  </details>
+</div>
+
+<!-- ============ 明日預告 ============ -->
+<h2>明日預告</h2>
+<div class="box goal">
+  <div class="box-title">Day 2｜結構分析：內力與斷面法——軸力、剪力、彎矩</div>
+  今天求的是「支承給結構的力」，明天要把梁「切開」，看裡面每個斷面承受多少軸力 N、剪力 V、彎矩 M，並建立正負號規定。這是畫剪力彎矩圖（Day 3、4）的前一步，也會用到今天的 FBD 和分布載重合力。
+</div>
+
+<div class="nav-bottom"><a href="../index.html">← 回講義目錄</a><span class="meta">下一講：Day 2（明天中午上架）</span></div>
+
+</div>
+</body>
+</html>
