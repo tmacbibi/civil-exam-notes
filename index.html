@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>土木技師備考講義</title>
+<meta name="description" content="江孝頤的土木工程技師備考講義，每天中午一講，約 60 分鐘。">
+<meta name="theme-color" content="#b4532a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="技師講義">
+<link rel="stylesheet" href="assets/lesson.css">
+<style>
+  .hero{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 18px;margin:8px 0 18px}
+  .hero h1{margin:4px 0 6px}
+  .bar{height:10px;background:var(--code);border-radius:6px;overflow:hidden;margin:10px 0 4px}
+  .bar > i{display:block;height:100%;background:var(--accent);border-radius:6px}
+  .today{display:block;text-decoration:none;color:inherit;background:var(--accent-soft);border-radius:14px;padding:16px 18px;margin:8px 0 14px}
+  .today .k{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.06em}
+  .today .t{font-size:20px;font-weight:700;margin:4px 0}
+  .subjects{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0 0}
+  .subj{background:var(--code);border-radius:10px;padding:8px 10px;font-size:14px}
+  .subj b{display:block}
+  .list{list-style:none;padding:0;margin:0}
+  .list li{border-bottom:1px solid var(--line)}
+  .list a,.list .row{display:flex;gap:10px;align-items:baseline;padding:10px 4px;text-decoration:none;color:inherit}
+  .list .d{flex:0 0 56px;font-size:13px;color:var(--muted)}
+  .list .s{flex:0 0 auto;font-size:12px;background:var(--blue-soft);color:var(--blue);border-radius:6px;padding:1px 6px}
+  .list .ti{flex:1 1 auto}
+  .list .rd{font-size:12px;color:var(--green)}
+  .list .todo{color:var(--muted)}
+  h2.sec{border-top:none;margin-top:28px}
+  #err{color:var(--load)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="today" id="today" href="#" hidden>
+    <div class="k" id="todayK">最新講義</div>
+    <div class="t" id="todayT"></div>
+    <div class="meta" id="todayM"></div>
+  </a>
+
+  <section class="hero">
+    <div class="kicker">土木工程技師・專技高考</div>
+    <h1>土木技師備考講義</h1>
+    <div class="meta">每天中午 12:00 上架一講，約 60 分鐘。六科從零開始，一章一章讀透。</div>
+    <div class="bar"><i id="pbar" style="width:0%"></i></div>
+    <div class="meta" id="ptext">載入中…</div>
+    <div class="subjects" id="subjects"></div>
+  </section>
+
+
+  <p id="err" hidden></p>
+
+  <h2 class="sec">已上架講義</h2>
+  <ul class="list" id="done"></ul>
+
+  <h2 class="sec">完整進度表</h2>
+  <details>
+    <summary>展開全部 <span id="total"></span> 講</summary>
+    <ul class="list" id="plan"></ul>
+  </details>
+</div>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  let read = {};
+  try { read = JSON.parse(localStorage.getItem('cen-read') || '{}'); } catch(e) {}
+  const saveRead = () => { try { localStorage.setItem('cen-read', JSON.stringify(read)); } catch(e) {} };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  Promise.all([
+    fetch('data/syllabus.json', {cache:'no-cache'}).then(r => r.json()),
+    fetch('data/lessons.json', {cache:'no-cache'}).then(r => r.json())
+  ]).then(([syl, les]) => {
+    const days = syl.days || [];
+    const byId = Object.fromEntries(les.map(l => [l.id, l]));
+    const pct = days.length ? Math.round(les.length / days.length * 100) : 0;
+    $('pbar').style.width = pct + '%';
+    $('ptext').textContent = `已完成 ${les.length} / ${days.length} 講（${pct}%）`;
+    $('total').textContent = days.length;
+
+    $('subjects').innerHTML = (syl.subjects || []).map(s => {
+      const all = days.filter(d => d.subject === s).length;
+      const got = days.filter(d => d.subject === s && byId[d.id]).length;
+      return `<div class="subj"><b>${esc(s)}</b>${got} / ${all} 講</div>`;
+    }).join('');
+
+    const sorted = les.slice().sort((a,b) => b.day - a.day);
+    if (sorted.length) {
+      const t = sorted[0];
+      $('today').hidden = false;
+      $('today').href = t.file;
+      $('todayK').textContent = `最新講義・Day ${t.day}`;
+      $('todayT').textContent = t.title;
+      $('todayM').textContent = `${t.subject}｜約 ${t.minutes || 60} 分鐘｜${t.date}`;
+      $('today').addEventListener('click', () => { read[t.id] = 1; saveRead(); });
+    }
+
+    $('done').innerHTML = sorted.map(l => `<li><a href="${esc(l.file)}" data-id="${esc(l.id)}">
+      <span class="d">Day ${l.day}</span><span class="s">${esc(l.subject)}</span>
+      <span class="ti">${esc(l.title)}</span>${read[l.id] ? '<span class="rd">已讀</span>' : ''}</a></li>`).join('')
+      || '<li class="row todo">尚無講義</li>';
+    $('done').addEventListener('click', e => {
+      const a = e.target.closest('a[data-id]'); if (a) { read[a.dataset.id] = 1; saveRead(); }
+    });
+
+    $('plan').innerHTML = days.map(d => byId[d.id]
+      ? `<li><a href="${esc(byId[d.id].file)}"><span class="d">Day ${d.day}</span><span class="s">${esc(d.subject)}</span><span class="ti">${esc(d.title)}</span></a></li>`
+      : `<li><div class="row todo"><span class="d">Day ${d.day}</span><span class="s">${esc(d.subject)}</span><span class="ti">${esc(d.title)}</span></div></li>`
+    ).join('');
+  }).catch(err => {
+    $('err').hidden = false;
+    $('err').textContent = '講義清單載入失敗，請檢查網路後重新整理。';
+    $('ptext').textContent = '';
+  });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+})();
+</script>
+</body>
+</html>
