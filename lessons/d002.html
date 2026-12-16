@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 2 內力與斷面法</title>
+<meta name="description" content="土木技師備考講義 Day 2｜結構分析：內力與斷面法——軸力、剪力、彎矩">
+<meta name="theme-color" content="#b4532a">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar"><a href="../index.html">← 講義目錄</a><span class="meta">Day 2 / 120</span></div>
+
+<header class="lesson-head">
+  <div class="kicker">DAY 2 · 結構分析 · 第 2 章</div>
+  <h1>內力與斷面法：軸力、剪力、彎矩</h1>
+  <div class="meta">約 60 分鐘｜2026-12-16｜對應考科：結構分析（包括材料力學與結構學）</div>
+  <div class="box goal">
+    <div class="box-title">今天學完你要會</div>
+    <ol>
+      <li>說出梁斷面上的三種內力：軸力 N、剪力 V、彎矩 M，以及它們各自在抵抗什麼。</li>
+      <li>背熟並會用梁的正負號規定：N 拉為正、V「左上右下」為正、M 使梁「凹向上」為正。</li>
+      <li>照固定步驟用斷面法求任一斷面的 N、V、M，並會選比較好算的那一邊。</li>
+      <li>在分布載重下只取「切下那一段」的合力，把 V、M 寫成位置 x 的函數。</li>
+      <li>判斷斜向載重造成的軸力出現在哪一段、受拉還是受壓。</li>
+    </ol>
+  </div>
+  <div class="box">
+    <div class="box-title">時間分配（建議）</div>
+    <ul class="timeplan">
+      <li>§1 內力是什麼：8 分鐘</li>
+      <li>§2 正負號規定：10 分鐘</li>
+      <li>§3 斷面法標準步驟：12 分鐘</li>
+      <li>§4 分布載重與內力函數：12 分鐘</li>
+      <li>§5 軸力：斜向載重與支承：8 分鐘</li>
+      <li>綜合例題、重點整理、今日申論：10 分鐘</li>
+    </ul>
+  </div>
+</header>
+
+<div class="box tip">
+  <div class="box-title">為什麼學這個</div>
+  昨天求的是支承「從外面」給結構的力；但構件會不會壞，看的是「裡面」每個斷面承受多少力。應力 σ = N/A、σ = My/I、τ = VQ/Ib 都要先有 N、V、M 才能算；剪力圖、彎矩圖只是把每個斷面的 V、M 連成曲線。歷屆題目幾乎每年都有一題要「繪剪力圖與彎矩圖」，而它的地基就是今天的斷面法和正負號。
+</div>
+
+<!-- ============ §1 ============ -->
+<h2>§1 內力是什麼：為什麼要切開</h2>
+
+<p>整根梁在支承反力和載重作用下是平衡的。如果在任一位置用一個假想的平面把梁<strong>切開</strong>，左右兩段各自也必須平衡——讓它們平衡的，就是斷面上原本互相拉住的力，稱為<strong>內力</strong>。平面問題中，斷面上的內力合成三個量：</p>
+<div class="tablewrap"><table>
+<tr><th>內力</th><th>方向</th><th>抵抗什麼</th><th>之後用來算</th></tr>
+<tr><td>軸力 N</td><td>垂直斷面（沿桿軸）</td><td>把構件拉長或壓短</td><td>軸向應力 N/A、柱的挫屈</td></tr>
+<tr><td>剪力 V</td><td>平行斷面（垂直桿軸）</td><td>讓左右兩段上下錯開</td><td>剪應力 VQ/(Ib)、箍筋設計</td></tr>
+<tr><td>彎矩 M</td><td>繞斷面轉動</td><td>讓構件彎曲</td><td>彎曲應力 My/I、主筋設計</td></tr>
+</table></div>
+<p>關鍵觀念：<strong>同一個斷面的左右兩面，內力大小相等、方向相反</strong>（牛頓第三定律）。所以只要算出一邊就好，另一邊自動知道；也因為這樣，內力的正負號不能用「向右為正、向上為正」來定，而要另外約定（§2）。</p>
+
+<figure>
+<svg viewBox="0 0 640 320" role="img" aria-label="梁切開後左右兩段的內力">
+  <defs>
+    <marker id="b1L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="b1R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+    <marker id="b1I" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--struct)"/></marker>
+  </defs>
+  <text x="20" y="22" class="hd">(a) 原梁，在 a–a 處假想切開</text>
+  <line x1="200" y1="34" x2="200" y2="76" class="ld" stroke-width="2.6" marker-end="url(#b1L)"/>
+  <text x="208" y="48" class="ldt">P₁</text>
+  <line x1="460" y1="34" x2="460" y2="76" class="ld" stroke-width="2.6" marker-end="url(#b1L)"/>
+  <text x="468" y="48" class="ldt">P₂</text>
+  <line x1="60" y1="80" x2="580" y2="80" class="st"/>
+  <polygon points="60,80 48,100 72,100" class="sup"/><line x1="40" y1="100" x2="80" y2="100" class="gnd"/>
+  <polygon points="580,80 568,98 592,98" class="sup"/><circle cx="573" cy="103" r="4" class="sup"/><circle cx="587" cy="103" r="4" class="sup"/><line x1="560" y1="108" x2="600" y2="108" class="gnd"/>
+  <line x1="320" y1="50" x2="320" y2="112" class="thin" stroke-dasharray="6 4"/>
+  <text x="326" y="122" class="mt">a</text><text x="326" y="50" class="mt">a</text>
+  <text x="54" y="124">A</text><text x="576" y="128">B</text>
+
+  <text x="20" y="160" class="hd">(b) 切開後的兩段（內力都畫成正方向）</text>
+  <!-- left segment -->
+  <line x1="40" y1="240" x2="260" y2="240" class="st"/>
+  <line x1="180" y1="196" x2="180" y2="236" class="ld" stroke-width="2.6" marker-end="url(#b1L)"/>
+  <text x="188" y="206" class="ldt">P₁</text>
+  <line x1="40" y1="296" x2="40" y2="248" class="rx" marker-end="url(#b1R)"/>
+  <text x="48" y="290" class="rxt">A<tspan dy="4" font-size="11">y</tspan></text>
+  <line x1="260" y1="240" x2="300" y2="240" class="thin" stroke-width="2.2" marker-end="url(#b1I)"/>
+  <text x="290" y="232" class="hd">N</text>
+  <line x1="264" y1="200" x2="264" y2="234" class="thin" stroke-width="2.2" marker-end="url(#b1I)"/>
+  <text x="248" y="198" class="hd">V</text>
+  <path d="M 252 266 A 26 26 0 0 0 252 214" class="thin" stroke-width="2" marker-end="url(#b1I)"/>
+  <text x="222" y="282" class="hd">M</text>
+  <!-- right segment -->
+  <line x1="380" y1="240" x2="600" y2="240" class="st"/>
+  <line x1="500" y1="196" x2="500" y2="236" class="ld" stroke-width="2.6" marker-end="url(#b1L)"/>
+  <text x="508" y="206" class="ldt">P₂</text>
+  <line x1="600" y1="296" x2="600" y2="248" class="rx" marker-end="url(#b1R)"/>
+  <text x="572" y="290" class="rxt">B<tspan dy="4" font-size="11">y</tspan></text>
+  <line x1="380" y1="240" x2="340" y2="240" class="thin" stroke-width="2.2" marker-end="url(#b1I)"/>
+  <text x="338" y="232" class="hd">N</text>
+  <line x1="376" y1="282" x2="376" y2="248" class="thin" stroke-width="2.2" marker-end="url(#b1I)"/>
+  <text x="384" y="296" class="hd">V</text>
+  <path d="M 388 266 A 26 26 0 0 1 388 214" class="thin" stroke-width="2" marker-end="url(#b1I)"/>
+  <text x="404" y="210" class="hd">M</text>
+  <text x="320" y="190" text-anchor="middle" class="mt">大小相等</text>
+  <text x="320" y="206" text-anchor="middle" class="mt">方向相反</text>
+</svg>
+<figcaption>圖 1　切開後，左段右面與右段左面的 N、V、M 大小相等、方向相反（黑色為內力）</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 2-1　吊桿的軸力</div>
+  <p>一根垂直吊桿上端固定在天花板，桿中點掛 3 kN，下端掛 5 kN（桿重不計）。求上半段與下半段的軸力。</p>
+  <details><summary>看解答</summary>
+    <p>斷面法的精神：<strong>切在哪一段，就取那一段以下的部分當自由體</strong>，這樣不必先求天花板的反力。</p>
+    <p>① 切在下半段：下方自由體只有 5 kN 向下，斷面上的 N 必須向上拉住它：</p>
+    <span class="eq">ΣF<sub>y</sub> = 0：N<sub>下</sub> − 5 = 0　→　N<sub>下</sub> = 5 kN</span>
+    <p>② 切在上半段：下方自由體包含 3 kN 與 5 kN：</p>
+    <span class="eq">ΣF<sub>y</sub> = 0：N<sub>上</sub> − 3 − 5 = 0　→　N<sub>上</sub> = 8 kN</span>
+    <p class="ans">答：上半段 N = 8 kN（拉），下半段 N = 5 kN（拉）。</p>
+    <p>檢核：天花板反力應等於總重 8 kN，與上半段軸力相同 ✓。內力會沿著構件「一段一段」改變，遇到外力才跳一下——這就是明天畫內力圖的基本規律。</p>
+  </details>
+</div>
+
+<!-- ============ §2 ============ -->
+<h2>§2 正負號規定</h2>
+
+<p>因為左右兩面的內力方向相反，正負號要依「對構件產生的效果」來定。土木界梁的標準規定如下，<strong>整份答案卷都要固定用這一套</strong>：</p>
+<ul>
+  <li><strong>軸力 N</strong>：箭頭<strong>離開斷面</strong>（拉力）為正，指向斷面（壓力）為負。</li>
+  <li><strong>剪力 V</strong>：左面向上、右面向下（<strong>左上右下</strong>）為正——會讓一小段梁<strong>順時針</strong>轉。</li>
+  <li><strong>彎矩 M</strong>：左面順時針、右面逆時針為正——會讓梁<strong>凹向上（像笑臉）</strong>，下緣受拉、上緣受壓。</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 230" role="img" aria-label="軸力、剪力、彎矩的正方向">
+  <defs>
+    <marker id="b2I" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--struct)"/></marker>
+  </defs>
+  <!-- +N -->
+  <text x="100" y="24" text-anchor="middle" class="hd">＋N（拉）</text>
+  <rect x="65" y="70" width="70" height="40" class="thin"/>
+  <line x1="65" y1="90" x2="22" y2="90" class="thin" stroke-width="2.2" marker-end="url(#b2I)"/>
+  <line x1="135" y1="90" x2="178" y2="90" class="thin" stroke-width="2.2" marker-end="url(#b2I)"/>
+  <text x="100" y="150" text-anchor="middle">箭頭離開斷面</text>
+  <!-- +V -->
+  <text x="320" y="24" text-anchor="middle" class="hd">＋V（左上右下）</text>
+  <rect x="285" y="70" width="70" height="40" class="thin"/>
+  <line x1="276" y1="122" x2="276" y2="66" class="thin" stroke-width="2.2" marker-end="url(#b2I)"/>
+  <line x1="364" y1="58" x2="364" y2="114" class="thin" stroke-width="2.2" marker-end="url(#b2I)"/>
+  <path d="M 300 50 A 30 30 0 0 1 340 50" class="dim" marker-end="url(#b2I)"/>
+  <text x="320" y="150" text-anchor="middle">使元素順時針轉</text>
+  <!-- +M -->
+  <text x="540" y="24" text-anchor="middle" class="hd">＋M（凹向上）</text>
+  <rect x="505" y="70" width="70" height="40" class="thin"/>
+  <path d="M 498 114 A 26 26 0 0 1 498 66" class="thin" stroke-width="2" marker-end="url(#b2I)"/>
+  <path d="M 582 114 A 26 26 0 0 0 582 66" class="thin" stroke-width="2" marker-end="url(#b2I)"/>
+  <text x="540" y="150" text-anchor="middle">左順右逆</text>
+  <!-- smile -->
+  <path d="M 470 180 Q 540 214 610 180" class="st"/>
+  <text x="540" y="186" text-anchor="middle" class="mt">上緣受壓</text>
+  <text x="540" y="222" text-anchor="middle" class="mt">下緣受拉</text>
+  <text x="200" y="196" class="mt">口訣：拉正；左上右下；笑臉為正</text>
+</svg>
+<figcaption>圖 2　梁的內力正方向。V 會讓小段順時針轉；正彎矩讓梁像笑臉一樣凹向上</figcaption>
+</figure>
+
+<div class="box key">
+  <div class="box-title">兩個常見混淆</div>
+  <ul>
+    <li>內力正負號 ≠ 平衡方程式的正負號。列 ΣF<sub>y</sub>、ΣM 時照樣用「向上為正、逆時針為正」，只是<strong>先把未知的 N、V、M 照正方向畫上</strong>，算出負值就代表實際方向相反。</li>
+    <li>之後學傾角變位法、力矩分配法時，<strong>桿端彎矩</strong>改用「作用在桿端、順時針為正」，跟這裡梁的規定不同。畫彎矩圖前一定要換回梁的規定，否則圖會整個翻過來。</li>
+  </ul>
+</div>
+
+<div class="ex">
+  <div class="ex-title">例題 2-2　懸臂梁的負彎矩</div>
+  <p>懸臂梁 AB 長 4 m，A 端固定、B 端自由，B 端受 6 kN 向下集中載重。求距 A 1 m 斷面的 V 與 M。</p>
+  <details><summary>看解答</summary>
+    <p>取<strong>右段</strong>（長 3 m）當自由體，不必先求固定端反力。右段的「左面」，正 V 向上、正 M 順時針：</p>
+    <span class="eq">ΣF<sub>y</sub> = 0：V − 6 = 0　→　V = +6 kN</span>
+    <span class="eq">ΣM<sub>切口</sub> = 0（逆時針為正）：−M − 6 × 3 = 0　→　M = −18 kN·m</span>
+    <p class="ans">答：V = +6 kN，M = −18 kN·m（負彎矩，梁凸向上、上緣受拉）。</p>
+    <p><strong>檢核</strong>（改取左段）：固定端反力 A<sub>y</sub> = 6 kN ↑、M<sub>A</sub> = 24 kN·m 逆時針（Day 1 例題 1-2 的作法）。左段右面正 M 為逆時針：</p>
+    <span class="eq">ΣM<sub>切口</sub> = 0：24 − 6 × 1 + M = 0　→　M = −18 kN·m　✓</span>
+    <p>直覺：懸臂梁向下彎，就像一根釣竿，上緣被拉長——這就是負彎矩。RC 懸臂梁的主筋要放在<strong>上面</strong>，原因就在這裡。</p>
+  </details>
+</div>
+
+<!-- ============ §3 ============ -->
+<h2>§3 斷面法標準步驟</h2>
+
+<p>求梁上某一斷面的內力，固定照下面五步做：</p>
+<ol>
+  <li><strong>求反力</strong>（Day 1 的方法）。懸臂梁取自由端那一邊時可以省略。</li>
+  <li><strong>在指定位置切開</strong>，選<strong>力比較少</strong>的那一段當自由體。</li>
+  <li><strong>畫自由體圖</strong>：該段上的載重、反力照畫；切口畫上 N、V、M，<strong>一律畫正方向</strong>。</li>
+  <li><strong>列平衡</strong>：ΣF<sub>x</sub> 求 N、ΣF<sub>y</sub> 求 V、對<strong>切口</strong>取矩求 M（N、V 都通過切口，不會出現在力矩式裡）。</li>
+  <li><strong>檢核</strong>：改取另一段再算一次，或用「遇集中力 V 跳一下」等直覺判斷。</li>
+</ol>
+<p>集中載重作用點正下方的剪力沒有單一值，要分別寫「左側」與「右側」（例如 V<sub>C−</sub>、V<sub>C+</sub>），兩者差值就是集中載重的大小。</p>
+
+<figure>
+<svg viewBox="0 0 640 320" role="img" aria-label="簡支梁斷面法求 C 點內力">
+  <defs>
+    <marker id="b3L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="b3R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+    <marker id="b3I" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--struct)"/></marker>
+  </defs>
+  <text x="20" y="22" class="hd">(a) 原梁</text>
+  <line x1="180" y1="32" x2="180" y2="76" class="ld" stroke-width="2.6" marker-end="url(#b3L)"/>
+  <text x="188" y="44" class="ldt">10 kN</text>
+  <line x1="420" y1="32" x2="420" y2="76" class="ld" stroke-width="2.6" marker-end="url(#b3L)"/>
+  <text x="428" y="44" class="ldt">6 kN</text>
+  <line x1="60" y1="80" x2="540" y2="80" class="st"/>
+  <polygon points="60,80 48,100 72,100" class="sup"/><line x1="40" y1="100" x2="80" y2="100" class="gnd"/>
+  <polygon points="540,80 528,98 552,98" class="sup"/><circle cx="533" cy="103" r="4" class="sup"/><circle cx="547" cy="103" r="4" class="sup"/><line x1="520" y1="108" x2="560" y2="108" class="gnd"/>
+  <line x1="300" y1="56" x2="300" y2="108" class="thin" stroke-dasharray="6 4"/>
+  <text x="306" y="104">C</text>
+  <text x="54" y="124">A</text><text x="536" y="128">B</text>
+  <line x1="60" y1="134" x2="180" y2="134" class="dim"/><line x1="180" y1="134" x2="300" y2="134" class="dim"/><line x1="300" y1="134" x2="420" y2="134" class="dim"/><line x1="420" y1="134" x2="540" y2="134" class="dim"/>
+  <text x="108" y="150" class="mt">2 m</text><text x="228" y="150" class="mt">2 m</text><text x="348" y="150" class="mt">2 m</text><text x="468" y="150" class="mt">2 m</text>
+
+  <text x="20" y="186" class="hd">(b) 取 AC 段</text>
+  <line x1="60" y1="250" x2="300" y2="250" class="st"/>
+  <line x1="180" y1="204" x2="180" y2="246" class="ld" stroke-width="2.6" marker-end="url(#b3L)"/>
+  <text x="188" y="214" class="ldt">10 kN</text>
+  <line x1="60" y1="306" x2="60" y2="258" class="rx" marker-end="url(#b3R)"/>
+  <text x="68" y="300" class="rxt">A<tspan dy="4" font-size="11">y</tspan><tspan dy="-4"> = 9 kN</tspan></text>
+  <line x1="304" y1="208" x2="304" y2="244" class="thin" stroke-width="2.2" marker-end="url(#b3I)"/>
+  <text x="312" y="222" class="hd">V</text>
+  <path d="M 292 276 A 26 26 0 0 0 292 224" class="thin" stroke-width="2" marker-end="url(#b3I)"/>
+  <text x="300" y="298" class="hd">M</text>
+  <line x1="300" y1="250" x2="340" y2="250" class="thin" stroke-width="2.2" marker-end="url(#b3I)"/>
+  <text x="344" y="255" class="hd">N</text>
+  <text x="400" y="220" class="mt">ΣF<tspan dy="3" font-size="10">y</tspan><tspan dy="-3">：9 − 10 − V = 0</tspan></text>
+  <text x="400" y="244" class="mt">ΣM<tspan dy="3" font-size="10">C</tspan><tspan dy="-3">：−9(4) + 10(2) + M = 0</tspan></text>
+</svg>
+<figcaption>圖 3　例題 2-3：在 C 切開，取左段；切口的 N、V、M 先畫成正方向</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 2-3　兩個集中載重的簡支梁</div>
+  <p>如圖 3，簡支梁 AB 長 8 m（A 鉸、B 滾），距 A 2 m 處受 10 kN、距 A 6 m 處受 6 kN，皆向下。求跨中 C（距 A 4 m）的 N、V、M。</p>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　反力</strong>：</p>
+    <span class="eq">ΣM<sub>A</sub> = 0：B<sub>y</sub>(8) − 10(2) − 6(6) = 0　→　B<sub>y</sub> = 56/8 = 7 kN（↑）</span>
+    <span class="eq">ΣF<sub>y</sub> = 0：A<sub>y</sub> = 16 − 7 = 9 kN（↑）；沒有水平力，A<sub>x</sub> = 0</span>
+    <p><strong>Step 2　取 AC 段</strong>（右面正 V 向下、正 M 逆時針）：</p>
+    <span class="eq">ΣF<sub>x</sub> = 0：N = 0</span>
+    <span class="eq">ΣF<sub>y</sub> = 0：9 − 10 − V = 0　→　V = −1 kN</span>
+    <span class="eq">ΣM<sub>C</sub> = 0：−9(4) + 10(2) + M = 0　→　M = 16 kN·m</span>
+    <p class="ans">答：N = 0，V<sub>C</sub> = −1 kN，M<sub>C</sub> = +16 kN·m。</p>
+    <p><strong>檢核</strong>（取 CB 段，左面正 V 向上、正 M 順時針）：</p>
+    <span class="eq">ΣF<sub>y</sub>：V − 6 + 7 = 0 → V = −1 ✓；ΣM<sub>C</sub>：−M − 6(2) + 7(4) = 0 → M = 16 ✓</span>
+    <p>觀念：V 是負的，代表 C 點的彎矩正在「往右變小」——V 就是 M 的斜率（Day 4 會證明 dM/dx = V）。</p>
+  </details>
+</div>
+
+<!-- ============ §4 ============ -->
+<h2>§4 分布載重與內力函數</h2>
+
+<p>有分布載重時，斷面法的唯一陷阱是：<strong>只能把「切下那一段」上的分布載重換成合力</strong>。設簡支梁受均布載重 w，在距 A 為 x 處切開取左段，該段上的載重合力是 w·x，作用在 x/2 處：</p>
+<span class="eq">V(x) = A<sub>y</sub> − w x，　M(x) = A<sub>y</sub> x − w x · (x/2) = A<sub>y</sub> x − w x²/2</span>
+<p>把 x 留成變數，就得到整段的<strong>內力函數</strong>：V 是 x 的一次式（直線），M 是二次式（拋物線）。明天的剪力圖、彎矩圖就是把這兩個函數畫出來。</p>
+
+<figure>
+<svg viewBox="0 0 600 250" role="img" aria-label="均布載重下取左段求內力函數">
+  <defs>
+    <marker id="b4L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="b4R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+    <marker id="b4I" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--struct)"/></marker>
+  </defs>
+  <rect x="60" y="80" width="240" height="36" class="area"/>
+  <line x1="60" y1="80" x2="300" y2="80" class="ld"/>
+  <g class="ld"><line x1="60" y1="80" x2="60" y2="114" marker-end="url(#b4L)"/><line x1="120" y1="80" x2="120" y2="114" marker-end="url(#b4L)"/><line x1="240" y1="80" x2="240" y2="114" marker-end="url(#b4L)"/><line x1="300" y1="80" x2="300" y2="114" marker-end="url(#b4L)"/></g>
+  <text x="64" y="72" class="ldt">w</text>
+  <line x1="180" y1="30" x2="180" y2="114" class="ld" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#b4L)"/>
+  <text x="188" y="42" class="ldt hd">合力 w·x</text>
+  <line x1="60" y1="120" x2="300" y2="120" class="st"/>
+  <line x1="60" y1="176" x2="60" y2="128" class="rx" marker-end="url(#b4R)"/>
+  <text x="68" y="172" class="rxt">A<tspan dy="4" font-size="11">y</tspan></text>
+  <line x1="304" y1="80" x2="304" y2="114" class="thin" stroke-width="2.2" marker-end="url(#b4I)"/>
+  <text x="312" y="92" class="hd">V</text>
+  <path d="M 292 146 A 26 26 0 0 0 292 94" class="thin" stroke-width="2" marker-end="url(#b4I)"/>
+  <text x="330" y="146" class="hd">M</text>
+  <text x="38" y="140">A</text>
+  <line x1="60" y1="200" x2="180" y2="200" class="dim"/><line x1="180" y1="200" x2="300" y2="200" class="dim"/>
+  <line x1="60" y1="226" x2="300" y2="226" class="dim"/>
+  <text x="104" y="196" class="mt">x/2</text><text x="226" y="196" class="mt">x/2</text>
+  <text x="172" y="242" class="mt">x</text>
+  <text x="380" y="70" class="hd">只取切下這段：</text>
+  <text x="380" y="98">合力 = w·x</text>
+  <text x="380" y="122">位置 = 切口左方 x/2</text>
+  <text x="380" y="166" class="mt">V(x) = A<tspan dy="3" font-size="10">y</tspan><tspan dy="-3"> − w x</tspan></text>
+  <text x="380" y="190" class="mt">M(x) = A<tspan dy="3" font-size="10">y</tspan><tspan dy="-3"> x − w x²/2</tspan></text>
+</svg>
+<figcaption>圖 4　分布載重只把切口左邊那一段（長 x）換成合力 w·x，作用在 x/2</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 2-4　均布載重簡支梁</div>
+  <p>簡支梁 AB 長 6 m，全跨受 4 kN/m 向下均布載重。(1) 寫出 V(x)、M(x)；(2) 求 x = 2 m 與跨中 x = 3 m 的 V、M。</p>
+  <details><summary>看解答</summary>
+    <p>對稱，A<sub>y</sub> = B<sub>y</sub> = 4 × 6 / 2 = 12 kN（↑）。</p>
+    <p>(1) 取左段（長 x）：合力 4x，作用在 x/2：</p>
+    <span class="eq">V(x) = 12 − 4x，　M(x) = 12x − 4x · (x/2) = 12x − 2x²　（0 ≤ x ≤ 6）</span>
+    <p>(2) 代入：</p>
+    <span class="eq">x = 2：V = 12 − 8 = 4 kN，M = 24 − 8 = 16 kN·m</span>
+    <span class="eq">x = 3：V = 0，M = 36 − 18 = 18 kN·m</span>
+    <p class="ans">答：V(2) = 4 kN、M(2) = 16 kN·m；V(3) = 0、M(3) = 18 kN·m（全梁最大）。</p>
+    <p><strong>檢核</strong>：簡支梁受均布載重的最大彎矩公式 wL²/8 = 4 × 6² / 8 = 18 kN·m ✓（這個公式一定要背）。M(6) = 72 − 72 = 0 ✓，滾支承處彎矩為零。</p>
+    <p>常見錯誤：在 x = 2 m 切開時，把全跨合力 24 kN 放進左段來算，得 V = 12 − 24 = −12 kN——完全錯。左段上只有 4 × 2 = 8 kN。</p>
+  </details>
+</div>
+
+<!-- ============ §5 ============ -->
+<h2>§5 軸力：斜向載重與支承</h2>
+
+<p>只有垂直載重的水平梁，軸力處處為零。軸力的來源有兩種：<strong>斜向載重的水平分量</strong>，以及像 Day 1 綜合例題 A 那種<strong>斜纜索的水平分力</strong>。判斷軸力出現在哪一段，關鍵是<strong>哪個支承在抵抗水平力</strong>：水平力只會在「載重點」與「提供水平反力的支承」之間傳遞。</p>
+
+<figure>
+<svg viewBox="0 0 640 250" role="img" aria-label="斜向載重下的軸力分布">
+  <defs>
+    <marker id="b5L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="b5R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+  </defs>
+  <line x1="374" y1="24" x2="324" y2="91" class="ld" stroke-width="3" marker-end="url(#b5L)"/>
+  <text x="380" y="30" class="ldt hd">10 kN</text>
+  <line x1="374" y1="24" x2="320" y2="24" class="ld" stroke-dasharray="5 4"/>
+  <line x1="374" y1="24" x2="374" y2="96" class="ld" stroke-dasharray="5 4"/>
+  <text x="318" y="18" class="ldt">6 kN ←</text>
+  <text x="380" y="70" class="ldt">8 kN ↓</text>
+  <line x1="80" y1="100" x2="560" y2="100" class="st"/>
+  <polygon points="80,100 68,120 92,120" class="sup"/><line x1="60" y1="120" x2="100" y2="120" class="gnd"/>
+  <polygon points="560,100 548,118 572,118" class="sup"/><circle cx="553" cy="123" r="4" class="sup"/><circle cx="567" cy="123" r="4" class="sup"/><line x1="540" y1="128" x2="580" y2="128" class="gnd"/>
+  <line x1="24" y1="100" x2="62" y2="100" class="rx" marker-end="url(#b5R)"/>
+  <text x="20" y="92" class="rxt">A<tspan dy="4" font-size="11">x</tspan><tspan dy="-4">=6</tspan></text>
+  <line x1="80" y1="176" x2="80" y2="128" class="rx" marker-end="url(#b5R)"/>
+  <text x="88" y="170" class="rxt">A<tspan dy="4" font-size="11">y</tspan><tspan dy="-4">=4</tspan></text>
+  <line x1="560" y1="180" x2="560" y2="134" class="rx" marker-end="url(#b5R)"/>
+  <text x="568" y="174" class="rxt">B<tspan dy="4" font-size="11">y</tspan><tspan dy="-4">=4</tspan></text>
+  <text x="50" y="140">A</text><text x="316" y="122">C</text><text x="582" y="112">B</text>
+  <rect x="80" y="196" width="240" height="22" class="area"/>
+  <line x1="80" y1="196" x2="320" y2="196" class="ld"/>
+  <line x1="320" y1="207" x2="560" y2="207" class="thin"/>
+  <text x="200" y="212" text-anchor="middle" class="ldt hd">N = −6 kN（受壓）</text>
+  <text x="440" y="200" text-anchor="middle">N = 0</text>
+  <text x="200" y="240" text-anchor="middle" class="mt">AC = 3 m</text><text x="440" y="240" text-anchor="middle" class="mt">CB = 3 m</text>
+</svg>
+<figcaption>圖 5　斜向載重的水平分量只在載重點 C 與鉸支承 A 之間傳遞，所以只有 AC 段受壓</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 2-5　斜向載重的軸力</div>
+  <p>簡支梁 AB 長 6 m，A 鉸、B 滾。跨中 C 受 10 kN 斜向載重，斜率 3：4（水平分量 6 kN 向左、垂直分量 8 kN 向下），如圖 5。(1) 求 x = 1.5 m 與 x = 4.5 m 的 N、V、M。(2) 若改為 A 滾、B 鉸，兩處的 N 變成多少？</p>
+  <details><summary>看解答</summary>
+    <p>反力：ΣF<sub>x</sub>：A<sub>x</sub> − 6 = 0 → A<sub>x</sub> = 6 kN（→）；垂直載重在跨中，A<sub>y</sub> = B<sub>y</sub> = 4 kN（↑）。</p>
+    <p>(1) x = 1.5 m（取左段，只有 A 點的反力）：</p>
+    <span class="eq">ΣF<sub>x</sub>：6 + N = 0 → N = −6 kN；ΣF<sub>y</sub>：4 − V = 0 → V = 4 kN；ΣM：M = 4(1.5) = 6 kN·m</span>
+    <p>x = 4.5 m（取右段較快，只有 B<sub>y</sub>；左面正 N 向左、正 V 向上、正 M 順時針）：</p>
+    <span class="eq">ΣF<sub>x</sub>：N = 0；ΣF<sub>y</sub>：V + 4 = 0 → V = −4 kN；ΣM：−M + 4(1.5) = 0 → M = 6 kN·m</span>
+    <p class="ans">(1) 答：x = 1.5 m：N = −6 kN（壓）、V = 4 kN、M = 6 kN·m；x = 4.5 m：N = 0、V = −4 kN、M = 6 kN·m。</p>
+    <p>(2) 改成 B 鉸：B<sub>x</sub> − 6 = 0 → B<sub>x</sub> = 6 kN（→），水平力改由 C 傳到 B。AC 段不再有水平力，N = 0；CB 段取右段：ΣF<sub>x</sub>：−N + 6 = 0 → N = +6 kN。</p>
+    <p class="ans">(2) 答：x = 1.5 m 處 N = 0；x = 4.5 m 處 N = +6 kN（拉）。</p>
+    <p>檢核：載重向左推，(1) 時 A 頂住 → AC 被壓；(2) 時 B 拉住 → CB 被拉。V、M 不受支承對調影響（垂直反力不變），合理。</p>
+  </details>
+</div>
+
+<div class="box key">
+  <div class="box-title">順帶一提：內鉸處 M = 0</div>
+  梁中間若有內鉸（例如格柏梁），內鉸不能傳遞彎矩，所以該斷面 <strong>M = 0</strong>。這正是 Day 1 判別式裡的「條件方程式 c」：在內鉸切開、對內鉸取矩 = 0，就多一條方程式可以解反力。
+</div>
+
+<!-- ============ 綜合例題 ============ -->
+<h2>綜合例題</h2>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 A　纜索支撐梁的斷面內力（延續 Day 1 綜合例題 A，仿 114 年第 2 題型式，數字自編）</div>
+  <p>沿用 <a href="d001.html">Day 1</a> 綜合例題 A：水平梁 AB 長 6 m，A 鉸接於牆、B 以斜纜索拉到 A 正上方 4.5 m 處。全長 2 kN/m 均布載重，距 A 4 m 處 9 kN 集中載重。Day 1 已求得 T = 20 kN、A<sub>x</sub> = 16 kN（→）、A<sub>y</sub> = 9 kN（↑）。</p>
+  <p>(1) 求 x = 2 m 斷面的 N、V、M。(2) 求 9 kN 載重左、右兩側的 V 與該點的 M。(3) 寫出 0 &lt; x &lt; 4 與 4 &lt; x &lt; 6 的 M(x)，並指出全梁最大彎矩。</p>
+  <figure>
+  <svg viewBox="0 0 520 240" role="img" aria-label="纜索支撐梁取左段 2 m 的自由體圖">
+    <defs>
+      <marker id="b6L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+      <marker id="b6R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+      <marker id="b6I" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--struct)"/></marker>
+    </defs>
+    <rect x="100" y="90" width="200" height="26" class="area"/>
+    <line x1="100" y1="90" x2="300" y2="90" class="ld"/>
+    <g class="ld"><line x1="100" y1="90" x2="100" y2="114" marker-end="url(#b6L)"/><line x1="150" y1="90" x2="150" y2="114" marker-end="url(#b6L)"/><line x1="250" y1="90" x2="250" y2="114" marker-end="url(#b6L)"/><line x1="300" y1="90" x2="300" y2="114" marker-end="url(#b6L)"/></g>
+    <text x="104" y="82" class="ldt">2 kN/m</text>
+    <line x1="200" y1="40" x2="200" y2="114" class="ld" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#b6L)"/>
+    <text x="208" y="52" class="ldt hd">4 kN</text>
+    <line x1="100" y1="120" x2="300" y2="120" class="st"/>
+    <line x1="40" y1="120" x2="92" y2="120" class="rx" marker-end="url(#b6R)"/>
+    <text x="30" y="110" class="rxt">16 kN</text>
+    <line x1="100" y1="178" x2="100" y2="128" class="rx" marker-end="url(#b6R)"/>
+    <text x="108" y="172" class="rxt">9 kN</text>
+    <text x="78" y="150">A</text>
+    <line x1="300" y1="120" x2="344" y2="120" class="thin" stroke-width="2.2" marker-end="url(#b6I)"/>
+    <text x="348" y="125" class="hd">N</text>
+    <line x1="304" y1="84" x2="304" y2="114" class="thin" stroke-width="2.2" marker-end="url(#b6I)"/>
+    <text x="312" y="92" class="hd">V</text>
+    <path d="M 292 146 A 26 26 0 0 0 292 94" class="thin" stroke-width="2" marker-end="url(#b6I)"/>
+    <text x="326" y="160" class="hd">M</text>
+    <line x1="100" y1="204" x2="200" y2="204" class="dim"/><line x1="200" y1="204" x2="300" y2="204" class="dim"/>
+    <text x="140" y="222" class="mt">1 m</text><text x="240" y="222" class="mt">1 m</text>
+    <text x="390" y="90" class="mt">N = −16 kN（壓）</text>
+    <text x="390" y="114" class="mt">V = 9 − 4 = 5 kN</text>
+    <text x="390" y="138" class="mt">M = 18 − 4 = 14 kN·m</text>
+  </svg>
+  <figcaption>圖 6　取左段 2 m：牆的水平反力 16 kN 讓整根梁受壓，切口的 N 算出來是負值</figcaption>
+  </figure>
+  <details><summary>看解答</summary>
+    <p><strong>(1) x = 2 m</strong>，取左段（圖 6）：分布載重只取 2 × 2 = 4 kN，作用在 x = 1 m。</p>
+    <span class="eq">ΣF<sub>x</sub>：16 + N = 0　→　N = −16 kN（壓）</span>
+    <span class="eq">ΣF<sub>y</sub>：9 − 4 − V = 0　→　V = 5 kN</span>
+    <span class="eq">ΣM<sub>切口</sub>：−9(2) + 4(1) + M = 0　→　M = 14 kN·m</span>
+    <p class="ans">(1) 答：N = −16 kN（壓）、V = 5 kN、M = 14 kN·m。</p>
+    <p><strong>(2) x = 4 m 兩側</strong>：左側還沒算進 9 kN，右側算進去。</p>
+    <span class="eq">V<sub>4−</sub> = 9 − 2(4) = 1 kN；V<sub>4+</sub> = 1 − 9 = −8 kN；M<sub>4</sub> = 9(4) − 2(4)(2) = 36 − 16 = 20 kN·m</span>
+    <p class="ans">(2) 答：V<sub>4−</sub> = 1 kN、V<sub>4+</sub> = −8 kN（跳了 9 kN）、M<sub>4</sub> = 20 kN·m。</p>
+    <p><strong>(3) 內力函數</strong>：</p>
+    <span class="eq">0 &lt; x &lt; 4：M(x) = 9x − 2x²/2 = 9x − x²</span>
+    <span class="eq">4 &lt; x &lt; 6：M(x) = 9x − x² − 9(x − 4) = 36 − x²</span>
+    <p>第一段若令 V = 9 − 2x = 0，得 x = 4.5 m，但不在 0～4 範圍內，所以第一段 M 一路遞增；第二段 V = −2x &lt; 0，M 一路遞減。最大彎矩發生在 V 由正變負的 x = 4 m 處。</p>
+    <p class="ans">(3) 答：M<sub>max</sub> = 20 kN·m，在 9 kN 載重處。</p>
+    <p><strong>檢核</strong>：M(6) = 36 − 36 = 0 ✓（B 端是纜索接點，沒有彎矩）；x = 6 m 左側 V = 9 − 12 − 9 = −12 kN，正好被纜索的垂直分力 0.6 × 20 = 12 kN 抵銷 ✓。</p>
+    <p>延伸：114 年第 2 題問「最大壓應力」，就是在同一斷面把 N/A（全梁 −16 kN 均勻受壓）和 M·y/I（上緣受壓）疊加；最危險的斷面通常就在 M 最大處。Day 12、Day 14 會把應力算完。</p>
+  </details>
+</div>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 B　外伸梁的正、負彎矩（延續 Day 1 例題 1-3，數字自編）</div>
+  <p>A 鉸、B 滾，AB = 6 m，BC = 2 m 外伸。AB 段 3 kN/m 均布載重，C 端 6 kN 集中載重。Day 1 已求得 A<sub>y</sub> = 7 kN、B<sub>y</sub> = 17 kN（↑）。求：(1) x = 2 m 的 V、M；(2) B 支承左、右兩側的 V，以及 B 點的 M。</p>
+  <details><summary>看解答</summary>
+    <p>(1) 取左段（長 2 m，分布載重 6 kN 在 x = 1 m）：</p>
+    <span class="eq">V = 7 − 6 = 1 kN；M = 7(2) − 6(1) = 8 kN·m</span>
+    <p>(2) B 點左側取左段（分布載重全部 18 kN，在 x = 3 m）：</p>
+    <span class="eq">V<sub>B−</sub> = 7 − 18 = −11 kN；M<sub>B</sub> = 7(6) − 18(3) = 42 − 54 = −12 kN·m</span>
+    <p>B 點右側改取外伸段 BC（只有 6 kN，最快）：左面正 V 向上、正 M 順時針：</p>
+    <span class="eq">ΣF<sub>y</sub>：V − 6 = 0 → V<sub>B+</sub> = 6 kN；ΣM：−M − 6(2) = 0 → M<sub>B</sub> = −12 kN·m ✓</span>
+    <p class="ans">答：(1) V = 1 kN、M = +8 kN·m；(2) V<sub>B−</sub> = −11 kN、V<sub>B+</sub> = +6 kN、M<sub>B</sub> = −12 kN·m。</p>
+    <p>檢核：V 在 B 點從 −11 跳到 +6，差值 17 kN 正好是 B<sub>y</sub> ✓；兩邊算出的 M<sub>B</sub> 一致 ✓。</p>
+    <p>觀念：跨間 M 為正（下緣拉）、支承 B 上方 M 為負（上緣拉），中間某處 M = 0——這個點叫<strong>反曲點</strong>。RC 連續梁和外伸梁的主筋要在反曲點附近「上下換邊」，結構設計科會一直用到。</p>
+  </details>
+</div>
+
+<!-- ============ 重點整理 ============ -->
+<h2>重點整理</h2>
+<div class="box key">
+<ol>
+  <li><strong>內力三兄弟</strong>：軸力 N（拉壓）、剪力 V（錯動）、彎矩 M（彎曲）；同一斷面左右兩面大小相等、方向相反。</li>
+  <li><strong>正負號</strong>：N 拉為正；V 左上右下為正（使小段順時針轉）；M 左順右逆為正（凹向上、下緣受拉）。</li>
+  <li><strong>斷面法五步</strong>：求反力 → 切開選簡單的一邊 → 切口畫正向 N、V、M → ΣF<sub>x</sub>、ΣF<sub>y</sub>、對切口取矩 → 換另一邊檢核。</li>
+  <li><strong>分布載重</strong>：只取切下那一段的合力；均布載重下 V 是直線、M 是拋物線。</li>
+  <li><strong>集中載重處</strong>剪力要分左右兩側，跳躍量等於該集中力（支承反力也一樣）。</li>
+  <li><strong>軸力</strong>只在水平力的「施力點」與「抵抗它的支承」之間存在；支承型式一換，受拉受壓的區段就跟著換。</li>
+  <li><strong>必背</strong>：簡支梁均布載重 M<sub>max</sub> = wL²/8；懸臂梁受載為負彎矩；內鉸處 M = 0。</li>
+  <li>傾角變位法的桿端彎矩用另一套正負號，畫彎矩圖前要換回梁的規定。</li>
+</ol>
+</div>
+
+<!-- ============ 歷屆考題關係 ============ -->
+<h2>與歷屆考題的關係</h2>
+<p>以下為專技高考土木工程技師「結構分析（包括材料力學與結構學）」試題中，要用到今天斷面法與內力正負號的題目（題號依考選部試題）：</p>
+<div class="tablewrap"><table>
+<tr><th>年度・題號</th><th>題目要點</th><th>用到今天的哪一段</th></tr>
+<tr><td>112 年第 1 題（20 分）</td><td>繪製梁的剪力圖與彎矩圖，並說明最大剪力值與最大彎矩值</td><td>§3、§4 任一斷面的 V、M 與內力函數（Day 3、4 完成整張圖）</td></tr>
+<tr><td>114 年第 2 題（25 分）</td><td>木梁 AD 以 A 鉸接並以水平鋼纜支撐，B、D 受集中載重，求 B、C 點最大壓應力</td><td>§5 軸力、綜合例題 A：先求 B、C 斷面的 N 與 M，再算應力</td></tr>
+<tr><td>114 年第 3 題（25 分）</td><td>剛架，以傾角變位法求桿件節點彎矩，並繪製剪力圖與彎矩圖（限用指定方法）</td><td>§3 斷面法求各桿內力、§2 桿端彎矩與梁彎矩正負號的轉換</td></tr>
+<tr><td>113 年第 4 題（35 分）</td><td>剛架，以傾角變位法求 M<sub>AB</sub>、M<sub>BA</sub>、M<sub>BC</sub>、M<sub>BD</sub>、M<sub>DB</sub>、M<sub>DE</sub>，並繪製剪力圖與彎矩圖</td><td>同上；桿端彎矩求出後，每根桿件就是一根「兩端受彎矩的梁」，用斷面法求內力</td></tr>
+</table></div>
+<div class="box tip">
+  <div class="box-title">出題趨勢觀察</div>
+  112～114 年每年都有一題要「繪製剪力圖與彎矩圖」：112 年是單純的梁，113、114 年則是先用傾角變位法解靜不定剛架、最後再畫圖。不管前面方法多難，<strong>最後一步都回到今天的斷面法和正負號</strong>；正負號一錯，整張圖翻面，失分很重。
+</div>
+
+<!-- ============ 今日申論 ============ -->
+<h2>今日申論</h2>
+<div class="ex">
+  <div class="ex-title">練習題（自擬，非歷屆原題）</div>
+  <p>試說明梁斷面上軸力、剪力與彎矩之意義及其正負號規定，並說明以斷面法求梁內力之步驟，以及斷面上有分布載重或集中載重時應注意之事項。（20 分）</p>
+  <p>建議作答時間：15 分鐘。先自己在紙上寫，再看參考架構。</p>
+  <details><summary>看答題架構與參考答案</summary>
+    <p><strong>一、內力意義（約 5 分）</strong></p>
+    <ul>
+      <li>以假想斷面將梁切開，為使切開後各段維持平衡，斷面上須存在的合力稱為內力。</li>
+      <li>軸力 N：垂直斷面、沿桿軸之力，使構件伸長或縮短；剪力 V：平行斷面之力，使兩側相對錯動；彎矩 M：繞斷面之力矩，使構件彎曲。</li>
+      <li>同一斷面兩側之內力大小相等、方向相反。</li>
+    </ul>
+    <p><strong>二、正負號規定（約 5 分，附元素簡圖）</strong></p>
+    <ul>
+      <li>軸力以拉力為正。剪力以左面向上、右面向下為正（使元素順時針旋轉）。彎矩以左面順時針、右面逆時針為正（使梁凹向上，下緣受拉）。</li>
+    </ul>
+    <p><strong>三、斷面法步驟（約 6 分）</strong></p>
+    <ol>
+      <li>以整體平衡求支承反力。</li>
+      <li>於欲求位置切開，選取受力較少之一側為自由體。</li>
+      <li>繪自由體圖，切口內力一律以正方向假設。</li>
+      <li>由 ΣF<sub>x</sub> = 0、ΣF<sub>y</sub> = 0、ΣM<sub>切口</sub> = 0 分別求 N、V、M，負值表示與假設方向相反。</li>
+      <li>取另一側驗算。</li>
+    </ol>
+    <p><strong>四、注意事項（約 4 分）</strong></p>
+    <ul>
+      <li>分布載重僅能將自由體範圍內之部分以合力（面積、形心）取代，不可使用全跨合力。</li>
+      <li>集中載重（含支承反力）作用處剪力不連續，須分別計算左、右兩側之值，其差等於該集中力；集中力偶作用處則彎矩不連續。</li>
+      <li>內鉸處彎矩為零，可作為條件方程式。</li>
+    </ul>
+    <p><strong>寫作提醒</strong>：正負號一定要畫元素圖，文字再清楚也不如一張圖；最後補一句「本題全卷採此規定」，閱卷老師會知道你的彎矩圖正負號是一致的。</p>
+  </details>
+</div>
+
+<!-- ============ 明日預告 ============ -->
+<h2>明日預告</h2>
+<div class="box goal">
+  <div class="box-title">Day 3｜結構分析：剪力圖與彎矩圖（一）——集中與均布載重</div>
+  今天是一個斷面、一個斷面地算 V 與 M；明天把它們連起來，畫成整根梁的剪力圖與彎矩圖。你會看到今天的規律直接變成畫圖規則：集中力讓剪力圖「跳一階」、均布載重讓剪力圖變斜線、彎矩圖變拋物線，而最大彎矩就在剪力為零（或變號）的位置。
+</div>
+
+<div class="nav-bottom"><a href="d001.html">← Day 1</a><a href="../index.html">回講義目錄</a><span class="meta">下一講：Day 3（明天中午上架）</span></div>
+
+</div>
+</body>
+</html>

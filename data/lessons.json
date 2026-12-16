@@ -7,5 +7,14 @@
   "title": "力、自由體圖與支承反力",
   "minutes": 60,
   "file": "lessons/d001.html"
+ },
+ {
+  "id": "d002",
+  "day": 2,
+  "date": "2026-12-16",
+  "subject": "結構分析",
+  "title": "內力與斷面法：軸力、剪力、彎矩",
+  "minutes": 60,
+  "file": "lessons/d002.html"
  }
 ]
