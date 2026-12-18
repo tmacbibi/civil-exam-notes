@@ -25,5 +25,14 @@
   "title": "剪力圖與彎矩圖（一）：集中與均布載重",
   "minutes": 60,
   "file": "lessons/d003.html"
+ },
+ {
+  "id": "d004",
+  "day": 4,
+  "date": "2026-12-18",
+  "subject": "結構分析",
+  "title": "剪力圖與彎矩圖（二）：載重–剪力–彎矩關係與三角形載重",
+  "minutes": 60,
+  "file": "lessons/d004.html"
  }
 ]
