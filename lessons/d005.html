@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 5 桁架（一）：節點法</title>
+<meta name="description" content="土木技師備考講義 Day 5｜結構分析：桁架（一）——節點法">
+<meta name="theme-color" content="#b4532a">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar"><a href="../index.html">← 講義目錄</a><span class="meta">Day 5 / 120</span></div>
+
+<header class="lesson-head">
+  <div class="kicker">DAY 5 · 結構分析 · 第 5 章</div>
+  <h1>桁架（一）：節點法</h1>
+  <div class="meta">約 60 分鐘｜2026-12-19｜對應考科：結構分析（包括材料力學與結構學）</div>
+  <div class="box goal">
+    <div class="box-title">今天學完你要會</div>
+    <ol>
+      <li>說出理想桁架的四個假設，並解釋為什麼桁架桿件「只有軸力」。</li>
+      <li>用 b + r 與 2j 判別桁架是靜定、靜不定還是不穩定，也會看出幾何不穩定。</li>
+      <li>照「先假設拉力、箭頭離開節點」的規則畫節點自由體圖，用 ΣF<sub>x</sub> = 0、ΣF<sub>y</sub> = 0 解出桿力。</li>
+      <li>用斜率三角形（例如 3-4-5）直接拆斜桿分量，不必算角度。</li>
+      <li>一個節點接一個節點，完整解出一座 Pratt 桁架，並用「最後一個節點」檢核。</li>
+    </ol>
+  </div>
+  <div class="box">
+    <div class="box-title">時間分配（建議）</div>
+    <ul class="timeplan">
+      <li>§1 理想桁架與二力構件：8 分鐘</li>
+      <li>§2 靜定與穩定判別：8 分鐘</li>
+      <li>§3 節點法的步驟與正負號：12 分鐘</li>
+      <li>§4 完整解一座 Pratt 桁架：14 分鐘</li>
+      <li>§5 拉壓直覺：Pratt 與 Howe：8 分鐘</li>
+      <li>綜合例題、重點整理、今日申論：10 分鐘</li>
+    </ul>
+  </div>
+</header>
+
+<div class="box tip">
+  <div class="box-title">為什麼學這個</div>
+  前四天處理的是梁：內力有軸力、剪力、彎矩三種。今天換成桁架——橋梁、屋架、鐵塔都是這種「細桿件用銷接組成三角形」的結構。桁架在土木技師結構分析幾乎每隔一兩年就出現：112 年第 2 題要先求出各桿軸力，才能找出哪根桿會挫屈；108 年第 2 題、114 年第 4 題要畫桁架桿件的影響線；113 年第 3 題是靜不定桁架。這些題目的共同第一步，就是今天的<strong>節點法</strong>：用 Day 1 的平衡方程式，一個節點一個節點把桿力解出來。
+</div>
+
+<!-- ============ §1 ============ -->
+<h2>§1 理想桁架與二力構件</h2>
+
+<p>分析桁架時，我們用一個簡化模型，稱為<strong>理想桁架</strong>，它有四個假設：</p>
+<ol>
+  <li><strong>節點都是無摩擦的銷接（鉸接）</strong>：節點不能傳遞彎矩。</li>
+  <li><strong>載重與反力只作用在節點上</strong>：桿件中間沒有載重。</li>
+  <li><strong>桿件是直桿</strong>，兩端節點的中心連線就是桿軸。</li>
+  <li><strong>桿件自重不計</strong>，或平均分給兩端節點。</li>
+</ol>
+<p>在這四個假設下，每一根桿件都是 Day 1 講過的<strong>二力構件</strong>：只有兩端受力，所以兩端的力必定大小相等、方向相反、沿著桿軸。結論就是——<strong>桁架桿件只有軸力，沒有剪力和彎矩</strong>。每根桿只有一個未知數：軸力 F。</p>
+
+<figure>
+<svg viewBox="0 0 500 400" role="img" aria-label="理想桁架與桿件拉力、壓力的箭頭畫法">
+  <defs>
+    <marker id="f1L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="f1R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+  </defs>
+  <!-- (a) truss -->
+  <line x1="60" y1="160" x2="440" y2="160" class="st"/>
+  <line x1="155" y1="70" x2="345" y2="70" class="st"/>
+  <line x1="60" y1="160" x2="155" y2="70" class="st"/>
+  <line x1="155" y1="70" x2="250" y2="160" class="st"/>
+  <line x1="250" y1="160" x2="345" y2="70" class="st"/>
+  <line x1="345" y1="70" x2="440" y2="160" class="st"/>
+  <polygon points="60,160 46,182 74,182" class="sup"/><line x1="36" y1="182" x2="84" y2="182" class="gnd"/>
+  <polygon points="440,160 428,177 452,177" class="sup"/><circle cx="433" cy="182" r="4" class="sup"/><circle cx="447" cy="182" r="4" class="sup"/><line x1="418" y1="187" x2="462" y2="187" class="gnd"/>
+  <circle cx="60" cy="160" r="5" class="sup"/><circle cx="250" cy="160" r="5" class="sup"/><circle cx="440" cy="160" r="5" class="sup"/>
+  <circle cx="155" cy="70" r="5" class="sup"/><circle cx="345" cy="70" r="5" class="sup"/>
+  <line x1="155" y1="14" x2="155" y2="62" class="ld" marker-end="url(#f1L)"/>
+  <line x1="345" y1="14" x2="345" y2="62" class="ld" marker-end="url(#f1L)"/>
+  <text x="163" y="34" class="ldt hd" style="font-size:17px">P</text>
+  <text x="353" y="34" class="ldt hd" style="font-size:17px">P</text>
+  <text x="250" y="214" text-anchor="middle" style="font-size:16px">(a) 銷接節點，載重只加在節點上</text>
+  <!-- (b) column heads -->
+  <line x1="10" y1="234" x2="490" y2="234" class="dim"/>
+  <text x="130" y="262" text-anchor="middle" class="hd" style="font-size:16px">桿件本身</text>
+  <text x="380" y="262" text-anchor="middle" class="hd" style="font-size:16px">桿件作用在節點上</text>
+  <!-- tension row -->
+  <text x="10" y="292" class="hd" style="font-size:15px">拉力 T（+）</text>
+  <line x1="70" y1="310" x2="190" y2="310" class="st"/>
+  <line x1="70" y1="310" x2="28" y2="310" class="rx" marker-end="url(#f1R)"/>
+  <line x1="190" y1="310" x2="232" y2="310" class="rx" marker-end="url(#f1R)"/>
+  <circle cx="300" cy="310" r="7" class="sup"/>
+  <line x1="307" y1="310" x2="470" y2="310" class="thin" stroke-dasharray="5 4"/>
+  <line x1="309" y1="310" x2="380" y2="310" class="rx" stroke-width="3" marker-end="url(#f1R)"/>
+  <text x="392" y="300" class="rxt" style="font-size:15px">離開節點</text>
+  <!-- compression row -->
+  <text x="10" y="358" class="hd" style="font-size:15px">壓力 C（−）</text>
+  <line x1="70" y1="376" x2="190" y2="376" class="st"/>
+  <line x1="28" y1="376" x2="68" y2="376" class="rx" marker-end="url(#f1R)"/>
+  <line x1="232" y1="376" x2="192" y2="376" class="rx" marker-end="url(#f1R)"/>
+  <circle cx="300" cy="376" r="7" class="sup"/>
+  <line x1="307" y1="376" x2="470" y2="376" class="thin" stroke-dasharray="5 4"/>
+  <line x1="380" y1="376" x2="309" y2="376" class="rx" stroke-width="3" marker-end="url(#f1R)"/>
+  <text x="392" y="366" class="rxt" style="font-size:15px">指向節點</text>
+</svg>
+<figcaption>圖 1　(a) 理想桁架；(b) 受拉桿件把兩端節點往桿內拉（在節點上箭頭離開節點），受壓桿件把節點往外推（箭頭指向節點）</figcaption>
+</figure>
+
+<p><strong>正負號規定</strong>：拉力為正（+、T），壓力為負（−、C）。在<strong>節點的自由體圖</strong>上，拉力桿對節點的作用力箭頭「離開節點」（桿件把節點往自己身上拉），壓力桿則「指向節點」。這兩個方向最容易搞混，看圖 1 把它記成畫面。</p>
+
+<p><strong>斜桿分量用斜率三角形</strong>：桿件從 (0, 0) 到 (Δx, Δy)，長度 L = √(Δx² + Δy²)，則軸力 F 的分量為</p>
+<span class="eq">F<sub>x</sub> = F · Δx / L，　F<sub>y</sub> = F · Δy / L</span>
+<p>今天的例題刻意用 3-4-5 的幾何（水平 4、垂直 3、斜長 5），分量就是 0.8F 與 0.6F，完全不用三角函數。</p>
+
+<div class="ex">
+  <div class="ex-title">例題 5-1　由分量反推軸力</div>
+  <p>桁架中一根斜桿 AB，B 點在 A 點右方 4 m、上方 3 m。已知這根桿件作用在節點 A 上的力，水平分量為 16 kN、方向朝右（指向 B 的那一側）。求：(1) 桿件 AB 的軸力大小，是拉力還是壓力？(2) 作用在節點 A 上的垂直分量。</p>
+  <details><summary>看解答</summary>
+    <p>① 桿長 L = √(4² + 3²) = 5 m，所以 F<sub>x</sub> = 0.8F、F<sub>y</sub> = 0.6F。</p>
+    <span class="eq">0.8F = 16　→　F = 20 kN</span>
+    <p>② 作用在 A 上的力朝向 B，也就是「離開節點 A」→ <strong>拉力</strong>。</p>
+    <span class="eq">F<sub>y</sub> = 0.6 × 20 = 12 kN（向上，也是朝 B 的方向）</span>
+    <p class="ans">答：F<sub>AB</sub> = 20 kN（拉力，+20）；作用在 A 上的垂直分量 12 kN 向上。</p>
+    <p>檢核：√(16² + 12²) = √400 = 20 kN ✓；分量比 16 : 12 = 4 : 3，與桿件幾何一致——二力構件的力一定順著桿軸。</p>
+  </details>
+</div>
+
+<!-- ============ §2 ============ -->
+<h2>§2 靜定與穩定判別</h2>
+
+<p>平面桁架每個節點可以寫 2 條方程式（ΣF<sub>x</sub> = 0、ΣF<sub>y</sub> = 0；節點是一個點，力都交於該點，取矩沒有用）。設節點數 j、桿件數 b、反力數 r，則方程式共 2j 條，未知數共 b + r 個：</p>
+<span class="eq">b + r &lt; 2j：不穩定　　b + r = 2j：靜定（須幾何穩定）　　b + r &gt; 2j：靜不定，度數 = b + r − 2j</span>
+<p>和 Day 1 的梁一樣，<strong>數字過關只是第一關</strong>，還要檢查幾何：反力不能全部平行或全部交於一點；桁架內部不能有「四邊形沒有斜桿」這種可以變形的機構。</p>
+
+<h3>簡單桁架</h3>
+<p>從一個三角形開始，每次「加兩根桿、接出一個新節點」所組成的桁架，稱為<strong>簡單桁架</strong>。三角形本身不會變形，每加一個節點就多 2 條方程式、2 個未知數，所以簡單桁架配上 3 個適當的反力，必定是靜定且穩定的。考題中大部分的桁架都屬於這一類，可以直接用節點法從頭解到尾。</p>
+
+<figure>
+<svg viewBox="0 0 540 250" role="img" aria-label="三座桁架的靜定與穩定判別">
+  <!-- (a) -->
+  <text x="95" y="28" text-anchor="middle" class="hd" style="font-size:16px">(a)</text>
+  <line x1="25" y1="120" x2="165" y2="120" class="st"/>
+  <line x1="25" y1="120" x2="95" y2="60" class="st"/><line x1="95" y1="60" x2="165" y2="120" class="st"/><line x1="95" y1="60" x2="95" y2="120" class="st"/>
+  <polygon points="25,120 15,136 35,136" class="sup"/><line x1="9" y1="136" x2="41" y2="136" class="gnd"/>
+  <polygon points="165,120 155,133 175,133" class="sup"/><circle cx="160" cy="138" r="4" class="sup"/><circle cx="170" cy="138" r="4" class="sup"/><line x1="149" y1="143" x2="181" y2="143" class="gnd"/>
+  <text x="95" y="172" text-anchor="middle" style="font-size:15px">b=5, j=4, r=3</text>
+  <text x="95" y="196" text-anchor="middle" style="font-size:15px">b+r = 8 = 2j</text>
+  <text x="95" y="224" text-anchor="middle" class="rxt hd" style="font-size:16px">靜定・穩定</text>
+  <!-- (b) -->
+  <text x="265" y="28" text-anchor="middle" class="hd" style="font-size:16px">(b)</text>
+  <line x1="205" y1="60" x2="325" y2="60" class="st"/><line x1="205" y1="120" x2="325" y2="120" class="st"/>
+  <line x1="205" y1="60" x2="205" y2="120" class="st"/><line x1="325" y1="60" x2="325" y2="120" class="st"/>
+  <line x1="205" y1="60" x2="325" y2="120" class="st"/><line x1="325" y1="60" x2="205" y2="120" class="st"/>
+  <polygon points="205,120 195,136 215,136" class="sup"/><line x1="189" y1="136" x2="221" y2="136" class="gnd"/>
+  <polygon points="325,120 315,133 335,133" class="sup"/><circle cx="320" cy="138" r="4" class="sup"/><circle cx="330" cy="138" r="4" class="sup"/><line x1="309" y1="143" x2="341" y2="143" class="gnd"/>
+  <text x="265" y="172" text-anchor="middle" style="font-size:15px">b=6, j=4, r=3</text>
+  <text x="265" y="196" text-anchor="middle" style="font-size:15px">b+r = 9 &gt; 8</text>
+  <text x="265" y="224" text-anchor="middle" class="rxt hd" style="font-size:16px">一度靜不定</text>
+  <!-- (c) -->
+  <text x="435" y="28" text-anchor="middle" class="hd" style="font-size:16px">(c)</text>
+  <line x1="393" y1="60" x2="513" y2="60" class="thin" stroke-dasharray="5 4"/>
+  <line x1="375" y1="120" x2="393" y2="60" class="thin" stroke-dasharray="5 4"/><line x1="495" y1="120" x2="513" y2="60" class="thin" stroke-dasharray="5 4"/>
+  <line x1="375" y1="60" x2="495" y2="60" class="st"/><line x1="375" y1="120" x2="495" y2="120" class="st"/>
+  <line x1="375" y1="60" x2="375" y2="120" class="st"/><line x1="495" y1="60" x2="495" y2="120" class="st"/>
+  <polygon points="375,120 365,136 385,136" class="sup"/><line x1="359" y1="136" x2="391" y2="136" class="gnd"/>
+  <polygon points="495,120 485,133 505,133" class="sup"/><circle cx="490" cy="138" r="4" class="sup"/><circle cx="500" cy="138" r="4" class="sup"/><line x1="479" y1="143" x2="511" y2="143" class="gnd"/>
+  <text x="435" y="172" text-anchor="middle" style="font-size:15px">b=4, j=4, r=3</text>
+  <text x="435" y="196" text-anchor="middle" style="font-size:15px">b+r = 7 &lt; 8</text>
+  <text x="435" y="224" text-anchor="middle" class="ldt hd" style="font-size:16px">不穩定（虛線變形）</text>
+</svg>
+<figcaption>圖 2　(a) 三角形組成的簡單桁架；(b) 兩根斜桿交叉但不相接，多一根桿；(c) 四邊形沒有斜桿，會像平行四邊形一樣倒下</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 5-2　判別</div>
+  <p>判別以下桁架（皆為一鉸一滾支承，r = 3）：(1) 圖 4 的 Pratt 桁架：下弦 5 個節點、上弦 3 個節點、共 13 根桿件。(2) 圖 2(b) 的交叉斜桿四邊形，若兩根斜桿在交叉點用銷接接起來（交叉點變成一個節點）。(3) 圖 2(a) 的桁架，若把右端滾支承換成鉸支承。</p>
+  <details><summary>看解答</summary>
+    <p>(1) j = 8、b = 13、r = 3：b + r = 16 = 2j，且由三角形逐步組成 → <span class="ans">靜定、穩定</span>。</p>
+    <p>(2) 交叉點變成節點後 j = 5；兩根斜桿各被切成兩段，b = 4 + 4 = 8：b + r = 11 &gt; 2j = 10 → <span class="ans">一度靜不定</span>。結果和不相接時一樣——多出的那「一根桿」並沒有消失。</p>
+    <p>(3) r 變成 4：b + r = 9 &gt; 8 → <span class="ans">一度靜不定（外部靜不定）</span>。桁架本身沒變，是支承多了一個水平束制；溫度變化時下弦想伸長卻被兩個鉸支承擋住，就會產生內力——這正是 Day 22 要處理的溫度效應。</p>
+    <p>檢核：靜不定度數可以分成「外部」（反力多於 3）與「內部」（桿件多於簡單桁架所需），(2) 是內部一度、(3) 是外部一度，兩者相加就是總度數。</p>
+  </details>
+</div>
+
+<!-- ============ §3 ============ -->
+<h2>§3 節點法的步驟與正負號</h2>
+
+<p>節點法就是對每一個節點寫 ΣF<sub>x</sub> = 0、ΣF<sub>y</sub> = 0。因為每個節點只有 2 條方程式，<strong>只能從未知桿力不超過 2 個的節點下手</strong>。固定流程：</p>
+<ol>
+  <li><strong>判別</strong>：b + r 與 2j，確認靜定。</li>
+  <li><strong>求反力</strong>：把整座桁架當成一個剛體，用 Day 1 的三條平衡方程式。（有時可以跳過，見例題 5-3 的說明。）</li>
+  <li><strong>挑節點</strong>：找未知桿力 ≤ 2 的節點，通常是支承節點。</li>
+  <li><strong>一律假設拉力</strong>：所有未知桿力的箭頭都畫成「離開節點」。算出正值就是拉力、負值就是壓力，<strong>代入下一個節點時連同負號一起代</strong>，不用回頭改箭頭。</li>
+  <li><strong>寫兩條方程式</strong>：先寫只含一個未知數的那一條（通常是垂直方向，因為水平桿在垂直方向沒有分量）。</li>
+  <li><strong>往下一個節點推進</strong>，直到全部解完；最後剩下的節點方程式全部用來<strong>檢核</strong>。</li>
+</ol>
+
+<figure>
+<svg viewBox="0 0 480 540" role="img" aria-label="三角形桁架及節點 A、節點 C 的自由體圖">
+  <defs>
+    <marker id="f3L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="f3R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+    <marker id="f3M" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink)"/></marker>
+  </defs>
+  <text x="10" y="24" class="hd" style="font-size:16px">(a) 桁架與反力</text>
+  <line x1="60" y1="230" x2="340" y2="230" class="st"/>
+  <line x1="60" y1="230" x2="200" y2="125" class="st"/><line x1="200" y1="125" x2="340" y2="230" class="st"/>
+  <polygon points="60,230 47,251 73,251" class="sup"/><line x1="38" y1="251" x2="82" y2="251" class="gnd"/>
+  <polygon points="340,230 328,247 352,247" class="sup"/><circle cx="333" cy="252" r="4" class="sup"/><circle cx="347" cy="252" r="4" class="sup"/><line x1="318" y1="257" x2="362" y2="257" class="gnd"/>
+  <circle cx="60" cy="230" r="5" class="sup"/><circle cx="200" cy="125" r="5" class="sup"/><circle cx="340" cy="230" r="5" class="sup"/>
+  <line x1="200" y1="44" x2="200" y2="117" class="ld" stroke-width="3" marker-end="url(#f3L)"/>
+  <text x="208" y="62" class="ldt hd" style="font-size:17px">30 kN</text>
+  <line x1="135" y1="125" x2="192" y2="125" class="ld" stroke-width="3" marker-end="url(#f3L)"/>
+  <text x="96" y="116" class="ldt hd" style="font-size:17px">8 kN</text>
+  <text x="40" y="206" class="hd" style="font-size:17px">A</text>
+  <text x="196" y="110" class="hd" style="font-size:17px" text-anchor="end">B</text>
+  <text x="352" y="222" class="hd" style="font-size:17px">C</text>
+  <line x1="52" y1="230" x2="12" y2="230" class="rx" stroke-width="3" marker-end="url(#f3R)"/>
+  <text x="8" y="224" class="rxt" style="font-size:16px">8 kN</text>
+  <line x1="60" y1="322" x2="60" y2="262" class="rx" stroke-width="3" marker-end="url(#f3R)"/>
+  <text x="68" y="318" class="rxt" style="font-size:16px">12 kN</text>
+  <line x1="340" y1="322" x2="340" y2="266" class="rx" stroke-width="3" marker-end="url(#f3R)"/>
+  <text x="348" y="318" class="rxt" style="font-size:16px">18 kN</text>
+  <line x1="78" y1="292" x2="196" y2="292" class="dim"/><line x1="204" y1="292" x2="322" y2="292" class="dim"/>
+  <text x="137" y="286" text-anchor="middle" class="mt" style="font-size:15px">4 m</text>
+  <text x="263" y="286" text-anchor="middle" class="mt" style="font-size:15px">4 m</text>
+  <line x1="400" y1="125" x2="400" y2="230" class="dim"/>
+  <text x="408" y="183" class="mt" style="font-size:15px">3 m</text>
+  <!-- joint FBDs -->
+  <line x1="10" y1="350" x2="470" y2="350" class="dim"/>
+  <text x="10" y="378" class="hd" style="font-size:16px">(b) 節點 A</text>
+  <circle cx="100" cy="460" r="6" class="sup"/>
+  <line x1="106" y1="455" x2="164" y2="412" class="thin" stroke-width="2.4" marker-end="url(#f3M)"/>
+  <text x="140" y="400" style="font-size:16px">F<tspan dy="4" font-size="12">AB</tspan></text>
+  <line x1="107" y1="460" x2="190" y2="460" class="thin" stroke-width="2.4" marker-end="url(#f3M)"/>
+  <text x="160" y="484" style="font-size:16px">F<tspan dy="4" font-size="12">AC</tspan></text>
+  <line x1="93" y1="460" x2="36" y2="460" class="rx" stroke-width="3" marker-end="url(#f3R)"/>
+  <text x="34" y="450" class="rxt" style="font-size:16px">8</text>
+  <line x1="100" y1="528" x2="100" y2="468" class="rx" stroke-width="3" marker-end="url(#f3R)"/>
+  <text x="108" y="522" class="rxt" style="font-size:16px">12</text>
+  <text x="250" y="378" class="hd" style="font-size:16px">(c) 節點 C</text>
+  <circle cx="380" cy="460" r="6" class="sup"/>
+  <line x1="374" y1="455" x2="316" y2="412" class="thin" stroke-width="2.4" marker-end="url(#f3M)"/>
+  <text x="300" y="400" style="font-size:16px">F<tspan dy="4" font-size="12">BC</tspan></text>
+  <line x1="373" y1="460" x2="290" y2="460" class="thin" stroke-width="2.4" marker-end="url(#f3M)"/>
+  <text x="290" y="484" style="font-size:16px">F<tspan dy="4" font-size="12">AC</tspan></text>
+  <line x1="380" y1="528" x2="380" y2="468" class="rx" stroke-width="3" marker-end="url(#f3R)"/>
+  <text x="388" y="522" class="rxt" style="font-size:16px">18</text>
+</svg>
+<figcaption>圖 3　(a) 例題 5-3 的三角形桁架與反力；(b)(c) 節點自由體圖：未知桿力一律畫成「離開節點」（假設拉力）</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 5-3　三角形桁架</div>
+  <p>如圖 3，A 為鉸支承、C 為滾支承，AC = 8 m，頂點 B 在 AC 中點正上方 3 m。B 點受 30 kN 向下、8 kN 向右的載重。求反力與三根桿件的軸力。</p>
+  <details><summary>看解答</summary>
+    <p><strong>判別</strong>：b = 3、r = 3、j = 3 → b + r = 6 = 2j，靜定。AB、BC 都是 3-4-5 斜桿（長 5 m）。</p>
+    <p><strong>反力</strong>（8 kN 水平力作用在高 3 m 處，對 A 也有力矩，別漏掉）：</p>
+    <span class="eq">ΣM<sub>A</sub> = 0：C<sub>y</sub>(8) − 30(4) − 8(3) = 0　→　C<sub>y</sub> = 144 / 8 = 18 kN（↑）</span>
+    <span class="eq">ΣF<sub>y</sub> = 0：A<sub>y</sub> = 30 − 18 = 12 kN（↑）　　ΣF<sub>x</sub> = 0：A<sub>x</sub> = −8，即 8 kN（←）</span>
+    <p><strong>節點 A</strong>（圖 3(b)，兩個未知數 F<sub>AB</sub>、F<sub>AC</sub>，先寫垂直方向）：</p>
+    <span class="eq">ΣF<sub>y</sub> = 0：12 + 0.6F<sub>AB</sub> = 0　→　F<sub>AB</sub> = −20 kN（壓）</span>
+    <span class="eq">ΣF<sub>x</sub> = 0：−8 + 0.8F<sub>AB</sub> + F<sub>AC</sub> = 0　→　F<sub>AC</sub> = 8 − 0.8(−20) = 24 kN（拉）</span>
+    <p><strong>節點 C</strong>（圖 3(c)，F<sub>BC</sub> 由 C 指向 B，方向為左上）：</p>
+    <span class="eq">ΣF<sub>y</sub> = 0：18 + 0.6F<sub>BC</sub> = 0　→　F<sub>BC</sub> = −30 kN（壓）</span>
+    <p class="ans">答：A<sub>x</sub> = 8 kN ←，A<sub>y</sub> = 12 kN ↑，C<sub>y</sub> = 18 kN ↑；F<sub>AB</sub> = 20 kN（壓），F<sub>BC</sub> = 30 kN（壓），F<sub>AC</sub> = 24 kN（拉）。</p>
+    <p><strong>檢核</strong>（節點 C 的水平方向還沒用過）：ΣF<sub>x</sub> = −F<sub>AC</sub> − 0.8F<sub>BC</sub> = −24 − 0.8(−30) = 0 ✓。再看節點 B（寫成分量）：AB 對 B 的作用 = −20 × (−0.8, −0.6) = (16, 12)，BC 對 B 的作用 = −30 × (0.8, −0.6) = (−24, 18)，加上載重 (8, −30)：水平 16 − 24 + 8 = 0、垂直 12 + 18 − 30 = 0 ✓。</p>
+    <p>觀念：其實「反力」這一步不一定要先做——三個節點共 6 條方程式，6 個未知數（3 桿力＋3 反力）本來就能全部解出。但先求反力可以讓支承節點立刻只剩 2 個未知數，是最省事的路線。</p>
+  </details>
+</div>
+
+<div class="box key">
+  <div class="box-title">常見失分點</div>
+  <ul>
+    <li>壓力桿在下一個節點又重新畫成「指向節點」，再代入負值——負負得正，方向就錯了。<strong>箭頭永遠畫離開節點，數值連同正負號代入</strong>，只有這一套規則。</li>
+    <li>斜桿分量的 0.6、0.8 放反。口訣：<strong>水平分量配水平邊長、垂直分量配垂直邊長</strong>（F<sub>x</sub> = F·Δx/L）。</li>
+    <li>水平載重對支承取矩時漏掉（例題 5-3 的 8 kN × 3 m）。</li>
+  </ul>
+</div>
+
+<!-- ============ §4 ============ -->
+<h2>§4 完整解一座 Pratt 桁架</h2>
+
+<p>真正的考題桁架通常有 10 根以上的桿件。節點法的關鍵是<strong>排好解題順序</strong>：每一步都挑「只剩 2 個未知數」的節點。圖 4 的桁架是常見的 <strong>Pratt 桁架</strong>：直立桿（豎桿）＋斜桿從兩端往中央向下傾斜。</p>
+
+<figure>
+<svg viewBox="0 0 520 340" role="img" aria-label="Pratt 桁架的載重、反力與各桿軸力">
+  <defs>
+    <marker id="f4L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="f4R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+  </defs>
+  <text x="10" y="28" class="hd" style="font-size:16px">Pratt 桁架（+ 拉、− 壓，單位 kN）</text>
+  <!-- members -->
+  <line x1="20" y1="200" x2="500" y2="200" class="st"/>
+  <line x1="140" y1="110" x2="380" y2="110" class="st"/>
+  <line x1="20" y1="200" x2="140" y2="110" class="st"/><line x1="380" y1="110" x2="500" y2="200" class="st"/>
+  <line x1="140" y1="110" x2="140" y2="200" class="st"/><line x1="260" y1="110" x2="260" y2="200" class="st"/><line x1="380" y1="110" x2="380" y2="200" class="st"/>
+  <line x1="140" y1="110" x2="260" y2="200" class="st"/><line x1="380" y1="110" x2="260" y2="200" class="st"/>
+  <!-- joints -->
+  <g class="sup"><circle cx="20" cy="200" r="4"/><circle cx="140" cy="200" r="4"/><circle cx="260" cy="200" r="4"/><circle cx="380" cy="200" r="4"/><circle cx="500" cy="200" r="4"/><circle cx="140" cy="110" r="4"/><circle cx="260" cy="110" r="4"/><circle cx="380" cy="110" r="4"/></g>
+  <!-- supports -->
+  <polygon points="20,200 9,219 31,219" class="sup"/><line x1="2" y1="219" x2="38" y2="219" class="gnd"/>
+  <polygon points="500,200 489,215 511,215" class="sup"/><circle cx="494" cy="219" r="3.5" class="sup"/><circle cx="506" cy="219" r="3.5" class="sup"/><line x1="484" y1="224" x2="516" y2="224" class="gnd"/>
+  <!-- joint labels -->
+  <text x="24" y="242" style="font-size:14px">L0</text><text x="146" y="222" style="font-size:14px">L1</text><text x="266" y="222" style="font-size:14px">L2</text><text x="386" y="222" style="font-size:14px">L3</text><text x="474" y="244" style="font-size:14px">L4</text>
+  <text x="130" y="98" text-anchor="end" style="font-size:14px">U1</text><text x="260" y="96" text-anchor="middle" style="font-size:14px">U2</text><text x="390" y="98" style="font-size:14px">U3</text>
+  <!-- loads -->
+  <line x1="140" y1="228" x2="140" y2="270" class="ld" stroke-width="2.6" marker-end="url(#f4L)"/>
+  <line x1="260" y1="228" x2="260" y2="270" class="ld" stroke-width="2.6" marker-end="url(#f4L)"/>
+  <line x1="380" y1="228" x2="380" y2="270" class="ld" stroke-width="2.6" marker-end="url(#f4L)"/>
+  <text x="140" y="290" text-anchor="middle" class="ldt hd" style="font-size:15px">36</text>
+  <text x="260" y="290" text-anchor="middle" class="ldt hd" style="font-size:15px">24</text>
+  <text x="380" y="290" text-anchor="middle" class="ldt hd" style="font-size:15px">12</text>
+  <!-- reactions -->
+  <line x1="20" y1="300" x2="20" y2="252" class="rx" stroke-width="2.6" marker-end="url(#f4R)"/>
+  <text x="28" y="296" class="rxt hd" style="font-size:15px">42</text>
+  <line x1="500" y1="300" x2="500" y2="256" class="rx" stroke-width="2.6" marker-end="url(#f4R)"/>
+  <text x="492" y="296" text-anchor="end" class="rxt hd" style="font-size:15px">30</text>
+  <!-- member forces -->
+  <text x="80" y="193" text-anchor="middle" style="font-size:15px">+56</text>
+  <text x="200" y="193" text-anchor="middle" style="font-size:15px">+56</text>
+  <text x="320" y="193" text-anchor="middle" style="font-size:15px">+40</text>
+  <text x="440" y="193" text-anchor="middle" style="font-size:15px">+40</text>
+  <text x="200" y="103" text-anchor="middle" style="font-size:15px">−64</text>
+  <text x="320" y="103" text-anchor="middle" style="font-size:15px">−64</text>
+  <text x="68" y="146" text-anchor="end" style="font-size:15px">−70</text>
+  <text x="452" y="146" style="font-size:15px">−50</text>
+  <text x="146" y="166" style="font-size:15px">+36</text>
+  <text x="246" y="146" text-anchor="end" style="font-size:15px">+10</text>
+  <text x="266" y="146" style="font-size:15px">0</text>
+  <text x="330" y="176" style="font-size:15px">+30</text>
+  <text x="386" y="166" style="font-size:15px">+12</text>
+  <text x="260" y="328" text-anchor="middle" class="mt" style="font-size:14px">4 @ 4 m = 16 m，高 3 m（斜桿皆為 3-4-5）</text>
+</svg>
+<figcaption>圖 4　例題 5-4 的 Pratt 桁架：下弦受拉、上弦受壓，斜桿受拉；中央豎桿 U2L2 的桿力為 0</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 5-4　Pratt 桁架全桿件內力</div>
+  <p>如圖 4，跨度 16 m 分成 4 格（每格 4 m），高 3 m。L0 為鉸支承、L4 為滾支承。下弦節點 L1、L2、L3 分別受 36、24、12 kN 向下載重。求所有桿件的軸力。</p>
+  <details><summary>看解答</summary>
+    <p><strong>判別</strong>：j = 8、b = 13、r = 3，b + r = 16 = 2j，靜定。</p>
+    <p><strong>反力</strong>：</p>
+    <span class="eq">ΣM<sub>L0</sub> = 0：R<sub>4</sub>(16) − 36(4) − 24(8) − 12(12) = 0　→　R<sub>4</sub> = 480 / 16 = 30 kN（↑）</span>
+    <span class="eq">ΣF<sub>y</sub> = 0：R<sub>0</sub> = 72 − 30 = 42 kN（↑）；水平反力 = 0</span>
+    <p><strong>解題順序</strong>：L0 → L1 → U1 → U2 → L4 → L3 → U3，最後用 L2 檢核。</p>
+    <p><strong>① 節點 L0</strong>（未知：F<sub>L0U1</sub>、F<sub>L0L1</sub>）</p>
+    <span class="eq">ΣF<sub>y</sub>：42 + 0.6F<sub>L0U1</sub> = 0　→　F<sub>L0U1</sub> = −70（壓）</span>
+    <span class="eq">ΣF<sub>x</sub>：F<sub>L0L1</sub> + 0.8(−70) = 0　→　F<sub>L0L1</sub> = +56（拉）</span>
+    <p><strong>② 節點 L1</strong>（未知：F<sub>U1L1</sub>、F<sub>L1L2</sub>；這個節點只有一根豎桿和左右兩根下弦）</p>
+    <span class="eq">ΣF<sub>y</sub>：F<sub>U1L1</sub> − 36 = 0　→　F<sub>U1L1</sub> = +36（拉）　　ΣF<sub>x</sub>：F<sub>L1L2</sub> = F<sub>L0L1</sub> = +56</span>
+    <p><strong>③ 節點 U1</strong>（已知 F<sub>L0U1</sub> = −70、F<sub>U1L1</sub> = +36；未知：F<sub>U1U2</sub>、F<sub>U1L2</sub>）。從 U1 看出去：往 L0 是 (−0.8, −0.6)、往 L1 是 (0, −1)、往 U2 是 (1, 0)、往 L2 是 (0.8, −0.6)。</p>
+    <span class="eq">ΣF<sub>y</sub>：(−70)(−0.6) + 36(−1) + F<sub>U1L2</sub>(−0.6) = 0　→　42 − 36 − 0.6F<sub>U1L2</sub> = 0　→　F<sub>U1L2</sub> = +10（拉）</span>
+    <span class="eq">ΣF<sub>x</sub>：(−70)(−0.8) + F<sub>U1U2</sub> + 10(0.8) = 0　→　F<sub>U1U2</sub> = −64（壓）</span>
+    <p><strong>④ 節點 U2</strong>（上弦 U1U2、U2U3 在同一直線上，只剩豎桿 U2L2 有垂直分量，又沒有載重）</p>
+    <span class="eq">ΣF<sub>y</sub>：−F<sub>U2L2</sub> = 0　→　F<sub>U2L2</sub> = 0　　ΣF<sub>x</sub>：F<sub>U2U3</sub> = F<sub>U1U2</sub> = −64</span>
+    <p><strong>⑤ 節點 L4</strong>（往 U3 是 (−0.8, 0.6)、往 L3 是 (−1, 0)）</p>
+    <span class="eq">ΣF<sub>y</sub>：30 + 0.6F<sub>U3L4</sub> = 0　→　F<sub>U3L4</sub> = −50（壓）　　ΣF<sub>x</sub>：−F<sub>L3L4</sub> − 0.8(−50) = 0　→　F<sub>L3L4</sub> = +40</span>
+    <p><strong>⑥ 節點 L3</strong>：ΣF<sub>y</sub>：F<sub>U3L3</sub> − 12 = 0 → F<sub>U3L3</sub> = +12；ΣF<sub>x</sub>：F<sub>L2L3</sub> = +40。</p>
+    <p><strong>⑦ 節點 U3</strong>（往 L4 是 (0.8, −0.6)、往 L3 是 (0, −1)、往 L2 是 (−0.8, −0.6)、往 U2 是 (−1, 0)）</p>
+    <span class="eq">ΣF<sub>y</sub>：(−50)(−0.6) + 12(−1) + F<sub>U3L2</sub>(−0.6) = 0　→　30 − 12 − 0.6F<sub>U3L2</sub> = 0　→　F<sub>U3L2</sub> = +30（拉）</span>
+    <span class="eq">ΣF<sub>x</sub> 檢核：(−50)(0.8) + 30(−0.8) + (−64)(−1) = −40 − 24 + 64 = 0 ✓</span>
+    <p class="ans">答（kN，+ 拉 − 壓）：下弦 L0L1 = L1L2 = +56、L2L3 = L3L4 = +40；上弦 U1U2 = U2U3 = −64；端斜桿 L0U1 = −70、U3L4 = −50；豎桿 U1L1 = +36、U2L2 = 0、U3L3 = +12；斜桿 U1L2 = +10、U3L2 = +30。</p>
+    <p><strong>檢核（節點 L2，全部桿力都已求出）</strong>：從 L2 看，往 U1 是 (−0.8, 0.6)、往 U3 是 (0.8, 0.6)。</p>
+    <span class="eq">ΣF<sub>y</sub> = 10(0.6) + 30(0.6) + 0 − 24 = 6 + 18 − 24 = 0 ✓　　ΣF<sub>x</sub> = −56 + 40 + 10(−0.8) + 30(0.8) = 0 ✓</span>
+    <p>延伸觀察（明天斷面法的伏筆）：把桁架想成一根梁。L2 處的「梁彎矩」= 42 × 8 − 36 × 4 = 192 kN·m，除以桁架高 3 m 等於 64 kN——正好是上弦的壓力。第 2 格的「梁剪力」= 42 − 36 = 6 kN，正好等於斜桿 U1L2 的垂直分量 0.6 × 10。<strong>弦桿抵抗彎矩、腹桿抵抗剪力</strong>。</p>
+  </details>
+</div>
+
+<!-- ============ §5 ============ -->
+<h2>§5 拉壓直覺：Pratt 與 Howe</h2>
+
+<p>例題 5-4 的結果可以用「桁架 = 一根空心的梁」來理解：簡支梁受向下載重時下緣受拉、上緣受壓，所以<strong>下弦拉、上弦壓</strong>。腹桿（豎桿與斜桿）則負責傳遞剪力，拉或壓取決於斜桿的方向：</p>
+<ul>
+  <li><strong>Pratt 桁架</strong>：斜桿從支承往中央<strong>向下</strong>傾斜 → 斜桿受拉、豎桿受壓或零（載重在下弦時豎桿受拉）。長的斜桿受拉不會挫屈，鋼桁架最常用。</li>
+  <li><strong>Howe 桁架</strong>：斜桿方向相反，從支承往中央<strong>向上</strong>傾斜 → 斜桿受壓、豎桿受拉。早期木桁架常用（木材受壓好、接頭受拉難，豎桿改用鋼拉桿）。</li>
+  <li><strong>Warren 桁架</strong>：沒有豎桿，斜桿一正一反排成 W 形，斜桿拉壓交替。</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 520 250" role="img" aria-label="Pratt 與 Howe 桁架左半部斜桿方向與桿力比較">
+  <text x="20" y="34" class="hd" style="font-size:16px">Pratt（左半部）</text>
+  <line x1="20" y1="180" x2="230" y2="180" class="st"/>
+  <line x1="120" y1="105" x2="230" y2="105" class="st"/>
+  <line x1="20" y1="180" x2="120" y2="105" class="st"/>
+  <line x1="120" y1="105" x2="120" y2="180" class="st"/><line x1="220" y1="105" x2="220" y2="180" class="st"/>
+  <line x1="120" y1="105" x2="220" y2="180" class="st" style="stroke:var(--react)"/>
+  <line x1="236" y1="96" x2="236" y2="192" class="dim"/>
+  <polygon points="20,180 10,197 30,197" class="sup"/><line x1="4" y1="197" x2="36" y2="197" class="gnd"/>
+  <text x="172" y="134" class="rxt hd" style="font-size:16px">+10</text>
+  <text x="126" y="150" style="font-size:15px">+36</text>
+  <text x="208" y="150" text-anchor="end" style="font-size:15px">0</text>
+  <text x="20" y="226" class="rxt hd" style="font-size:16px">斜桿受拉</text>
+
+  <text x="280" y="34" class="hd" style="font-size:16px">Howe（左半部）</text>
+  <line x1="280" y1="180" x2="490" y2="180" class="st"/>
+  <line x1="380" y1="105" x2="490" y2="105" class="st"/>
+  <line x1="280" y1="180" x2="380" y2="105" class="st"/>
+  <line x1="380" y1="105" x2="380" y2="180" class="st"/><line x1="480" y1="105" x2="480" y2="180" class="st"/>
+  <line x1="380" y1="180" x2="480" y2="105" class="st" style="stroke:var(--load)"/>
+  <line x1="496" y1="96" x2="496" y2="192" class="dim"/>
+  <polygon points="280,180 270,197 290,197" class="sup"/><line x1="264" y1="197" x2="296" y2="197" class="gnd"/>
+  <text x="398" y="130" class="ldt hd" style="font-size:16px">−10</text>
+  <text x="374" y="150" text-anchor="end" style="font-size:15px">+42</text>
+  <text x="474" y="168" text-anchor="end" style="font-size:15px">+24</text>
+  <text x="280" y="226" class="ldt hd" style="font-size:16px">斜桿受壓</text>
+</svg>
+<figcaption>圖 5　同樣的跨度與載重（例題 5-4、5-5），斜桿方向一反，斜桿就由拉（+10）變壓（−10），豎桿的桿力也跟著改變</figcaption>
+</figure>
+
+<p><strong>節點法的小技巧</strong>：</p>
+<ul>
+  <li><strong>先寫只含一個未知數的方程式</strong>：節點上若有一根水平桿未知，先寫 ΣF<sub>y</sub>；若有一根豎桿未知，先寫 ΣF<sub>x</sub>。</li>
+  <li><strong>兩根未知桿都是斜的</strong>時，可以把座標軸轉成沿其中一根桿的方向，另一條方程式就只剩一個未知數，避免聯立。</li>
+  <li><strong>看到共線</strong>：例題 5-4 的節點 U2，兩根上弦共線，第三根（豎桿）沒有載重就是零桿。這種「看一眼就知道」的判別，明天會整理成零桿規則。</li>
+</ul>
+
+<div class="ex">
+  <div class="ex-title">例題 5-5　改成 Howe 桁架</div>
+  <p>把例題 5-4 的兩根內斜桿改成 L1U2、L3U2（從下弦往中央上弦向上傾斜），其餘幾何、支承、載重都不變。求 U1L1、U1U2、L1U2、L1L2 與 U2L2 的軸力，並與 Pratt 比較。</p>
+  <details><summary>看解答</summary>
+    <p>反力不變：R<sub>0</sub> = 42 kN、R<sub>4</sub> = 30 kN。節點 L0 也不變：F<sub>L0U1</sub> = −70、F<sub>L0L1</sub> = +56。</p>
+    <p><strong>節點 U1</strong>：現在 U1 只接 L0U1、U1U2、U1L1 三根桿（沒有斜桿了），兩個未知數：</p>
+    <span class="eq">ΣF<sub>y</sub>：(−70)(−0.6) − F<sub>U1L1</sub> = 0　→　F<sub>U1L1</sub> = +42（拉）</span>
+    <span class="eq">ΣF<sub>x</sub>：(−70)(−0.8) + F<sub>U1U2</sub> = 0　→　F<sub>U1U2</sub> = −56（壓）</span>
+    <p><strong>節點 L1</strong>（往 U1 是 (0, 1)、往 U2 是 (0.8, 0.6)、往 L0 是 (−1, 0)、往 L2 是 (1, 0)）：</p>
+    <span class="eq">ΣF<sub>y</sub>：42 + 0.6F<sub>L1U2</sub> − 36 = 0　→　F<sub>L1U2</sub> = −10（壓）</span>
+    <span class="eq">ΣF<sub>x</sub>：−56 + 0.8(−10) + F<sub>L1L2</sub> = 0　→　F<sub>L1L2</sub> = +64（拉）</span>
+    <p><strong>節點 L2</strong>：L2 只接 L1L2、L2L3、U2L2 三根桿，垂直方向只有 U2L2 與載重：</p>
+    <span class="eq">ΣF<sub>y</sub>：F<sub>U2L2</sub> − 24 = 0　→　F<sub>U2L2</sub> = +24（拉）</span>
+    <p class="ans">答：U1L1 = +42、U1U2 = −56、L1U2 = −10（壓）、L1L2 = +64、U2L2 = +24（kN）。</p>
+    <p>檢核：用「梁比擬」——第 2 格剪力仍是 42 − 36 = 6 kN，斜桿 L1U2 的垂直分量 0.6 × 10 = 6 ✓（大小相同，只是斜桿方向反了，所以由拉變壓）。L1 處的梁彎矩 = 42 × 4 = 168 kN·m，168 / 3 = 56 = 上弦 U1U2 的壓力 ✓。</p>
+    <p>比較：Pratt 的中央豎桿是 0、斜桿受拉；Howe 的中央豎桿要把 24 kN 吊上去、斜桿受壓。<strong>同樣的載重，桿件配置不同，受力就完全不同</strong>——這也是設計時選擇桁架型式的依據。</p>
+  </details>
+</div>
+
+<!-- ============ 綜合例題 ============ -->
+<h2>綜合例題</h2>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 A　求桁架不挫屈的最大載重（仿 112 年第 2 題型式，數字自編）</div>
+  <p>如圖 6，桁架由 5 根直徑 40 mm 的實心圓鋼棒組成，兩端皆為銷接，E = 210 GPa，降伏應力 σ<sub>Y</sub> = 250 MPa。A 為鉸支承、C 為滾支承，AB = BC = 2 m，D 在 B 正上方 1.5 m。B、D 兩節點各受向下載重 P。</p>
+  <p>(1) 判別此桁架並以節點法求各桿軸力（以 P 表示）。(2) 求桁架不發生任何構件挫屈、也不降伏的最大 P。挫屈請借用 Day 16 才會詳講的尤拉公式：兩端銷接的壓桿，挫屈載重 P<sub>cr</sub> = π²EI / L²。</p>
+  <figure>
+  <svg viewBox="0 0 480 330" role="img" aria-label="綜合例題 A 的五桿桁架">
+    <defs>
+      <marker id="f6L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    </defs>
+    <line x1="60" y1="220" x2="420" y2="220" class="st"/>
+    <line x1="60" y1="220" x2="240" y2="85" class="st"/><line x1="240" y1="85" x2="420" y2="220" class="st"/>
+    <line x1="240" y1="85" x2="240" y2="220" class="st"/>
+    <g class="sup"><circle cx="60" cy="220" r="5"/><circle cx="240" cy="220" r="5"/><circle cx="420" cy="220" r="5"/><circle cx="240" cy="85" r="5"/></g>
+    <polygon points="60,220 47,241 73,241" class="sup"/><line x1="38" y1="241" x2="82" y2="241" class="gnd"/>
+    <polygon points="420,220 408,237 432,237" class="sup"/><circle cx="413" cy="242" r="4" class="sup"/><circle cx="427" cy="242" r="4" class="sup"/><line x1="398" y1="247" x2="442" y2="247" class="gnd"/>
+    <line x1="240" y1="18" x2="240" y2="76" class="ld" stroke-width="3" marker-end="url(#f6L)"/>
+    <text x="250" y="40" class="ldt hd" style="font-size:18px">P</text>
+    <line x1="240" y1="228" x2="240" y2="276" class="ld" stroke-width="3" marker-end="url(#f6L)"/>
+    <text x="250" y="270" class="ldt hd" style="font-size:18px">P</text>
+    <text x="34" y="214" class="hd" style="font-size:17px">A</text>
+    <text x="248" y="212" class="hd" style="font-size:17px">B</text>
+    <text x="434" y="214" class="hd" style="font-size:17px">C</text>
+    <text x="226" y="80" class="hd" style="font-size:17px" text-anchor="end">D</text>
+    <line x1="60" y1="300" x2="234" y2="300" class="dim"/><line x1="246" y1="300" x2="420" y2="300" class="dim"/>
+    <text x="150" y="294" text-anchor="middle" class="mt" style="font-size:15px">2 m</text>
+    <text x="330" y="294" text-anchor="middle" class="mt" style="font-size:15px">2 m</text>
+    <line x1="460" y1="85" x2="460" y2="220" class="dim"/>
+    <text x="452" y="160" class="mt" style="font-size:15px" text-anchor="end">1.5 m</text>
+    <text x="120" y="140" class="mt" style="font-size:15px" text-anchor="middle">2.5 m</text>
+    <text x="360" y="140" class="mt" style="font-size:15px" text-anchor="middle">2.5 m</text>
+  </svg>
+  <figcaption>圖 6　五桿桁架：所有桿件為 d = 40 mm 實心圓鋼棒，兩端銷接</figcaption>
+  </figure>
+  <details><summary>看解答</summary>
+    <p><strong>(1) 判別與桿力</strong></p>
+    <p>j = 4、b = 5、r = 3：b + r = 8 = 2j，由兩個三角形組成，靜定。斜桿 AD、DC 長 √(2² + 1.5²) = 2.5 m，分量比 0.8 : 0.6。</p>
+    <p>反力：載重左右對稱，A<sub>y</sub> = C<sub>y</sub> = 2P / 2 = P（↑），A<sub>x</sub> = 0。</p>
+    <span class="eq">節點 A：ΣF<sub>y</sub>：P + 0.6F<sub>AD</sub> = 0 → F<sub>AD</sub> = −5P/3；ΣF<sub>x</sub>：F<sub>AB</sub> + 0.8(−5P/3) = 0 → F<sub>AB</sub> = +4P/3</span>
+    <span class="eq">節點 B：ΣF<sub>y</sub>：F<sub>BD</sub> − P = 0 → F<sub>BD</sub> = +P；ΣF<sub>x</sub>：F<sub>BC</sub> = F<sub>AB</sub> = +4P/3</span>
+    <span class="eq">節點 C（對稱）：F<sub>DC</sub> = −5P/3</span>
+    <p>檢核（節點 D）：ΣF<sub>y</sub> = 2 × (−5P/3)(−0.6) − P − P = 2P − 2P = 0 ✓；ΣF<sub>x</sub> = (−5P/3)(−0.8) + (−5P/3)(0.8) = 0 ✓。</p>
+    <p class="ans">(1) 答：F<sub>AD</sub> = F<sub>DC</sub> = −5P/3（壓）；F<sub>AB</sub> = F<sub>BC</sub> = +4P/3（拉）；F<sub>BD</sub> = +P（拉）。</p>
+    <p><strong>(2) 最大 P</strong></p>
+    <p>斷面性質：A = π(40)²/4 = 1256.6 mm²，I = π(40)⁴/64 = 125,664 mm⁴。</p>
+    <p>只有 AD、DC 受壓，要檢查挫屈（L = 2500 mm）：</p>
+    <span class="eq">P<sub>cr</sub> = π² × 210,000 × 125,664 / 2500² = 41,672 N ≈ 41.67 kN</span>
+    <span class="eq">5P/3 ≤ 41.67　→　P ≤ 25.0 kN</span>
+    <p>拉桿檢查降伏：最大拉力 4P/3，降伏軸力 = 250 × 1256.6 = 314.2 kN → 4P/3 ≤ 314.2 → P ≤ 235.6 kN，不控制。</p>
+    <p class="ans">(2) 答：P<sub>max</sub> ≈ 25.0 kN，由壓桿 AD、DC 的挫屈控制。</p>
+    <p>檢核：挫屈時壓桿應力 σ<sub>cr</sub> = 41,672 / 1256.6 = 33.2 MPa，遠小於 250 MPa，仍在彈性範圍，尤拉公式適用 ✓。此時拉桿 AB 應力 = (4/3)(25,000) / 1256.6 = 26.5 MPa，也很安全。</p>
+    <p>觀念：細長的鋼棒「拉不斷、但一壓就彎」，所以桁架題第一步永遠是用節點法<strong>找出哪幾根是壓桿</strong>。112 年第 2 題的題目就是這個邏輯：先解桿力，再對每根壓桿檢查挫屈，取最小的 P。</p>
+  </details>
+</div>
+
+<!-- ============ 重點整理 ============ -->
+<h2>重點整理</h2>
+<div class="box key">
+<ol>
+  <li><strong>理想桁架四假設</strong>：銷接、載重只在節點、直桿、自重不計 → 每根桿都是二力構件，只有軸力。</li>
+  <li><strong>正負號</strong>：拉為正、壓為負；節點自由體圖上未知桿力一律畫「離開節點」（假設拉），結果連同正負號代入下一個節點。</li>
+  <li><strong>判別</strong>：b + r &lt; 2j 不穩定；= 2j 且幾何穩定為靜定；&gt; 2j 為靜不定，度數 b + r − 2j。四邊形沒有斜桿＝會變形。</li>
+  <li><strong>斜桿分量</strong>：F<sub>x</sub> = F·Δx/L、F<sub>y</sub> = F·Δy/L，用 3-4-5 這類整數三角形就不必算角度。</li>
+  <li><strong>解題順序</strong>：求反力 → 從未知數 ≤ 2 的節點開始 → 先寫只含一個未知數的方程式 → 最後一個節點用來檢核。</li>
+  <li><strong>梁比擬</strong>：弦桿力 ≈ 梁彎矩 ÷ 桁架高（下弦拉、上弦壓）；斜桿垂直分量 = 該格剪力。</li>
+  <li><strong>Pratt 斜桿拉、Howe 斜桿壓</strong>；共線兩桿＋第三桿且無載重的節點，第三桿為零桿。</li>
+  <li><strong>壓桿要檢查挫屈</strong>：細長桿件的承載力通常由挫屈控制，而非降伏。</li>
+</ol>
+</div>
+
+<!-- ============ 歷屆考題關係 ============ -->
+<h2>與歷屆考題的關係</h2>
+<p>以下為專技高考土木工程技師「結構分析（包括材料力學與結構學）」中與桁架有關的試題（題號依考選部試題）。單純「求桁架各桿內力」很少整題出現，但幾乎每一題桁架題的第一步都是節點法：</p>
+<div class="tablewrap"><table>
+<tr><th>年度・題號</th><th>題目要點</th><th>用到今天的哪一段</th></tr>
+<tr><td>112 年第 2 題（20 分）</td><td>桁架各桿為直徑 40 mm 的 A-36 鋼實心圓棒（E = 210 GPa、σ<sub>Y</sub> = 250 MPa），兩端銷接，求不致產生構件挫屈的最大外力 P</td><td>§3、§4 節點法求各桿軸力、找出壓桿；綜合例題 A 同型</td></tr>
+<tr><td>114 年第 4 題（25 分）</td><td>平面桁架（下弦 6 @ 6 m = 36 m），繪製 CI、CD、DI、IJ、FL 桿件之影響線</td><td>§4 單一載重下的桿力計算，是影響線的每一個點（Day 27）</td></tr>
+<tr><td>108 年第 2 題（25 分）</td><td>桁架結構，繪製 A、D、E、F 支承垂直反力及 BC、BG 桿件力之影響線</td><td>§3 反力與節點平衡（Day 27 桁架影響線）</td></tr>
+<tr><td>97 年第 4 題（20 分）</td><td>桁架上有一組間距 5 m 的車輪載重通過，求桿件 HC、HG 的最大桿件應力</td><td>§4 桿力計算＋§5 梁比擬（Day 27 移動載重）</td></tr>
+<tr><td>99 年第 2 題（25 分）</td><td>桁架受向下載重 P，所有桿件同材料、同斷面；求彈性範圍內所有桿件內力、彈性極限載重及 D 點變位</td><td>§3 節點 D 的平衡方程式是第一步（靜不定部分見 Day 22）</td></tr>
+<tr><td>106 年第 4 題（25 分）</td><td>桁架各桿截面積 150 mm²、E = 200 GPa，D 點受 P = 4 kN；求總應變能，並由應變能求 D 點垂直位移</td><td>§4 先求各桿軸力 F，應變能 U = ΣF²L/(2AE)（Day 19）</td></tr>
+<tr><td>113 年第 3 題（25 分）</td><td>桁架含不同斷面積桿件，因施工誤差（桿件過短、過長），以諧合變位法求各桿內力</td><td>§2 先判別靜不定度數；釋放贅餘桿後的靜定桁架用節點法（Day 22）</td></tr>
+</table></div>
+<div class="box tip">
+  <div class="box-title">出題趨勢觀察</div>
+  桁架題在土木技師考試中很少只問「求各桿內力」，而是把節點法當成工具，接在挫屈（112 年）、影響線（108、114 年）、能量法（106 年）、靜不定（99、113 年）後面。換句話說，<strong>節點法算錯一根桿，後面整題全錯</strong>。練習時務必養成「最後一個節點做檢核」的習慣，考場上多花一分鐘，能保住二、三十分。
+</div>
+
+<!-- ============ 今日申論 ============ -->
+<h2>今日申論</h2>
+<div class="ex">
+  <div class="ex-title">練習題（自擬，非歷屆原題）</div>
+  <p>試說明理想桁架（ideal truss）之基本假設，並說明實際桁架與理想桁架之差異及其造成之「次應力」（secondary stress）。另請比較 Pratt 桁架與 Howe 桁架在相同垂直載重下腹桿受力之不同。（20 分）</p>
+  <p>建議作答時間：15 分鐘。先自己在紙上寫，再看參考架構。</p>
+  <details><summary>看答題架構與參考答案</summary>
+    <p><strong>一、理想桁架之基本假設（約 6 分）</strong></p>
+    <ol>
+      <li>各桿件於節點以無摩擦之銷（鉸）相接，節點不傳遞彎矩。</li>
+      <li>載重及支承反力僅作用於節點。</li>
+      <li>各桿件為直桿，桿軸通過兩端節點中心。</li>
+      <li>桿件自重不計，或平均分配至兩端節點。</li>
+      <li>小變位假設：變形後之幾何與原幾何差異可忽略，平衡方程式以原幾何建立。</li>
+    </ol>
+    <p>結論：每根桿件為二力構件，僅承受軸向拉力或壓力，可用節點法或斷面法分析。</p>
+    <p><strong>二、實際桁架之差異與次應力（約 8 分）</strong></p>
+    <ul>
+      <li>實際節點多以螺栓、銲接或節點板（gusset plate）連接，具有相當之轉動束制，接近剛接。</li>
+      <li>桁架受載變形時，各桿兩端節點產生相對位移，剛接節點迫使桿端轉動受限，桿件因而產生彎矩，此附加之彎曲應力稱為<strong>次應力</strong>；依理想桁架所算之軸向應力則稱為主應力。</li>
+      <li>其他差異：桿件自重與風載重沿桿長分布、桿軸未交於一點（偏心接合）、載重作用於桿件中間（如上弦直接承受屋面板），均會使桿件承受彎矩。</li>
+      <li>一般桿件細長（長細比大）時次應力不大，設計上以主應力為主；但桿件粗短或節點剛性大時，次應力可能達主應力之兩成以上，須另行檢核或以剛架模型分析。</li>
+    </ul>
+    <p><strong>三、Pratt 與 Howe 之比較（約 6 分，附簡圖）</strong></p>
+    <ul>
+      <li>Pratt：斜桿由支承向跨中往下傾斜，承受垂直載重時斜桿受拉、豎桿受壓（載重作用於下弦時豎桿受拉）。長斜桿受拉不會挫屈，適用鋼桁架。</li>
+      <li>Howe：斜桿方向相反，斜桿受壓、豎桿受拉。早期木桁架採用，以木材斜桿承壓、鋼拉桿作豎桿。</li>
+      <li>兩者弦桿受力相近（下弦拉、上弦壓），差別在腹桿：斜桿垂直分量等於該格剪力，方向決定拉或壓。</li>
+    </ul>
+    <p><strong>寫作提醒</strong>：假設要「條列＋編號」，次應力要寫出「剛接節點＋桿端相對位移 → 彎矩」這條因果；比較題畫兩張小圖並在斜桿上標 T、C，閱卷老師一眼就能給分。</p>
+  </details>
+</div>
+
+<!-- ============ 明日預告 ============ -->
+<h2>明日預告</h2>
+<div class="box goal">
+  <div class="box-title">Day 6｜結構分析：桁架（二）——斷面法與零桿判別</div>
+  今天的節點法要一個節點接一個節點推進，若只想知道中間某一根桿的力（例如 114 年第 4 題指定的幾根桿），一路推過去又慢又容易累積誤差。明天的斷面法直接把桁架「切一刀」，取一半當自由體，用 ΣM = 0 一條方程式就求出指定桿件——今天例題 5-4 最後的「梁比擬」就是它的原理。我們也會把節點 U2 那種「看一眼就是 0」的情形整理成零桿規則，讓大型桁架先瘦身再計算。
+</div>
+
+<div class="nav-bottom"><a href="d004.html">← Day 4</a><a href="../index.html">回講義目錄</a><span class="meta">下一講：Day 6（明天中午上架）</span></div>
+
+</div>
+</body>
+</html>

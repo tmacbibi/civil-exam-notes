@@ -34,5 +34,14 @@
   "title": "剪力圖與彎矩圖（二）：載重–剪力–彎矩關係與三角形載重",
   "minutes": 60,
   "file": "lessons/d004.html"
+ },
+ {
+  "id": "d005",
+  "day": 5,
+  "date": "2026-12-19",
+  "subject": "結構分析",
+  "title": "桁架（一）：節點法",
+  "minutes": 60,
+  "file": "lessons/d005.html"
  }
 ]
