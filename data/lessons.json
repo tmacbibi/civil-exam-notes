@@ -43,5 +43,14 @@
   "title": "桁架（一）：節點法",
   "minutes": 60,
   "file": "lessons/d005.html"
+ },
+ {
+  "id": "d006",
+  "day": 6,
+  "date": "2026-12-20",
+  "subject": "結構分析",
+  "title": "桁架（二）：斷面法與零桿判別",
+  "minutes": 60,
+  "file": "lessons/d006.html"
  }
 ]

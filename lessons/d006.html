@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 6 桁架斷面法與零桿</title>
+<meta name="description" content="土木技師備考講義 Day 6｜結構分析：桁架（二）：斷面法與零桿判別">
+<meta name="theme-color" content="#b4532a">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar"><a href="../index.html">← 講義目錄</a><span class="meta">Day 6 / 120</span></div>
+
+<header class="lesson-head">
+  <div class="kicker">DAY 6 · 結構分析 · 第 6 章</div>
+  <h1>桁架（二）：斷面法與零桿判別</h1>
+  <div class="meta">約 60 分鐘｜2026-12-20｜對應考科：結構分析（包括材料力學與結構學）</div>
+  <div class="box goal">
+    <div class="box-title">今天學完你要會</div>
+    <ol>
+      <li>用斷面法「切一刀」直接求出桁架中指定的桿件，不必從支承一路推過去。</li>
+      <li>選對取矩點：兩根未知桿的交點（弦桿不平行時，交點可能在桁架外或在支承上）。</li>
+      <li>用三條零桿規則，在動筆計算前先把大型桁架「瘦身」。</li>
+      <li>看出斜桿受拉或受壓取決於「該格剪力」的正負，以及載重在切面左邊或右邊。</li>
+      <li>處理「交叉斜桿只能受拉」的桁架：先判斷每格哪一根斜桿有效，再求全部桿力。</li>
+    </ol>
+  </div>
+  <div class="box">
+    <div class="box-title">時間分配（建議）</div>
+    <ul class="timeplan">
+      <li>§1 斷面法的原理與步驟：12 分鐘</li>
+      <li>§2 取矩點的選擇：弦桿不平行的屋架：10 分鐘</li>
+      <li>§3 零桿判別：10 分鐘</li>
+      <li>§4 只求指定桿件：載重在切面哪一側：10 分鐘</li>
+      <li>§5 交叉斜桿與只能受拉的斜桿：8 分鐘</li>
+      <li>綜合例題、重點整理、今日申論：10 分鐘</li>
+    </ul>
+  </div>
+</header>
+
+<div class="box tip">
+  <div class="box-title">為什麼學這個</div>
+  昨天的節點法像「一格一格走樓梯」：要知道中間那根桿，得先把前面每個節點都解完。考題卻常常只問幾根指定桿件：114 年第 4 題要畫 CI、CD、DI、IJ、FL 五根桿的影響線，108 年第 2 題要畫 BC、BG 的影響線，每一個點都是「單位載重放在某處時，這根桿的力是多少」。這種問題用<strong>斷面法</strong>一條方程式就能解，是影響線題的標準工具。107 年第 4 題的交叉斜桿（只能受拉）桁架，則要先用「剪力正負」判斷哪根斜桿有效——這也是斷面法的觀念。今天再加上<strong>零桿判別</strong>，大桁架可以先刪掉一堆不受力的桿件再算。
+</div>
+
+<!-- ============ §1 ============ -->
+<h2>§1 斷面法的原理與步驟</h2>
+
+<p>斷面法（method of sections）的想法很簡單：<strong>整座桁架平衡，切下來的任何一塊也平衡</strong>。用一條切線把桁架分成左右兩半，切到的桿件換成未知的桿力，取其中一半當自由體。這一半是一個「剛體」，有 3 條平衡方程式可用：</p>
+<span class="eq">ΣF<sub>x</sub> = 0，　ΣF<sub>y</sub> = 0，　ΣM<sub>任一點</sub> = 0</span>
+<p>所以一刀<strong>最多切到 3 根未知桿件</strong>（且這 3 根不能全部交於一點、也不能全部平行）。這是和節點法最大的不同：節點是一個點，只能用 2 條力的方程式；斷面切下的是一整塊，可以取矩。</p>
+
+<p>固定步驟：</p>
+<ol>
+  <li><strong>求反力</strong>（若取的那一半含有支承）。</li>
+  <li><strong>決定切線</strong>：通過你要的桿件，而且總共只切到 3 根未知桿。切線不必是直線，但要把桁架完全分成兩塊。</li>
+  <li><strong>取載重較少的那一半</strong>當自由體，切到的桿力一律<strong>假設拉力</strong>——箭頭「離開自由體」、沿桿軸指向被切掉的那一邊。</li>
+  <li><strong>對「另外兩根未知桿的交點」取矩</strong>，一條方程式直接解出第三根。</li>
+  <li>兩根弦桿平行時，斜桿改用 <strong>ΣF<sub>y</sub> = 0</strong>（垂直方向只有斜桿有分量）。</li>
+  <li>用沒用過的方程式<strong>檢核</strong>（例如 ΣF<sub>x</sub> = 0），或拿昨天的節點法驗算一個節點。</li>
+</ol>
+
+<figure>
+<svg viewBox="0 0 520 486" role="img" aria-label="斷面法：在 Pratt 桁架第 2 格切一刀，取左半部為自由體">
+  <defs><marker id="g1L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker><marker id="g1R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker><marker id="g1K" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink)"/></marker></defs>
+  <text x="10" y="26" style="font-size:16px;font-weight:700">(a) 沿 a–a 切開第 2 格（例題 5-4 的桁架）</text>
+  <line x1="52" y1="150" x2="156" y2="150" class="st" />
+  <line x1="156" y1="150" x2="260" y2="150" class="st" />
+  <line x1="260" y1="150" x2="364" y2="150" class="st" />
+  <line x1="364" y1="150" x2="468" y2="150" class="st" />
+  <line x1="156" y1="72" x2="260" y2="72" class="st" />
+  <line x1="260" y1="72" x2="364" y2="72" class="st" />
+  <line x1="52" y1="150" x2="156" y2="72" class="st" />
+  <line x1="364" y1="72" x2="468" y2="150" class="st" />
+  <line x1="156" y1="72" x2="156" y2="150" class="st" />
+  <line x1="260" y1="72" x2="260" y2="150" class="st" />
+  <line x1="364" y1="72" x2="364" y2="150" class="st" />
+  <line x1="156" y1="72" x2="260" y2="150" class="st" />
+  <line x1="364" y1="72" x2="260" y2="150" class="st" />
+  <g class="sup"><circle cx="52" cy="150" r="4"/><circle cx="156" cy="150" r="4"/><circle cx="260" cy="150" r="4"/><circle cx="364" cy="150" r="4"/><circle cx="468" cy="150" r="4"/><circle cx="156" cy="72" r="4"/><circle cx="260" cy="72" r="4"/><circle cx="364" cy="72" r="4"/></g>
+  <polygon points="52,150 41,169 63,169" class="sup"/><line x1="34" y1="169" x2="70" y2="169" class="gnd"/>
+  <polygon points="468,150 457,165 479,165" class="sup"/><circle cx="462" cy="169" r="3.5" class="sup"/><circle cx="474" cy="169" r="3.5" class="sup"/><line x1="452" y1="174" x2="484" y2="174" class="gnd"/>
+  <line x1="156" y1="180" x2="156" y2="216" class="ld" stroke-width="2.6" marker-end="url(#g1L)"/>
+  <text x="162" y="214" class="ldt" style="font-size:15px;font-weight:700">36</text>
+  <line x1="260" y1="180" x2="260" y2="216" class="ld" stroke-width="2.6" marker-end="url(#g1L)"/>
+  <text x="266" y="214" class="ldt" style="font-size:15px;font-weight:700">24</text>
+  <line x1="364" y1="180" x2="364" y2="216" class="ld" stroke-width="2.6" marker-end="url(#g1L)"/>
+  <text x="370" y="214" class="ldt" style="font-size:15px;font-weight:700">12</text>
+  <line x1="52" y1="232" x2="52" y2="180" class="rx" stroke-width="2.6" marker-end="url(#g1R)"/>
+  <text x="58" y="230" class="rxt" style="font-size:15px;font-weight:700">42</text>
+  <line x1="468" y1="232" x2="468" y2="182" class="rx" stroke-width="2.6" marker-end="url(#g1R)"/>
+  <text x="462" y="230" class="rxt" text-anchor="end" style="font-size:15px;font-weight:700">30</text>
+  <text x="34" y="150" text-anchor="end" style="font-size:14px">L0</text>
+  <text x="150" y="170" text-anchor="end" style="font-size:14px">L1</text>
+  <text x="266" y="170" style="font-size:14px">L2</text>
+  <text x="370" y="170" style="font-size:14px">L3</text>
+  <text x="476" y="144" style="font-size:14px">L4</text>
+  <text x="150" y="64" text-anchor="end" style="font-size:14px">U1</text>
+  <text x="260" y="62" text-anchor="middle" style="font-size:14px">U2</text>
+  <text x="370" y="64" style="font-size:14px">U3</text>
+  <line x1="215.8" y1="52.5" x2="198.9" y2="181.2" class="ld" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="221.8" y="60.5" class="ldt" style="font-size:16px;font-weight:700">a</text>
+  <text x="184.9" y="193.2" class="ldt" style="font-size:16px;font-weight:700">a</text>
+  <text x="10" y="268" style="font-size:16px;font-weight:700">(b) 左半部自由體（未知桿力一律假設拉力）</text>
+  <line x1="52" y1="400" x2="156" y2="400" class="st" />
+  <line x1="52" y1="400" x2="156" y2="322" class="st" />
+  <line x1="156" y1="322" x2="156" y2="400" class="st" />
+  <line x1="156" y1="322" x2="208" y2="322" class="st" />
+  <line x1="156" y1="322" x2="208" y2="361.0" class="st" />
+  <line x1="156" y1="400" x2="208" y2="400" class="st" />
+  <g class="sup"><circle cx="52" cy="400" r="4"/><circle cx="156" cy="400" r="4"/><circle cx="156" cy="322" r="4"/></g>
+  <line x1="208" y1="361.0" x2="260" y2="400" class="dim" />
+  <line x1="208" y1="400" x2="260" y2="400" class="dim" />
+  <line x1="208" y1="322" x2="252.2" y2="322" class="thin" stroke-width="2.4" marker-end="url(#g1K)"/>
+  <line x1="208" y1="361.0" x2="239.2" y2="384.4" class="thin" stroke-width="2.4" marker-end="url(#g1K)"/>
+  <line x1="208" y1="400" x2="244.4" y2="400" class="thin" stroke-width="2.4" marker-end="url(#g1K)"/>
+  <text x="257.5" y="327" style="font-size:15px;font-weight:700">F<tspan dy="4" font-size="11">U1U2</tspan><tspan dy="-4"></tspan></text>
+  <text x="247.2" y="382.4" style="font-size:15px;font-weight:700">F<tspan dy="4" font-size="11">U1L2</tspan><tspan dy="-4"></tspan></text>
+  <text x="223.6" y="424" style="font-size:15px;font-weight:700">F<tspan dy="4" font-size="11">L1L2</tspan><tspan dy="-4"></tspan></text>
+  <circle cx="260" cy="400" r="7" class="rx" style="fill:none"/>
+  <text x="272" y="405" class="rxt" style="font-size:14px">取矩點 L2（另兩根未知桿交於此）</text>
+  <circle cx="156" cy="322" r="9" class="rx" style="fill:none"/>
+  <text x="144" y="312" text-anchor="end" style="font-size:14px">U1</text>
+  <text x="172" y="306" class="rxt" style="font-size:14px">求 L1L2 時對 U1 取矩</text>
+  <line x1="52" y1="462" x2="52" y2="408" class="rx" stroke-width="2.6" marker-end="url(#g1R)"/>
+  <text x="58" y="460" class="rxt" style="font-size:15px;font-weight:700">42</text>
+  <text x="46" y="418" text-anchor="end" style="font-size:14px">L0</text>
+  <line x1="156" y1="410" x2="156" y2="454" class="ld" stroke-width="2.6" marker-end="url(#g1L)"/>
+  <text x="162" y="452" class="ldt" style="font-size:15px;font-weight:700">36</text>
+  <text x="150" y="418" text-anchor="end" style="font-size:14px">L1</text>
+  <text x="260" y="478" class="mt" text-anchor="middle" style="font-size:14px">3 個未知桿力、3 條平衡方程式 → 一刀解決</text>
+</svg>
+<figcaption>圖 1　斷面法：(a) 切線 a–a 只切到 U1U2、U1L2、L1L2 三根桿；(b) 左半部當自由體，三個桿力都假設為拉力（離開自由體）。對 L2 取矩可直接求上弦力，對 U1 取矩可直接求下弦力</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 6-1　用斷面法驗算昨天的 Pratt 桁架</div>
+  <p>圖 1 就是 Day 5 例題 5-4 的桁架：跨度 4 @ 4 m、高 3 m，L0 鉸支、L4 滾支，L1、L2、L3 分別受 36、24、12 kN 向下載重，反力 R<sub>0</sub> = 42 kN、R<sub>4</sub> = 30 kN（昨天已求）。不用節點法，直接以斷面 a–a 求 F<sub>U1U2</sub>、F<sub>L1L2</sub>、F<sub>U1L2</sub>。</p>
+  <details><summary>看解答</summary>
+    <p>取左半部（只有 L0、L1、U1 三個節點，載重較少）。力矩一律<strong>逆時針為正</strong>。斜桿 U1L2 方向為 (0.8, −0.6)。</p>
+    <p><strong>① 上弦 U1U2：對 L2 取矩</strong>（U1L2、L1L2 都通過 L2，力臂為 0）</p>
+    <span class="eq">ΣM<sub>L2</sub> = 0：−42(8) + 36(4) − F<sub>U1U2</sub>(3) = 0　→　−336 + 144 = 3F<sub>U1U2</sub>　→　F<sub>U1U2</sub> = −64 kN</span>
+    <p>說明：42 kN 向上、在 L2 左方 8 m → 順時針（−）；36 kN 向下、在左方 4 m → 逆時針（+）；F<sub>U1U2</sub> 假設向右、在 L2 上方 3 m → 順時針（−）。</p>
+    <p><strong>② 下弦 L1L2：對 U1 取矩</strong>（U1U2、U1L2 都通過 U1）</p>
+    <span class="eq">ΣM<sub>U1</sub> = 0：−42(4) + 36(0) + F<sub>L1L2</sub>(3) = 0　→　F<sub>L1L2</sub> = 168 / 3 = +56 kN</span>
+    <p><strong>③ 斜桿 U1L2：ΣF<sub>y</sub> = 0</strong>（上下弦都是水平，沒有垂直分量）</p>
+    <span class="eq">ΣF<sub>y</sub> = 0：42 − 36 − 0.6F<sub>U1L2</sub> = 0　→　F<sub>U1L2</sub> = +10 kN</span>
+    <p class="ans">答：F<sub>U1U2</sub> = 64 kN（壓）、F<sub>L1L2</sub> = 56 kN（拉）、F<sub>U1L2</sub> = 10 kN（拉）。</p>
+    <p><strong>檢核</strong>：ΣF<sub>x</sub> = F<sub>U1U2</sub> + 0.8F<sub>U1L2</sub> + F<sub>L1L2</sub> = −64 + 8 + 56 = 0 ✓；三個數字和昨天節點法的結果完全相同 ✓。</p>
+    <p>觀念：① 的 192 kN·m（= 336 − 144）就是「把桁架當梁」時 L2 處的彎矩，③ 的 6 kN 就是第 2 格的剪力。昨天最後的梁比擬，其實就是斷面法：<strong>弦桿力 = 彎矩 ÷ 桁架高，斜桿垂直分量 = 剪力</strong>。</p>
+  </details>
+</div>
+
+<!-- ============ §2 ============ -->
+<h2>§2 取矩點的選擇：弦桿不平行的屋架</h2>
+
+<p>平行弦桁架很好處理：弦桿用取矩、斜桿用 ΣF<sub>y</sub>。但屋架、魚腹式桁架的上下弦<strong>不平行</strong>，斜桿和兩根弦桿在垂直方向都有分量，ΣF<sub>y</sub> 會同時出現好幾個未知數。這時候的做法是：</p>
+<div class="box key">
+  <div class="box-title">取矩點口訣</div>
+  要求哪一根，就對「<strong>另外兩根未知桿（延長線）的交點</strong>」取矩。弦桿不平行時，兩根弦桿的延長線會交在某一點 O——它可能在桁架外面、甚至剛好是支承。不管在哪裡，對 O 取矩，弦桿全部消失，只剩斜桿。
+</div>
+<p>計算斜桿對 O 的力矩時，不必找垂直力臂：把桿力在<strong>桿件上任一點</strong>拆成水平、垂直分量，用 Day 1 的 M<sub>O</sub> = x·F<sub>y</sub> − y·F<sub>x</sub> 即可（力可以沿作用線滑動，力矩不變）。</p>
+
+<figure>
+<svg viewBox="0 0 520 300" role="img" aria-label="屋架斷面法：上弦延長線與下弦交於支承 L0，作為斜桿的取矩點">
+  <defs><marker id="g2L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker><marker id="g2R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker><marker id="g2K" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink)"/></marker></defs>
+  <text x="10" y="24" style="font-size:16px;font-weight:700">例題 6-2 屋架</text>
+  <line x1="52" y1="214" x2="260" y2="58" class="rx" stroke-width="9" style="opacity:.18"/>
+  <line x1="52" y1="214" x2="156" y2="214" class="st" />
+  <line x1="156" y1="214" x2="260" y2="214" class="st" />
+  <line x1="260" y1="214" x2="364" y2="214" class="st" />
+  <line x1="364" y1="214" x2="468" y2="214" class="st" />
+  <line x1="52" y1="214" x2="156" y2="136" class="st" />
+  <line x1="156" y1="136" x2="260" y2="58" class="st" />
+  <line x1="260" y1="58" x2="364" y2="136" class="st" />
+  <line x1="364" y1="136" x2="468" y2="214" class="st" />
+  <line x1="156" y1="136" x2="156" y2="214" class="st" />
+  <line x1="260" y1="58" x2="260" y2="214" class="st" />
+  <line x1="364" y1="136" x2="364" y2="214" class="st" />
+  <line x1="156" y1="136" x2="260" y2="214" class="st" />
+  <line x1="364" y1="136" x2="260" y2="214" class="st" />
+  <g class="sup"><circle cx="52" cy="214" r="4"/><circle cx="156" cy="214" r="4"/><circle cx="260" cy="214" r="4"/><circle cx="364" cy="214" r="4"/><circle cx="468" cy="214" r="4"/><circle cx="156" cy="136" r="4"/><circle cx="260" cy="58" r="4"/><circle cx="364" cy="136" r="4"/></g>
+  <polygon points="52,214 41,233 63,233" class="sup"/><line x1="34" y1="233" x2="70" y2="233" class="gnd"/>
+  <polygon points="468,214 457,229 479,229" class="sup"/><circle cx="462" cy="233" r="3.5" class="sup"/><circle cx="474" cy="233" r="3.5" class="sup"/><line x1="452" y1="238" x2="484" y2="238" class="gnd"/>
+  <line x1="156" y1="90" x2="156" y2="128" class="ld" stroke-width="2.6" marker-end="url(#g2L)"/>
+  <text x="162" y="104" class="ldt" style="font-size:15px;font-weight:700">12</text>
+  <line x1="260" y1="12" x2="260" y2="50" class="ld" stroke-width="2.6" marker-end="url(#g2L)"/>
+  <text x="266" y="26" class="ldt" style="font-size:15px;font-weight:700">12</text>
+  <line x1="364" y1="90" x2="364" y2="128" class="ld" stroke-width="2.6" marker-end="url(#g2L)"/>
+  <text x="370" y="104" class="ldt" style="font-size:15px;font-weight:700">12</text>
+  <text x="36" y="204" text-anchor="end" style="font-size:14px">L0</text>
+  <text x="156" y="234" text-anchor="middle" style="font-size:14px">L1</text>
+  <text x="260" y="234" text-anchor="middle" style="font-size:14px">L2</text>
+  <text x="364" y="234" text-anchor="middle" style="font-size:14px">L3</text>
+  <text x="476" y="208" style="font-size:14px">L4</text>
+  <text x="148" y="132" text-anchor="end" style="font-size:14px">U1</text>
+  <text x="272" y="64" style="font-size:14px">U2</text>
+  <text x="372" y="132" style="font-size:14px">U3</text>
+  <line x1="221.0" y1="58.0" x2="197.6" y2="240.0" class="ld" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="225.0" y="58.0" class="ldt" style="font-size:16px;font-weight:700">b</text>
+  <text x="183.6" y="250.0" class="ldt" style="font-size:16px;font-weight:700">b</text>
+  <circle cx="52" cy="214" r="11" class="rx" style="fill:none;stroke-width:2.4"/>
+  <text x="10" y="264" class="rxt" style="font-size:15px">L0 = 上弦 U1U2 延長線與下弦 L1L2 的交點</text>
+  <text x="10" y="286" class="rxt" style="font-size:15px">→ 對 L0 取矩，只剩斜桿 U1L2 一個未知數</text>
+  <text x="510" y="24" class="mt" text-anchor="end" style="font-size:14px">4 @ 4 m = 16 m</text>
+  <text x="510" y="44" class="mt" text-anchor="end" style="font-size:14px">中央高 6 m，上弦斜率 3 : 4</text>
+</svg>
+<figcaption>圖 2　屋架的上弦 L0–U1–U2 是一直線，延長後與下弦交於支承 L0。切線 b–b 切到 U1U2、U1L2、L1L2，要求斜桿 U1L2 時對 L0 取矩，兩根弦桿與支承反力全部消失</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 6-2　屋架斜桿</div>
+  <p>如圖 2，屋架跨度 4 @ 4 m = 16 m，中央高 6 m，上弦 L0U1、U1U2、U2U3、U3L4 斜率皆為 3 : 4（每段長 5 m）。L0 鉸支、L4 滾支，上弦節點 U1、U2、U3 各受 12 kN 向下載重。(1) 找出零桿。(2) 以斷面 b–b 求 F<sub>U1L2</sub>。(3) 求 F<sub>U1U2</sub> 與 F<sub>L1L2</sub>。</p>
+  <details><summary>看解答</summary>
+    <p><strong>反力</strong>：對稱，R<sub>0</sub> = R<sub>4</sub> = 36 / 2 = 18 kN（↑）。</p>
+    <p><strong>(1) 零桿</strong>：節點 L1 只接 L0L1、L1L2（共線）和 U1L1，L1 上沒有載重 → <span class="ans">U1L1 = 0</span>；同理 <span class="ans">U3L3 = 0</span>（§3 會正式整理這條規則）。</p>
+    <p><strong>(2) 斜桿 U1L2：對 L0 取矩</strong>。取左半部，切到的 U1U2 延長線通過 L0、L1L2 也通過 L0，R<sub>0</sub> 作用在 L0，三者力矩皆為 0。斜桿力作用在 U1(4, 3)，方向 U1→L2 = (0.8, −0.6)：</p>
+    <span class="eq">M = x·F<sub>y</sub> − y·F<sub>x</sub> = 4(−0.6F) − 3(0.8F) = −4.8F</span>
+    <span class="eq">ΣM<sub>L0</sub> = 0：−12(4) − 4.8F<sub>U1L2</sub> = 0　→　F<sub>U1L2</sub> = −10 kN</span>
+    <p><strong>(3) 上弦 U1U2：對 L2 取矩</strong>（U1L2、L1L2 交於 L2）。U1U2 的力作用在 U1，方向 (0.8, 0.6)，U1 相對 L2 的座標為 (−4, 3)：</p>
+    <span class="eq">ΣM<sub>L2</sub> = 0：−18(8) + 12(4) + [(−4)(0.6F) − 3(0.8F)] = 0　→　−96 − 4.8F = 0　→　F<sub>U1U2</sub> = −20 kN</span>
+    <p><strong>下弦 L1L2：對 U1 取矩</strong>：</p>
+    <span class="eq">ΣM<sub>U1</sub> = 0：−18(4) + 12(0) + F<sub>L1L2</sub>(3) = 0　→　F<sub>L1L2</sub> = +24 kN</span>
+    <p class="ans">答：U1L1 = U3L3 = 0；F<sub>U1L2</sub> = 10 kN（壓）、F<sub>U1U2</sub> = 20 kN（壓）、F<sub>L1L2</sub> = 24 kN（拉）。</p>
+    <p><strong>檢核</strong>（左半部的兩條力方程式）：ΣF<sub>y</sub> = 18 − 12 + 0.6(−20) − 0.6(−10) = 18 − 12 − 12 + 6 = 0 ✓；ΣF<sub>x</sub> = 0.8(−20) + 0.8(−10) + 24 = 0 ✓。</p>
+    <p>注意 (2) 若硬用 ΣF<sub>y</sub>，會同時出現 F<sub>U1U2</sub> 與 F<sub>U1L2</sub> 兩個未知數，得聯立；選對取矩點就免了。</p>
+  </details>
+</div>
+
+<!-- ============ §3 ============ -->
+<h2>§3 零桿判別</h2>
+
+<p><strong>零桿</strong>（zero-force member）是在某一組載重下桿力為 0 的桿件。它們可以直接用節點平衡「看」出來，不必計算。三條規則（節點上都<strong>沒有外加載重、也沒有支承反力</strong>）：</p>
+<ol>
+  <li><strong>兩桿不共線</strong>：節點只接兩根不共線的桿 → 兩根都是零桿。（垂直其中一桿方向寫平衡，只剩另一桿，所以它為 0；再回頭另一根也為 0。）</li>
+  <li><strong>兩桿共線＋第三桿</strong>：節點接三根桿，其中兩根共線 → 第三根是零桿，且共線兩桿力相等。（垂直共線方向寫平衡，只剩第三根。）</li>
+  <li><strong>兩桿＋載重沿其中一桿</strong>：節點接兩根不共線的桿，外力恰好沿其中一根的方向 → 另一根是零桿。</li>
+</ol>
+
+<figure>
+<svg viewBox="0 0 600 250" role="img" aria-label="零桿判別的三種情形">
+  <defs><marker id="g3L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker><marker id="g3R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker><marker id="g3K" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink)"/></marker></defs>
+  <text x="100" y="24" text-anchor="middle" style="font-size:15px;font-weight:700">(a) 兩桿不共線、無載重</text>
+  <line x1="100" y1="130" x2="30" y2="130" class="thin" stroke-dasharray="6 5"/>
+  <line x1="100" y1="130" x2="160" y2="60" class="thin" stroke-dasharray="6 5"/>
+  <circle cx="100" cy="130" r="6" class="sup"/>
+  <text x="55" y="120" class="ldt" style="font-size:17px;font-weight:700">0</text>
+  <text x="138" y="108" class="ldt" style="font-size:17px;font-weight:700">0</text>
+  <text x="100" y="180" text-anchor="middle" style="font-size:15px">兩根都是零桿</text>
+  <text x="100" y="204" class="mt" text-anchor="middle" style="font-size:14px">F₁ = F₂ = 0</text>
+  <text x="300" y="24" text-anchor="middle" style="font-size:15px;font-weight:700">(b) 兩桿共線＋第三桿、無載重</text>
+  <line x1="220" y1="130" x2="380" y2="130" class="st" />
+  <line x1="300" y1="130" x2="345" y2="55" class="thin" stroke-dasharray="6 5"/>
+  <circle cx="300" cy="130" r="6" class="sup"/>
+  <text x="240" y="120" style="font-size:15px">F₁</text>
+  <text x="352" y="120" style="font-size:15px">F₂</text>
+  <text x="334" y="86" class="ldt" style="font-size:17px;font-weight:700">0</text>
+  <text x="300" y="180" text-anchor="middle" style="font-size:15px">第三桿是零桿</text>
+  <text x="300" y="204" class="mt" text-anchor="middle" style="font-size:14px">且 F₁ = F₂</text>
+  <text x="500" y="24" text-anchor="middle" style="font-size:15px;font-weight:700">(c) 兩桿＋載重沿其中一桿</text>
+  <line x1="500" y1="130" x2="430" y2="130" class="st" />
+  <line x1="500" y1="130" x2="560" y2="60" class="thin" stroke-dasharray="6 5"/>
+  <circle cx="500" cy="130" r="6" class="sup"/>
+  <line x1="508" y1="130" x2="572" y2="130" class="ld" stroke-width="2.6" marker-end="url(#g3L)"/>
+  <text x="560" y="152" class="ldt" style="font-size:16px;font-weight:700">P</text>
+  <text x="538" y="98" class="ldt" style="font-size:17px;font-weight:700">0</text>
+  <text x="500" y="180" text-anchor="middle" style="font-size:15px">另一桿是零桿</text>
+  <text x="500" y="204" class="mt" text-anchor="middle" style="font-size:14px">水平桿 = P（拉）</text>
+  <text x="300" y="238" class="mt" text-anchor="middle" style="font-size:14px">前提：節點上沒有外力（或外力只沿共線方向），也沒有支承反力</text>
+</svg>
+<figcaption>圖 3　零桿的三種情形（虛線為零桿）。判斷的訣竅都一樣：沿「垂直於其他桿」的方向寫平衡，只剩一根桿，它就只能是 0</figcaption>
+</figure>
+
+<p>判別順序：<strong>先找「兩桿節點」與「T 字形節點」，刪掉零桿後再看一次</strong>——刪掉之後，原本三桿的節點可能變成兩桿節點，產生連鎖反應。</p>
+
+<div class="box key">
+  <div class="box-title">零桿不能拆</div>
+  零桿只是「在這一組載重下」不受力。它的用途：① 維持桁架幾何穩定（拆掉可能變成機構）；② 當壓桿的側向支撐，縮短挫屈長度（Day 5 綜合例題提過，壓桿的承載力由長度平方控制）；③ 載重位置一改變（例如車輛移動），它就會受力。申論題很喜歡問這一點。
+</div>
+
+<div class="ex">
+  <div class="ex-title">例題 6-3　先瘦身再計算</div>
+  <p>如下圖，平行弦桁架 4 @ 4 m、高 3 m，有端豎桿 U0L0、U4L4，斜桿依 L0U1、U1L2、L2U3、U3L4 排列。L0 鉸支、L4 滾支，只有上弦 U2 受 24 kN 向下載重。(1) 找出所有零桿。(2) 求 F<sub>U2L2</sub>，並以斷面法求第 2 格的 F<sub>U1U2</sub>、F<sub>U1L2</sub>、F<sub>L1L2</sub>。</p>
+  <figure>
+  <svg viewBox="0 0 520 250" role="img" aria-label="例題 6-3 的平行弦桁架">
+  <defs><marker id="g4L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker><marker id="g4R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker><marker id="g4K" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink)"/></marker></defs>
+  <line x1="52" y1="150" x2="156" y2="150" class="st" />
+  <line x1="156" y1="150" x2="260" y2="150" class="st" />
+  <line x1="260" y1="150" x2="364" y2="150" class="st" />
+  <line x1="364" y1="150" x2="468" y2="150" class="st" />
+  <line x1="52" y1="72" x2="156" y2="72" class="st" />
+  <line x1="156" y1="72" x2="260" y2="72" class="st" />
+  <line x1="260" y1="72" x2="364" y2="72" class="st" />
+  <line x1="364" y1="72" x2="468" y2="72" class="st" />
+  <line x1="52" y1="72" x2="52" y2="150" class="st" />
+  <line x1="156" y1="72" x2="156" y2="150" class="st" />
+  <line x1="260" y1="72" x2="260" y2="150" class="st" />
+  <line x1="364" y1="72" x2="364" y2="150" class="st" />
+  <line x1="468" y1="72" x2="468" y2="150" class="st" />
+  <line x1="52" y1="150" x2="156" y2="72" class="st" />
+  <line x1="156" y1="72" x2="260" y2="150" class="st" />
+  <line x1="260" y1="150" x2="364" y2="72" class="st" />
+  <line x1="364" y1="72" x2="468" y2="150" class="st" />
+  <g class="sup"><circle cx="52" cy="150" r="4"/><circle cx="156" cy="150" r="4"/><circle cx="260" cy="150" r="4"/><circle cx="364" cy="150" r="4"/><circle cx="468" cy="150" r="4"/><circle cx="52" cy="72" r="4"/><circle cx="156" cy="72" r="4"/><circle cx="260" cy="72" r="4"/><circle cx="364" cy="72" r="4"/><circle cx="468" cy="72" r="4"/></g>
+  <polygon points="52,150 41,169 63,169" class="sup"/><line x1="34" y1="169" x2="70" y2="169" class="gnd"/>
+  <polygon points="468,150 457,165 479,165" class="sup"/><circle cx="462" cy="169" r="3.5" class="sup"/><circle cx="474" cy="169" r="3.5" class="sup"/><line x1="452" y1="174" x2="484" y2="174" class="gnd"/>
+  <line x1="260" y1="20" x2="260" y2="64" class="ld" stroke-width="2.6" marker-end="url(#g4L)"/>
+  <text x="268" y="38" class="ldt" style="font-size:15px;font-weight:700">24 kN</text>
+  <text x="44" y="142" text-anchor="end" style="font-size:14px">L0</text>
+  <text x="156" y="172" text-anchor="middle" style="font-size:14px">L1</text>
+  <text x="260" y="172" text-anchor="middle" style="font-size:14px">L2</text>
+  <text x="364" y="172" text-anchor="middle" style="font-size:14px">L3</text>
+  <text x="476" y="142" style="font-size:14px">L4</text>
+  <text x="52" y="62" text-anchor="middle" style="font-size:14px">U0</text>
+  <text x="156" y="62" text-anchor="middle" style="font-size:14px">U1</text>
+  <text x="252" y="64" text-anchor="end" style="font-size:14px">U2</text>
+  <text x="364" y="62" text-anchor="middle" style="font-size:14px">U3</text>
+  <text x="468" y="62" text-anchor="middle" style="font-size:14px">U4</text>
+  <text x="260" y="236" class="mt" text-anchor="middle" style="font-size:14px">4 @ 4 m = 16 m，高 3 m；斜桿皆為 3-4-5</text>
+</svg>
+  <figcaption>圖 4　例題 6-3：j = 10、b = 17、r = 3，b + r = 20 = 2j，靜定</figcaption>
+  </figure>
+  <details><summary>看解答</summary>
+    <p><strong>(1) 零桿</strong>（逐一檢查沒有載重、沒有支承的節點）：</p>
+    <ul>
+      <li>節點 U0：只接 U0L0（垂直）與 U0U1（水平），兩桿不共線 → <strong>U0L0 = U0U1 = 0</strong>（規則 1）。</li>
+      <li>節點 U4：同理 → <strong>U4L4 = U3U4 = 0</strong>。</li>
+      <li>節點 L1：L0L1、L1L2 共線，第三根 U1L1 → <strong>U1L1 = 0</strong>（規則 2）。</li>
+      <li>節點 L3：同理 → <strong>U3L3 = 0</strong>。</li>
+      <li>節點 U2 有載重，不適用：U1U2、U2U3 共線，垂直方向只剩 U2L2 與 24 kN → F<sub>U2L2</sub> = −24 kN（壓）。</li>
+    </ul>
+    <p class="ans">(1) 答：零桿共 6 根：U0L0、U0U1、U4L4、U3U4、U1L1、U3L3。</p>
+    <p>17 根桿一下子少了 6 根，剩下的就是一座 Warren 桁架加中央豎桿。</p>
+    <p><strong>(2)</strong> 反力：對稱，R<sub>0</sub> = R<sub>4</sub> = 12 kN。切第 2 格，取左半部（L0、L1、U0、U1）：</p>
+    <span class="eq">ΣF<sub>y</sub> = 0：12 − 0.6F<sub>U1L2</sub> = 0　→　F<sub>U1L2</sub> = +20 kN</span>
+    <span class="eq">ΣM<sub>L2</sub> = 0：−12(8) − 3F<sub>U1U2</sub> = 0　→　F<sub>U1U2</sub> = −32 kN</span>
+    <span class="eq">ΣM<sub>U1</sub> = 0：−12(4) + 3F<sub>L1L2</sub> = 0　→　F<sub>L1L2</sub> = +16 kN</span>
+    <p class="ans">(2) 答：F<sub>U2L2</sub> = 24 kN（壓）、F<sub>U1U2</sub> = 32 kN（壓）、F<sub>U1L2</sub> = 20 kN（拉）、F<sub>L1L2</sub> = 16 kN（拉）。</p>
+    <p><strong>檢核</strong>（節點 L0）：U0L0 = 0，ΣF<sub>y</sub>：12 + 0.6F<sub>L0U1</sub> = 0 → F<sub>L0U1</sub> = −20；ΣF<sub>x</sub>：F<sub>L0L1</sub> + 0.8(−20) = 0 → F<sub>L0L1</sub> = +16，與 F<sub>L1L2</sub> = 16 相同（節點 L1 兩根共線桿力相等）✓。</p>
+    <figure>
+    <svg viewBox="0 0 520 236" role="img" aria-label="例題 6-3 結果：零桿以虛線表示，其餘標出桿力">
+  <defs><marker id="g5L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker><marker id="g5R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker><marker id="g5K" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink)"/></marker></defs>
+  <line x1="52" y1="150" x2="156" y2="150" class="st" />
+  <line x1="156" y1="150" x2="260" y2="150" class="st" />
+  <line x1="260" y1="150" x2="364" y2="150" class="st" />
+  <line x1="364" y1="150" x2="468" y2="150" class="st" />
+  <line x1="52" y1="72" x2="156" y2="72" class="thin" stroke-dasharray="6 5"/>
+  <line x1="156" y1="72" x2="260" y2="72" class="st" />
+  <line x1="260" y1="72" x2="364" y2="72" class="st" />
+  <line x1="364" y1="72" x2="468" y2="72" class="thin" stroke-dasharray="6 5"/>
+  <line x1="52" y1="72" x2="52" y2="150" class="thin" stroke-dasharray="6 5"/>
+  <line x1="156" y1="72" x2="156" y2="150" class="thin" stroke-dasharray="6 5"/>
+  <line x1="260" y1="72" x2="260" y2="150" class="st" />
+  <line x1="364" y1="72" x2="364" y2="150" class="thin" stroke-dasharray="6 5"/>
+  <line x1="468" y1="72" x2="468" y2="150" class="thin" stroke-dasharray="6 5"/>
+  <line x1="52" y1="150" x2="156" y2="72" class="st" />
+  <line x1="156" y1="72" x2="260" y2="150" class="st" />
+  <line x1="260" y1="150" x2="364" y2="72" class="st" />
+  <line x1="364" y1="72" x2="468" y2="150" class="st" />
+  <g class="sup"><circle cx="52" cy="150" r="4"/><circle cx="156" cy="150" r="4"/><circle cx="260" cy="150" r="4"/><circle cx="364" cy="150" r="4"/><circle cx="468" cy="150" r="4"/><circle cx="52" cy="72" r="4"/><circle cx="156" cy="72" r="4"/><circle cx="260" cy="72" r="4"/><circle cx="364" cy="72" r="4"/><circle cx="468" cy="72" r="4"/></g>
+  <polygon points="52,150 41,169 63,169" class="sup"/><line x1="34" y1="169" x2="70" y2="169" class="gnd"/>
+  <polygon points="468,150 457,165 479,165" class="sup"/><circle cx="462" cy="169" r="3.5" class="sup"/><circle cx="474" cy="169" r="3.5" class="sup"/><line x1="452" y1="174" x2="484" y2="174" class="gnd"/>
+  <line x1="260" y1="20" x2="260" y2="64" class="ld" stroke-width="2.6" marker-end="url(#g5L)"/>
+  <text x="268" y="38" class="ldt" style="font-size:15px;font-weight:700">24 kN</text>
+  <text x="104" y="144" text-anchor="middle" style="font-size:15px;font-weight:700">+16</text>
+  <text x="208" y="144" text-anchor="middle" style="font-size:15px;font-weight:700">+16</text>
+  <text x="312" y="144" text-anchor="middle" style="font-size:15px;font-weight:700">+16</text>
+  <text x="416" y="144" text-anchor="middle" style="font-size:15px;font-weight:700">+16</text>
+  <text x="208" y="64" text-anchor="middle" style="font-size:15px;font-weight:700">−32</text>
+  <text x="312" y="64" text-anchor="middle" style="font-size:15px;font-weight:700">−32</text>
+  <text x="98" y="107.0" text-anchor="end" style="font-size:15px;font-weight:700">−20</text>
+  <text x="220" y="111.0" style="font-size:15px;font-weight:700">+20</text>
+  <text x="300" y="111.0" text-anchor="end" style="font-size:15px;font-weight:700">+20</text>
+  <text x="422" y="107.0" style="font-size:15px;font-weight:700">−20</text>
+  <text x="266" y="95.2" style="font-size:15px;font-weight:700">−24</text>
+  <text x="104" y="64" class="ldt" text-anchor="middle" style="font-size:15px;font-weight:700">0</text>
+  <text x="416" y="64" class="ldt" text-anchor="middle" style="font-size:15px;font-weight:700">0</text>
+  <text x="44" y="116.0" class="ldt" text-anchor="end" style="font-size:15px;font-weight:700">0</text>
+  <text x="164" y="116.0" class="ldt" style="font-size:15px;font-weight:700">0</text>
+  <text x="356" y="116.0" class="ldt" text-anchor="end" style="font-size:15px;font-weight:700">0</text>
+  <text x="476" y="116.0" class="ldt" style="font-size:15px;font-weight:700">0</text>
+  <line x1="52" y1="222" x2="52" y2="180" class="rx" stroke-width="2.6" marker-end="url(#g5R)"/>
+  <text x="58" y="220" class="rxt" style="font-size:15px;font-weight:700">12</text>
+  <line x1="468" y1="222" x2="468" y2="184" class="rx" stroke-width="2.6" marker-end="url(#g5R)"/>
+  <text x="462" y="220" class="rxt" text-anchor="end" style="font-size:15px;font-weight:700">12</text>
+  <text x="260" y="226" class="mt" text-anchor="middle" style="font-size:14px">虛線＝零桿（6 根）；單位 kN，+ 拉、− 壓</text>
+</svg>
+    <figcaption>圖 5　例題 6-3 的完整結果：左右對稱，6 根零桿以虛線表示</figcaption>
+    </figure>
+  </details>
+</div>
+
+<!-- ============ §4 ============ -->
+<h2>§4 只求指定桿件：載重在切面哪一側</h2>
+
+<p>斷面法最常用的場合，是題目只問中間某幾根桿。這時要注意一件事：<strong>平行弦桁架的斜桿力只由「該格剪力」決定</strong>，而剪力等於切面左側所有外力的垂直合力。所以<strong>載重在切面的左邊還是右邊，斜桿的拉壓會整個反過來</strong>；弦桿力則由取矩點的「彎矩」決定，上弦永遠受壓、下弦永遠受拉（簡支、向下載重時）。</p>
+<span class="eq">平行弦：F<sub>斜</sub> · (h / L<sub>斜</sub>) = V<sub>該格</sub>　　F<sub>弦</sub> = ± M<sub>取矩點</sub> / h</span>
+<p>這正是 Day 27 畫桁架影響線的核心：把單位載重從左移到右，切面左邊的剪力在載重越過該格時「跳號」，所以斜桿影響線會在那一格內由負轉正。</p>
+
+<figure>
+<svg viewBox="0 0 560 300" role="img" aria-label="例題 6-4：6 格 Pratt 桁架，斷面 c–c 切第 3 格，載重 P 在 L2 或 L4">
+  <defs><marker id="g6L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker><marker id="g6R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker><marker id="g6K" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink)"/></marker></defs>
+  <line x1="28" y1="176" x2="112" y2="176" class="st" />
+  <line x1="112" y1="176" x2="196" y2="176" class="st" />
+  <line x1="196" y1="176" x2="280" y2="176" class="st" />
+  <line x1="280" y1="176" x2="364" y2="176" class="st" />
+  <line x1="364" y1="176" x2="448" y2="176" class="st" />
+  <line x1="448" y1="176" x2="532" y2="176" class="st" />
+  <line x1="112" y1="64" x2="196" y2="64" class="st" />
+  <line x1="196" y1="64" x2="280" y2="64" class="st" />
+  <line x1="280" y1="64" x2="364" y2="64" class="st" />
+  <line x1="364" y1="64" x2="448" y2="64" class="st" />
+  <line x1="112" y1="64" x2="112" y2="176" class="st" />
+  <line x1="196" y1="64" x2="196" y2="176" class="st" />
+  <line x1="280" y1="64" x2="280" y2="176" class="st" />
+  <line x1="364" y1="64" x2="364" y2="176" class="st" />
+  <line x1="448" y1="64" x2="448" y2="176" class="st" />
+  <line x1="28" y1="176" x2="112" y2="64" class="st" />
+  <line x1="448" y1="64" x2="532" y2="176" class="st" />
+  <line x1="112" y1="64" x2="196" y2="176" class="st" />
+  <line x1="196" y1="64" x2="280" y2="176" class="st" />
+  <line x1="364" y1="64" x2="280" y2="176" class="st" />
+  <line x1="448" y1="64" x2="364" y2="176" class="st" />
+  <g class="sup"><circle cx="28" cy="176" r="4"/><circle cx="112" cy="176" r="4"/><circle cx="196" cy="176" r="4"/><circle cx="280" cy="176" r="4"/><circle cx="364" cy="176" r="4"/><circle cx="448" cy="176" r="4"/><circle cx="532" cy="176" r="4"/><circle cx="112" cy="64" r="4"/><circle cx="196" cy="64" r="4"/><circle cx="280" cy="64" r="4"/><circle cx="364" cy="64" r="4"/><circle cx="448" cy="64" r="4"/></g>
+  <polygon points="28,176 17,195 39,195" class="sup"/><line x1="10" y1="195" x2="46" y2="195" class="gnd"/>
+  <polygon points="532,176 521,191 543,191" class="sup"/><circle cx="526" cy="195" r="3.5" class="sup"/><circle cx="538" cy="195" r="3.5" class="sup"/><line x1="516" y1="200" x2="548" y2="200" class="gnd"/>
+  <text x="26" y="216" text-anchor="middle" style="font-size:14px">L0</text>
+  <text x="112" y="198" text-anchor="middle" style="font-size:14px">L1</text>
+  <text x="196" y="198" text-anchor="middle" style="font-size:14px">L2</text>
+  <text x="280" y="198" text-anchor="middle" style="font-size:14px">L3</text>
+  <text x="364" y="198" text-anchor="middle" style="font-size:14px">L4</text>
+  <text x="448" y="198" text-anchor="middle" style="font-size:14px">L5</text>
+  <text x="534" y="218" text-anchor="middle" style="font-size:14px">L6</text>
+  <text x="112" y="54" text-anchor="middle" style="font-size:14px">U1</text>
+  <text x="196" y="54" text-anchor="middle" style="font-size:14px">U2</text>
+  <text x="280" y="54" text-anchor="middle" style="font-size:14px">U3</text>
+  <text x="364" y="54" text-anchor="middle" style="font-size:14px">U4</text>
+  <text x="448" y="54" text-anchor="middle" style="font-size:14px">U5</text>
+  <line x1="196" y1="206" x2="196" y2="252" class="ld" stroke-width="2.6" marker-end="url(#g6L)"/>
+  <text x="202" y="248" class="ldt" style="font-size:15px;font-weight:700">P = 60 kN</text>
+  <line x1="364" y1="206" x2="364" y2="252" class="ld" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#g6L)"/>
+  <text x="370" y="248" class="ldt" style="font-size:14px">(2) 改放 L4</text>
+  <line x1="249.2" y1="44.4" x2="226.8" y2="198.4" class="ld" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="253.2" y="46.4" class="ldt" style="font-size:16px;font-weight:700">c</text>
+  <text x="212.8" y="208.4" class="ldt" style="font-size:16px;font-weight:700">c</text>
+  <text x="280" y="24" class="mt" text-anchor="middle" style="font-size:14px">6 @ 6 m = 36 m，高 8 m；斜桿長 10 m（6-8-10）</text>
+</svg>
+<figcaption>圖 6　例題 6-4 的 6 格 Pratt 桁架（幾何仿 114 年第 4 題：下弦 6 @ 6 m、高 8 m；桿件配置自訂）。斷面 c–c 切第 3 格的 U2U3、U2L3、L2L3</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 6-4　載重位置改變時的桿力</div>
+  <p>如圖 6，Pratt 桁架下弦 6 @ 6 m = 36 m、高 8 m，斜桿長 10 m（分量比 0.6 : 0.8）。L0 鉸支、L6 滾支。(1) 只在 L2 受 P = 60 kN，求 F<sub>U2U3</sub>、F<sub>U2L3</sub>、F<sub>L2L3</sub>。(2) 同樣的 60 kN 改放在 L4，再求一次。比較兩者。</p>
+  <details><summary>看解答</summary>
+    <p>斜桿 U2→L3 的方向為 (6, −8)/10 = (0.6, −0.8)。U2 在 (12, 8)，L3 在 (18, 0)。</p>
+    <p><strong>(1) P 在 L2</strong>：R<sub>0</sub> = 60 × 24 / 36 = 40 kN，R<sub>6</sub> = 20 kN。取左半部（含 L2 的載重）：</p>
+    <span class="eq">ΣF<sub>y</sub> = 0：40 − 60 − 0.8F<sub>U2L3</sub> = 0　→　F<sub>U2L3</sub> = −25 kN</span>
+    <span class="eq">ΣM<sub>L3</sub> = 0：−40(18) + 60(6) − 8F<sub>U2U3</sub> = 0　→　F<sub>U2U3</sub> = −360 / 8 = −45 kN</span>
+    <span class="eq">ΣM<sub>U2</sub> = 0：−40(12) + 60(0) + 8F<sub>L2L3</sub> = 0　→　F<sub>L2L3</sub> = +60 kN</span>
+    <p><strong>(2) P 在 L4</strong>：R<sub>0</sub> = 60 × 12 / 36 = 20 kN，R<sub>6</sub> = 40 kN。左半部沒有載重：</p>
+    <span class="eq">ΣF<sub>y</sub> = 0：20 − 0.8F<sub>U2L3</sub> = 0　→　F<sub>U2L3</sub> = +25 kN</span>
+    <span class="eq">ΣM<sub>L3</sub> = 0：−20(18) − 8F<sub>U2U3</sub> = 0　→　F<sub>U2U3</sub> = −45 kN</span>
+    <span class="eq">ΣM<sub>U2</sub> = 0：−20(12) + 8F<sub>L2L3</sub> = 0　→　F<sub>L2L3</sub> = +30 kN</span>
+    <p class="ans">答：(1) U2U3 = 45 kN（壓）、U2L3 = 25 kN（壓）、L2L3 = 60 kN（拉）；(2) U2U3 = 45 kN（壓）、U2L3 = 25 kN（拉）、L2L3 = 30 kN（拉）。</p>
+    <p><strong>檢核</strong>（(2) 改取右半部驗算 U2U3）：右半部有 R<sub>6</sub> = 40 kN（在 L3 右方 18 m）與 60 kN（在 L3 右方 6 m），U2U3 對右半部的拉力指向左、在 L3 上方 8 m：ΣM<sub>L3</sub> = 40(18) − 60(6) + 8F<sub>U2U3</sub> = 0 → F<sub>U2U3</sub> = −45 ✓。</p>
+    <p>比較：① 斜桿 U2L3 由 −25 變成 +25——載重從切面左邊移到右邊，第 3 格剪力由 −20 變成 +20，斜桿就由壓變拉。② 上弦 U2U3 兩次都是 −45：取矩點 L3 正好在跨度中央，L2 與 L4 對中央對稱，L3 處的彎矩相同（360 kN·m），所以上弦力一樣。③ 下弦 L2L3 的取矩點是 U2（x = 12 m），兩種情形 U2 處的彎矩不同（480 與 240 kN·m），所以 60 與 30 不同。</p>
+    <p>附帶一提：U1L1、U3L3、U5L5 在這兩種情形下都是零桿（節點 L1、L5 為 T 字形；節點 U3 兩根上弦共線）。</p>
+  </details>
+</div>
+
+<!-- ============ §5 ============ -->
+<h2>§5 交叉斜桿與只能受拉的斜桿</h2>
+
+<p>有些桁架每一格都有兩根交叉的斜桿，而且斜桿很細（例如鋼棒、鋼索），<strong>只能受拉、一受壓就挫屈退出</strong>。這種斜桿稱為<strong>反斜桿</strong>（counter），常見於早期橋梁與塔架的斜撐。如果兩根斜桿都能受力，每一格會多出一度靜不定；但「只能受拉」讓問題變回靜定：每一格<strong>只有一根斜桿作用</strong>，另一根桿力為 0。</p>
+<p>哪一根有效？看該格剪力 V（切面左側外力的垂直合力，向上為正）：</p>
+<ul>
+  <li><strong>V &gt; 0</strong>：由左上往右下的「\」斜桿受拉 → 有效；「/」為 0。</li>
+  <li><strong>V &lt; 0</strong>：由左下往右上的「/」斜桿受拉 → 有效；「\」為 0。</li>
+  <li><strong>V = 0</strong>：兩根都是 0。</li>
+</ul>
+<p>理由：對「\」斜桿（左半部端點在上弦），假設拉力時它作用在左半部的垂直分量向下，ΣF<sub>y</sub>：V − F sinθ = 0 → F = V / sinθ，V &gt; 0 才是拉力。斜桿力大小一律 |V| / sinθ。</p>
+
+<figure>
+<svg viewBox="0 0 560 270" role="img" aria-label="交叉斜桿只能受拉時，由該格剪力正負決定哪一根斜桿有效">
+  <defs><marker id="g7L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker><marker id="g7R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker><marker id="g7K" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink)"/></marker></defs>
+  <line x1="70" y1="170" x2="206" y2="170" class="st" />
+  <line x1="70" y1="68" x2="206" y2="68" class="st" />
+  <line x1="70" y1="170" x2="70" y2="68" class="st" />
+  <line x1="206" y1="170" x2="206" y2="68" class="st" />
+  <line x1="70" y1="68" x2="206" y2="170" class="rx" stroke-width="4"/>
+  <line x1="70" y1="170" x2="206" y2="68" class="thin" stroke-dasharray="6 5"/>
+  <g class="sup"><circle cx="70" cy="170" r="4"/><circle cx="206" cy="170" r="4"/><circle cx="70" cy="68" r="4"/><circle cx="206" cy="68" r="4"/></g>
+  <line x1="32.6" y1="156.4" x2="32.6" y2="81.6" class="ld" stroke-width="2.6" marker-end="url(#g7L)"/>
+  <line x1="243.4" y1="81.6" x2="243.4" y2="156.4" class="ld" stroke-width="2.6" marker-end="url(#g7L)"/>
+  <text x="24.6" y="124.0" class="ldt" text-anchor="end" style="font-size:16px;font-weight:700">V</text>
+  <text x="138" y="26" text-anchor="middle" style="font-size:15px;font-weight:700">V &gt; 0（左側合力向上）</text>
+  <text x="148.0" y="113.0" class="rxt" style="font-size:17px;font-weight:700">T</text>
+  <text x="138" y="222" class="rxt" text-anchor="middle" style="font-size:15px;font-weight:700">「\」受拉 → 有效</text>
+  <text x="138" y="246" class="mt" text-anchor="middle" style="font-size:14px">「/」會受壓 → 退出（= 0）</text>
+  <line x1="330" y1="170" x2="466" y2="170" class="st" />
+  <line x1="330" y1="68" x2="466" y2="68" class="st" />
+  <line x1="330" y1="170" x2="330" y2="68" class="st" />
+  <line x1="466" y1="170" x2="466" y2="68" class="st" />
+  <line x1="330" y1="170" x2="466" y2="68" class="rx" stroke-width="4"/>
+  <line x1="330" y1="68" x2="466" y2="170" class="thin" stroke-dasharray="6 5"/>
+  <g class="sup"><circle cx="330" cy="170" r="4"/><circle cx="466" cy="170" r="4"/><circle cx="330" cy="68" r="4"/><circle cx="466" cy="68" r="4"/></g>
+  <line x1="292.6" y1="81.6" x2="292.6" y2="156.4" class="ld" stroke-width="2.6" marker-end="url(#g7L)"/>
+  <line x1="503.4" y1="156.4" x2="503.4" y2="81.6" class="ld" stroke-width="2.6" marker-end="url(#g7L)"/>
+  <text x="284.6" y="124.0" class="ldt" text-anchor="end" style="font-size:16px;font-weight:700">V</text>
+  <text x="398" y="26" text-anchor="middle" style="font-size:15px;font-weight:700">V &lt; 0（左側合力向下）</text>
+  <text x="376.0" y="113.0" class="rxt" style="font-size:17px;font-weight:700">T</text>
+  <text x="398" y="222" class="rxt" text-anchor="middle" style="font-size:15px;font-weight:700">「/」受拉 → 有效</text>
+  <text x="398" y="246" class="mt" text-anchor="middle" style="font-size:14px">「\」會受壓 → 退出（= 0）</text>
+</svg>
+<figcaption>圖 7　交叉斜桿只能受拉時：該格剪力向上（V &gt; 0）由「\」承受，向下（V &lt; 0）由「/」承受；另一根會受壓，所以退出不作用</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 6-5　判斷有效斜桿</div>
+  <p>與下方綜合例題 A 相同的交叉斜桿桁架（圖 8：4 @ 4 m、高 3 m，斜桿只能受拉），若只在 L1 受 48 kN 向下載重，判斷每一格的有效斜桿並求其桿力，並求豎桿 U1L1 的力。</p>
+  <details><summary>看解答</summary>
+    <p>反力：R<sub>4</sub> = 48 × 4 / 16 = 12 kN，R<sub>0</sub> = 36 kN。</p>
+    <p>各格剪力：V<sub>1</sub> = 36 kN（&gt; 0）；V<sub>2</sub> = V<sub>3</sub> = V<sub>4</sub> = 36 − 48 = −12 kN（&lt; 0）。</p>
+    <span class="eq">第 1 格「\」U0L1：F = 36 / 0.6 = 60 kN；第 2～4 格「/」L1U2、L2U3、L3U4：F = 12 / 0.6 = 20 kN</span>
+    <p>豎桿 U1L1：節點 U1 接 U0U1、U1U2（共線）與 U1L1；U1 處的兩根斜桿 L0U1、U1L2 都不作用 → <strong>U1L1 = 0</strong>（規則 2）。</p>
+    <p class="ans">答：第 1 格 U0L1 = 60 kN（拉）；第 2、3、4 格 L1U2 = L2U3 = L3U4 = 20 kN（拉）；其餘斜桿為 0；U1L1 = 0。</p>
+    <p><strong>檢核</strong>：若第 2 格誤選「\」U1L2，算出來會是 F<sub>U1L2</sub> = −12 / 0.6 = −20 kN（壓）——負號直接告訴你選錯了。有效斜桿的力一定是正的。</p>
+  </details>
+</div>
+
+<!-- ============ 綜合例題 ============ -->
+<h2>綜合例題</h2>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 A　交叉斜桿只能受拉的平行弦桁架（仿 107 年第 4 題型式，數字自編）</div>
+  <p>如圖 8，平行弦桁架 4 @ 4 m = 16 m、高 3 m，有端豎桿，每一格都有兩根交叉斜桿（互不相接），<strong>斜桿只能承受張力</strong>。L0 鉸支、L4 滾支，下弦 L1、L2、L3 分別受 24、12、12 kN 向下載重，自重不計。</p>
+  <p>(1) 判斷每一格哪一根斜桿有效。(2) 求所有桿件內力，標示於桁架圖上。(3) 若 L2 的載重改為 X（其餘不變），X 小於多少時第 2 格的有效斜桿會換邊？</p>
+  <figure>
+  <svg viewBox="0 0 520 246" role="img" aria-label="綜合例題 A：四格交叉斜桿桁架，斜桿只能受拉">
+  <defs><marker id="g8L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker><marker id="g8R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker><marker id="g8K" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink)"/></marker></defs>
+  <line x1="52" y1="130" x2="156" y2="130" class="st" />
+  <line x1="156" y1="130" x2="260" y2="130" class="st" />
+  <line x1="260" y1="130" x2="364" y2="130" class="st" />
+  <line x1="364" y1="130" x2="468" y2="130" class="st" />
+  <line x1="52" y1="52" x2="156" y2="52" class="st" />
+  <line x1="156" y1="52" x2="260" y2="52" class="st" />
+  <line x1="260" y1="52" x2="364" y2="52" class="st" />
+  <line x1="364" y1="52" x2="468" y2="52" class="st" />
+  <line x1="52" y1="52" x2="52" y2="130" class="st" />
+  <line x1="156" y1="52" x2="156" y2="130" class="st" />
+  <line x1="260" y1="52" x2="260" y2="130" class="st" />
+  <line x1="364" y1="52" x2="364" y2="130" class="st" />
+  <line x1="468" y1="52" x2="468" y2="130" class="st" />
+  <line x1="52" y1="52" x2="156" y2="130" class="thin" />
+  <line x1="52" y1="130" x2="156" y2="52" class="thin" />
+  <line x1="156" y1="52" x2="260" y2="130" class="thin" />
+  <line x1="156" y1="130" x2="260" y2="52" class="thin" />
+  <line x1="260" y1="52" x2="364" y2="130" class="thin" />
+  <line x1="260" y1="130" x2="364" y2="52" class="thin" />
+  <line x1="364" y1="52" x2="468" y2="130" class="thin" />
+  <line x1="364" y1="130" x2="468" y2="52" class="thin" />
+  <g class="sup"><circle cx="52" cy="130" r="4"/><circle cx="156" cy="130" r="4"/><circle cx="260" cy="130" r="4"/><circle cx="364" cy="130" r="4"/><circle cx="468" cy="130" r="4"/><circle cx="52" cy="52" r="4"/><circle cx="156" cy="52" r="4"/><circle cx="260" cy="52" r="4"/><circle cx="364" cy="52" r="4"/><circle cx="468" cy="52" r="4"/></g>
+  <polygon points="52,130 41,149 63,149" class="sup"/><line x1="34" y1="149" x2="70" y2="149" class="gnd"/>
+  <polygon points="468,130 457,145 479,145" class="sup"/><circle cx="462" cy="149" r="3.5" class="sup"/><circle cx="474" cy="149" r="3.5" class="sup"/><line x1="452" y1="154" x2="484" y2="154" class="gnd"/>
+  <line x1="156" y1="160" x2="156" y2="198" class="ld" stroke-width="2.6" marker-end="url(#g8L)"/>
+  <text x="162" y="196" class="ldt" style="font-size:15px;font-weight:700">24 kN</text>
+  <line x1="260" y1="160" x2="260" y2="198" class="ld" stroke-width="2.6" marker-end="url(#g8L)"/>
+  <text x="266" y="196" class="ldt" style="font-size:15px;font-weight:700">12 kN</text>
+  <line x1="364" y1="160" x2="364" y2="198" class="ld" stroke-width="2.6" marker-end="url(#g8L)"/>
+  <text x="370" y="196" class="ldt" style="font-size:15px;font-weight:700">12 kN</text>
+  <text x="150" y="150" text-anchor="end" style="font-size:14px">L1</text>
+  <text x="254" y="150" text-anchor="end" style="font-size:14px">L2</text>
+  <text x="358" y="150" text-anchor="end" style="font-size:14px">L3</text>
+  <text x="52" y="42" text-anchor="middle" style="font-size:14px">U0</text>
+  <text x="156" y="42" text-anchor="middle" style="font-size:14px">U1</text>
+  <text x="260" y="42" text-anchor="middle" style="font-size:14px">U2</text>
+  <text x="364" y="42" text-anchor="middle" style="font-size:14px">U3</text>
+  <text x="468" y="42" text-anchor="middle" style="font-size:14px">U4</text>
+  <text x="28" y="134" text-anchor="end" style="font-size:14px">L0</text>
+  <text x="492" y="134" style="font-size:14px">L4</text>
+  <text x="260" y="234" class="mt" text-anchor="middle" style="font-size:14px">4 @ 4 m = 16 m，高 3 m；每格兩根斜桿互不相接，只能受拉</text>
+</svg>
+  <figcaption>圖 8　綜合例題 A：8 根斜桿中只有 4 根會作用</figcaption>
+  </figure>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　反力</strong></p>
+    <span class="eq">ΣM<sub>L0</sub> = 0：16R<sub>4</sub> − 24(4) − 12(8) − 12(12) = 0　→　R<sub>4</sub> = 336 / 16 = 21 kN；R<sub>0</sub> = 48 − 21 = 27 kN</span>
+    <p><strong>Step 2　各格剪力與有效斜桿</strong>（斜桿 sinθ = 0.6）</p>
+    <div class="tablewrap"><table>
+      <tr><th>格</th><th>剪力 V</th><th>有效斜桿</th><th>桿力 |V| / 0.6</th></tr>
+      <tr><td>1（L0–L1）</td><td>+27</td><td>「\」U0L1</td><td>+45</td></tr>
+      <tr><td>2（L1–L2）</td><td>27 − 24 = +3</td><td>「\」U1L2</td><td>+5</td></tr>
+      <tr><td>3（L2–L3）</td><td>3 − 12 = −9</td><td>「/」L2U3</td><td>+15</td></tr>
+      <tr><td>4（L3–L4）</td><td>−9 − 12 = −21</td><td>「/」L3U4</td><td>+35</td></tr>
+    </table></div>
+    <p>判別：只留 4 根有效斜桿，b = 4 + 4 + 5 + 4 = 17，j = 10，r = 3，b + r = 20 = 2j，靜定 ✓。</p>
+    <p><strong>Step 3　弦桿：斷面法取矩</strong>（每一格的取矩點＝有效斜桿與另一根弦桿的交點）。先算各點的「梁彎矩」M（左側外力對該點取矩）：</p>
+    <span class="eq">M(x=4) = 27(4) = 108，M(x=8) = 27(8) − 24(4) = 120，M(x=12) = 27(12) − 24(8) − 12(4) = 84 kN·m</span>
+    <ul>
+      <li>第 1 格（斜桿 U0L1）：上弦 U0U1 對 L1 取矩 → −108 / 3 = <strong>−36</strong>；下弦 L0L1 對 U0（x = 0）取矩，彎矩為 0 → <strong>0</strong>。</li>
+      <li>第 2 格（斜桿 U1L2）：上弦 U1U2 對 L2 → −120 / 3 = <strong>−40</strong>；下弦 L1L2 對 U1 → 108 / 3 = <strong>+36</strong>。</li>
+      <li>第 3 格（斜桿 L2U3）：上弦 U2U3 對 L2 → <strong>−40</strong>；下弦 L2L3 對 U3 → 84 / 3 = <strong>+28</strong>。</li>
+      <li>第 4 格（斜桿 L3U4）：上弦 U3U4 對 L3 → −84 / 3 = <strong>−28</strong>；下弦 L3L4 對 U4（x = 16），彎矩為 0 → <strong>0</strong>。</li>
+    </ul>
+    <p>注意第 3、4 格的「/」斜桿下端在左邊，所以上弦要對<strong>左下</strong>節點取矩、下弦對<strong>右上</strong>節點取矩，和第 1、2 格相反。</p>
+    <p><strong>Step 4　豎桿：節點法</strong>（從節點 i 看，「\」斜桿往左上、「/」斜桿往右上，垂直分量都是 +0.6F）</p>
+    <ul>
+      <li>節點 L0：ΣF<sub>y</sub>：27 + F<sub>U0L0</sub> = 0 → <strong>U0L0 = −27</strong>（L0L1 = 0，與 Step 3 一致）。</li>
+      <li>節點 L1：ΣF<sub>y</sub>：0.6(45) + F<sub>U1L1</sub> − 24 = 0 → <strong>U1L1 = −3</strong>。</li>
+      <li>節點 U2：U1U2、U2U3 共線，U2 處沒有有效斜桿、沒有載重 → <strong>U2L2 = 0</strong>（零桿規則 2）。</li>
+      <li>節點 L3：ΣF<sub>y</sub>：F<sub>U3L3</sub> + 0.6(35) − 12 = 0 → <strong>U3L3 = −9</strong>。</li>
+      <li>節點 L4：ΣF<sub>y</sub>：21 + F<sub>U4L4</sub> = 0 → <strong>U4L4 = −21</strong>。</li>
+    </ul>
+    <figure>
+    <svg viewBox="0 0 520 214" role="img" aria-label="綜合例題 A 結果：有效斜桿與各桿力">
+  <defs><marker id="g9L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker><marker id="g9R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker><marker id="g9K" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink)"/></marker></defs>
+  <line x1="52" y1="110" x2="156" y2="110" class="thin" stroke-dasharray="6 5"/>
+  <line x1="156" y1="110" x2="260" y2="110" class="st" />
+  <line x1="260" y1="110" x2="364" y2="110" class="st" />
+  <line x1="364" y1="110" x2="468" y2="110" class="thin" stroke-dasharray="6 5"/>
+  <line x1="52" y1="32" x2="156" y2="32" class="st" />
+  <line x1="156" y1="32" x2="260" y2="32" class="st" />
+  <line x1="260" y1="32" x2="364" y2="32" class="st" />
+  <line x1="364" y1="32" x2="468" y2="32" class="st" />
+  <line x1="52" y1="32" x2="52" y2="110" class="st" />
+  <line x1="156" y1="32" x2="156" y2="110" class="st" />
+  <line x1="260" y1="32" x2="260" y2="110" class="thin" stroke-dasharray="6 5"/>
+  <line x1="364" y1="32" x2="364" y2="110" class="st" />
+  <line x1="468" y1="32" x2="468" y2="110" class="st" />
+  <line x1="52" y1="32" x2="156" y2="110" class="rx" stroke-width="3.4"/>
+  <line x1="156" y1="32" x2="260" y2="110" class="rx" stroke-width="3.4"/>
+  <line x1="260" y1="110" x2="364" y2="32" class="rx" stroke-width="3.4"/>
+  <line x1="364" y1="110" x2="468" y2="32" class="rx" stroke-width="3.4"/>
+  <g class="sup"><circle cx="52" cy="110" r="4"/><circle cx="156" cy="110" r="4"/><circle cx="260" cy="110" r="4"/><circle cx="364" cy="110" r="4"/><circle cx="468" cy="110" r="4"/><circle cx="52" cy="32" r="4"/><circle cx="156" cy="32" r="4"/><circle cx="260" cy="32" r="4"/><circle cx="364" cy="32" r="4"/><circle cx="468" cy="32" r="4"/></g>
+  <polygon points="52,110 41,129 63,129" class="sup"/><line x1="34" y1="129" x2="70" y2="129" class="gnd"/>
+  <polygon points="468,110 457,125 479,125" class="sup"/><circle cx="462" cy="129" r="3.5" class="sup"/><circle cx="474" cy="129" r="3.5" class="sup"/><line x1="452" y1="134" x2="484" y2="134" class="gnd"/>
+  <text x="104" y="130" class="ldt" text-anchor="middle" style="font-size:15px;font-weight:700">0</text>
+  <text x="104" y="24" text-anchor="middle" style="font-size:15px;font-weight:700">−36</text>
+  <text x="208" y="130" text-anchor="middle" style="font-size:15px;font-weight:700">+36</text>
+  <text x="208" y="24" text-anchor="middle" style="font-size:15px;font-weight:700">−40</text>
+  <text x="312" y="130" text-anchor="middle" style="font-size:15px;font-weight:700">+28</text>
+  <text x="312" y="24" text-anchor="middle" style="font-size:15px;font-weight:700">−40</text>
+  <text x="416" y="130" class="ldt" text-anchor="middle" style="font-size:15px;font-weight:700">0</text>
+  <text x="416" y="24" text-anchor="middle" style="font-size:15px;font-weight:700">−28</text>
+  <text x="46" y="76.0" text-anchor="end" style="font-size:15px;font-weight:700">−27</text>
+  <text x="162" y="94.2" style="font-size:15px;font-weight:700">−3</text>
+  <text x="266" y="94.2" class="ldt" style="font-size:15px;font-weight:700">0</text>
+  <text x="358" y="94.2" text-anchor="end" style="font-size:15px;font-weight:700">−9</text>
+  <text x="474" y="76.0" style="font-size:15px;font-weight:700">−21</text>
+  <text x="119.6" y="57.8" class="rxt" style="font-size:15px;font-weight:700">+45</text>
+  <text x="223.6" y="57.8" class="rxt" style="font-size:15px;font-weight:700">+5</text>
+  <text x="270.4" y="57.8" class="rxt" style="font-size:15px;font-weight:700">+15</text>
+  <text x="374.4" y="57.8" class="rxt" style="font-size:15px;font-weight:700">+35</text>
+  <line x1="52" y1="184" x2="52" y2="140" class="rx" stroke-width="2.6" marker-end="url(#g9R)"/>
+  <text x="58" y="182" class="rxt" style="font-size:15px;font-weight:700">27</text>
+  <line x1="468" y1="184" x2="468" y2="144" class="rx" stroke-width="2.6" marker-end="url(#g9R)"/>
+  <text x="462" y="182" class="rxt" text-anchor="end" style="font-size:15px;font-weight:700">21</text>
+  <text x="260" y="204" class="mt" text-anchor="middle" style="font-size:14px">藍色粗線＝有效斜桿；虛線＝零桿；單位 kN，+ 拉、− 壓</text>
+</svg>
+    <figcaption>圖 9　綜合例題 A 的結果。有效斜桿全部受拉；第 2 格剪力只有 3 kN，斜桿只受 5 kN</figcaption>
+    </figure>
+    <p class="ans">(1)(2) 答（kN，+ 拉 − 壓）：有效斜桿 U0L1 = +45、U1L2 = +5、L2U3 = +15、L3U4 = +35，其餘 4 根斜桿為 0；上弦 U0U1 = −36、U1U2 = U2U3 = −40、U3U4 = −28；下弦 L0L1 = 0、L1L2 = +36、L2L3 = +28、L3L4 = 0；豎桿 U0L0 = −27、U1L1 = −3、U2L2 = 0、U3L3 = −9、U4L4 = −21。</p>
+    <p><strong>檢核</strong>（節點 L2，所有桿力都已求出；從 L2 看，往 U1 為 (−0.8, 0.6)、往 U3 為 (0.8, 0.6)）：</p>
+    <span class="eq">ΣF<sub>y</sub> = 5(0.6) + 15(0.6) + 0 − 12 = 3 + 9 − 12 = 0 ✓　　ΣF<sub>x</sub> = −36 + 28 + 5(−0.8) + 15(0.8) = 0 ✓</span>
+    <p><strong>(3)</strong> L2 載重為 X 時：R<sub>0</sub> = [24(12) + X(8) + 12(4)] / 16 = 21 + X/2，第 2 格剪力：</p>
+    <span class="eq">V<sub>2</sub> = R<sub>0</sub> − 24 = X/2 − 3　→　X &lt; 6 kN 時 V<sub>2</sub> &lt; 0，有效斜桿換成「/」L1U2</span>
+    <p class="ans">(3) 答：X &lt; 6 kN 時第 2 格改由 L1U2 受拉；X = 6 kN 時第 2 格兩根斜桿都是 0。</p>
+    <p>考場提醒：這類題目最常見的錯誤，是一開始就「憑感覺」選斜桿，算到一半出現負值才發現。<strong>先列剪力表、再選斜桿</strong>，一張表就把題目的難點解決了。107 年原題的載重是 4P、8P、12P、格寬與高都是 ℓ（斜桿 45°），做法完全相同，可以自己用今天的流程演練一次。</p>
+  </details>
+</div>
+
+<!-- ============ 重點整理 ============ -->
+<h2>重點整理</h2>
+<div class="box key">
+<ol>
+  <li><strong>斷面法</strong>：切一刀、取一半當剛體，有 3 條平衡方程式 → 一刀最多切 3 根未知桿（不可全部共點或全部平行）。</li>
+  <li><strong>取矩點</strong>：要求哪一根，就對另外兩根未知桿（延長線）的交點取矩；交點可能在桁架外或剛好是支承。</li>
+  <li><strong>平行弦</strong>：弦桿力 = ± M / h（上弦壓、下弦拉），斜桿垂直分量 = 該格剪力 V，用 ΣF<sub>y</sub> 求。</li>
+  <li><strong>正負號</strong>：切到的桿力一律假設拉力（離開自由體），正值拉、負值壓；力矩固定逆時針為正。</li>
+  <li><strong>零桿三規則</strong>（無載重、無支承的節點）：兩桿不共線 → 皆 0；兩桿共線＋第三桿 → 第三桿 0；兩桿＋外力沿其一 → 另一桿 0。刪掉後再看一次，可能連鎖。</li>
+  <li><strong>零桿不能拆</strong>：維持穩定、提供壓桿側撐、載重改變時就會受力。</li>
+  <li><strong>載重在切面哪一側</strong>決定斜桿拉壓（剪力跳號），這是桁架影響線的基礎。</li>
+  <li><strong>交叉斜桿只能受拉</strong>：先列各格剪力表，V &gt; 0 用「\」、V &lt; 0 用「/」，桿力 |V| / sinθ；另一根為 0。</li>
+</ol>
+</div>
+
+<!-- ============ 歷屆考題關係 ============ -->
+<h2>與歷屆考題的關係</h2>
+<p>以下為專技高考土木工程技師「結構分析（包括材料力學與結構學）」中，會用到斷面法、零桿或交叉斜桿觀念的試題（題號依考選部試題）：</p>
+<div class="tablewrap"><table>
+<tr><th>年度・題號</th><th>題目要點</th><th>用到今天的哪一段</th></tr>
+<tr><td>107 年第 4 題（30 分）</td><td>平行弦桁架四個節間，節間長與桁架高皆為 ℓ，每個節間設交叉斜桿且斜桿僅能承受張力；下弦三個節點受 4P、8P、12P，求各桿內力並標示於圖上</td><td>§5 剪力判斷有效斜桿、綜合例題 A 同型</td></tr>
+<tr><td>114 年第 4 題（25 分）</td><td>平面桁架（A 鉸支、E 滾支，下弦 6 @ 6 m = 36 m、高 8 m），繪製 CI、CD、DI、IJ、FL 桿件之影響線</td><td>§4 斷面法求指定桿件、載重在切面左右的差異（Day 27 完整畫影響線）</td></tr>
+<tr><td>108 年第 2 題（25 分）</td><td>連續桁架（12 @ 5 m = 60 m、桁高 5 m，A 鉸支、D、E、F 滾支），繪製支承反力及 BC、BG 桿件力之影響線</td><td>§1 斷面法；連續桁架為靜不定，影響線另需 Day 27 以後的方法</td></tr>
+<tr><td>113 年第 3 題（25 分）</td><td>矩形桁架含交叉斜桿 AD、BC，因施工誤差（桿件過短、過長），以諧合變位法求各桿內力</td><td>§5 交叉斜桿：若兩根都能受力即為一度靜不定（Day 22）</td></tr>
+<tr><td>112 年第 3 題（30 分）</td><td>纜繩受集中載重，求距離 y 及纜繩 BC 拉力，限用切過 BC 的斷面法，其他方法不計分</td><td>§1 斷面法「切開取一半、對交點取矩」的想法（明天纜索詳述）</td></tr>
+</table></div>
+<div class="box tip">
+  <div class="box-title">出題趨勢觀察</div>
+  土木技師考試很少直接問「用斷面法求某桿」，而是把斷面法藏在影響線（108、114 年）、交叉斜桿（107 年）與纜索（112 年）裡。112 年第 3 題甚至明定「必須使用切過 BC 的斷面法，其他方法不計分」——作答時要把切線畫在圖上、寫出「取切線左側為自由體」與取矩點，讓閱卷老師一眼看出你用的是指定方法。107 年那種交叉斜桿題，關鍵是第一步的剪力表；表列清楚，後面就是機械式的取矩。
+</div>
+
+<!-- ============ 今日申論 ============ -->
+<h2>今日申論</h2>
+<div class="ex">
+  <div class="ex-title">練習題（自擬，非歷屆原題）</div>
+  <p>試說明平面桁架分析之節點法與斷面法的原理、適用時機與限制；並說明零桿之判別原則，以及零桿既然不受力，為何仍不能拆除。（20 分）</p>
+  <p>建議作答時間：15 分鐘。先自己在紙上寫，再看參考架構。</p>
+  <details><summary>看答題架構與參考答案</summary>
+    <p><strong>一、節點法（約 5 分）</strong></p>
+    <ul>
+      <li>原理：取單一節點為自由體，作用力交於一點，僅有 ΣF<sub>x</sub> = 0、ΣF<sub>y</sub> = 0 兩條方程式。</li>
+      <li>適用：須求全部桿力時；由未知數 ≤ 2 之節點依序推進。</li>
+      <li>限制：一次只能解 2 個未知數；求中間桿件須逐點推進，誤差會累積；複雜桁架可能找不到只含兩個未知數的節點。</li>
+    </ul>
+    <p><strong>二、斷面法（約 6 分，附切線簡圖）</strong></p>
+    <ul>
+      <li>原理：以切線將桁架分為兩部分，取其一為剛體自由體，可用 ΣF<sub>x</sub>、ΣF<sub>y</sub>、ΣM 三條方程式。</li>
+      <li>適用：僅求少數指定桿件、影響線分析、交叉斜桿判斷。取矩點選另兩根未知桿之交點，可一式求一未知數。</li>
+      <li>限制：一刀切到之未知桿以 3 根為原則，且不得全部共點或平行；切不出合適斷面時須與節點法併用。</li>
+    </ul>
+    <p><strong>三、零桿判別（約 5 分，附三個節點簡圖）</strong></p>
+    <ol>
+      <li>無外力之節點僅連接兩根不共線桿件，兩桿皆為零桿。</li>
+      <li>無外力之節點連接三根桿件，其中兩根共線，第三根為零桿。</li>
+      <li>節點連接兩根不共線桿件，外力沿其中一桿方向，另一桿為零桿。</li>
+    </ol>
+    <p><strong>四、零桿不能拆除之理由（約 4 分）</strong></p>
+    <ul>
+      <li>維持幾何穩定：拆除後桁架可能成為不穩定機構。</li>
+      <li>提供側向支撐：縮短壓桿之無支撐長度，提高挫屈強度。</li>
+      <li>載重條件改變（活載重移動、風力、施工載重）時即會受力；零桿只是在特定載重下之結果。</li>
+      <li>實際桁架節點非理想銷接，零桿仍分擔次應力與變形諧合。</li>
+    </ul>
+    <p><strong>寫作提醒</strong>：比較題用「原理／適用／限制」三欄最清楚，可以直接畫成表格；零桿規則一定要配節點小圖並標出「0」。</p>
+  </details>
+</div>
+
+<!-- ============ 明日預告 ============ -->
+<h2>明日預告</h2>
+<div class="box goal">
+  <div class="box-title">Day 7｜結構分析：纜索與三鉸拱</div>
+  今天的交叉斜桿「只能受拉」，明天的纜索也是——它完全柔軟，只能沿著自己的方向受拉，形狀會隨載重改變。112 年第 3 題就規定要用「切過 BC 的斷面法」求纜繩拉力，做法和今天一模一樣：切開、取一半、對交點取矩。三鉸拱則是利用頂部鉸接「彎矩為零」多出一條方程式，我們會看到拱為什麼主要受壓、水平推力怎麼求。
+</div>
+
+<div class="nav-bottom"><a href="d005.html">← Day 5</a><a href="../index.html">回講義目錄</a><span class="meta">下一講：Day 7（明天中午上架）</span></div>
+
+</div>
+</body>
+</html>
