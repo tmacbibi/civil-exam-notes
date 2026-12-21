@@ -52,5 +52,14 @@
   "title": "桁架（二）：斷面法與零桿判別",
   "minutes": 60,
   "file": "lessons/d006.html"
+ },
+ {
+  "id": "d007",
+  "day": 7,
+  "date": "2026-12-21",
+  "subject": "結構分析",
+  "title": "纜索與三鉸拱",
+  "minutes": 60,
+  "file": "lessons/d007.html"
  }
 ]

@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 7 纜索與三鉸拱</title>
+<meta name="description" content="土木技師備考講義 Day 7｜結構分析：纜索與三鉸拱">
+<meta name="theme-color" content="#b4532a">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar"><a href="../index.html">← 講義目錄</a><span class="meta">Day 7 / 120</span></div>
+
+<header class="lesson-head">
+  <div class="kicker">DAY 7 · 結構分析 · 第 7 章</div>
+  <h1>纜索與三鉸拱</h1>
+  <div class="meta">約 60 分鐘｜2026-12-21｜對應考科：結構分析（包括材料力學與結構學）</div>
+  <div class="box goal">
+    <div class="box-title">今天學完你要會</div>
+    <ol>
+      <li>說出纜索的兩個基本假設（完全柔性、不伸長），並知道「纜索上任一點彎矩為零」可以多出方程式。</li>
+      <li>用「切開取一半、對節點取矩」求集中載重纜索的形狀（下垂量）與各段拉力。</li>
+      <li>用一般纜索定理 H·y = M<sub>0</sub>，把纜索問題換成簡支梁彎矩問題，支承不等高也適用。</li>
+      <li>求均布載重拋物線纜索的水平拉力 H = wL²/(8h) 與最大拉力。</li>
+      <li>求三鉸拱的反力（含水平推力 H），用 M = M<sub>0</sub> − H·y 算拱內彎矩，並說明合理拱軸。</li>
+    </ol>
+  </div>
+  <div class="box">
+    <div class="box-title">時間分配（建議）</div>
+    <ul class="timeplan">
+      <li>§1 纜索受集中載重：12 分鐘</li>
+      <li>§2 一般纜索定理與支承不等高：10 分鐘</li>
+      <li>§3 均布載重：拋物線纜索：10 分鐘</li>
+      <li>§4 三鉸拱的反力與水平推力：10 分鐘</li>
+      <li>§5 拱的內力與合理拱軸：10 分鐘</li>
+      <li>綜合例題、重點整理、今日申論：8 分鐘</li>
+    </ul>
+  </div>
+</header>
+
+<div class="box tip">
+  <div class="box-title">為什麼學這個</div>
+  纜索和拱是一對「鏡像」：纜索只能受拉，載重改變時形狀跟著變；拱把纜索的形狀倒過來，主要承受壓力。兩者在考題上的共同點是<strong>「某一點彎矩為零」可以多寫一條方程式</strong>——纜索是每一點都為零，三鉸拱是頂部的鉸。112 年第 3 題（30 分）要求纜繩的下垂距離與拉力，而且<strong>限定用切過 BC 的斷面法</strong>；93 年第 3 題則考拋物線三鉸拱的反力與彎矩影響線。今天把這兩種結構的「求反力 → 求內力」打通，Day 27 的影響線就只是把載重換成單位力而已。
+</div>
+
+<!-- ============ §1 ============ -->
+<h2>§1 纜索受集中載重</h2>
+
+<p>結構學上的纜索（cable）有兩個標準假設，題目通常會寫出來（112 年第 3 題：「假設纜繩是完全柔性而且不會伸長的，忽略纜繩本身的重量」）：</p>
+<ol>
+  <li><strong>完全柔性</strong>：抵抗不了彎矩與剪力，只能沿自己的方向受拉。所以纜索上<strong>任一點的彎矩都是 0</strong>，兩個載重之間的纜段是一根直的二力桿。</li>
+  <li><strong>不伸長</strong>：幾何形狀由載重決定，計算時用變形後的形狀即可，不考慮伸長造成的形狀變化。</li>
+</ol>
+<p>受集中載重時，纜索會變成一段一段的折線。每個轉折點都是一個「節點」，像桁架節點一樣兩個方向的力要平衡。</p>
+
+<h3>最重要的觀念：水平拉力 H 處處相同</h3>
+<p>只受垂直載重時，把任一個節點拿出來看水平方向的平衡：左右兩段纜的拉力水平分量必須相等。一路推過去，<strong>整條纜索每一段的拉力水平分量都等於同一個 H</strong>，支承的水平反力也是 H。所以各段拉力只差在垂直分量：</p>
+<span class="eq">T<sub>i</sub> = √(H² + V<sub>i</sub>²) = H / cos θ<sub>i</sub>　（θ<sub>i</sub> 為該段與水平的夾角）</span>
+<p>坡度最陡的那一段拉力最大，通常就是靠支承的那一段。</p>
+
+<h3>未知數怎麼補齊</h3>
+<p>兩端都是鉸支承 → 4 個反力（A<sub>x</sub>、A<sub>y</sub>、D<sub>x</sub>、D<sub>y</sub>），整體只有 3 條平衡方程式，差 1 條。題目一定會<strong>給你一個點的下垂量</strong>（或纜長、或最大拉力），這一點「彎矩為零」就是第 4 條方程式。做法和三鉸結構完全一樣：</p>
+<ol>
+  <li>整體平衡求垂直反力（兩支承等高時，H 對另一支承沒有力臂，直接解得 A<sub>y</sub>、D<sub>y</sub>）。</li>
+  <li>在已知下垂量的點切開，取一側，對該點取矩 = 0 → 求 H。</li>
+  <li>在其他節點切開取矩 → 求出其餘下垂量；各段 V<sub>i</sub> 由節點垂直平衡依序求得 → 求各段拉力。</li>
+</ol>
+
+<figure>
+<svg viewBox="0 0 560 270" role="img" aria-label="兩點集中載重的纜索與支承反力">
+  <defs>
+    <marker id="a1L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="a1R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+  </defs>
+  <!-- supports -->
+  <line x1="60" y1="60" x2="500" y2="60" class="dim"/>
+  <circle cx="60" cy="60" r="5" class="sup"/><circle cx="500" cy="60" r="5" class="sup"/>
+  <!-- cable -->
+  <polyline points="60,60 200,135 340,116.25 500,60" class="st"/>
+  <circle cx="200" cy="135" r="3.5" class="sup"/><circle cx="340" cy="116.25" r="3.5" class="sup"/>
+  <text x="44" y="82">A</text><text x="508" y="82">D</text>
+  <text x="196" y="122" text-anchor="end">B</text><text x="348" y="108">C</text>
+  <!-- loads -->
+  <line x1="200" y1="140" x2="200" y2="192" class="ld" stroke-width="2.6" marker-end="url(#a1L)"/>
+  <text x="208" y="190" class="ldt hd">15 kN</text>
+  <line x1="340" y1="121" x2="340" y2="173" class="ld" stroke-width="2.6" marker-end="url(#a1L)"/>
+  <text x="348" y="170" class="ldt hd">6 kN</text>
+  <!-- reactions -->
+  <line x1="56" y1="60" x2="14" y2="60" class="rx" marker-end="url(#a1R)"/>
+  <text x="14" y="52" class="rxt">H</text>
+  <line x1="60" y1="56" x2="60" y2="18" class="rx" marker-end="url(#a1R)"/>
+  <text x="68" y="28" class="rxt">A<tspan dy="4" font-size="11">y</tspan></text>
+  <line x1="504" y1="60" x2="546" y2="60" class="rx" marker-end="url(#a1R)"/>
+  <text x="532" y="52" class="rxt">H</text>
+  <line x1="500" y1="56" x2="500" y2="18" class="rx" marker-end="url(#a1R)"/>
+  <text x="508" y="28" class="rxt">D<tspan dy="4" font-size="11">y</tspan></text>
+  <!-- sag dims -->
+  <line x1="214" y1="60" x2="214" y2="135" class="dim"/>
+  <text x="220" y="100" class="mt">y<tspan dy="3" font-size="10">B</tspan><tspan dy="-3"> = 3 m</tspan></text>
+  <line x1="326" y1="60" x2="326" y2="116" class="dim"/>
+  <text x="320" y="92" class="mt" text-anchor="end">y<tspan dy="3" font-size="10">C</tspan><tspan dy="-3"> = ?</tspan></text>
+  <!-- span dims -->
+  <line x1="60" y1="230" x2="500" y2="230" class="dim"/>
+  <line x1="60" y1="222" x2="60" y2="238" class="dim"/><line x1="200" y1="222" x2="200" y2="238" class="dim"/><line x1="340" y1="222" x2="340" y2="238" class="dim"/><line x1="500" y1="222" x2="500" y2="238" class="dim"/>
+  <text x="130" y="252" class="mt" text-anchor="middle">4 m</text><text x="270" y="252" class="mt" text-anchor="middle">4 m</text><text x="420" y="252" class="mt" text-anchor="middle">4 m</text>
+</svg>
+<figcaption>圖 1　集中載重下的纜索是折線；兩支承的水平反力都等於 H，B 點下垂量已知（例題 7-1）</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 7-1　等高支承、兩個集中載重</div>
+  <p>如圖 1，纜索兩端 A、D 為等高的鉸支承，跨距 12 m 分成三等分。B 點（距 A 4 m）掛 15 kN，C 點（距 A 8 m）掛 6 kN。已知 B 點在 AD 連線下方 3 m。求 (1) 水平拉力 H；(2) C 點下垂量 y<sub>C</sub>；(3) 各段拉力與最大拉力。</p>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　整體平衡</strong>（A、D 等高，對 D 取矩時 H 沒有力臂）：</p>
+    <span class="eq">ΣM<sub>D</sub> = 0：A<sub>y</sub>(12) − 15(8) − 6(4) = 0　→　A<sub>y</sub> = 144 / 12 = 12 kN（↑）</span>
+    <span class="eq">ΣF<sub>y</sub> = 0：D<sub>y</sub> = 15 + 6 − 12 = 9 kN（↑）</span>
+    <p><strong>Step 2　在 B 切開，取 AB 段，對 B 取矩</strong>（纜索在 B 點彎矩為 0）：</p>
+    <span class="eq">ΣM<sub>B</sub> = 0：A<sub>y</sub>(4) − H(3) = 0　→　H = 48 / 3 = 16 kN</span>
+    <p><strong>Step 3　在 C 切開，取 CD 段，對 C 取矩</strong>：</p>
+    <span class="eq">D<sub>y</sub>(4) − H·y<sub>C</sub> = 0　→　y<sub>C</sub> = 36 / 16 = 2.25 m</span>
+    <p><strong>Step 4　各段拉力</strong>（水平分量都是 16 kN，垂直分量由節點平衡）：</p>
+    <span class="eq">AB：V = 12，T<sub>AB</sub> = √(16² + 12²) = 20.00 kN</span>
+    <span class="eq">BC：V = 12 − 15 = −3（纜由 B 往 C 上升），T<sub>BC</sub> = √(16² + 3²) = 16.28 kN</span>
+    <span class="eq">CD：V = 9，T<sub>CD</sub> = √(16² + 9²) = 18.36 kN</span>
+    <p class="ans">答：H = 16 kN；y<sub>C</sub> = 2.25 m；T<sub>AB</sub> = 20.00 kN（最大）、T<sub>BC</sub> = 16.28 kN、T<sub>CD</sub> = 18.36 kN，皆為拉力。</p>
+    <p><strong>檢核</strong>（幾何坡度＝力的比例）：BC 段由 3 m 升到 2.25 m，坡度 0.75/4 = 0.1875，力的比例 3/16 = 0.1875 ✓；CD 段坡度 2.25/4 = 0.5625，9/16 = 0.5625 ✓。</p>
+  </details>
+</div>
+
+<!-- ============ §2 ============ -->
+<h2>§2 一般纜索定理與支承不等高</h2>
+
+<p>例題 7-1 的 Step 2、3 其實在做同一件事：「A<sub>y</sub>×距離」正是<strong>同跨距簡支梁</strong>在那一點的彎矩 M<sub>0</sub>。把它寫成通式，就是一般纜索定理：</p>
+<span class="eq">H · y<sub>(x)</sub> = M<sub>0(x)</sub></span>
+<p>y<sub>(x)</sub>：纜索上該點到<strong>兩支承連線（弦線）</strong>的垂直距離；M<sub>0(x)</sub>：把相同垂直載重放在同跨距簡支梁上，該點的彎矩。</p>
+<ul>
+  <li>結論一：<strong>纜索的形狀就是簡支梁彎矩圖的形狀</strong>（倒過來看），比例常數是 1/H。</li>
+  <li>結論二：<strong>支承不等高也成立</strong>，只要 y 從「斜的弦線」量起，不是從水平線量起。</li>
+  <li>結論三：已知任一點下垂量，就能求 H；有了 H，每一點的下垂量都是 M<sub>0</sub>/H。</li>
+</ul>
+<p>支承不等高時若不用定理，也可以照 §1 的做法，只是整體取矩時 H 會有力臂，要和切開後的取矩方程式<strong>聯立</strong>。考場上兩種方法擇一，另一種拿來檢核。</p>
+
+<figure>
+<svg viewBox="0 0 520 440" role="img" aria-label="支承不等高的纜索與對應簡支梁彎矩圖">
+  <defs>
+    <marker id="a2L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="a2R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+  </defs>
+  <text x="16" y="22" class="hd">(a) 纜索（D 比 A 高 3 m）</text>
+  <line x1="40" y1="110" x2="480" y2="110" class="dim"/>
+  <text x="478" y="126" class="mt" text-anchor="end">A 的高程（0）</text>
+  <line x1="80" y1="110" x2="440" y2="50" class="thin" stroke-dasharray="7 4"/>
+  <text x="300" y="66" class="mt" text-anchor="end">弦線 AD</text>
+  <polyline points="80,110 200,190 320,170 440,50" class="st"/>
+  <circle cx="80" cy="110" r="5" class="sup"/><circle cx="440" cy="50" r="5" class="sup"/>
+  <text x="62" y="102">A</text><text x="450" y="46">D</text>
+  <text x="192" y="208" text-anchor="end">B</text><text x="328" y="186">C</text>
+  <line x1="200" y1="194" x2="200" y2="244" class="ld" marker-end="url(#a2L)"/>
+  <text x="208" y="242" class="ldt">10 kN</text>
+  <line x1="320" y1="174" x2="320" y2="224" class="ld" marker-end="url(#a2L)"/>
+  <text x="328" y="222" class="ldt">10 kN</text>
+  <line x1="212" y1="90" x2="212" y2="190" class="dim"/>
+  <text x="218" y="146" class="mt">5 m</text>
+  <line x1="308" y1="70" x2="308" y2="170" class="dim"/>
+  <text x="302" y="130" class="mt" text-anchor="end">5 m</text>
+  <line x1="76" y1="110" x2="40" y2="110" class="rx" marker-end="url(#a2R)"/>
+  <text x="40" y="132" class="rxt">H</text>
+  <line x1="80" y1="262" x2="440" y2="262" class="dim"/>
+  <text x="140" y="280" class="mt" text-anchor="middle">4 m</text><text x="260" y="280" class="mt" text-anchor="middle">4 m</text><text x="380" y="280" class="mt" text-anchor="middle">4 m</text>
+
+  <text x="16" y="312" class="hd">(b) 同跨距簡支梁的 M<tspan dy="4" font-size="11">0</tspan><tspan dy="-4"> 圖</tspan></text>
+  <polygon points="80,330 200,410 320,410 440,330" class="area"/>
+  <line x1="80" y1="330" x2="440" y2="330" class="st"/>
+  <polyline points="80,330 200,410 320,410 440,330" class="thin"/>
+  <text x="260" y="400" class="mt" text-anchor="middle">M<tspan dy="3" font-size="10">0</tspan><tspan dy="-3"> = 40 kN·m（B、C 間）</tspan></text>
+  <text x="260" y="432" class="mt" text-anchor="middle">H = M₀ / y = 40 / 5 = 8 kN</text>
+</svg>
+<figcaption>圖 2　一般纜索定理：纜索到「弦線」的垂距 × H ＝ 簡支梁彎矩 M<sub>0</sub>；纜索形狀與 M<sub>0</sub> 圖相似（例題 7-2）</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 7-2　支承不等高的纜索</div>
+  <p>如圖 2，A 為左支承（取為高程 0），D 為右支承，比 A 高 3 m，水平跨距 12 m 三等分。B、C 各掛 10 kN。已知 B 點在 A 下方 4 m。求 H、C 點高程，以及最大拉力。</p>
+  <details><summary>看解答</summary>
+    <p><strong>解法一：切開聯立。</strong>A 點反力設為 H（←）、A<sub>y</sub>（↑）。</p>
+    <p>① 取 AB 段（在 B 右側切開），對 B 取矩。B 在 A 右方 4 m、下方 4 m：</p>
+    <span class="eq">ΣM<sub>B</sub> = 0：A<sub>y</sub>(4) − H(4) = 0　→　A<sub>y</sub> = H</span>
+    <p>② 整體對 D 取矩。D 在 A 右方 12 m、上方 3 m，H 對 D 有 3 m 力臂：</p>
+    <span class="eq">ΣM<sub>D</sub> = 0：−A<sub>y</sub>(12) − H(3) + 10(8) + 10(4) = 0　→　15H = 120　→　H = 8 kN，A<sub>y</sub> = 8 kN</span>
+    <p><strong>解法二：一般纜索定理。</strong>簡支梁反力 R<sub>A</sub> = (10×8 + 10×4)/12 = 10 kN，M<sub>0,B</sub> = 10×4 = 40 kN·m。弦線在 x = 4 m 處高程 = 3×4/12 = +1 m，B 在 −4 m，垂距 y<sub>B</sub> = 5 m：</p>
+    <span class="eq">H = M<sub>0,B</sub> / y<sub>B</sub> = 40 / 5 = 8 kN　（與解法一相同）</span>
+    <p><strong>C 點高程</strong>：M<sub>0,C</sub> = R<sub>D</sub>×4 = 10×4 = 40 kN·m → 垂距 y<sub>C</sub> = 40/8 = 5 m；弦線在 x = 8 m 處高程 +2 m，所以 C 高程 = 2 − 5 = −3 m。</p>
+    <p><strong>各段拉力</strong>：AB 段 V = 8 → T = √(8² + 8²) = 11.31 kN；BC 段 V = 8 − 10 = −2 → T = 8.25 kN；CD 段 V = 8 − 20 = −12 → T = √(8² + 12²) = 14.42 kN。</p>
+    <p class="ans">答：H = 8 kN；C 點高程 −3 m（在 A 下方 3 m）；最大拉力在 CD 段，T<sub>CD</sub> = 14.42 kN。</p>
+    <p><strong>檢核</strong>：由 C 沿 CD 段上升，坡度 12/8 = 1.5，走 4 m 上升 6 m，−3 + 6 = +3 m，正好到 D 的高程 ✓。也注意：較高的支承那一側纜段較陡，拉力較大——吊橋主纜最大拉力永遠在塔頂附近。</p>
+  </details>
+</div>
+
+<!-- ============ §3 ============ -->
+<h2>§3 均布載重：拋物線纜索</h2>
+
+<p>吊橋的橋面重量經由很密的吊索傳到主纜，可視為沿<strong>水平方向</strong>均布的載重 w。簡支梁受均布載重的 M<sub>0</sub> 是拋物線，由一般纜索定理，<strong>纜索的形狀也是拋物線</strong>。設跨距 L、中央下垂量（垂度）h、支承等高：</p>
+<span class="eq">H · h = M<sub>0,中</sub> = wL²/8　→　H = wL² / (8h)</span>
+<span class="eq">支承垂直反力 V = wL/2，　最大拉力 T<sub>max</sub> = √(H² + V²)（在支承處）；最小拉力 = H（在最低點）</span>
+<span class="eq">纜形：y = 4h·x(L − x)/L²；　纜長近似 S ≈ L[1 + (8/3)(h/L)²]</span>
+<p>由 H = wL²/(8h) 可以看出：<strong>垂度愈小，水平拉力愈大</strong>。把纜拉得很平（h → 0），H 會趨近無限大——這就是為什麼曬衣繩永遠拉不成完全水平。</p>
+<div class="box key">
+  <div class="box-title">拋物線還是懸鏈線？</div>
+  載重沿<strong>水平</strong>均布（吊橋橋面）→ 拋物線；載重沿<strong>纜長</strong>均布（只有纜索自重，例如輸電線）→ 懸鏈線（catenary，y = c·cosh(x/c) 型式）。垂度比 h/L 小於約 1/8 時兩者幾乎重合，考題沒有特別說明時用拋物線。名詞解釋可能考這一組對比。
+</div>
+
+<figure>
+<svg viewBox="0 0 600 290" role="img" aria-label="吊橋主纜受水平均布載重呈拋物線及支承力分量">
+  <defs>
+    <marker id="a3L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="a3R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+  </defs>
+  <!-- deck and hangers -->
+  <line x1="80" y1="236" x2="520" y2="236" class="st"/>
+  <g class="thin">
+    <line x1="135" y1="135" x2="135" y2="236"/><line x1="190" y1="168" x2="190" y2="236"/><line x1="245" y1="185" x2="245" y2="236"/><line x1="300" y1="190" x2="300" y2="236"/><line x1="355" y1="185" x2="355" y2="236"/><line x1="410" y1="168" x2="410" y2="236"/><line x1="465" y1="135" x2="465" y2="236"/>
+  </g>
+  <!-- cable -->
+  <path d="M 80 70 Q 300 310 520 70" class="st"/>
+  <circle cx="80" cy="70" r="5" class="sup"/><circle cx="520" cy="70" r="5" class="sup"/>
+  <text x="62" y="96">A</text><text x="528" y="96">B</text>
+  <!-- load label -->
+  <text x="300" y="256" class="ldt" text-anchor="middle">橋面載重 w（沿水平均布，經吊索傳到主纜）</text>
+  <!-- sag -->
+  <line x1="80" y1="70" x2="520" y2="70" class="dim"/>
+  <line x1="300" y1="70" x2="300" y2="190" class="dim"/>
+  <text x="306" y="124" class="mt">h（垂度）</text>
+  <text x="300" y="206" class="mt" text-anchor="middle">最低點：T = H</text>
+  <!-- reactions at A -->
+  <line x1="76" y1="70" x2="26" y2="70" class="rx" marker-end="url(#a3R)"/>
+  <text x="24" y="62" class="rxt">H</text>
+  <line x1="80" y1="66" x2="80" y2="20" class="rx" marker-end="url(#a3R)"/>
+  <text x="88" y="28" class="rxt">V = wL/2</text>
+  <line x1="78" y1="68" x2="44" y2="31" class="rx" stroke-dasharray="5 3" marker-end="url(#a3R)"/>
+  <text x="18" y="24" class="rxt hd">T<tspan dy="4" font-size="11">max</tspan></text>
+  <!-- span -->
+  <line x1="80" y1="268" x2="520" y2="268" class="dim"/>
+  <line x1="80" y1="262" x2="80" y2="274" class="dim"/><line x1="520" y1="262" x2="520" y2="274" class="dim"/>
+  <text x="300" y="286" class="mt" text-anchor="middle">L（跨距）</text>
+</svg>
+<figcaption>圖 3　水平均布載重下的纜索為拋物線：H 處處相同，最大拉力在支承（H 與 V = wL/2 的合力），最小拉力 H 在最低點</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 7-3　吊橋主纜</div>
+  <p>吊橋主纜跨距 L = 80 m，兩塔頂等高，垂度 h = 8 m。橋面傳到這條主纜的載重為 w = 20 kN/m（沿水平均布）。求 (1) 主纜水平拉力 H；(2) 最大拉力與其在塔頂的傾角；(3) 主纜長度（近似）；(4) 若鋼纜容許應力 600 MPa，所需斷面積。</p>
+  <details><summary>看解答</summary>
+    <span class="eq">(1) H = wL²/(8h) = 20 × 80² / (8 × 8) = 128000 / 64 = 2000 kN</span>
+    <span class="eq">(2) V = wL/2 = 20 × 80 / 2 = 800 kN，　T<sub>max</sub> = √(2000² + 800²) = 2154.07 kN</span>
+    <span class="eq">塔頂斜率 dy/dx = 4h/L = 4 × 8 / 80 = 0.4　→　θ = tan⁻¹0.4 = 21.80°（檢核：V/H = 800/2000 = 0.4 ✓）</span>
+    <span class="eq">(3) S ≈ L[1 + (8/3)(h/L)²] = 80 × [1 + (8/3)(0.1)²] = 82.13 m</span>
+    <span class="eq">(4) A = T<sub>max</sub> / σ<sub>allow</sub> = 2154.07 × 10³ N / 600 MPa = 3590 mm²</span>
+    <p class="ans">答：H = 2000 kN；T<sub>max</sub> = 2154 kN，傾角 21.8°；纜長約 82.13 m；所需斷面積約 3590 mm²。</p>
+    <p><strong>檢核</strong>：用數值積分求拋物線真正弧長為 82.08 m，近似式只差 0.06%，h/L = 1/10 時近似式很好用。單位：kN/m × m² / m = kN ✓。第 (4) 小題的 σ = P/A 就是明天的主題。</p>
+  </details>
+</div>
+
+<!-- ============ §4 ============ -->
+<h2>§4 三鉸拱的反力與水平推力</h2>
+
+<p>把纜索倒過來、改用剛性材料做，就得到<strong>拱</strong>（arch）。拱兩端為鉸支承、頂部再設一個內鉸，稱為<strong>三鉸拱</strong>（three-hinged arch）。判別：r = 4，頂鉸提供 1 條條件方程式（M<sub>C</sub> = 0），r − 3 − c = 4 − 3 − 1 = 0 → <strong>靜定</strong>。</p>
+<p>求反力的固定步驟（兩支承等高時）：</p>
+<ol>
+  <li><strong>整體對 B 取矩</strong> → A<sub>y</sub>；整體對 A 取矩 → B<sub>y</sub>。兩個水平反力在同一水平線上，取矩時沒有力臂，所以<strong>垂直反力和同跨距簡支梁完全一樣</strong>。</li>
+  <li><strong>在頂鉸 C 切開，取左半或右半，對 C 取矩 = 0</strong> → 水平推力 H。</li>
+  <li>ΣF<sub>x</sub> = 0：兩端水平反力大小相等、方向相反，都指向拱內（拱把支承往外推，支承把拱往內壓）。</li>
+</ol>
+<p>步驟 2 寫成通式，和纜索定理是同一個式子：</p>
+<span class="eq">H = M<sub>0,C</sub> / h　（M<sub>0,C</sub>：同跨距簡支梁在頂鉸位置的彎矩；h：拱高）</span>
+<p>拱愈「扁」（h 愈小），推力 H 愈大，基礎要抵抗的水平力就愈大。這也是為什麼拱橋多蓋在兩岸是堅硬岩盤的峽谷，或者在兩支承間加一根<strong>繫桿</strong>（tie）把推力自己吃掉（繫桿拱）。</p>
+
+<figure>
+<svg viewBox="0 0 600 320" role="img" aria-label="三鉸拱受集中載重及支承反力">
+  <defs>
+    <marker id="a4L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="a4R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+  </defs>
+  <path d="M 100 230 Q 300 30 500 230" class="st"/>
+  <!-- supports -->
+  <polygon points="100,230 88,250 112,250" class="sup"/><line x1="80" y1="250" x2="120" y2="250" class="gnd"/>
+  <polygon points="500,230 488,250 512,250" class="sup"/><line x1="480" y1="250" x2="520" y2="250" class="gnd"/>
+  <circle cx="300" cy="130" r="6" class="sup"/>
+  <text x="88" y="222" text-anchor="end">A</text><text x="512" y="222">B</text>
+  <text x="300" y="114" text-anchor="middle">C（頂鉸）</text>
+  <!-- load -->
+  <line x1="200" y1="80" x2="200" y2="148" class="ld" stroke-width="2.8" marker-end="url(#a4L)"/>
+  <text x="208" y="92" class="ldt hd">P = 40 kN</text>
+  <!-- rise dim -->
+  <line x1="300" y1="138" x2="300" y2="230" class="dim"/>
+  <line x1="100" y1="230" x2="500" y2="230" class="dim"/>
+  <text x="306" y="196" class="mt">h = 4 m</text>
+  <!-- reactions -->
+  <line x1="44" y1="230" x2="94" y2="230" class="rx" marker-end="url(#a4R)"/>
+  <text x="44" y="222" class="rxt">H</text>
+  <line x1="100" y1="296" x2="100" y2="256" class="rx" marker-end="url(#a4R)"/>
+  <text x="108" y="290" class="rxt">A<tspan dy="4" font-size="11">y</tspan></text>
+  <line x1="556" y1="230" x2="506" y2="230" class="rx" marker-end="url(#a4R)"/>
+  <text x="546" y="222" class="rxt">H</text>
+  <line x1="500" y1="296" x2="500" y2="256" class="rx" marker-end="url(#a4R)"/>
+  <text x="508" y="290" class="rxt">B<tspan dy="4" font-size="11">y</tspan></text>
+  <!-- span dims -->
+  <line x1="100" y1="310" x2="500" y2="310" class="dim"/>
+  <line x1="200" y1="302" x2="200" y2="318" class="dim"/><line x1="300" y1="302" x2="300" y2="318" class="dim"/>
+  <text x="150" y="304" class="mt" text-anchor="middle">4 m</text><text x="250" y="304" class="mt" text-anchor="middle">4 m</text><text x="400" y="304" class="mt" text-anchor="middle">8 m</text>
+</svg>
+<figcaption>圖 4　三鉸拱：兩端鉸支承共 4 個反力，頂鉸 C 的 M = 0 補足第 4 條方程式；水平推力 H 兩端相等、指向拱內（例題 7-4）</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 7-4　三鉸拱受集中載重</div>
+  <p>如圖 4，三鉸拱跨距 16 m，A、B 等高，頂鉸 C 在跨中、拱高 4 m。距 A 4 m 處受 P = 40 kN 向下載重。求 A、B 的反力。</p>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　整體</strong>：</p>
+    <span class="eq">ΣM<sub>B</sub> = 0：A<sub>y</sub>(16) − 40(12) = 0　→　A<sub>y</sub> = 30 kN（↑）；　B<sub>y</sub> = 40 − 30 = 10 kN（↑）</span>
+    <p><strong>Step 2　取右半 CB（右半沒有載重，比較簡單），對 C 取矩</strong>。B 在 C 右方 8 m、下方 4 m；B 點水平反力 H 指向左（拱內）：</p>
+    <span class="eq">ΣM<sub>C</sub> = 0：B<sub>y</sub>(8) − H(4) = 0　→　H = 80 / 4 = 20 kN</span>
+    <p>也可以直接用通式：M<sub>0,C</sub> = B<sub>y</sub> × 8 = 80 kN·m，H = 80/4 = 20 kN。</p>
+    <p class="ans">答：A<sub>y</sub> = 30 kN ↑，B<sub>y</sub> = 10 kN ↑；水平推力 H = 20 kN，A 處向右、B 處向左（皆指向拱內）。</p>
+    <p><strong>檢核</strong>（取左半 AC 對 C 取矩，用沒用過的自由體）：A<sub>y</sub>(8) − 40(4) − H(4) = 240 − 160 − 80 = 0 ✓。</p>
+  </details>
+</div>
+
+<div class="box tip">
+  <div class="box-title">支承不等高的三鉸拱</div>
+  若 A、B 不等高，整體取矩時 H 會有力臂，A<sub>y</sub> 與 H 不再能分開求。做法：整體對 B 取矩（含 A<sub>y</sub>、A<sub>x</sub>）＋左半對 C 取矩（含 A<sub>y</sub>、A<sub>x</sub>），兩式聯立——和例題 7-2 的纜索一模一樣。三鉸剛架（例如 106 年第 1 題的三鉸橋型剛構架）也是同一套步驟。
+</div>
+
+<!-- ============ §5 ============ -->
+<h2>§5 拱的內力與合理拱軸</h2>
+
+<p>拱內任一斷面（水平座標 x、拱軸高度 y）的彎矩，取左側自由體對該斷面取矩：垂直力的部分和簡支梁一樣，再扣掉水平推力 H 造成的反向彎矩：</p>
+<span class="eq">M<sub>(x)</sub> = M<sub>0(x)</sub> − H · y<sub>(x)</sub></span>
+<p>這條式子是拱的核心：<strong>水平推力把簡支梁的彎矩「抵銷」掉一大塊</strong>，所以同樣跨度，拱的彎矩遠小於梁，材料主要承受軸壓力——石材、混凝土這些抗壓強、抗拉弱的材料才能蓋出大跨度的拱橋。</p>
+<p>軸力與剪力：設斷面切線與水平夾角為 θ（左半拱軸往右上升，θ &gt; 0），V<sub>0</sub> 為簡支梁在該點的剪力，則</p>
+<span class="eq">軸壓力 N = H cos θ + V<sub>0</sub> sin θ，　剪力 V = V<sub>0</sub> cos θ − H sin θ</span>
+<p>（就是把「水平 H、垂直 V<sub>0</sub>」兩個力投影到拱軸的切線與法線方向。）</p>
+
+<h3>合理拱軸（壓力線）</h3>
+<p>若拱軸的形狀剛好讓 M<sub>(x)</sub> = 0，也就是 y<sub>(x)</sub> = M<sub>0(x)</sub>/H——<strong>拱軸和 M<sub>0</sub> 圖同形狀</strong>——整個拱只受軸壓力，稱為<strong>合理拱軸</strong>（也叫壓力線、funicular shape）。全跨水平均布載重下 M<sub>0</sub> 是拋物線，所以<strong>拋物線拱受全跨均布載重時處處彎矩為零</strong>。這正是 §3 拋物線纜索倒過來：纜索是「純拉」，拋物線拱是「純壓」。</p>
+<p>一旦載重不對稱（例如只有半跨有車），M<sub>0</sub> 不再是拋物線，拱內就會出現彎矩——拱必須依「半跨載重」這類最不利情況設計。</p>
+
+<figure>
+<svg viewBox="0 0 600 330" role="img" aria-label="拋物線三鉸拱半跨均布載重之簡支梁彎矩與水平推力彎矩比較">
+  <defs>
+    <marker id="a5L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+  </defs>
+  <text x="16" y="20" class="hd">(a) 拋物線三鉸拱，左半跨 10 kN/m</text>
+  <line x1="100" y1="34" x2="300" y2="34" class="ld"/>
+  <g class="ld">
+    <line x1="100" y1="34" x2="100" y2="144" marker-end="url(#a5L)"/>
+    <line x1="150" y1="34" x2="150" y2="109" marker-end="url(#a5L)"/>
+    <line x1="200" y1="34" x2="200" y2="84" marker-end="url(#a5L)"/>
+    <line x1="250" y1="34" x2="250" y2="69" marker-end="url(#a5L)"/>
+    <line x1="300" y1="34" x2="300" y2="62" marker-end="url(#a5L)"/>
+  </g>
+  <text x="306" y="40" class="ldt">w = 10 kN/m</text>
+  <path d="M 100 150 Q 300 -10 500 150" class="st"/>
+  <polygon points="100,150 90,166 110,166" class="sup"/><line x1="84" y1="166" x2="116" y2="166" class="gnd"/>
+  <polygon points="500,150 490,166 510,166" class="sup"/><line x1="484" y1="166" x2="516" y2="166" class="gnd"/>
+  <circle cx="300" cy="70" r="5" class="sup"/>
+  <text x="86" y="146" text-anchor="end">A</text><text x="514" y="146">B</text><text x="312" y="82">C</text>
+  <circle cx="200" cy="90" r="3.5" class="ldf"/><text x="206" y="110" class="mt">x = 4</text>
+  <circle cx="400" cy="90" r="3.5" class="ldf"/><text x="410" y="104" class="mt">x = 12</text>
+  <text x="530" y="110" class="mt">L = 16 m</text>
+  <text x="530" y="128" class="mt">h = 4 m</text>
+
+  <text x="16" y="196" class="hd">(b) M₀（實線）與 H·y（虛線）</text>
+  <line x1="100" y1="300" x2="500" y2="300" class="thin"/>
+  <polyline points="100,300.0 125,272.5 150,250.0 175,232.5 200,220.0 225,212.5 250,210.0 275,212.5 300,220.0 325,230.0 350,240.0 375,250.0 400,260.0 425,270.0 450,280.0 475,290.0 500,300.0" class="ld"/>
+  <polyline points="100,300.0 125,281.2 150,265.0 175,251.2 200,240.0 225,231.2 250,225.0 275,221.2 300,220.0 325,221.2 350,225.0 375,231.2 400,240.0 425,251.2 450,265.0 475,281.2 500,300.0" class="rx" stroke-dasharray="6 4"/>
+  <line x1="200" y1="220" x2="200" y2="240" class="ld" stroke-width="3"/>
+  <line x1="400" y1="240" x2="400" y2="260" class="rx" stroke-width="3"/>
+  <text x="190" y="214" class="ldt" text-anchor="end">M = +40</text>
+  <text x="408" y="236" class="rxt">M = −40</text>
+  <text x="250" y="204" class="ldt" text-anchor="middle">M₀</text>
+  <text x="456" y="254" class="rxt">H·y</text>
+  <text x="300" y="322" class="mt" text-anchor="middle">兩曲線的差就是拱的彎矩；全跨滿載時兩條線會完全重合（M ≡ 0）</text>
+</svg>
+<figcaption>圖 5　M = M<sub>0</sub> − H·y：拋物線拱只載半跨時，載重側彎矩為正、空載側為負，大小相等（例題 7-5）</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 7-5　拋物線三鉸拱受半跨均布載重</div>
+  <p>拋物線三鉸拱跨距 L = 16 m、拱高 h = 4 m，拱軸 y = 4h·x(L − x)/L² = x(16 − x)/16（m）。左半跨（0 ≤ x ≤ 8 m）受 w = 10 kN/m 水平均布載重。求 (1) 反力與水平推力；(2) x = 4 m 與 x = 12 m 斷面的彎矩；(3) x = 4 m 斷面的軸力與剪力。</p>
+  <details><summary>看解答</summary>
+    <p><strong>(1) 反力</strong>：載重合力 80 kN 作用在 x = 4 m。</p>
+    <span class="eq">A<sub>y</sub> = 80 × 12/16 = 60 kN（↑），B<sub>y</sub> = 80 − 60 = 20 kN（↑）</span>
+    <span class="eq">M<sub>0,C</sub> = B<sub>y</sub> × 8 = 160 kN·m　→　H = 160 / 4 = 40 kN</span>
+    <p>（對照：若全跨滿載，H = wL²/(8h) = 10 × 256/32 = 80 kN；半跨載重剛好一半，合理。）</p>
+    <p><strong>(2) 彎矩</strong>：y(4) = 4 × 12/16 = 3 m，y(12) = 12 × 4/16 = 3 m。</p>
+    <span class="eq">x = 4：M<sub>0</sub> = 60(4) − 10(4)(2) = 160；　M = 160 − 40(3) = +40 kN·m</span>
+    <span class="eq">x = 12：M<sub>0</sub> = B<sub>y</sub>(4) = 80；　M = 80 − 40(3) = −40 kN·m</span>
+    <p><strong>(3) x = 4 m 的軸力與剪力</strong>：斜率 dy/dx = (16 − 2x)/16 = 0.5，θ = 26.57°，cos θ = 0.8944，sin θ = 0.4472。簡支梁剪力 V<sub>0</sub> = 60 − 10 × 4 = 20 kN。</p>
+    <span class="eq">N = 40(0.8944) + 20(0.4472) = 35.78 + 8.94 = 44.72 kN（壓）</span>
+    <span class="eq">V = 20(0.8944) − 40(0.4472) = 17.89 − 17.89 = 0</span>
+    <p class="ans">答：A<sub>y</sub> = 60 kN ↑、B<sub>y</sub> = 20 kN ↑、H = 40 kN（指向拱內）；M<sub>x=4</sub> = +40 kN·m、M<sub>x=12</sub> = −40 kN·m；x = 4 m 處 N = 44.72 kN（壓）、V = 0。</p>
+    <p><strong>檢核</strong>：x = 4 m 剪力為 0，表示彎矩在這裡取極值——用 Python 掃描左半跨 M(x)，最大值確實是 40 kN·m、發生在 x = 4 m ✓（和 Day 4 的「V = 0 處 M 有極值」同一個道理）。另外比較：同跨距簡支梁最大彎矩 180 kN·m，拱只剩 40 kN·m，推力抵銷了約 78%。</p>
+  </details>
+</div>
+
+<!-- ============ 綜合例題 ============ -->
+<h2>綜合例題</h2>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 A　拋物線三鉸拱的反力、彎矩與影響線預習（仿 93 年第 3 題型式，數字自編）</div>
+  <p>對稱拋物線三鉸拱，跨距 L = 20 m，拱高 h = 0.2L = 4 m，頂鉸 C 在跨中。D 點位於 x = 0.25L = 5 m，y = 0.75h = 3 m。D 點受 20 kN 向下集中載重，右半跨（10 ≤ x ≤ 20 m）受 2 kN/m 均布載重。</p>
+  <p>(1) 求 V<sub>A</sub>、V<sub>B</sub> 與水平推力 H。(2) 求 D 點彎矩 M<sub>D</sub>。(3) 單位載重在拱上移動時，寫出 H 與 M<sub>D</sub> 隨載重位置 x 變化的式子（影響線），並用它驗算 (1)、(2)。</p>
+  <figure>
+  <svg viewBox="0 0 600 430" role="img" aria-label="拋物線三鉸拱載重圖及水平推力與D點彎矩影響線">
+    <defs>
+      <marker id="a6L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    </defs>
+    <text x="16" y="20" class="hd">(a) 結構與載重</text>
+    <path d="M 100 170 Q 300 10 500 170" class="st"/>
+    <polygon points="100,170 90,186 110,186" class="sup"/><line x1="84" y1="186" x2="116" y2="186" class="gnd"/>
+    <polygon points="500,170 490,186 510,186" class="sup"/><line x1="484" y1="186" x2="516" y2="186" class="gnd"/>
+    <circle cx="300" cy="90" r="5" class="sup"/>
+    <text x="86" y="166" text-anchor="end">A</text><text x="514" y="166">B</text><text x="300" y="76" text-anchor="middle">C</text>
+    <circle cx="200" cy="110" r="3.5" class="sup"/><text x="188" y="126" text-anchor="end">D</text>
+    <line x1="200" y1="40" x2="200" y2="104" class="ld" stroke-width="2.8" marker-end="url(#a6L)"/>
+    <text x="192" y="52" class="ldt hd" text-anchor="end">20 kN</text>
+    <line x1="300" y1="40" x2="500" y2="40" class="ld"/>
+    <g class="ld">
+      <line x1="340" y1="40" x2="340" y2="88" marker-end="url(#a6L)"/>
+      <line x1="380" y1="40" x2="380" y2="98" marker-end="url(#a6L)"/>
+      <line x1="420" y1="40" x2="420" y2="114" marker-end="url(#a6L)"/>
+      <line x1="460" y1="40" x2="460" y2="136" marker-end="url(#a6L)"/>
+      <line x1="500" y1="40" x2="500" y2="164" marker-end="url(#a6L)"/>
+    </g>
+    <text x="400" y="32" class="ldt" text-anchor="middle">2 kN/m</text>
+    <line x1="200" y1="114" x2="200" y2="170" class="dim"/><text x="206" y="150" class="mt">3 m</text>
+    <line x1="300" y1="96" x2="300" y2="170" class="dim"/><text x="306" y="150" class="mt">4 m</text>
+    <line x1="100" y1="170" x2="500" y2="170" class="dim"/>
+    <text x="150" y="202" class="mt" text-anchor="middle">5 m</text><text x="250" y="202" class="mt" text-anchor="middle">5 m</text><text x="400" y="202" class="mt" text-anchor="middle">10 m</text>
+
+    <text x="16" y="232" class="hd">(b) H 的影響線</text>
+    <polygon points="100,280 300,230 500,280" class="area"/>
+    <line x1="100" y1="280" x2="500" y2="280" class="thin"/>
+    <polyline points="100,280 300,230 500,280" class="rx"/>
+    <text x="300" y="224" class="rxt" text-anchor="middle">1.25</text>
+    <text x="200" y="250" class="mt" text-anchor="middle">x/8</text>
+    <text x="410" y="250" class="mt" text-anchor="middle">(20 − x)/8</text>
+
+    <text x="16" y="318" class="hd">(c) M<tspan dy="4" font-size="11">D</tspan><tspan dy="-4"> 的影響線</tspan></text>
+    <polygon points="100,370 200,313.75 260,370" class="area"/>
+    <polygon points="260,370 300,407.5 500,370" class="area"/>
+    <line x1="100" y1="370" x2="500" y2="370" class="thin"/>
+    <polyline points="100,370 200,313.75 260,370 300,407.5 500,370" class="rx"/>
+    <text x="200" y="306" class="rxt" text-anchor="middle">+1.875</text>
+    <text x="300" y="424" class="rxt" text-anchor="middle">−1.25</text>
+    <text x="254" y="388" class="mt" text-anchor="end">x = 8</text>
+  </svg>
+  <figcaption>圖 6　綜合例題 A：(a) 載重配置；(b) H 的影響線＝簡支梁 M<sub>C</sub> 影響線 ÷ h；(c) M<sub>D</sub> = M<sub>0,D</sub> − 3H 的影響線，x = 8 m 處變號</figcaption>
+  </figure>
+  <details><summary>看解答</summary>
+    <p><strong>(1) 反力</strong>：20 kN 作用在 x = 5；均布合力 2 × 10 = 20 kN 作用在 x = 15。</p>
+    <span class="eq">ΣM<sub>B</sub> = 0：V<sub>A</sub>(20) − 20(15) − 20(5) = 0　→　V<sub>A</sub> = 20 kN（↑），V<sub>B</sub> = 40 − 20 = 20 kN（↑）</span>
+    <span class="eq">左半對 C：M<sub>0,C</sub> = 20(10) − 20(5) = 100 kN·m　→　H = 100 / 4 = 25 kN</span>
+    <p>右半驗算：M<sub>0,C</sub> = 20(10) − 2(10)(5) = 100 kN·m ✓（左右算出同一個 M<sub>0,C</sub>，代表垂直反力沒算錯）。</p>
+    <p><strong>(2) M<sub>D</sub></strong>：</p>
+    <span class="eq">M<sub>0,D</sub> = V<sub>A</sub>(5) = 100 kN·m；　M<sub>D</sub> = 100 − 25(3) = 25 kN·m</span>
+    <p><strong>(3) 影響線</strong>：單位載重在 x 處，簡支梁反力 V<sub>B</sub> = x/20、V<sub>A</sub> = 1 − x/20。</p>
+    <span class="eq">H：0 ≤ x ≤ 10 時 H = V<sub>B</sub>(10)/4 = x/8；　10 ≤ x ≤ 20 時 H = V<sub>A</sub>(10)/4 = (20 − x)/8；最大 1.25（x = 10）</span>
+    <span class="eq">M<sub>D</sub> = M<sub>0,D</sub> − 3H：</span>
+    <span class="eq">0 ≤ x ≤ 5：M<sub>0,D</sub> = 15·(x/20) = 0.75x → M<sub>D</sub> = 0.75x − 0.375x = 0.375x</span>
+    <span class="eq">5 ≤ x ≤ 10：M<sub>0,D</sub> = 5(1 − x/20) → M<sub>D</sub> = 5 − 0.625x</span>
+    <span class="eq">10 ≤ x ≤ 20：M<sub>D</sub> = 5 − x/4 − 3(20 − x)/8 = x/8 − 2.5</span>
+    <p>關鍵值：x = 5 → +1.875；x = 8 → 0；x = 10 → −1.25；x = 20 → 0（見圖 6c）。</p>
+    <p><strong>用影響線驗算</strong>（集中力 × 縱距＋分布載重 × 影響線面積）：</p>
+    <span class="eq">H = 20 × 0.625 + 2 × (½ × 10 × 1.25) = 12.5 + 12.5 = 25 kN ✓</span>
+    <span class="eq">M<sub>D</sub> = 20 × 1.875 + 2 × (½ × 10 × (−1.25)) = 37.5 − 12.5 = 25 kN·m ✓</span>
+    <p class="ans">答：V<sub>A</sub> = V<sub>B</sub> = 20 kN ↑，H = 25 kN；M<sub>D</sub> = 25 kN·m；影響線如上式與圖 6。</p>
+    <p>觀察：M<sub>D</sub> 影響線在左段為正、右段為負。所以「右半跨有載重」會<strong>減少</strong> D 點彎矩——這就是拱要考慮半跨載重的原因。93 年第 3 題要求的 V<sub>A</sub>、V<sub>B</sub>、H、M<sub>D</sub> 四條影響線，就是照這個流程寫方程式；Day 27 會再系統化。</p>
+  </details>
+</div>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 B　限用切過 BC 的斷面法（仿 112 年第 3 題型式，數字自編）</div>
+  <p>纜索 ABCD 兩端 A、D 為等高鉸支承，水平跨距 12 m 三等分。B 點掛 P = 3 kN，C 點掛 4P = 12 kN。已知 C 點在 AD 連線下方 9 m。纜索完全柔性、不伸長、自重不計。求 (1) B 點下垂距離 y；(2) 纜段 BC 的拉力。<strong>限定使用切過 BC 的斷面法。</strong></p>
+  <figure>
+  <svg viewBox="0 0 560 320" role="img" aria-label="纜索 ABCD 與切過 BC 段的斷面">
+    <defs>
+      <marker id="a7L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+      <marker id="a7R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+    </defs>
+    <line x1="60" y1="40" x2="500" y2="40" class="dim"/>
+    <polyline points="60,40 206.7,172 353.3,238 500,40" class="st"/>
+    <circle cx="60" cy="40" r="5" class="sup"/><circle cx="500" cy="40" r="5" class="sup"/>
+    <circle cx="206.7" cy="172" r="3.5" class="sup"/><circle cx="353.3" cy="238" r="3.5" class="sup"/>
+    <text x="44" y="62">A</text><text x="508" y="62">D</text>
+    <text x="196" y="166" text-anchor="end">B</text><text x="364" y="250">C</text>
+    <line x1="206.7" y1="177" x2="206.7" y2="222" class="ld" stroke-width="2.6" marker-end="url(#a7L)"/>
+    <text x="198" y="214" class="ldt hd" text-anchor="end">P = 3 kN</text>
+    <line x1="353.3" y1="243" x2="353.3" y2="288" class="ld" stroke-width="2.6" marker-end="url(#a7L)"/>
+    <text x="300" y="286" class="ldt hd" text-anchor="end">12 kN</text>
+    <line x1="218" y1="40" x2="218" y2="172" class="dim"/><text x="224" y="110" class="mt">y = ?</text>
+    <line x1="342" y1="40" x2="342" y2="238" class="dim"/><text x="336" y="140" class="mt" text-anchor="end">9 m</text>
+    <!-- cut -->
+    <line x1="296" y1="168" x2="264" y2="246" class="ld" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="300" y="178" class="ldt">切斷面</text>
+    <line x1="500" y1="36" x2="500" y2="4" class="rx" marker-end="url(#a7R)"/>
+    <text x="508" y="20" class="rxt">D<tspan dy="4" font-size="11">y</tspan></text>
+    <line x1="504" y1="40" x2="546" y2="40" class="rx" marker-end="url(#a7R)"/>
+    <text x="530" y="62" class="rxt">H</text>
+    <line x1="60" y1="300" x2="500" y2="300" class="dim"/>
+    <text x="133" y="314" class="mt" text-anchor="middle">4 m</text><text x="280" y="314" class="mt" text-anchor="middle">4 m</text><text x="427" y="314" class="mt" text-anchor="middle">4 m</text>
+  </svg>
+  <figcaption>圖 7　綜合例題 B：在 BC 段切開，取右側 CD 為自由體，對 C 取矩求 H，再取左側對 B 取矩求 y</figcaption>
+  </figure>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　整體平衡</strong>（A、D 等高）：</p>
+    <span class="eq">ΣM<sub>D</sub> = 0：A<sub>y</sub>(12) − 3(8) − 12(4) = 0　→　A<sub>y</sub> = 72/12 = 6 kN（↑），D<sub>y</sub> = 15 − 6 = 9 kN（↑）</span>
+    <p><strong>Step 2　切過 BC，取右側自由體（含 C 點、CD 段、D 支承）</strong>。切口處只有 T<sub>BC</sub>，它的作用線通過 C 點（BC 是直線段），所以對 C 取矩時 T<sub>BC</sub> 消失：</p>
+    <span class="eq">ΣM<sub>C</sub> = 0：D<sub>y</sub>(4) − H(9) = 0　→　H = 36/9 = 4 kN</span>
+    <p><strong>Step 3　取左側自由體（含 A、AB 段、B 點），對 B 取矩</strong>（T<sub>BC</sub> 作用線通過 B）：</p>
+    <span class="eq">ΣM<sub>B</sub> = 0：A<sub>y</sub>(4) − H·y = 0　→　y = 24/4 = 6 m</span>
+    <p><strong>Step 4　T<sub>BC</sub></strong>：取左側自由體，切口處 T<sub>BC</sub> 的水平分量 = H = 4 kN，垂直分量 = A<sub>y</sub> − P = 6 − 3 = 3 kN：</p>
+    <span class="eq">T<sub>BC</sub> = √(4² + 3²) = 5 kN</span>
+    <p class="ans">答：(1) y = 6 m；(2) T<sub>BC</sub> = 5 kN（拉力）。</p>
+    <p><strong>檢核</strong>：BC 段幾何坡度 (9 − 6)/4 = 0.75，力的比例 3/4 = 0.75 ✓。各段拉力 T<sub>AB</sub> = √(4² + 6²) = 7.21 kN、T<sub>CD</sub> = √(4² + 9²) = 9.85 kN，CD 段最陡、拉力最大，合理。</p>
+    <p><strong>作答格式提醒</strong>：題目限定斷面法時，答案卷上要<strong>畫出切線位置、標明取哪一側為自由體、寫出對哪一點取矩</strong>。用一般纜索定理一行算出來雖然快，在這種題目可能被判「未使用指定方法」——可以放在最後當檢核。</p>
+  </details>
+</div>
+
+<!-- ============ 重點整理 ============ -->
+<h2>重點整理</h2>
+<div class="box key">
+<ol>
+  <li><strong>纜索假設</strong>：完全柔性（只受拉、任一點 M = 0）、不伸長、通常不計自重；集中載重下為折線，各段為直線二力桿。</li>
+  <li><strong>H 處處相同</strong>：只受垂直載重時，每段拉力的水平分量都等於 H；T = √(H² + V²)，最陡段（多在支承旁）拉力最大。</li>
+  <li><strong>一般纜索定理</strong>：H·y = M<sub>0</sub>，y 從兩支承連線（弦線）量起；支承不等高也成立。纜索形狀 = 簡支梁 M<sub>0</sub> 圖的形狀。</li>
+  <li><strong>拋物線纜索</strong>：H = wL²/(8h)，V = wL/2，T<sub>max</sub> = √(H² + V²) 在支承，T<sub>min</sub> = H 在最低點；水平均布 → 拋物線，沿纜長均布（自重）→ 懸鏈線。</li>
+  <li><strong>三鉸拱</strong>：r = 4、頂鉸 c = 1 → 靜定。等高支承時垂直反力同簡支梁，H = M<sub>0,C</sub>/h，兩端水平推力指向拱內；h 愈小推力愈大。</li>
+  <li><strong>拱的彎矩</strong>：M = M<sub>0</sub> − H·y；軸壓力 N = H cos θ + V<sub>0</sub> sin θ，剪力 V = V<sub>0</sub> cos θ − H sin θ。</li>
+  <li><strong>合理拱軸</strong>：拱軸與 M<sub>0</sub> 圖同形時 M ≡ 0、只受軸壓；拋物線拱 + 全跨均布 = 純壓。半跨載重會產生正負彎矩，是設計控制情況。</li>
+  <li><strong>考場格式</strong>：題目限定斷面法時，切線、自由體、取矩點三樣都要寫出來；定理留作檢核。</li>
+</ol>
+</div>
+
+<!-- ============ 歷屆考題關係 ============ -->
+<h2>與歷屆考題的關係</h2>
+<p>以下為專技高考土木工程技師「結構分析（包括材料力學與結構學）」中，與纜索、三鉸拱或三鉸結構有關的試題（題號依考選部試題）：</p>
+<div class="tablewrap"><table>
+<tr><th>年度・題號</th><th>題目要點</th><th>用到今天的哪一段</th></tr>
+<tr><td>112 年第 3 題（30 分）</td><td>纜繩承受載重，P = 3 kN，求距離 y 及纜繩 BC 的拉力；假設纜繩完全柔性、不伸長、不計自重；限定使用切過 BC 的斷面法，其他方法不計分</td><td>§1 切開取矩求下垂量、§2 纜索定理（檢核用）、綜合例題 B 同型</td></tr>
+<tr><td>93 年第 3 題（25 分）</td><td>對稱拋物線三鉸拱（h = 0.2L，D 點位於 x = 0.25L、y = 0.75h），繪 V<sub>A</sub>、V<sub>B</sub>、水平反力 H 及 D 點彎矩 M<sub>D</sub> 的影響線並標明方程式（93 年專技人員技師檢覈筆試，類科土木工程技師）</td><td>§4 H = M<sub>0,C</sub>/h、§5 M = M<sub>0</sub> − H·y、綜合例題 A 同型</td></tr>
+<tr><td>106 年第 1 題（25 分）</td><td>三鉸橋型剛構架，繪支承 A 的水平反力 A<sub>x</sub>、垂直反力 A<sub>y</sub> 及 E 點剪力 V<sub>E</sub> 的影響線，標示 C、D、E、F、G 點之值</td><td>§4 三鉸結構求反力（頂鉸 M = 0）的步驟；影響線於 Day 27 詳述</td></tr>
+</table></div>
+<div class="box tip">
+  <div class="box-title">出題趨勢觀察</div>
+  纜索與拱在技師考試不是每年出，但一出就是 25～30 分的大題，而且常和<strong>指定解法</strong>（112 年限定斷面法）或<strong>影響線</strong>（93 年三鉸拱、106 年三鉸剛構架）綁在一起。共通的核心只有一句：<strong>「鉸接點（或纜索上任一點）彎矩為零」→ 切開、取一半、對該點取矩</strong>。名詞解釋方面，「合理拱軸（壓力線）」、「拋物線纜索與懸鏈線」、「拱的水平推力與繫桿」都是可以準備的題材。
+</div>
+
+<!-- ============ 今日申論 ============ -->
+<h2>今日申論</h2>
+<div class="ex">
+  <div class="ex-title">練習題（自擬，非歷屆原題）</div>
+  <p>試比較相同跨距 L 的簡支梁與三鉸拱在承受垂直載重時的受力行為差異，並說明何謂「合理拱軸」；以全跨水平均布載重 w 為例，推導合理拱軸的方程式。（20 分）</p>
+  <p>建議作答時間：15 分鐘。先自己在紙上寫，再看參考架構。</p>
+  <details><summary>看答題架構與參考答案</summary>
+    <p><strong>一、受力行為比較（約 8 分）</strong></p>
+    <ul>
+      <li>簡支梁：支承只有垂直反力，載重全部以<strong>彎矩與剪力</strong>傳遞，斷面上下緣一拉一壓，跨度大時彎矩大，材料利用率低。</li>
+      <li>三鉸拱：兩端鉸支承除垂直反力外還有<strong>水平推力 H</strong>（= M<sub>0,C</sub>/h）。任一斷面 M = M<sub>0</sub> − H·y，推力抵銷大部分梁彎矩，構件主要承受<strong>軸壓力</strong>，適合混凝土、石材等抗壓材料。</li>
+      <li>代價：支承（基礎）必須抵抗水平推力；拱高 h 愈小推力愈大，必要時設繫桿承受推力。</li>
+      <li>靜定性：三鉸拱 r = 4、頂鉸條件方程式 1，為靜定結構；溫度變化與支承沉陷不產生內力（相對於兩鉸拱、無鉸拱）。</li>
+    </ul>
+    <p><strong>二、合理拱軸定義（約 4 分）</strong></p>
+    <p>在某一特定載重下，使拱軸各斷面彎矩皆為零（只受軸力）的拱軸形狀，稱為該載重的合理拱軸，又稱壓力線。由 M = M<sub>0</sub> − H·y = 0 得 y = M<sub>0</sub>/H，即合理拱軸與同跨距簡支梁的彎矩圖相似。合理拱軸與載重分布有關，載重改變則合理拱軸隨之改變。</p>
+    <p><strong>三、推導（約 6 分，附簡圖）</strong></p>
+    <ul>
+      <li>全跨均布 w：M<sub>0(x)</sub> = (wL/2)x − wx²/2 = (w/2)x(L − x)。</li>
+      <li>頂鉸在跨中、拱高 h：H = M<sub>0,C</sub>/h = wL²/(8h)。</li>
+      <li>y = M<sub>0</sub>/H = [(w/2)x(L − x)] / [wL²/(8h)] = <strong>4h·x(L − x)/L²</strong>，為二次拋物線。</li>
+    </ul>
+    <p><strong>四、結語（約 2 分）</strong>：拋物線拱受全跨均布載重時為純壓構件；實際載重（如半跨活載重）偏離此分布時拱內仍產生彎矩，設計須考慮最不利載重配置。拋物線纜索為其「倒影」，在同一載重下為純拉構件。</p>
+    <p><strong>寫作提醒</strong>：比較題用「表格或對照條列」最清楚；推導題一定要附一張標有 L、h、w、H 的簡圖，並把 M = M<sub>0</sub> − H·y 這條關鍵式寫出來。</p>
+  </details>
+</div>
+
+<!-- ============ 明日預告 ============ -->
+<h2>明日預告</h2>
+<div class="box goal">
+  <div class="box-title">Day 8｜結構分析：應力與應變——軸向載重、虎克定律、蒲松比</div>
+  Day 1～7 我們一直在求「力」：反力、內力、桿力、纜索拉力。明天開始進入材料力學，問的是「這個力放在這個斷面上，材料受不受得了」。例題 7-3 最後用 A = T/σ 估算主纜斷面積，就是明天 σ = P/A 的第一步；接著會學應變、彈性模數 E、虎克定律，以及桿件受拉時橫向會變細的蒲松比 ν。
+</div>
+
+<div class="nav-bottom"><a href="d006.html">← Day 6</a><a href="../index.html">回講義目錄</a><span class="meta">下一講：Day 8（明天中午上架）</span></div>
+
+</div>
+</body>
+</html>
