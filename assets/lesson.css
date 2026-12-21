@@ -37,6 +37,8 @@ h3{font-size:18px;margin:22px 0 8px}
 .box.goal{background:var(--blue-soft);border-color:transparent}
 .box.key{background:var(--accent-soft);border-color:transparent}
 .box.tip{background:var(--green-soft);border-color:transparent}
+.box.term{border-left:4px solid var(--blue);font-size:15px;line-height:1.7}
+.box.term .box-title{color:var(--blue)}
 .box > :first-child{margin-top:0}.box > :last-child{margin-bottom:0}
 .box-title{font-weight:700;margin-bottom:4px}
 table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0;background:var(--paper)}
