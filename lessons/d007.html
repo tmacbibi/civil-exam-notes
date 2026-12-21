@@ -55,6 +55,10 @@
   <li><strong>完全柔性</strong>：抵抗不了彎矩與剪力，只能沿自己的方向受拉。所以纜索上<strong>任一點的彎矩都是 0</strong>，兩個載重之間的纜段是一根直的二力桿。</li>
   <li><strong>不伸長</strong>：幾何形狀由載重決定，計算時用變形後的形狀即可，不考慮伸長造成的形狀變化。</li>
 </ol>
+<div class="box term">
+  <div class="box-title">名詞小框｜纜索（cable）</div>
+  細長、完全柔性的拉力構件，只能沿自身方向受拉，不能抵抗彎矩與剪力，形狀隨載重改變。吊橋主纜、斜張橋鋼索、輸電線都是。
+</div>
 <p>受集中載重時，纜索會變成一段一段的折線。每個轉折點都是一個「節點」，像桁架節點一樣兩個方向的力要平衡。</p>
 
 <h3>最重要的觀念：水平拉力 H 處處相同</h3>
@@ -142,6 +146,10 @@
   <li>結論二：<strong>支承不等高也成立</strong>，只要 y 從「斜的弦線」量起，不是從水平線量起。</li>
   <li>結論三：已知任一點下垂量，就能求 H；有了 H，每一點的下垂量都是 M<sub>0</sub>/H。</li>
 </ul>
+<div class="box term">
+  <div class="box-title">名詞小框｜一般纜索定理（general cable theorem）</div>
+  只受垂直載重的纜索，任一點到兩支承連線（弦線，chord）的垂直距離 y 乘上水平拉力 H，等於同跨距簡支梁在該點的彎矩：H·y = M<sub>0</sub>。
+</div>
 <p>支承不等高時若不用定理，也可以照 §1 的做法，只是整體取矩時 H 會有力臂，要和切開後的取矩方程式<strong>聯立</strong>。考場上兩種方法擇一，另一種拿來檢核。</p>
 
 <figure>
@@ -208,6 +216,10 @@
 <span class="eq">支承垂直反力 V = wL/2，　最大拉力 T<sub>max</sub> = √(H² + V²)（在支承處）；最小拉力 = H（在最低點）</span>
 <span class="eq">纜形：y = 4h·x(L − x)/L²；　纜長近似 S ≈ L[1 + (8/3)(h/L)²]</span>
 <p>由 H = wL²/(8h) 可以看出：<strong>垂度愈小，水平拉力愈大</strong>。把纜拉得很平（h → 0），H 會趨近無限大——這就是為什麼曬衣繩永遠拉不成完全水平。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜垂度（sag）</div>
+  纜索最低點（或指定點）到兩支承連線的垂直距離，常用 h 表示。垂度比 h/L 愈小，水平拉力愈大。
+</div>
 <div class="box key">
   <div class="box-title">拋物線還是懸鏈線？</div>
   載重沿<strong>水平</strong>均布（吊橋橋面）→ 拋物線；載重沿<strong>纜長</strong>均布（只有纜索自重，例如輸電線）→ 懸鏈線（catenary，y = c·cosh(x/c) 型式）。垂度比 h/L 小於約 1/8 時兩者幾乎重合，考題沒有特別說明時用拋物線。名詞解釋可能考這一組對比。
@@ -268,6 +280,10 @@
 <h2>§4 三鉸拱的反力與水平推力</h2>
 
 <p>把纜索倒過來、改用剛性材料做，就得到<strong>拱</strong>（arch）。拱兩端為鉸支承、頂部再設一個內鉸，稱為<strong>三鉸拱</strong>（three-hinged arch）。判別：r = 4，頂鉸提供 1 條條件方程式（M<sub>C</sub> = 0），r − 3 − c = 4 − 3 − 1 = 0 → <strong>靜定</strong>。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜三鉸拱（three-hinged arch）</div>
+  兩端為鉸支承、拱頂再設一個內鉸的拱。r = 4、條件方程式 1，靜定；溫度變化與支承沉陷不會讓它產生內力。
+</div>
 <p>求反力的固定步驟（兩支承等高時）：</p>
 <ol>
   <li><strong>整體對 B 取矩</strong> → A<sub>y</sub>；整體對 A 取矩 → B<sub>y</sub>。兩個水平反力在同一水平線上，取矩時沒有力臂，所以<strong>垂直反力和同跨距簡支梁完全一樣</strong>。</li>
@@ -276,7 +292,15 @@
 </ol>
 <p>步驟 2 寫成通式，和纜索定理是同一個式子：</p>
 <span class="eq">H = M<sub>0,C</sub> / h　（M<sub>0,C</sub>：同跨距簡支梁在頂鉸位置的彎矩；h：拱高）</span>
+<div class="box term">
+  <div class="box-title">名詞小框｜水平推力（horizontal thrust）</div>
+  拱受垂直載重時，支承施加在拱上、指向拱內的水平反力 H；等高支承時 H = M<sub>0,C</sub>/h。推力抵銷了梁的彎矩，使拱主要受壓。
+</div>
 <p>拱愈「扁」（h 愈小），推力 H 愈大，基礎要抵抗的水平力就愈大。這也是為什麼拱橋多蓋在兩岸是堅硬岩盤的峽谷，或者在兩支承間加一根<strong>繫桿</strong>（tie）把推力自己吃掉（繫桿拱）。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜繫桿（tie）</div>
+  連接拱兩端支承的水平拉桿，由它承受水平推力，基礎只需承受垂直力；這種拱稱為繫桿拱（tied arch）。
+</div>
 
 <figure>
 <svg viewBox="0 0 600 320" role="img" aria-label="三鉸拱受集中載重及支承反力">
@@ -346,6 +370,10 @@
 
 <h3>合理拱軸（壓力線）</h3>
 <p>若拱軸的形狀剛好讓 M<sub>(x)</sub> = 0，也就是 y<sub>(x)</sub> = M<sub>0(x)</sub>/H——<strong>拱軸和 M<sub>0</sub> 圖同形狀</strong>——整個拱只受軸壓力，稱為<strong>合理拱軸</strong>（也叫壓力線、funicular shape）。全跨水平均布載重下 M<sub>0</sub> 是拋物線，所以<strong>拋物線拱受全跨均布載重時處處彎矩為零</strong>。這正是 §3 拋物線纜索倒過來：纜索是「純拉」，拋物線拱是「純壓」。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜合理拱軸（funicular shape / line of thrust）</div>
+  在某一特定載重下，讓拱的各斷面彎矩都為零、只受軸壓的拱軸形狀，和同跨距簡支梁的 M<sub>0</sub> 圖相似。全跨均布載重的合理拱軸是二次拋物線。
+</div>
 <p>一旦載重不對稱（例如只有半跨有車），M<sub>0</sub> 不再是拋物線，拱內就會出現彎矩——拱必須依「半跨載重」這類最不利情況設計。</p>
 
 <figure>

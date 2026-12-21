@@ -58,6 +58,10 @@
   <li><strong>桿件自重不計</strong>，或平均分給兩端節點。</li>
 </ol>
 <p>在這四個假設下，每一根桿件都是 Day 1 講過的<strong>二力構件</strong>：只有兩端受力，所以兩端的力必定大小相等、方向相反、沿著桿軸。結論就是——<strong>桁架桿件只有軸力，沒有剪力和彎矩</strong>。每根桿只有一個未知數：軸力 F。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜桁架（truss）・理想桁架（ideal truss）</div>
+  <strong>桁架</strong>：細長桿件以節點連接成三角形單元的結構，例如橋梁、屋架、鐵塔。<br><strong>理想桁架</strong>：分析用的簡化模型——節點為無摩擦銷接、載重只作用在節點、桿件為直桿且不計自重，因此每根桿只受軸力。
+</div>
 
 <figure>
 <svg viewBox="0 0 500 400" role="img" aria-label="理想桁架與桿件拉力、壓力的箭頭畫法">
@@ -135,6 +139,10 @@
 
 <h3>簡單桁架</h3>
 <p>從一個三角形開始，每次「加兩根桿、接出一個新節點」所組成的桁架，稱為<strong>簡單桁架</strong>。三角形本身不會變形，每加一個節點就多 2 條方程式、2 個未知數，所以簡單桁架配上 3 個適當的反力，必定是靜定且穩定的。考題中大部分的桁架都屬於這一類，可以直接用節點法從頭解到尾。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜簡單桁架（simple truss）</div>
+  從一個基本三角形開始，每次加兩根桿、接出一個新節點所組成的桁架。配上 3 個適當的支承反力，必為靜定且穩定。
+</div>
 
 <figure>
 <svg viewBox="0 0 540 250" role="img" aria-label="三座桁架的靜定與穩定判別">
@@ -185,6 +193,10 @@
 
 <!-- ============ §3 ============ -->
 <h2>§3 節點法的步驟與正負號</h2>
+<div class="box term">
+  <div class="box-title">名詞小框｜節點法（method of joints）</div>
+  對桁架每個節點寫 ΣF<sub>x</sub> = 0、ΣF<sub>y</sub> = 0 求桿力的方法。每個節點只有 2 條方程式，所以必須從未知桿力不超過 2 個的節點開始。
+</div>
 
 <p>節點法就是對每一個節點寫 ΣF<sub>x</sub> = 0、ΣF<sub>y</sub> = 0。因為每個節點只有 2 條方程式，<strong>只能從未知桿力不超過 2 個的節點下手</strong>。固定流程：</p>
 <ol>
@@ -377,6 +389,10 @@
   <li><strong>Howe 桁架</strong>：斜桿方向相反，從支承往中央<strong>向上</strong>傾斜 → 斜桿受壓、豎桿受拉。早期木桁架常用（木材受壓好、接頭受拉難，豎桿改用鋼拉桿）。</li>
   <li><strong>Warren 桁架</strong>：沒有豎桿，斜桿一正一反排成 W 形，斜桿拉壓交替。</li>
 </ul>
+<div class="box term">
+  <div class="box-title">名詞小框｜弦桿（chord）・腹桿（web member）</div>
+  <strong>弦桿</strong>：桁架上下外緣的桿件，分上弦、下弦，主要抵抗彎矩（一拉一壓）。<br><strong>腹桿</strong>：上下弦之間的豎桿（vertical）與斜桿（diagonal），主要傳遞剪力。
+</div>
 
 <figure>
 <svg viewBox="0 0 520 250" role="img" aria-label="Pratt 與 Howe 桁架左半部斜桿方向與桿力比較">
@@ -437,6 +453,11 @@
 
 <!-- ============ 綜合例題 ============ -->
 <h2>綜合例題</h2>
+
+<div class="box term">
+  <div class="box-title">名詞小框｜挫屈（buckling）</div>
+  細長壓桿的壓力達到某個臨界值時，突然側向彎曲而失去承載力的現象。臨界載重常遠低於材料降伏所需的力，所以細長桁架桿「拉不斷、但一壓就彎」。尤拉公式在 Day 16 詳講。
+</div>
 
 <div class="ex">
   <div class="ex-title">綜合例題 A　求桁架不挫屈的最大載重（仿 112 年第 2 題型式，數字自編）</div>

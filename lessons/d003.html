@@ -51,6 +51,10 @@
 <h2>§1 剪力圖與彎矩圖的畫法步驟</h2>
 
 <p><strong>剪力圖（V 圖）</strong>與<strong>彎矩圖（M 圖）</strong>的橫軸是梁的位置 x（與梁對齊），縱軸是該斷面的剪力 V、彎矩 M。正負號完全沿用 Day 2 的規定：剪力「左上右下」為正、彎矩「凹向上（笑臉）」為正。本講義把<strong>正值畫在基線上方</strong>，並在圖上標出 ＋、− 號與數值。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜剪力圖（shear force diagram, SFD）・彎矩圖（bending moment diagram, BMD）</div>
+  以梁的位置 x 為橫軸，把每個斷面的剪力 V、彎矩 M 畫成曲線的圖，用來找出最大值與它的位置。本講義正值畫在基線上方。
+</div>
 
 <p>畫圖固定照下面五步，考試時也照這個順序寫，閱卷老師最容易給分：</p>
 <ol>
@@ -292,6 +296,10 @@
   <li><strong>V 圖不受影響</strong>（不跳）。但力偶會改變支承反力，所以整張 V 圖的「高度」仍會跟著變。</li>
   <li><strong>M 圖在力偶處跳階</strong>，跳的量等於力偶矩 M<sub>0</sub>。由左往右看：<strong>順時針力偶 → M 往上跳（+M<sub>0</sub>）；逆時針力偶 → M 往下跳（−M<sub>0</sub>）</strong>。</li>
 </ul>
+<div class="box term">
+  <div class="box-title">名詞小框｜集中力偶（concentrated couple / applied moment）</div>
+  作用在梁上某一點的外加力矩，合力為零。剪力圖不受影響；彎矩圖在該點跳階，跳的量等於力偶矩。
+</div>
 <p>為什麼順時針往上跳？取左段 FBD，切口在力偶右邊：左段上多了一個順時針的 M<sub>0</sub>，切口的正彎矩（右面逆時針）必須多出 M<sub>0</sub> 才能平衡。記法：<strong>順時針力偶和「左面順時針」的正彎矩同方向，所以加上去</strong>。</p>
 
 <figure>
@@ -362,6 +370,10 @@
   <li>跨內 V = 0 處是最大正彎矩；最大負彎矩與最大正彎矩<strong>都要算</strong>，取絕對值大的作為「最大彎矩」，並寫明正負。</li>
   <li>反曲點的位置在 RC 設計很重要：鋼筋要從下緣換到上緣，搭接、截斷都要參考它。</li>
 </ul>
+<div class="box term">
+  <div class="box-title">名詞小框｜正彎矩・負彎矩・反曲點</div>
+  <strong>正彎矩</strong>（positive / sagging moment）：梁下緣受拉、凹向上。<br><strong>負彎矩</strong>（negative / hogging moment）：梁上緣受拉、凸向上，出現在外伸梁、連續梁的支承上方。<br><strong>反曲點</strong>（point of inflection / contraflexure）：彎矩由正轉負（M = 0）、梁彎曲方向改變的點。
+</div>
 
 <figure>
 <svg viewBox="0 0 540 478" role="img" aria-label="例題 3-5 外伸梁全長均布載重加端點集中載重的剪力圖與彎矩圖">

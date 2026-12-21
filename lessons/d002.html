@@ -57,6 +57,10 @@
 <tr><td>剪力 V</td><td>平行斷面（垂直桿軸）</td><td>讓左右兩段上下錯開</td><td>剪應力 VQ/(Ib)、箍筋設計</td></tr>
 <tr><td>彎矩 M</td><td>繞斷面轉動</td><td>讓構件彎曲</td><td>彎曲應力 My/I、主筋設計</td></tr>
 </table></div>
+<div class="box term">
+  <div class="box-title">名詞小框｜內力（internal force）</div>
+  構件被假想切開後，斷面兩側互相作用、讓各段保持平衡的力。平面構件有軸力、剪力、彎矩三種；同一斷面左右兩面的內力大小相等、方向相反。
+</div>
 <p>關鍵觀念：<strong>同一個斷面的左右兩面，內力大小相等、方向相反</strong>（牛頓第三定律）。所以只要算出一邊就好，另一邊自動知道；也因為這樣，內力的正負號不能用「向右為正、向上為正」來定，而要另外約定（§2）。</p>
 
 <figure>
@@ -132,6 +136,10 @@
   <li><strong>剪力 V</strong>：左面向上、右面向下（<strong>左上右下</strong>）為正——會讓一小段梁<strong>順時針</strong>轉。</li>
   <li><strong>彎矩 M</strong>：左面順時針、右面逆時針為正——會讓梁<strong>凹向上（像笑臉）</strong>，下緣受拉、上緣受壓。</li>
 </ul>
+<div class="box term">
+  <div class="box-title">名詞小框｜軸力（axial force）・剪力（shear force）・彎矩（bending moment）</div>
+  <strong>軸力 N</strong>：沿桿軸方向的內力，拉為正。<br><strong>剪力 V</strong>：垂直桿軸、平行斷面的內力，左上右下為正。<br><strong>彎矩 M</strong>：使構件彎曲的內力矩，梁凹向上（下緣受拉）為正。
+</div>
 
 <figure>
 <svg viewBox="0 0 640 230" role="img" aria-label="軸力、剪力、彎矩的正方向">
@@ -190,6 +198,10 @@
 
 <!-- ============ §3 ============ -->
 <h2>§3 斷面法標準步驟</h2>
+<div class="box term">
+  <div class="box-title">名詞小框｜斷面法（method of sections）</div>
+  在要求內力的位置把結構假想切開，取其中一側當自由體，用平衡方程式求斷面上內力的方法。梁（今天）、桁架（Day 6）、纜索（Day 7）都用同一個想法。
+</div>
 
 <p>求梁上某一斷面的內力，固定照下面五步做：</p>
 <ol>
@@ -371,6 +383,10 @@
 <div class="box key">
   <div class="box-title">順帶一提：內鉸處 M = 0</div>
   梁中間若有內鉸（例如格柏梁），內鉸不能傳遞彎矩，所以該斷面 <strong>M = 0</strong>。這正是 Day 1 判別式裡的「條件方程式 c」：在內鉸切開、對內鉸取矩 = 0，就多一條方程式可以解反力。
+</div>
+<div class="box term">
+  <div class="box-title">名詞小框｜格柏梁（Gerber beam）</div>
+  用內鉸把數段梁接起來的多跨靜定梁，例如兩根外伸梁中間「掛」一根簡支梁（稱為掛梁）。內鉸處 M = 0，所以雖然跨越多個支承仍是靜定。
 </div>
 
 <!-- ============ 綜合例題 ============ -->

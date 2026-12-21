@@ -56,8 +56,16 @@
 <p><strong>力矩</strong>是力使物體繞某點轉動的效果，大小等於「力 × 力臂（垂直距離）」。實務上不必找垂直距離，直接用分量算最不容易錯：</p>
 <span class="eq">M<sub>O</sub> = x · F<sub>y</sub> − y · F<sub>x</sub>　（逆時針為正）</span>
 <p>其中 (x, y) 是力作用點相對於 O 點的座標。這個式子就是二維的外積 r × F，正號代表逆時針、負號代表順時針。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜力矩（moment）</div>
+  力使物體繞某一點轉動的效果，大小 = 力 × 力臂（力的作用線到該點的垂直距離），單位 kN·m。本講義以逆時針為正。<br>易混淆：彎矩（bending moment）是構件「內部」的力矩，Day 2 才出現。
+</div>
 
 <p><strong>力偶</strong>是一對大小相等、方向相反、不共線的平行力。力偶的合力為零，只產生轉動效果，力偶矩 M = F·d，<strong>對任何點取矩都一樣</strong>。這是它與單一力最大的不同，等下求反力時常用到。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜力偶（couple）</div>
+  一對大小相等、方向相反、作用線不重合的平行力。合力為零，只產生轉動；力偶矩 M = F·d，對任何點取矩都相同。圖上常畫成一個彎箭頭，也叫集中力偶或集中彎矩。
+</div>
 
 <figure>
 <svg viewBox="0 0 480 280" role="img" aria-label="力的分解與力矩示意圖">
@@ -165,10 +173,19 @@
 <tr><td>固定端（fixed）</td><td>兩方向移動＋轉動</td><td>3</td><td>最常忘記畫反力矩 M<sub>A</sub>。</td></tr>
 <tr><td>纜索、二力桿（link）</td><td>沿桿軸方向</td><td>1</td><td>纜索只能受拉；方向一定沿纜索，指向離開結構。</td></tr>
 </table></div>
+<div class="box term">
+  <div class="box-title">名詞小框｜支承（support）與反力（reaction）</div>
+  支承：結構與地面、牆或柱接觸並受到約束的地方；反力：支承施加在結構上的力。<br><strong>鉸支承</strong>（pin / hinge support，「鉸」念 ㄐㄧㄠˇ）：擋住兩個方向的移動、可以轉動，2 個反力。<br><strong>滾支承</strong>（roller support）：只擋住垂直滾動面的移動，可以滑動與轉動，1 個反力。<br><strong>固定端</strong>（fixed support）：擋住移動也擋住轉動，3 個反力（含反力矩）。
+</div>
 
-<div class="box key">
-  <div class="box-title">二力構件</div>
+<div class="box term">
+  <div class="box-title">名詞小框｜二力構件（two-force member）</div>
   兩端銷接、中間不受力的構件，平衡時兩端的力必定「大小相等、方向相反、沿兩端連線」。看到二力構件就直接知道它的力方向，未知數從 2 個降成 1 個——這是解題省時的關鍵觀念，桁架與纜索題都靠它。
+</div>
+
+<div class="box term">
+  <div class="box-title">名詞小框｜懸臂梁（cantilever beam）</div>
+  一端固定、一端自由的梁。反力全部由固定端提供（A<sub>x</sub>、A<sub>y</sub>、M<sub>A</sub>），r = 3，靜定。陽台、雨遮、招牌支架都是懸臂梁。
 </div>
 
 <div class="ex">
@@ -195,6 +212,10 @@
   <li><strong>標尺寸</strong>：寫上取矩會用到的距離。</li>
   <li><strong>數未知數</strong>：平面問題只有 3 條平衡方程式，未知數超過 3 就要另想辦法（見 §5）。</li>
 </ol>
+<div class="box term">
+  <div class="box-title">名詞小框｜自由體圖（free-body diagram, FBD）</div>
+  把要分析的結構（或它的一部分）從支承與相鄰構件中隔離出來，畫上所有作用在它身上的載重、反力與尺寸的圖。任何靜力問題的第一步。
+</div>
 <p>假設方向算出負值，代表實際方向相反，<strong>不用回頭重算</strong>，答案寫清楚實際方向即可。</p>
 
 <figure>
@@ -235,6 +256,11 @@
 <figcaption>圖 3　外伸梁：(a) 原結構；(b) 拿掉支承、換成反力後的自由體圖（未知數 A<sub>x</sub>、A<sub>y</sub>、B<sub>y</sub> 共 3 個）</figcaption>
 </figure>
 
+<div class="box term">
+  <div class="box-title">名詞小框｜簡支梁（simply supported beam）・外伸梁（overhanging beam）</div>
+  <strong>簡支梁</strong>：一端鉸支承、一端滾支承的單跨梁，r = 3、靜定；兩端可自由轉動，端點彎矩為 0。<br><strong>外伸梁</strong>：簡支梁的一端或兩端伸出支承之外；外伸段會產生負彎矩，內側支承常被壓得比較重。
+</div>
+
 <div class="ex">
   <div class="ex-title">例題 1-3　外伸梁反力</div>
   <p>如圖 3，A 為鉸支承、B 為滾支承，AB = 6 m，BC = 2 m。AB 段受 3 kN/m 均布載重，C 端受 6 kN 集中載重。求 A、B 反力。</p>
@@ -259,6 +285,10 @@
 
 <h3>分布載重換成等效集中力</h3>
 <p>求反力時（注意：只限求反力與整體平衡），分布載重可用一個合力取代：<strong>合力大小 = 載重圖的面積，作用位置 = 載重圖的形心</strong>。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜分布載重（distributed load）</div>
+  連續作用在一段長度上的載重，單位 kN/m。<br><strong>均布載重</strong>（uniformly distributed load, UDL）：強度處處相同，例如樓板自重。<br><strong>三角形載重</strong>（triangular / linearly varying load）：強度線性變化，例如水壓、土壓。<br><strong>梯形載重</strong>（trapezoidal load）：均布＋三角形。
+</div>
 
 <figure>
 <svg viewBox="0 0 640 230" role="img" aria-label="均布載重與三角形載重的等效集中力">
@@ -325,7 +355,15 @@
 <tr><td>r &gt; 3，且幾何穩定</td><td>靜不定，度數 = r − 3</td><td>需加變形諧合條件（Day 21 起）</td></tr>
 <tr><td>反力全部平行，或全部交於一點</td><td>幾何不穩定（即使 r ≥ 3）</td><td>不能當結構用</td></tr>
 </table></div>
+<div class="box term">
+  <div class="box-title">名詞小框｜靜定（statically determinate）・靜不定（statically indeterminate）・不穩定（unstable）</div>
+  <strong>靜定</strong>：只用平衡方程式就能求出全部反力與內力。<br><strong>靜不定</strong>：未知數多於平衡方程式，須加入變形諧合條件；多出的個數稱為靜不定度數（degree of indeterminacy）。<br><strong>不穩定</strong>：無法維持平衡、會產生剛體運動；反力數量足夠但排列不當者稱為幾何不穩定（geometrically unstable）。
+</div>
 <p>多個構件以內鉸相連時，每個內鉸多提供一條條件方程式（該點彎矩為零），判別式改為：<strong>r − 3 − c</strong>（c 為條件方程式數），等於 0 為靜定、大於 0 為靜不定。桁架與剛架另有公式，之後遇到再補。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜內鉸（internal hinge）</div>
+  結構內部連接兩個構件的鉸，可以轉動、不能傳遞彎矩，所以該點 M = 0，多提供一條條件方程式。<br>易混淆：鉸支承接地、提供 2 個反力；內鉸不接地、不提供反力。
+</div>
 
 <figure>
 <svg viewBox="0 0 640 220" role="img" aria-label="四種支承組合的穩定與靜定判別">
