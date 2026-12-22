@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 8 應力與應變</title>
+<meta name="description" content="土木技師備考講義 Day 8｜結構分析：應力與應變：軸向載重、虎克定律、蒲松比">
+<meta name="theme-color" content="#b4532a">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar"><a href="../index.html">← 講義目錄</a><span class="meta">Day 8 / 120</span></div>
+
+<header class="lesson-head">
+  <div class="kicker">DAY 8 · 結構分析 · 第 8 章</div>
+  <h1>應力與應變：軸向載重、虎克定律、蒲松比</h1>
+  <div class="meta">約 60 分鐘｜2026-12-22｜對應考科：結構分析（包括材料力學與結構學）</div>
+  <div class="box goal">
+    <div class="box-title">今天學完你要會</div>
+    <ol>
+      <li>用 σ = N/A 算軸向構件的正向應力，會畫軸力圖、分辨拉（＋）與壓（−），單位換算 MPa = N/mm² 不出錯。</li>
+      <li>分辨單剪與雙剪，算出銷或螺栓的平均剪應力與承壓應力。</li>
+      <li>看懂軟鋼的應力–應變曲線：比例限度、降伏強度、極限強度、頸縮，以及安全係數與容許應力。</li>
+      <li>用虎克定律 σ = Eε 與 δ = NL/(EA) 求桿件伸長量（含分段桿）。</li>
+      <li>用蒲松比 ν 求橫向變形、體積變化，並會用二維廣義虎克定律由應力求應變、由應變反算應力。</li>
+    </ol>
+  </div>
+  <div class="box">
+    <div class="box-title">時間分配（建議）</div>
+    <ul class="timeplan">
+      <li>§1 正向應力與軸力圖：10 分鐘</li>
+      <li>§2 平均剪應力與承壓應力：8 分鐘</li>
+      <li>§3 應變與應力–應變曲線：12 分鐘</li>
+      <li>§4 虎克定律與軸向變形：10 分鐘</li>
+      <li>§5 蒲松比與廣義虎克定律：10 分鐘</li>
+      <li>綜合例題、重點整理、今日申論：10 分鐘</li>
+    </ul>
+  </div>
+</header>
+
+<div class="box tip">
+  <div class="box-title">為什麼學這個</div>
+  Day 1～7 一直在求「力」：反力、內力、桁架桿力、纜索拉力。從今天開始進入材料力學，要回答的是「這個力放在這個斷面上，材料受不受得了、會變形多少」。結構分析考科雖然大題多半是靜不定與變位，但題目幾乎都把 <strong>E、ν、A、降伏應力、安全係數</strong> 當已知條件丟給你：111 年第 1 題給 E 與 ν 要求應變、110 年第 1 題給降伏應力與安全係數要求安全溫度範圍、95 年第 5 題直接考「波松比」「彈性模量」名詞解釋。今天這一章就是後面所有應力、變位、能量法的單位與符號基礎。
+</div>
+
+<!-- ============ §1 ============ -->
+<h2>§1 正向應力與軸力圖</h2>
+
+<p>同樣 50 kN 的拉力，掛在一根筷子粗的鋼絲上會斷，掛在拇指粗的鋼棒上卻沒事。差別在於「每單位面積分到多少力」——這就是<strong>應力</strong>。軸向構件（桁架桿、吊桿、柱）切開後，斷面上的內力只有軸力 N（Day 2），若 N 通過斷面形心，應力在斷面上均勻分布：</p>
+<span class="eq">σ = N / A　　（拉為正、壓為負）</span>
+<p>單位：力 N、面積 mm² 時，<strong>1 N/mm² = 1 MPa</strong>；1 GPa = 1000 MPa = 1 kN/mm²。考試計算建議一律換成 N 與 mm，算出來直接就是 MPa，最不容易錯。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜正向應力（normal stress）</div>
+  垂直作用在斷面上的單位面積內力，符號 σ，單位 MPa（N/mm²）。σ = N/A 是平均值；斷面上各點的應力指向離開斷面者為拉應力（tensile stress，＋），壓向斷面者為壓應力（compressive stress，−）。<br>易混淆：「壓力」（pressure）是作用在表面的外加分布力；「應力」是材料內部的力。
+</div>
+
+<figure>
+<svg viewBox="0 0 600 250" role="img" aria-label="軸向拉桿切開後斷面上均勻分布的正向應力">
+  <defs>
+    <marker id="a1L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="a1R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+  </defs>
+  <text x="20" y="22" class="hd">(a) 受軸拉力的桿件</text>
+  <rect x="110" y="50" width="380" height="36" class="thin"/>
+  <line x1="110" y1="68" x2="40" y2="68" class="ld" stroke-width="3" marker-end="url(#a1L)"/>
+  <line x1="490" y1="68" x2="560" y2="68" class="ld" stroke-width="3" marker-end="url(#a1L)"/>
+  <text x="44" y="58" class="ldt hd">P</text><text x="544" y="58" class="ldt hd">P</text>
+  <line x1="300" y1="38" x2="300" y2="98" class="dim"/>
+  <text x="306" y="110" class="mt">切面 m–m（斷面積 A）</text>
+
+  <text x="20" y="148" class="hd">(b) 取左半部自由體</text>
+  <rect x="110" y="170" width="190" height="36" class="thin"/>
+  <line x1="110" y1="188" x2="40" y2="188" class="ld" stroke-width="3" marker-end="url(#a1L)"/>
+  <text x="44" y="178" class="ldt hd">P</text>
+  <g class="rx">
+    <line x1="300" y1="173" x2="336" y2="173" marker-end="url(#a1R)"/>
+    <line x1="300" y1="181" x2="336" y2="181" marker-end="url(#a1R)"/>
+    <line x1="300" y1="189" x2="336" y2="189" marker-end="url(#a1R)"/>
+    <line x1="300" y1="197" x2="336" y2="197" marker-end="url(#a1R)"/>
+    <line x1="300" y1="205" x2="336" y2="205" marker-end="url(#a1R)"/>
+  </g>
+  <text x="346" y="184" class="rxt hd">σ = N/A</text>
+  <text x="346" y="204" class="rxt">均勻分布，合力 N = P</text>
+  <text x="110" y="236" class="mt">ΣF = 0 → σ·A − P = 0 → σ = P/A（離開斷面 = 拉應力）</text>
+</svg>
+<figcaption>圖 1　把拉桿切開，斷面上的正向應力 σ 均勻分布，合力等於軸力 N</figcaption>
+</figure>
+
+<p>σ = N/A 是平均應力。在集中載重的作用點、斷面突變處（孔、缺口、階梯），應力分布並不均勻；但只要離開這些位置約「一個斷面寬度」以上，應力就會趨於均勻。這個觀察稱為聖維南原理，也是我們敢用 σ = N/A 的理由。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜聖維南原理（Saint-Venant's principle）</div>
+  靜力等效的兩組載重（合力與合力矩相同），在距離作用處稍遠（約等於構件斷面最大尺寸）的位置，產生的應力分布幾乎相同。所以只有載重點與斷面突變附近需要另外考慮應力集中（stress concentration），其餘地方可用平均應力計算。名詞解釋常考。
+</div>
+
+<p>桿件沿長度受多個軸向力時，先畫<strong>軸力圖</strong>（N 圖）：由自由端開始，逐段切開求 N，拉為正、壓為負；再每段除以該段面積得 σ。<strong>最大應力不一定在軸力最大的那段</strong>，面積小的段落常常才是關鍵。</p>
+
+<figure>
+<svg viewBox="0 0 600 270" role="img" aria-label="階梯桿 ABC 的載重與軸力圖">
+  <defs>
+    <marker id="a2L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+  </defs>
+  <!-- wall -->
+  <line x1="60" y1="30" x2="60" y2="120" class="st"/>
+  <g class="gnd"><line x1="60" y1="36" x2="48" y2="48"/><line x1="60" y1="56" x2="48" y2="68"/><line x1="60" y1="76" x2="48" y2="88"/><line x1="60" y1="96" x2="48" y2="108"/><line x1="60" y1="114" x2="48" y2="126"/></g>
+  <!-- bar -->
+  <rect x="60" y="55" width="240" height="40" class="thin"/>
+  <rect x="300" y="65" width="200" height="20" class="thin"/>
+  <text x="66" y="48">A</text><text x="292" y="48">B</text><text x="506" y="62">C</text>
+  <text x="120" y="80" class="mt">A₁ = 800 mm²</text>
+  <text x="330" y="80" class="mt">A₂ = 400 mm²</text>
+  <!-- loads -->
+  <line x1="372" y1="38" x2="304" y2="38" class="ld" stroke-width="3" marker-end="url(#a2L)"/>
+  <line x1="372" y1="112" x2="304" y2="112" class="ld" stroke-width="3" marker-end="url(#a2L)"/>
+  <text x="378" y="42" class="ldt hd">50 kN</text><text x="378" y="116" class="ldt hd">50 kN</text>
+  <line x1="500" y1="75" x2="566" y2="75" class="ld" stroke-width="3" marker-end="url(#a2L)"/>
+  <text x="520" y="62" class="ldt hd">40 kN</text>
+  <!-- dims -->
+  <line x1="60" y1="146" x2="300" y2="146" class="dim"/><line x1="300" y1="146" x2="500" y2="146" class="dim"/>
+  <text x="160" y="142" class="mt">1.0 m</text><text x="384" y="142" class="mt">0.8 m</text>
+  <!-- N diagram -->
+  <text x="14" y="200" class="hd">N</text>
+  <line x1="60" y1="200" x2="520" y2="200" class="thin"/>
+  <rect x="60" y="200" width="240" height="45" class="area"/>
+  <line x1="60" y1="245" x2="300" y2="245" class="ld"/>
+  <rect x="300" y="170" width="200" height="30" class="area" style="fill:var(--react)"/>
+  <line x1="300" y1="170" x2="500" y2="170" class="rx"/>
+  <text x="110" y="234" class="ldt hd">−60 kN（壓）</text>
+  <text x="340" y="164" class="rxt hd">+40 kN（拉）</text>
+</svg>
+<figcaption>圖 2　階梯桿 ABC（A 端固定）與軸力圖：AB 段受壓 60 kN、BC 段受拉 40 kN（B 點上下兩支箭頭合計 100 kN 向左）</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 8-1　階梯桿的軸力與應力</div>
+  <p>如圖 2，鋼桿 A 端固定於牆，AB 段斷面積 800 mm²、BC 段 400 mm²。B 點（斷面變化處）受向左 100 kN，C 端受向右 40 kN。求各段軸力與正向應力。</p>
+  <details><summary>看解答</summary>
+    <p>從自由端 C 開始切，就不必先求牆的反力。</p>
+    <p>① BC 段：切在 BC 之間取右半部，只有 C 端 40 kN 向右拉著：</p>
+    <span class="eq">N<sub>BC</sub> = +40 kN（拉）　→　σ<sub>BC</sub> = 40 000 N / 400 mm² = +100 MPa</span>
+    <p>② AB 段：切在 AB 之間取右半部，受 40 kN 向右與 100 kN 向左。假設 N<sub>AB</sub> 為拉（指向離開切面，向左）：</p>
+    <span class="eq">ΣF<sub>x</sub> = 0：−N<sub>AB</sub> + 40 − 100 = 0　→　N<sub>AB</sub> = −60 kN（壓）</span>
+    <span class="eq">σ<sub>AB</sub> = −60 000 / 800 = −75 MPa</span>
+    <p class="ans">答：N<sub>AB</sub> = 60 kN（壓），σ<sub>AB</sub> = 75 MPa 壓應力；N<sub>BC</sub> = 40 kN（拉），σ<sub>BC</sub> = 100 MPa 拉應力。</p>
+    <p>檢核：整根桿 ΣF<sub>x</sub> = 0 → 牆反力 R<sub>A</sub> = 100 − 40 = 60 kN（向右推），正好等於 AB 段的壓力 60 kN ✓。注意 AB 段軸力較大（60 kN），但<strong>最大應力在 BC 段</strong>（100 MPa），因為 BC 段面積只有一半。</p>
+  </details>
+</div>
+
+<!-- ============ §2 ============ -->
+<h2>§2 平均剪應力與承壓應力</h2>
+
+<p>當力<strong>平行</strong>於斷面時，產生的是剪應力。最典型的是銷（pin）與螺栓：兩塊板想朝相反方向滑動，銷在板與板的交界面上被「剪」。平均剪應力：</p>
+<span class="eq">τ<sub>avg</sub> = V / A　　（V：該剪力面上的剪力，A：剪力面面積）</span>
+<p>判斷要點是<strong>數剪力面</strong>：兩塊板搭接、銷只有一個面被剪，稱<strong>單剪</strong>，V = P；一塊板夾在 U 形夾板（clevis）中間，銷有兩個面被剪，稱<strong>雙剪</strong>，每面 V = P/2。</p>
+<p>銷同時也會壓在孔壁上，孔壁受到的平均壓應力稱為<strong>承壓應力</strong>，用投影面積計算：</p>
+<span class="eq">σ<sub>b</sub> = P / (t · d)　　（t：板厚，d：銷直徑）</span>
+<div class="box term">
+  <div class="box-title">名詞小框｜剪應力（shear stress）・承壓應力（bearing stress）</div>
+  <strong>剪應力</strong> τ：平行作用在斷面上的單位面積內力，單位 MPa。螺栓、銷、梁的腹板、扭轉的圓軸都以剪應力為主。<br><strong>承壓應力</strong> σ<sub>b</sub>：兩個物體接觸面上的壓應力，例如銷壓在孔壁、柱腳壓在基腳上；以接觸的投影面積（t × d）計算。<br>易混淆：單剪（single shear）只有一個剪力面；雙剪（double shear）有兩個，同樣的銷可承受約兩倍載重。
+</div>
+
+<figure>
+<svg viewBox="0 0 620 260" role="img" aria-label="U 形夾板雙剪接頭剖面圖">
+  <defs>
+    <marker id="a3L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+  </defs>
+  <!-- clevis plates -->
+  <rect x="80" y="50" width="250" height="26" class="area" style="fill:var(--struct)"/>
+  <rect x="80" y="50" width="250" height="26" class="thin"/>
+  <rect x="80" y="164" width="250" height="26" class="area" style="fill:var(--struct)"/>
+  <rect x="80" y="164" width="250" height="26" class="thin"/>
+  <!-- middle plate -->
+  <rect x="268" y="102" width="272" height="36" class="thin"/>
+  <!-- pin -->
+  <rect x="289" y="36" width="22" height="168" class="sup"/>
+  <!-- shear planes -->
+  <line x1="262" y1="89" x2="338" y2="89" class="ld" stroke-dasharray="5 3"/>
+  <line x1="262" y1="151" x2="338" y2="151" class="ld" stroke-dasharray="5 3"/>
+  <text x="344" y="93" class="ldt">剪力面 ①</text>
+  <text x="344" y="160" class="ldt">剪力面 ②</text>
+  <!-- loads -->
+  <line x1="540" y1="120" x2="600" y2="120" class="ld" stroke-width="3" marker-end="url(#a3L)"/>
+  <text x="552" y="108" class="ldt hd">P</text>
+  <line x1="80" y1="63" x2="22" y2="63" class="ld" stroke-width="3" marker-end="url(#a3L)"/>
+  <line x1="80" y1="177" x2="22" y2="177" class="ld" stroke-width="3" marker-end="url(#a3L)"/>
+  <text x="18" y="52" class="ldt">P/2</text><text x="18" y="200" class="ldt">P/2</text>
+  <!-- labels -->
+  <text x="96" y="44" class="mt">U 形夾板 t = 8 mm ×2</text>
+  <text x="420" y="125" class="mt">中間板 t = 12 mm</text>
+  <text x="270" y="224" class="mt">銷 d = 20 mm</text>
+  <text x="80" y="248" class="mt">雙剪：每個剪力面 V = P/2</text>
+</svg>
+<figcaption>圖 3　雙剪接頭剖面：銷在兩個剪力面（紅虛線）被剪，每面只分擔 P/2</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 8-2　雙剪銷接頭</div>
+  <p>如圖 3，中間板受拉力 P = 48 kN，以直徑 20 mm 的銷連接到上下兩片 U 形夾板。求 (1) 銷的平均剪應力；(2) 中間板與夾板孔壁的承壓應力。</p>
+  <details><summary>看解答</summary>
+    <p>銷斷面積 A = π(20)²/4 = 314.2 mm²。雙剪，每個剪力面 V = P/2 = 24 kN。</p>
+    <span class="eq">τ = 24 000 / 314.2 = 76.4 MPa</span>
+    <p>承壓：中間板厚 12 mm，整個 P 壓在它的孔壁上；兩片夾板各分 P/2，合計投影面積 2 × 8 × 20。</p>
+    <span class="eq">σ<sub>b,中</sub> = 48 000 / (12 × 20) = 200 MPa　　σ<sub>b,夾</sub> = 48 000 / (2 × 8 × 20) = 150 MPa</span>
+    <p class="ans">答：(1) τ = 76.4 MPa；(2) 中間板承壓 200 MPa，夾板承壓 150 MPa。</p>
+    <p>檢核：若誤當單剪，τ 會變成 152.8 MPa（剛好兩倍）——考試看到 U 形夾板先數剪力面。承壓控制在較薄的那一組（中間板 12 mm &lt; 夾板合計 16 mm），所以中間板較大，合理。</p>
+  </details>
+</div>
+
+<!-- ============ §3 ============ -->
+<h2>§3 應變與應力–應變曲線</h2>
+
+<p>應力描述「受力的強度」，<strong>應變</strong>描述「變形的程度」。長度 L 的桿件伸長 δ，正向應變定義為每單位長度的伸長量：</p>
+<span class="eq">ε = δ / L　　（無因次；伸長為正、縮短為負）</span>
+<p>鋼材在工作載重下的應變很小，通常在 0.001 左右，所以常寫成「με」（微應變，10<sup>−6</sup>）或百分比。剪力造成的則是角度變化，稱為剪應變 γ（單位為弧度）。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜正向應變（normal strain）・剪應變（shear strain）</div>
+  <strong>正向應變</strong> ε：單位長度的伸長或縮短量，ε = δ/L，無單位。<br><strong>剪應變</strong> γ：原本互相垂直的兩條線，受剪後夾角的改變量（弧度）。<br>應變規（strain gauge）量到的就是表面的正向應變；三個方向的應變規組成應變花（strain rosette），可推算整個平面的應變狀態（Day 15）。
+</div>
+
+<p>把材料做成試體放進萬能試驗機拉伸，同時記錄 P 與 δ，換算成 σ = P/A<sub>0</sub>、ε = δ/L<sub>0</sub> 畫出來，就是<strong>應力–應變曲線</strong>。結構鋼（軟鋼）的曲線有幾個關鍵點：</p>
+
+<figure>
+<svg viewBox="0 0 620 340" role="img" aria-label="軟鋼與脆性材料的應力應變曲線">
+  <defs>
+    <marker id="a4M" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+  <line x1="70" y1="280" x2="590" y2="280" class="thin" marker-end="url(#a4M)"/>
+  <line x1="70" y1="280" x2="70" y2="24" class="thin" marker-end="url(#a4M)"/>
+  <text x="580" y="300">ε</text><text x="54" y="30">σ</text>
+  <!-- regions -->
+  <line x1="128" y1="232" x2="128" y2="280" class="dim"/>
+  <line x1="240" y1="232" x2="240" y2="280" class="dim"/>
+  <line x1="410" y1="232" x2="410" y2="280" class="dim"/>
+  <text x="76" y="300" class="mt">彈性</text>
+  <text x="150" y="300" class="mt">降伏平台</text>
+  <text x="290" y="300" class="mt">應變硬化</text>
+  <text x="456" y="300" class="mt">頸縮</text>
+  <!-- ductile curve -->
+  <path d="M70,280 L120,112 L126,100 L134,114 L240,114 C300,72 360,58 410,58 C450,58 490,74 520,102" class="st"/>
+  <circle cx="120" cy="112" r="4" class="ldf"/>
+  <circle cx="410" cy="58" r="4" class="ldf"/>
+  <text x="520" y="107" text-anchor="middle" class="ldt hd">×</text>
+  <text x="136" y="86" class="ldt">比例限度、降伏點 σ<tspan dy="4" font-size="10">y</tspan></text>
+  <text x="352" y="46" class="ldt">極限強度 σ<tspan dy="4" font-size="10">u</tspan></text>
+  <text x="528" y="114" class="ldt">斷裂</text>
+  <text x="90" y="258" class="mt">← 斜率 = E</text>
+  <!-- brittle -->
+  <path d="M70,280 C100,200 125,165 150,140" class="thin" stroke-dasharray="6 4"/>
+  <text x="143" y="145" class="hd">×</text>
+  <text x="180" y="200" class="mt">虛線：脆性材料</text>
+  <text x="180" y="216" class="mt">（無降伏、幾乎不頸縮就斷）</text>
+  <text x="250" y="150" class="mt">實線（軟鋼）：斷裂前有大量塑性變形</text>
+  <text x="250" y="168" class="mt">（結構鋼伸長率約 20% 以上）</text>
+  <text x="330" y="326" class="mt" text-anchor="middle">橫軸不按比例：彈性段實際只占全部應變的約 1/100</text>
+</svg>
+<figcaption>圖 4　軟鋼（實線）與脆性材料（虛線）的應力–應變曲線</figcaption>
+</figure>
+
+<ul>
+  <li><strong>彈性區</strong>：直線段，卸載後完全恢復原長。直線段終點為比例限度，斜率就是彈性模數 E（§4）。</li>
+  <li><strong>降伏</strong>：應力幾乎不增加，應變卻一直增加（降伏平台），材料開始產生永久變形。結構鋼的降伏強度 σ<sub>y</sub> 是設計最重要的數字（A36 鋼約 250 MPa）。</li>
+  <li><strong>應變硬化</strong>：越過平台後，材料又能承受更大的應力，直到最高點——極限強度 σ<sub>u</sub>。</li>
+  <li><strong>頸縮</strong>：試體局部變細，以原斷面積計算的「工程應力」下降，最後斷裂。</li>
+</ul>
+<div class="box term">
+  <div class="box-title">名詞小框｜降伏強度（yield strength）・極限強度（ultimate strength）・延性／脆性材料（ductile / brittle）</div>
+  <strong>比例限度</strong>（proportional limit）：應力與應變維持正比的最大應力。<strong>降伏強度</strong> σ<sub>y</sub>：材料開始產生明顯永久變形的應力；沒有明顯降伏點的材料（如鋁、高強度鋼），以殘留應變 0.2% 的平移線求得（0.2% offset 法）。<strong>極限強度</strong> σ<sub>u</sub>：曲線的最高應力。<br><strong>延性材料</strong>斷裂前有大量塑性變形（結構鋼、鋁），會「先彎再斷」給人預警；<strong>脆性材料</strong>幾乎沒有塑性變形就突然斷裂（鑄鐵、玻璃、受拉的混凝土）。
+</div>
+
+<p>設計時不會讓構件應力一路衝到降伏，而是打個折扣，留下安全餘裕：</p>
+<span class="eq">容許應力 σ<sub>allow</sub> = σ<sub>y</sub> / F.S.　　或　σ<sub>u</sub> / F.S.</span>
+<div class="box term">
+  <div class="box-title">名詞小框｜安全係數（factor of safety, F.S.）・容許應力（allowable stress）</div>
+  <strong>安全係數</strong>：材料的破壞（或降伏）強度與實際允許使用應力之比，F.S. &gt; 1。用來涵蓋載重估計誤差、材料變異、施工誤差與分析簡化。<strong>容許應力</strong> = 強度 ÷ 安全係數，構件工作應力不得超過它，這種設計方式稱為容許應力設計法（ASD）。<br>易混淆：鋼筋混凝土設計用的是強度設計法（載重乘「載重因數」、強度乘「強度折減因數 φ」），結構設計考科再細講。
+</div>
+
+<div class="ex">
+  <div class="ex-title">例題 8-3　判讀拉伸試驗</div>
+  <p>某鋼材試體斷面積 100 mm²、標距 50 mm。試驗紀錄：載重 24 kN 時標距伸長 0.06 mm，此為比例限度；載重停在 25 kN 時試體持續伸長（降伏）；最大載重 40 kN；斷裂後標距長 62 mm。求 (1) 比例限度應力與彈性模數；(2) 降伏強度、極限強度與伸長率；(3) 以降伏強度、安全係數 5/3 計算的容許應力。</p>
+  <details><summary>看解答</summary>
+    <span class="eq">(1) σ<sub>pl</sub> = 24 000 / 100 = 240 MPa，ε = 0.06 / 50 = 0.0012，E = 240 / 0.0012 = 200 000 MPa = 200 GPa</span>
+    <span class="eq">(2) σ<sub>y</sub> = 25 000 / 100 = 250 MPa，σ<sub>u</sub> = 40 000 / 100 = 400 MPa，伸長率 = (62 − 50)/50 = 24%</span>
+    <span class="eq">(3) σ<sub>allow</sub> = 250 ÷ (5/3) = 150 MPa</span>
+    <p class="ans">答：(1) 240 MPa、E = 200 GPa；(2) σ<sub>y</sub> = 250 MPa、σ<sub>u</sub> = 400 MPa、伸長率 24%（延性材料）；(3) 150 MPa。</p>
+    <p>檢核：E = 200 GPa、σ<sub>y</sub> = 250 MPa 正是一般結構鋼（A36）的典型值，伸長率 24% 也符合延性鋼材，數字合理。</p>
+  </details>
+</div>
+
+<!-- ============ §4 ============ -->
+<h2>§4 虎克定律與軸向變形</h2>
+
+<p>在彈性區內，應力與應變成正比，比例常數 E 稱為彈性模數：</p>
+<span class="eq">σ = E · ε　　（虎克定律）　　　τ = G · γ　（剪力的虎克定律）</span>
+<p>把 σ = N/A、ε = δ/L 代進去，立刻得到桿件伸長量公式。這條公式是 Day 9 靜不定軸力構件、Day 19 應變能、Day 20 單位載重法的共同起點，一定要背熟：</p>
+<span class="eq">δ = N L / (E A)　　分段桿：δ = Σ N<sub>i</sub> L<sub>i</sub> / (E<sub>i</sub> A<sub>i</sub>)</span>
+<p>EA 稱為軸向剛度（axial rigidity），EA/L 則是桿件的勁度 k——把桿件想成一根彈簧，N = kδ。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜虎克定律（Hooke's law）・彈性模數（modulus of elasticity）・剪力模數（shear modulus）</div>
+  <strong>虎克定律</strong>：線彈性材料的應力與應變成正比，σ = Eε。<br><strong>彈性模數</strong> E（又稱楊氏模數 Young's modulus）：應力–應變曲線直線段的斜率，代表材料「多硬、多難拉長」，單位 GPa。鋼約 200 GPa、鋁約 70 GPa、混凝土約 20～30 GPa、木材約 10 GPa。<br><strong>剪力模數</strong> G（又稱剛性模數 modulus of rigidity）：τ = Gγ 的比例常數，鋼約 77 GPa。<br>易混淆：E 大代表「剛」（變形小），不代表「強」（強度高）；高強度鋼與普通鋼的 E 幾乎相同。
+</div>
+
+<div class="tablewrap"><table>
+<tr><th>材料</th><th>E（GPa）</th><th>ν</th><th>備註</th></tr>
+<tr><td>結構鋼</td><td>200～210</td><td>0.3</td><td>考題常給 200 或 210 GPa</td></tr>
+<tr><td>鋁合金</td><td>約 70</td><td>約 0.33</td><td>E 約為鋼的 1/3</td></tr>
+<tr><td>混凝土</td><td>約 20～30</td><td>0.15～0.2</td><td>依強度而定；受拉強度很低</td></tr>
+<tr><td>木材（順紋）</td><td>約 10</td><td>—</td><td>異向性材料</td></tr>
+</table></div>
+
+<div class="ex">
+  <div class="ex-title">例題 8-4　階梯桿的總伸長量</div>
+  <p>沿用例題 8-1 的階梯桿，E = 200 GPa，AB 長 1.0 m、BC 長 0.8 m。求 C 端的位移。</p>
+  <details><summary>看解答</summary>
+    <p>單位統一用 N、mm、MPa（E = 200 000 MPa）。軸力照例題 8-1 帶正負號代入：</p>
+    <span class="eq">δ<sub>AB</sub> = (−60 000)(1000) / (200 000 × 800) = −0.375 mm（縮短）</span>
+    <span class="eq">δ<sub>BC</sub> = (+40 000)(800) / (200 000 × 400) = +0.400 mm（伸長）</span>
+    <span class="eq">δ<sub>C</sub> = δ<sub>AB</sub> + δ<sub>BC</sub> = −0.375 + 0.400 = +0.025 mm</span>
+    <p class="ans">答：C 端向右移動 0.025 mm（整根桿淨伸長 0.025 mm）。</p>
+    <p>檢核：用應變再算一次，ε<sub>AB</sub> = σ/E = −75/200 000 = −0.000375，× 1000 mm = −0.375 mm ✓；ε<sub>BC</sub> = 100/200 000 = 0.0005，× 800 mm = 0.400 mm ✓。兩段一縮一伸幾乎抵消，所以總位移很小——<strong>正負號一定要帶著算</strong>，只取絕對值相加會得到 0.775 mm 的錯誤答案。</p>
+  </details>
+</div>
+
+<!-- ============ §5 ============ -->
+<h2>§5 蒲松比與廣義虎克定律</h2>
+
+<p>拉一條橡皮筋，它變長的同時也變細。任何材料受軸向拉伸時，橫向都會收縮；受壓時橫向會膨脹。橫向應變與縱向應變的比值（取正值）就是<strong>蒲松比</strong>：</p>
+<span class="eq">ν = − ε<sub>橫向</sub> / ε<sub>縱向</sub>　　→　ε<sub>橫向</sub> = −ν · σ / E</span>
+
+<figure>
+<svg viewBox="0 0 600 240" role="img" aria-label="蒲松效應：受拉桿件伸長且變細">
+  <defs>
+    <marker id="a5L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+  </defs>
+  <!-- original -->
+  <rect x="100" y="60" width="340" height="80" class="thin" stroke-dasharray="6 4"/>
+  <!-- deformed -->
+  <rect x="100" y="70" width="390" height="60" class="area" style="fill:var(--struct)"/>
+  <rect x="100" y="70" width="390" height="60" class="st"/>
+  <line x1="100" y1="100" x2="40" y2="100" class="ld" stroke-width="3" marker-end="url(#a5L)"/>
+  <line x1="490" y1="100" x2="556" y2="100" class="ld" stroke-width="3" marker-end="url(#a5L)"/>
+  <text x="48" y="90" class="ldt hd">P</text><text x="540" y="90" class="ldt hd">P</text>
+  <!-- dims -->
+  <line x1="100" y1="40" x2="440" y2="40" class="dim"/>
+  <text x="260" y="34" class="mt">L</text>
+  <line x1="440" y1="40" x2="490" y2="40" class="dim"/>
+  <text x="456" y="34" class="mt">δ</text>
+  <line x1="74" y1="60" x2="74" y2="140" class="dim"/>
+  <text x="60" y="158" class="mt">d</text>
+  <line x1="520" y1="70" x2="520" y2="130" class="dim"/>
+  <text x="526" y="150" class="mt">d − Δd</text>
+  <text x="300" y="104" text-anchor="middle" class="hd">受拉後（實線）</text>
+  <text x="120" y="56" class="mt">原尺寸（虛線）</text>
+  <text x="100" y="186">縱向：ε = δ / L（伸長，＋）</text>
+  <text x="100" y="208">橫向：ε′ = −Δd / d（變細，−）</text>
+  <text x="100" y="230" class="hd">蒲松比 ν = −ε′ / ε</text>
+  <text x="400" y="230" class="mt">（變形量為示意誇大）</text>
+</svg>
+<figcaption>圖 5　蒲松效應：受拉桿件縱向伸長 δ，橫向同時縮小 Δd</figcaption>
+</figure>
+
+<div class="box term">
+  <div class="box-title">名詞小框｜蒲松比（Poisson's ratio）</div>
+  軸向受力時，橫向應變與縱向應變比值的負值，ν = −ε<sub>橫</sub>/ε<sub>縱</sub>，無單位。理論範圍 0 ≤ ν ≤ 0.5：鋼約 0.3、混凝土約 0.15～0.2、橡膠接近 0.5（幾乎不可壓縮）。考卷上也寫作「波松比」「柏松比」，都是同一個名詞。<br>三個彈性常數只有兩個獨立：<strong>G = E / [2(1 + ν)]</strong>。
+</div>
+
+<p><strong>體積變化</strong>：桿件受單軸拉應力 σ 時，長度變為 (1 + ε) 倍，兩個橫向尺寸各變為 (1 − νε) 倍，忽略高次項，體積應變為：</p>
+<span class="eq">e = ΔV / V = ε (1 − 2ν)</span>
+<p>因為 ν ≤ 0.5，受拉時體積只會變大或不變；ν = 0.5 時體積不變，這就是「不可壓縮材料」。</p>
+
+<h3>二維、三維：廣義虎克定律</h3>
+<p>一塊板同時受 σ<sub>x</sub> 與 σ<sub>y</sub> 時，x 方向的應變除了 σ<sub>x</sub> 本身拉長的部分，還要扣掉 σ<sub>y</sub> 透過蒲松效應造成的收縮。用疊加原理寫成：</p>
+<span class="eq">ε<sub>x</sub> = [σ<sub>x</sub> − ν(σ<sub>y</sub> + σ<sub>z</sub>)] / E　　ε<sub>y</sub> = [σ<sub>y</sub> − ν(σ<sub>x</sub> + σ<sub>z</sub>)] / E　　ε<sub>z</sub> = [σ<sub>z</sub> − ν(σ<sub>x</sub> + σ<sub>y</sub>)] / E</span>
+<span class="eq">γ<sub>xy</sub> = τ<sub>xy</sub> / G　　體積應變 e = ε<sub>x</sub> + ε<sub>y</sub> + ε<sub>z</sub> = (1 − 2ν)(σ<sub>x</sub> + σ<sub>y</sub> + σ<sub>z</sub>) / E</span>
+<p>平面應力（σ<sub>z</sub> = 0）時，由量到的應變反算應力：</p>
+<span class="eq">σ<sub>x</sub> = E(ε<sub>x</sub> + νε<sub>y</sub>) / (1 − ν²)　　σ<sub>y</sub> = E(ε<sub>y</sub> + νε<sub>x</sub>) / (1 − ν²)</span>
+<p>注意：平面應力下 σ<sub>z</sub> = 0，但 ε<sub>z</sub> ≠ 0（板厚仍會變化）。這是名詞解釋與選擇題都愛考的觀念。</p>
+
+<div class="ex">
+  <div class="ex-title">例題 8-5　由直徑變化反求載重</div>
+  <p>直徑 20 mm、長 1.5 m 的鋼棒（E = 200 GPa、ν = 0.3）受軸向拉力，量得直徑減少 0.006 mm。求 (1) 拉力 P；(2) 伸長量 δ；(3) 體積變化 ΔV；(4) 剪力模數 G。</p>
+  <details><summary>看解答</summary>
+    <span class="eq">ε<sub>橫</sub> = −0.006 / 20 = −0.0003　→　ε = 0.0003 / 0.3 = 0.001</span>
+    <span class="eq">(1) σ = Eε = 200 000 × 0.001 = 200 MPa，A = π(20)²/4 = 314.16 mm²，P = 200 × 314.16 = 62 832 N ≈ 62.8 kN</span>
+    <span class="eq">(2) δ = εL = 0.001 × 1500 = 1.5 mm</span>
+    <span class="eq">(3) ΔV/V = ε(1 − 2ν) = 0.001 × 0.4 = 0.0004，V = 314.16 × 1500 = 471 239 mm³，ΔV = 188.5 mm³（增加）</span>
+    <span class="eq">(4) G = 200 / [2(1 + 0.3)] = 76.9 GPa</span>
+    <p class="ans">答：P ≈ 62.8 kN（拉），δ = 1.5 mm，ΔV ≈ 188.5 mm³（體積增加），G ≈ 76.9 GPa。</p>
+    <p>檢核：σ = 200 MPa &lt; σ<sub>y</sub>（約 250 MPa），仍在彈性範圍，虎克定律適用 ✓。用 δ = PL/(EA) 再算一次：62 832 × 1500 / (200 000 × 314.16) = 1.5 mm ✓。</p>
+  </details>
+</div>
+
+<!-- ============ 綜合例題 ============ -->
+<h2>綜合例題</h2>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 A　鋼桿吊掛的剛性梁（自編題）</div>
+  <p>水平剛性梁 ABC，A 端以鉸接固定於牆，B 點（距 A 2 m）以鉛直鋼桿 BD 吊到天花板，C 端（距 A 3 m）受 40 kN 向下載重。鋼桿長 1.5 m，E = 200 GPa，ν = 0.3，σ<sub>y</sub> = 250 MPa，容許應力 150 MPa。梁重不計。</p>
+  <p>(1) 求鋼桿拉力與 A 點反力。(2) 求鋼桿所需最小直徑；若市售圓鋼有 22 mm 與 25 mm，選哪一種？(3) 用選定的直徑，求鋼桿應力、對降伏的安全係數、鋼桿伸長量、C 點下垂量與鋼桿直徑縮小量。</p>
+  <figure>
+  <svg viewBox="0 0 580 300" role="img" aria-label="鋼桿吊掛剛性梁示意圖">
+    <defs>
+      <marker id="a6L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+      <marker id="a6R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+    </defs>
+    <!-- wall -->
+    <line x1="70" y1="120" x2="70" y2="280" class="st"/>
+    <g class="gnd"><line x1="70" y1="130" x2="58" y2="142"/><line x1="70" y1="160" x2="58" y2="172"/><line x1="70" y1="190" x2="58" y2="202"/><line x1="70" y1="220" x2="58" y2="232"/><line x1="70" y1="250" x2="58" y2="262"/></g>
+    <!-- ceiling -->
+    <line x1="300" y1="50" x2="400" y2="50" class="st"/>
+    <g class="gnd"><line x1="306" y1="50" x2="294" y2="38"/><line x1="326" y1="50" x2="314" y2="38"/><line x1="346" y1="50" x2="334" y2="38"/><line x1="366" y1="50" x2="354" y2="38"/><line x1="386" y1="50" x2="374" y2="38"/><line x1="406" y1="50" x2="394" y2="38"/></g>
+    <!-- rod -->
+    <line x1="350" y1="50" x2="350" y2="200" class="thin" stroke-width="4"/>
+    <circle cx="350" cy="50" r="4" class="sup"/>
+    <text x="150" y="90" class="mt">鋼桿 BD：L = 1.5 m</text>
+    <text x="150" y="108" class="mt">E = 200 GPa，ν = 0.3</text>
+    <!-- beam -->
+    <rect x="70" y="194" width="420" height="12" class="thin"/>
+    <circle cx="76" cy="200" r="5" class="sup"/>
+    <circle cx="350" cy="200" r="4" class="sup"/>
+    <!-- deformed -->
+    <line x1="76" y1="200" x2="490" y2="232" class="dim"/>
+    <text x="380" y="252" class="mt">變形後（誇大）</text>
+    <!-- load -->
+    <line x1="490" y1="120" x2="490" y2="190" class="ld" stroke-width="3" marker-end="url(#a6L)"/>
+    <text x="498" y="134" class="ldt hd">40 kN</text>
+    <!-- rod force -->
+    <line x1="330" y1="186" x2="330" y2="146" class="rx" stroke-width="2.5" marker-end="url(#a6R)"/>
+    <text x="312" y="160" class="rxt hd">F</text>
+    <text x="80" y="186">A</text><text x="356" y="190">B</text><text x="496" y="214">C</text><text x="358" y="72">D</text>
+    <!-- dims -->
+    <line x1="76" y1="276" x2="350" y2="276" class="dim"/><line x1="350" y1="276" x2="490" y2="276" class="dim"/>
+    <text x="200" y="292" class="mt">2 m</text><text x="412" y="292" class="mt">1 m</text>
+  </svg>
+  <figcaption>圖 6　剛性梁 ABC 以鋼桿 BD 吊掛；鋼桿伸長 δ 使梁繞 A 轉動，C 點下垂 1.5δ</figcaption>
+  </figure>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　平衡（Day 1 的功夫）</strong>：鋼桿是二力構件，拉力 F 鉛直向上。</p>
+    <span class="eq">ΣM<sub>A</sub> = 0：F(2) − 40(3) = 0　→　F = 60 kN（拉）</span>
+    <span class="eq">ΣF<sub>y</sub> = 0：A<sub>y</sub> + 60 − 40 = 0　→　A<sub>y</sub> = −20 kN，即 20 kN 向下</span>
+    <p>檢核：ΣM<sub>B</sub> = (−2)(−20) + (1)(−40) = 40 − 40 = 0 ✓。A 點要「往下拉住」梁，因為 C 端的載重繞 B 槓桿，會讓 A 端往上翹。</p>
+    <p><strong>Step 2　設計直徑（§1、§3）</strong>：</p>
+    <span class="eq">A<sub>req</sub> = F / σ<sub>allow</sub> = 60 000 / 150 = 400 mm²　→　d<sub>req</sub> = √(4 × 400 / π) = 22.6 mm</span>
+    <p>22 mm 的面積只有 380.1 mm²，σ = 157.8 MPa &gt; 150 MPa，不行；選 <strong>25 mm</strong>。</p>
+    <p><strong>Step 3　應力與變形（§4、§5）</strong>：A = π(25)²/4 = 490.9 mm²。</p>
+    <span class="eq">σ = 60 000 / 490.9 = 122.2 MPa　　F.S. = 250 / 122.2 = 2.05</span>
+    <span class="eq">δ<sub>BD</sub> = 60 000 × 1500 / (200 000 × 490.9) = 0.917 mm</span>
+    <span class="eq">C 點下垂：梁繞 A 轉動（小角度），δ<sub>C</sub> = δ<sub>B</sub> × 3/2 = 0.917 × 1.5 = 1.375 mm</span>
+    <span class="eq">ε = 122.2 / 200 000 = 6.11 × 10<sup>−4</sup>　　Δd = −ν ε d = −0.3 × 6.11 × 10<sup>−4</sup> × 25 = −0.0046 mm</span>
+    <p class="ans">答：(1) F = 60 kN（拉），A<sub>y</sub> = 20 kN ↓，A<sub>x</sub> = 0；(2) d<sub>req</sub> = 22.6 mm，選 25 mm；(3) σ = 122.2 MPa，F.S. = 2.05，δ<sub>BD</sub> = 0.917 mm，δ<sub>C</sub> = 1.375 mm ↓，直徑縮小約 0.0046 mm。</p>
+    <p>延伸：若 B 點改成兩根不同材料的桿件共同吊掛，或天花板與梁之間還多一根桿，未知數就超過平衡方程式——要靠「剛性梁轉動的幾何關係」補一條方程式，這就是明天 Day 9 的靜不定軸力構件。</p>
+  </details>
+</div>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 B　平面應力的鋼板（觀念對應 111 年第 1 題的應變計算部分，數字自編）</div>
+  <p>鋼板 400 mm（x 向）× 200 mm（y 向）× 10 mm（厚），E = 200 GPa，ν = 0.3。</p>
+  <p>(1) 板受 σ<sub>x</sub> = 120 MPa（拉）、σ<sub>y</sub> = 60 MPa（壓），σ<sub>z</sub> = 0。求三個方向的應變、尺寸變化與體積變化。<br>(2) 另一塊同材料的板，應變規量得 ε<sub>x</sub> = 440 με、ε<sub>y</sub> = 50 με（平面應力）。求 σ<sub>x</sub>、σ<sub>y</sub>。</p>
+  <figure>
+  <svg viewBox="0 0 600 250" role="img" aria-label="平面應力鋼板受 x 向拉應力與 y 向壓應力">
+    <defs>
+      <marker id="a7L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    </defs>
+    <rect x="140" y="75" width="200" height="100" class="area" style="fill:var(--struct)"/>
+    <rect x="140" y="75" width="200" height="100" class="st"/>
+    <g class="ld">
+      <line x1="340" y1="100" x2="390" y2="100" marker-end="url(#a7L)"/>
+      <line x1="340" y1="125" x2="390" y2="125" marker-end="url(#a7L)"/>
+      <line x1="340" y1="150" x2="390" y2="150" marker-end="url(#a7L)"/>
+      <line x1="140" y1="100" x2="90" y2="100" marker-end="url(#a7L)"/>
+      <line x1="140" y1="125" x2="90" y2="125" marker-end="url(#a7L)"/>
+      <line x1="140" y1="150" x2="90" y2="150" marker-end="url(#a7L)"/>
+      <line x1="190" y1="30" x2="190" y2="73" marker-end="url(#a7L)"/>
+      <line x1="240" y1="30" x2="240" y2="73" marker-end="url(#a7L)"/>
+      <line x1="290" y1="30" x2="290" y2="73" marker-end="url(#a7L)"/>
+      <line x1="190" y1="220" x2="190" y2="177" marker-end="url(#a7L)"/>
+      <line x1="240" y1="220" x2="240" y2="177" marker-end="url(#a7L)"/>
+      <line x1="290" y1="220" x2="290" y2="177" marker-end="url(#a7L)"/>
+    </g>
+    <text x="396" y="129" class="ldt">σx = 120 MPa（拉）</text>
+    <text x="300" y="30" class="ldt">σy = 60 MPa（壓）</text>
+    <text x="240" y="130" text-anchor="middle" class="mt">400 × 200 × 10 mm</text>
+    <text x="20" y="244" class="mt">x 向被拉長，但 σy 的壓縮透過蒲松效應又讓 x 向「再多長一點」</text>
+  </svg>
+  <figcaption>圖 7　平面應力鋼板：x 向受拉、y 向受壓，厚度方向 σ<sub>z</sub> = 0 但 ε<sub>z</sub> ≠ 0</figcaption>
+  </figure>
+  <details><summary>看解答</summary>
+    <p><strong>(1)</strong> 代入廣義虎克定律（σ<sub>y</sub> = −60 MPa 帶負號）：</p>
+    <span class="eq">ε<sub>x</sub> = [120 − 0.3(−60)] / 200 000 = 138 / 200 000 = 6.9 × 10<sup>−4</sup></span>
+    <span class="eq">ε<sub>y</sub> = [−60 − 0.3(120)] / 200 000 = −96 / 200 000 = −4.8 × 10<sup>−4</sup></span>
+    <span class="eq">ε<sub>z</sub> = −0.3(120 − 60) / 200 000 = −0.9 × 10<sup>−4</sup></span>
+    <span class="eq">Δx = 6.9 × 10<sup>−4</sup> × 400 = +0.276 mm，Δy = −4.8 × 10<sup>−4</sup> × 200 = −0.096 mm，Δt = −0.9 × 10<sup>−4</sup> × 10 = −0.0009 mm</span>
+    <span class="eq">e = ε<sub>x</sub> + ε<sub>y</sub> + ε<sub>z</sub> = (6.9 − 4.8 − 0.9) × 10<sup>−4</sup> = 1.2 × 10<sup>−4</sup>，ΔV = 1.2 × 10<sup>−4</sup> × (400 × 200 × 10) = 96 mm³</span>
+    <p>檢核：用公式 e = (1 − 2ν)(σ<sub>x</sub> + σ<sub>y</sub>)/E = 0.4 × 60 / 200 000 = 1.2 × 10<sup>−4</sup> ✓。</p>
+    <p><strong>(2)</strong> 平面應力反算（440 με = 4.4 × 10<sup>−4</sup>）：</p>
+    <span class="eq">σ<sub>x</sub> = 200 000 (4.4 + 0.3 × 0.5) × 10<sup>−4</sup> / (1 − 0.09) = 200 000 × 4.55 × 10<sup>−4</sup> / 0.91 = 100 MPa</span>
+    <span class="eq">σ<sub>y</sub> = 200 000 (0.5 + 0.3 × 4.4) × 10<sup>−4</sup> / 0.91 = 200 000 × 1.82 × 10<sup>−4</sup> / 0.91 = 40 MPa</span>
+    <p class="ans">答：(1) ε<sub>x</sub> = 690 με、ε<sub>y</sub> = −480 με、ε<sub>z</sub> = −90 με；長邊伸長 0.276 mm、短邊縮短 0.096 mm、厚度減少 0.0009 mm；體積增加 96 mm³。(2) σ<sub>x</sub> = 100 MPa（拉）、σ<sub>y</sub> = 40 MPa（拉）。</p>
+    <p>檢核 (2)：代回 ε<sub>x</sub> = (100 − 0.3 × 40)/200 000 = 4.4 × 10<sup>−4</sup> ✓，ε<sub>y</sub> = (40 − 30)/200 000 = 0.5 × 10<sup>−4</sup> ✓。有趣的是 ε<sub>y</sub> 只有 50 με，看起來 y 向幾乎沒受力，其實 σ<sub>y</sub> = 40 MPa——<strong>不能直接用 σ = Eε 單軸公式</strong>（會得到 10 MPa，錯了 4 倍）。111 年第 1 題先用應力轉換求 σ<sub>x</sub>、σ<sub>y</sub>，再用這組公式求 ε<sub>x</sub>、ε<sub>y</sub>、γ<sub>xy</sub>，應力轉換部分 Day 15 再補齊。</p>
+  </details>
+</div>
+
+<!-- ============ 重點整理 ============ -->
+<h2>重點整理</h2>
+<div class="box key">
+<ol>
+  <li><strong>正向應力</strong> σ = N/A，拉正壓負；1 MPa = 1 N/mm²，計算一律用 N、mm。先畫軸力圖，最大應力看 N/A 不是看 N。</li>
+  <li><strong>平均剪應力</strong> τ = V/A：先數剪力面（單剪 V = P、雙剪 V = P/2）；<strong>承壓應力</strong> σ<sub>b</sub> = P/(t·d)。</li>
+  <li><strong>應變</strong> ε = δ/L 無單位；剪應變 γ 是直角的改變量（弧度）。</li>
+  <li><strong>應力–應變曲線</strong>：比例限度 → 降伏（平台）→ 應變硬化 → 極限強度 → 頸縮斷裂；延性材料有預警、脆性材料突然斷。</li>
+  <li><strong>容許應力</strong> = σ<sub>y</sub>（或 σ<sub>u</sub>）÷ 安全係數；設計時 A<sub>req</sub> = N / σ<sub>allow</sub>，直徑選大不選小。</li>
+  <li><strong>虎克定律</strong> σ = Eε、τ = Gγ；<strong>δ = NL/(EA)</strong>，分段桿帶正負號逐段相加；EA/L 就是彈簧勁度。</li>
+  <li><strong>蒲松比</strong> ν = −ε<sub>橫</sub>/ε<sub>縱</sub>，0～0.5（鋼 0.3）；G = E/[2(1 + ν)]；單軸體積應變 e = ε(1 − 2ν)。</li>
+  <li><strong>廣義虎克定律</strong>：ε<sub>x</sub> = [σ<sub>x</sub> − ν(σ<sub>y</sub> + σ<sub>z</sub>)]/E；雙軸受力時不能用 σ = Eε 單軸公式；平面應力 σ<sub>z</sub> = 0 但 ε<sub>z</sub> ≠ 0。</li>
+</ol>
+</div>
+
+<!-- ============ 歷屆考題關係 ============ -->
+<h2>與歷屆考題的關係</h2>
+<p>以下為專技高考土木工程技師「結構分析（包括材料力學與結構學）」中，直接用到今天的材料常數、應力應變關係或容許應力觀念的試題（題號依考選部試題）：</p>
+<div class="tablewrap"><table>
+<tr><th>年度・題號</th><th>題目要點</th><th>用到今天的哪一段</th></tr>
+<tr><td>95 年第 5 題（20 分）</td><td>名詞解釋四小題各 5 分：梁彎曲之基本假設、波松比（Poisson's ratio）、扭轉剛度、彈性模量（elastic moduli）</td><td>§4 E 與 G、§5 蒲松比與 G = E/[2(1 + ν)]；今日申論即此題</td></tr>
+<tr><td>111 年第 1 題（20 分）</td><td>平面應力元素旋轉 20° 前後的應力狀態，E = 25 GPa、ν = 0.2，求 σ<sub>x</sub>、σ<sub>y</sub> 及 ε<sub>x</sub>、ε<sub>y</sub>、γ<sub>xy</sub></td><td>§5 廣義虎克定律、綜合例題 B；應力轉換於 Day 15</td></tr>
+<tr><td>107 年第 1 題（20 分）</td><td>鋼材（E = 200 GPa、ν = 0.3）以 45° 應變花量測，求主應變與方向、主應力與絕對最大剪應力</td><td>§5 由應變反算應力（平面應力公式）；應變轉換於 Day 15</td></tr>
+<tr><td>110 年第 1 題（25 分）</td><td>彈性均勻鐵軌以扣件固定於軌枕，已知降伏應力、拉壓安全係數、E 與線膨脹係數，求安全溫度變化範圍</td><td>§3 安全係數與容許應力；溫度應力於 Day 9</td></tr>
+<tr><td>112 年第 2 題（20 分）</td><td>桁架各桿為直徑 40 mm 的 A-36 鋼圓棒（E = 210 GPa、σ<sub>Y</sub> = 250 MPa），求不致挫屈的最大外力 P</td><td>§1 σ = N/A、§3 降伏強度；挫屈於 Day 16</td></tr>
+<tr><td>113 年第 1 題（20 分）</td><td>彈性圓管 A、B 以剛性底座相連，另有線性彈簧，載重使間隙閉合，求兩管壓縮量與 A、B 點位移</td><td>§4 勁度 k = EA/L、N = kδ；變形諧合於 Day 9</td></tr>
+</table></div>
+<div class="box tip">
+  <div class="box-title">出題趨勢觀察</div>
+  結構分析考科很少單獨出「求 σ = P/A」這種送分題，但 <strong>E、ν、σ<sub>y</sub>、安全係數幾乎每年都以「已知條件」的身分出現</strong>：107、111 年要用 E 與 ν 在應力和應變之間互換；110 年要用降伏應力除以安全係數得到容許應力；112、113 年要用 EA 算勁度與挫屈。今天的公式不熟，大題會卡在最後一步。名詞解釋方面，「蒲松比」「彈性模數」「聖維南原理」「延性與脆性」「安全係數」都是可以準備的題材。
+</div>
+
+<!-- ============ 今日申論 ============ -->
+<h2>今日申論</h2>
+<div class="ex">
+  <div class="ex-title">歷屆題：95 年第 5 題（二）（四）節錄（原題四小題各 5 分）</div>
+  <p>解釋名詞：(二) 波松比（Poisson's ratio）；(四) 彈性模量（elastic moduli）。（共 10 分）</p>
+  <p>建議作答時間：8 分鐘。先自己在紙上寫，再看參考架構。</p>
+  <details><summary>看答題架構與參考答案</summary>
+    <p><strong>(二) 波松比（約 5 分）</strong></p>
+    <ul>
+      <li>定義：材料在線彈性範圍內受單軸應力時，橫向應變與軸向應變比值的負值，ν = −ε<sub>lateral</sub> / ε<sub>axial</sub>，無因次。</li>
+      <li>物理意義：受拉伸長時橫向收縮、受壓縮短時橫向膨脹（附一張桿件變細的簡圖）。</li>
+      <li>範圍與常見值：均質等向材料 0 ≤ ν ≤ 0.5；鋼約 0.3、混凝土約 0.15～0.2、橡膠接近 0.5（體積幾乎不變）。</li>
+      <li>應用：廣義虎克定律 ε<sub>x</sub> = [σ<sub>x</sub> − ν(σ<sub>y</sub> + σ<sub>z</sub>)]/E；與 E、G 的關係 G = E/[2(1 + ν)]；體積應變 e = ε(1 − 2ν)。</li>
+    </ul>
+    <p><strong>(四) 彈性模量（約 5 分）</strong>——題目用複數 moduli，要把幾個模數都寫出來：</p>
+    <ul>
+      <li>楊氏模數（彈性模數）E：單軸應力與正向應變之比，σ = Eε，為應力–應變曲線線性段斜率，代表材料抵抗軸向變形的能力。</li>
+      <li>剪力模數 G：剪應力與剪應變之比，τ = Gγ，代表抵抗剪切變形的能力（圓軸扭轉剛度 GJ 即由此而來）。</li>
+      <li>體積模數 K（bulk modulus）：均勻壓力與體積應變之比，p = −K·e，代表抵抗體積改變的能力。</li>
+      <li>等向線彈性材料只有兩個獨立常數：G = E/[2(1 + ν)]，K = E/[3(1 − 2ν)]。當 ν → 0.5 時 K → ∞，即不可壓縮。</li>
+      <li>單位皆為應力單位（GPa）；常見值：鋼 E ≈ 200 GPa、G ≈ 77 GPa。</li>
+    </ul>
+    <p><strong>寫作提醒</strong>：名詞解釋 5 分的題目，閱卷重點是「定義（含公式）＋物理意義＋常見數值或應用」三段。每一段一兩行就夠，加一張小簡圖最能拿滿分。</p>
+  </details>
+</div>
+
+<!-- ============ 明日預告 ============ -->
+<h2>明日預告</h2>
+<div class="box goal">
+  <div class="box-title">Day 9｜結構分析：軸向變形、靜不定軸力構件與溫度應力</div>
+  今天的 δ = NL/(EA) 只用在靜定桿件上。明天把兩端都固定、或用兩根桿件吊同一根剛性梁，未知力會多於平衡方程式，這時就要加上「變形諧合條件」——綜合例題 A 裡剛性梁轉動的幾何關係正是這個條件的原型。另外會加入溫度變化 δ<sub>T</sub> = αΔT·L，學會 110 年第 1 題鐵軌安全溫度範圍這類題目。
+</div>
+
+<div class="nav-bottom"><a href="d007.html">← Day 7</a><a href="../index.html">回講義目錄</a><span class="meta">下一講：Day 9（明天中午上架）</span></div>
+
+</div>
+</body>
+</html>

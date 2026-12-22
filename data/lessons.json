@@ -61,5 +61,14 @@
   "title": "纜索與三鉸拱",
   "minutes": 60,
   "file": "lessons/d007.html"
+ },
+ {
+  "id": "d008",
+  "day": 8,
+  "date": "2026-12-22",
+  "subject": "結構分析",
+  "title": "應力與應變：軸向載重、虎克定律、蒲松比",
+  "minutes": 60,
+  "file": "lessons/d008.html"
  }
 ]
