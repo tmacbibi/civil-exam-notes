@@ -70,5 +70,14 @@
   "title": "應力與應變：軸向載重、虎克定律、蒲松比",
   "minutes": 60,
   "file": "lessons/d008.html"
+ },
+ {
+  "id": "d009",
+  "day": 9,
+  "date": "2026-12-23",
+  "subject": "結構分析",
+  "title": "軸向變形、靜不定軸力構件與溫度應力",
+  "minutes": 60,
+  "file": "lessons/d009.html"
  }
 ]

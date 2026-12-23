@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 9 靜不定軸力構件與溫度應力</title>
+<meta name="description" content="土木技師備考講義 Day 9｜結構分析：軸向變形、靜不定軸力構件與溫度應力">
+<meta name="theme-color" content="#b4532a">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar"><a href="../index.html">← 講義目錄</a><span class="meta">Day 9 / 120</span></div>
+
+<header class="lesson-head">
+  <div class="kicker">DAY 9 · 結構分析 · 第 9 章</div>
+  <h1>軸向變形、靜不定軸力構件與溫度應力</h1>
+  <div class="meta">約 60 分鐘｜2026-12-23｜對應考科：結構分析（包括材料力學與結構學）</div>
+  <div class="box goal">
+    <div class="box-title">今天學完你要會</div>
+    <ol>
+      <li>軸力沿桿長變化時（例如樁的側摩擦），用「軸力圖面積 ÷ EA」求伸長量。</li>
+      <li>用「平衡＋變形諧合＋力–變形關係」三組方程式，解兩端固定桿與兩端都有支承的軸力構件。</li>
+      <li>解並聯的組合構件（鋼管混凝土柱、RC 柱），知道載重依勁度 EA 分配。</li>
+      <li>算溫度應力 σ = −EαΔT，處理有間隙、雙材料、鐵軌安全溫度範圍這類題目。</li>
+      <li>處理製造誤差與螺栓鎖緊（預應力），以及剛性梁由多根吊桿支撐的靜不定問題。</li>
+    </ol>
+  </div>
+  <div class="box">
+    <div class="box-title">時間分配（建議）</div>
+    <ul class="timeplan">
+      <li>§1 軸向變形：分段與軸力變化：8 分鐘</li>
+      <li>§2 靜不定軸力構件的三組方程式：12 分鐘</li>
+      <li>§3 並聯組合構件：10 分鐘</li>
+      <li>§4 溫度應力：12 分鐘</li>
+      <li>§5 製造誤差、間隙與預應力：8 分鐘</li>
+      <li>綜合例題、重點整理、今日申論：10 分鐘</li>
+    </ul>
+  </div>
+</header>
+
+<div class="box tip">
+  <div class="box-title">為什麼學這個</div>
+  這是材料力學裡第一個「光靠平衡解不出來」的題型，也是之後整套靜不定結構（Day 21 諧合變位法、Day 22 施工誤差與溫度效應、Day 28 勁度法）的縮小版。考古題裡它特別常坐在<strong>第 1 題</strong>的位置：97 年鋼鋁複合圓柱升溫、98 年套管與圓棒有 0.3 mm 間隙、99 年兩端固定的雙材料桿升溫、105 年桿端有間隙、110 年鐵軌安全溫度範圍、113 年兩根圓管加彈簧與間隙。只要三組方程式的套路熟了，這類題目可以穩拿 20～25 分。
+</div>
+
+<!-- ============ §1 ============ -->
+<h2>§1 軸向變形：分段與軸力變化</h2>
+
+<p>Day 8 的 δ = NL/(EA) 有個前提：<strong>整段桿的 N、E、A 都是常數</strong>。若桿件分成幾段，就逐段相加；若軸力沿桿長連續變化（自重、樁的側摩擦、錐形桿），就把桿切成微小段 dx 再積分：</p>
+<span class="eq">δ = Σ N<sub>i</sub>L<sub>i</sub> / (E<sub>i</sub>A<sub>i</sub>)　　或　　δ = ∫<sub>0</sub><sup>L</sup> N(x) dx / (E A)</span>
+<p>當 EA 為常數時，∫N dx 就是<strong>軸力圖的面積</strong>，所以 δ = （軸力圖面積）÷ EA。這和 Day 3 的「面積法」是同一個想法，換了一張圖而已。</p>
+<p>把桿件看成彈簧，有兩個互為倒數的量會一路用到 Day 28：</p>
+<span class="eq">勁度 k = EA / L（N/mm）　　柔度 f = L / (EA)（mm/N）　　N = kδ，δ = fN</span>
+<div class="box term">
+  <div class="box-title">名詞小框｜軸向剛度（axial rigidity）・勁度（stiffness）・柔度（flexibility）</div>
+  <strong>軸向剛度</strong> EA：材料硬度 E 乘斷面積 A，代表斷面抵抗軸向變形的能力，單位 N。<br><strong>勁度</strong> k = EA/L：讓桿端產生單位位移所需的力；<strong>柔度</strong> f = L/(EA)：單位力造成的位移，f = 1/k。<br>易混淆：「剛度」講斷面（EA、EI），「勁度」把長度也算進去（EA/L、4EI/L）；同一根桿越長越「軟」。
+</div>
+
+<figure>
+<svg viewBox="0 0 600 340" role="img" aria-label="樁頂受載、側摩擦均勻分布時的軸力圖">
+  <defs>
+    <marker id="a1L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="a1R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+  </defs>
+  <text x="20" y="22" class="hd">(a) 樁與側摩擦</text>
+  <line x1="40" y1="70" x2="230" y2="70" class="gnd"/>
+  <g class="gnd"><line x1="50" y1="76" x2="42" y2="84"/><line x1="70" y1="76" x2="62" y2="84"/><line x1="90" y1="76" x2="82" y2="84"/><line x1="190" y1="76" x2="182" y2="84"/><line x1="210" y1="76" x2="202" y2="84"/><line x1="230" y1="76" x2="222" y2="84"/></g>
+  <rect x="115" y="60" width="40" height="250" class="thin"/>
+  <line x1="135" y1="18" x2="135" y2="56" class="ld" stroke-width="3" marker-end="url(#a1L)"/>
+  <text x="144" y="38" class="ldt hd">P = 600 kN</text>
+  <g class="rx">
+    <line x1="105" y1="110" x2="105" y2="84" marker-end="url(#a1R)"/><line x1="105" y1="160" x2="105" y2="134" marker-end="url(#a1R)"/><line x1="105" y1="210" x2="105" y2="184" marker-end="url(#a1R)"/><line x1="105" y1="260" x2="105" y2="234" marker-end="url(#a1R)"/><line x1="105" y1="305" x2="105" y2="280" marker-end="url(#a1R)"/>
+    <line x1="165" y1="110" x2="165" y2="84" marker-end="url(#a1R)"/><line x1="165" y1="160" x2="165" y2="134" marker-end="url(#a1R)"/><line x1="165" y1="210" x2="165" y2="184" marker-end="url(#a1R)"/><line x1="165" y1="260" x2="165" y2="234" marker-end="url(#a1R)"/><line x1="165" y1="305" x2="165" y2="280" marker-end="url(#a1R)"/>
+  </g>
+  <text x="172" y="200" class="rxt">f = 60 kN/m</text>
+  <line x1="60" y1="70" x2="60" y2="310" class="dim"/>
+  <text x="30" y="196" class="mt">L = 10 m</text>
+
+  <text x="290" y="22" class="hd">(b) 軸力圖 N(x)（壓力）</text>
+  <line x1="330" y1="70" x2="330" y2="318" class="thin"/>
+  <polygon points="330,70 510,70 330,310" class="area"/>
+  <line x1="330" y1="70" x2="510" y2="70" class="ld"/>
+  <line x1="510" y1="70" x2="330" y2="310" class="ld"/>
+  <rect x="330" y="70" width="180" height="240" class="dim"/>
+  <text x="470" y="62" class="ldt">600 kN</text>
+  <text x="338" y="118" class="ldt">N = P(1 − x/L)</text>
+  <text x="516" y="200" class="mt">虛線：若全部</text>
+  <text x="516" y="216" class="mt">由樁尖承擔</text>
+  <text x="340" y="334" class="mt">樁尖 N = 0</text>
+  <text x="300" y="74" class="mt">x=0</text>
+</svg>
+<figcaption>圖 1　樁頂載重由均勻側摩擦逐漸傳給土壤，軸力由 P 線性降到 0；縮短量 = 三角形面積 ÷ EA，只有「全部由樁尖承擔」的一半</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 9-1　摩擦樁的彈性縮短量</div>
+  <p>方形混凝土樁斷面 400 mm × 400 mm、長 10 m、E = 25 GPa。樁頂受 600 kN 壓力，假設全部由沿樁身均勻分布的側摩擦承擔（樁尖不受力）。求 (1) 樁頂壓應力；(2) 樁身彈性縮短量；(3) 若改為全部由樁尖承擔，縮短量為多少？</p>
+  <details><summary>看解答</summary>
+    <p>A = 400 × 400 = 160 000 mm²，EA = 25 000 × 160 000 = 4.0 × 10<sup>9</sup> N。側摩擦 f = 600 / 10 = 60 kN/m。</p>
+    <span class="eq">(1) σ<sub>頂</sub> = 600 000 / 160 000 = 3.75 MPa（壓）</span>
+    <p>(2) 從樁頂往下 x 處切開，上段自由體：N(x) = P − f·x = P(1 − x/L)。</p>
+    <span class="eq">δ = ∫<sub>0</sub><sup>L</sup> P(1 − x/L) dx / (EA) = PL / (2EA) = (600 000)(10 000) / (2 × 4.0 × 10<sup>9</sup>) = 0.75 mm</span>
+    <span class="eq">(3) δ = PL / (EA) = (600 000)(10 000) / (4.0 × 10<sup>9</sup>) = 1.50 mm</span>
+    <p class="ans">答：(1) 3.75 MPa（壓）；(2) 縮短 0.75 mm；(3) 縮短 1.50 mm。</p>
+    <p>檢核：用面積法，軸力圖三角形面積 = ½ × 600 kN × 10 m = 3000 kN·m = 3.0 × 10<sup>9</sup> N·mm，÷ EA（4.0 × 10<sup>9</sup> N）= 0.75 mm ✓。直覺上平均軸力只有 P/2，縮短量當然是一半。大地工程的單樁沉陷計算裡，「樁身彈性壓縮」就是這樣算的。</p>
+  </details>
+</div>
+
+<!-- ============ §2 ============ -->
+<h2>§2 靜不定軸力構件的三組方程式</h2>
+
+<p>一根桿兩端都固定在牆上，中間受一個力 P：未知數有 R<sub>A</sub>、R<sub>C</sub> 兩個，水平方向卻只有 ΣF<sub>x</sub> = 0 一條方程式——一度靜不定（Day 1）。缺的那一條要從<strong>變形</strong>找：兩端都固定，桿的總長度不能變。所有靜不定問題都用這三組方程式：</p>
+<ol>
+  <li><strong>平衡</strong>：ΣF = 0、ΣM = 0（照常寫）。</li>
+  <li><strong>變形諧合</strong>：由支承與幾何條件寫出各段變形之間的關係，例如「總伸長 = 0」「剛性梁上各點位移成比例」「間隙閉合後位移 = 間隙」。</li>
+  <li><strong>力–變形關係</strong>：δ = NL/(EA)（之後加上溫度 αΔTL），把第 2 組的變形換成力。</li>
+</ol>
+<div class="box term">
+  <div class="box-title">名詞小框｜變形諧合條件（compatibility condition）</div>
+  結構變形後各部分仍須「接得起來」的幾何條件：支承處位移符合約束（固定端位移 = 0）、相連構件在接點的位移相同、剛性構件上各點位移依幾何比例。靜不定結構必須加上這些條件才能求解，未知數多幾個就要寫幾條。<br>易混淆：平衡管「力」、諧合管「位移」，兩者都要滿足；只滿足平衡的解有無限多組。
+</div>
+
+<p>解法有兩種想法，答案一定相同：</p>
+<ul>
+  <li><strong>柔度觀點（拿掉一個支承）</strong>：先把 C 端拿掉，變成靜定的懸臂桿，算出 P 造成的 C 端位移 δ<sub>C0</sub>；再把 R<sub>C</sub> 當外力加回去，要求 C 端總位移 = 0。被拿掉的那個反力稱為贅餘力。這就是 Day 21 諧合變位法的雛形。</li>
+  <li><strong>勁度觀點（以位移為未知數）</strong>：設 B 點位移 u，AB 段伸長 u、BC 段縮短 u，兩段像兩根並聯彈簧共同抵抗 P：(k<sub>1</sub> + k<sub>2</sub>)u = P。這就是 Day 28 勁度法的雛形，113 年第 1 題的「圓管＋彈簧」用這個想法最快。</li>
+</ul>
+<div class="box term">
+  <div class="box-title">名詞小框｜贅餘力（redundant）</div>
+  靜不定結構中，超出靜力平衡所需、可以「拿掉後結構仍穩定」的反力或內力。拿掉贅餘力剩下的靜定結構叫基本結構（primary structure）；靜不定度數 = 贅餘力的個數。選哪一個當贅餘力都可以，選得好計算較短。
+</div>
+
+<figure>
+<svg viewBox="0 0 600 320" role="img" aria-label="兩端固定桿以C端反力為贅餘力的柔度法示意">
+  <defs>
+    <marker id="a2L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="a2R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+  </defs>
+  <!-- row a -->
+  <text x="10" y="22" class="hd">(a) 原結構：兩端固定</text>
+  <line x1="80" y1="40" x2="80" y2="100" class="st"/>
+  <g class="gnd"><line x1="80" y1="44" x2="70" y2="54"/><line x1="80" y1="60" x2="70" y2="70"/><line x1="80" y1="76" x2="70" y2="86"/><line x1="80" y1="92" x2="70" y2="102"/></g>
+  <line x1="530" y1="40" x2="530" y2="100" class="st"/>
+  <g class="gnd"><line x1="530" y1="44" x2="540" y2="54"/><line x1="530" y1="60" x2="540" y2="70"/><line x1="530" y1="76" x2="540" y2="86"/><line x1="530" y1="92" x2="540" y2="102"/></g>
+  <rect x="80" y="62" width="450" height="16" class="thin"/>
+  <line x1="230" y1="58" x2="230" y2="82" class="thin"/>
+  <line x1="230" y1="50" x2="290" y2="50" class="ld" stroke-width="3" marker-end="url(#a2L)"/>
+  <text x="296" y="55" class="ldt hd">P</text>
+  <text x="62" y="118">A</text><text x="225" y="98">B</text><text x="538" y="118">C</text>
+  <text x="140" y="98" class="mt">L₁ = 0.5 m</text><text x="350" y="98" class="mt">L₂ = 1.0 m</text>
+  <!-- row b -->
+  <text x="10" y="142" class="hd">(b) 拿掉 C：基本結構受 P</text>
+  <line x1="80" y1="155" x2="80" y2="205" class="st"/>
+  <g class="gnd"><line x1="80" y1="159" x2="70" y2="169"/><line x1="80" y1="175" x2="70" y2="185"/><line x1="80" y1="191" x2="70" y2="201"/></g>
+  <rect x="80" y="172" width="450" height="16" class="thin"/>
+  <rect x="530" y="172" width="20" height="16" class="dim"/>
+  <line x1="230" y1="160" x2="290" y2="160" class="ld" stroke-width="3" marker-end="url(#a2L)"/>
+  <text x="296" y="165" class="ldt hd">P</text>
+  <line x1="530" y1="198" x2="550" y2="198" class="dim"/>
+  <text x="470" y="214" class="mt">C 端右移 δ<tspan dy="3" font-size="10">C0</tspan><tspan dy="-3"> = PL₁/EA</tspan></text>
+  <!-- row c -->
+  <text x="10" y="248" class="hd">(c) 加回贅餘力 R<tspan dy="3" font-size="11">C</tspan></text>
+  <line x1="80" y1="262" x2="80" y2="312" class="st"/>
+  <g class="gnd"><line x1="80" y1="266" x2="70" y2="276"/><line x1="80" y1="282" x2="70" y2="292"/><line x1="80" y1="298" x2="70" y2="308"/></g>
+  <rect x="80" y="279" width="420" height="16" class="thin"/>
+  <rect x="500" y="279" width="30" height="16" class="dim"/>
+  <line x1="590" y1="287" x2="536" y2="287" class="rx" stroke-width="3" marker-end="url(#a2R)"/>
+  <text x="560" y="276" class="rxt hd">R<tspan dy="3" font-size="11">C</tspan></text>
+  <text x="200" y="272" class="mt">C 端左移 R<tspan dy="3" font-size="10">C</tspan><tspan dy="-3">(L₁+L₂)/EA；諧合：兩者相等</tspan></text>
+</svg>
+<figcaption>圖 2　柔度觀點：拿掉 C 端後 P 使 C 右移，加回 R<sub>C</sub> 把它推回原位，「總位移 = 0」就是缺的那條方程式</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 9-2　兩端固定桿受中間載重</div>
+  <p>等斷面鋼桿 AC 兩端固定，A = 500 mm²、E = 200 GPa。距 A 端 0.5 m 的 B 點受 P = 120 kN 向右的軸力，BC 段長 1.0 m（圖 2）。求兩端反力、各段應力與 B 點位移。</p>
+  <details><summary>看解答</summary>
+    <p>EA = 200 000 × 500 = 1.0 × 10<sup>8</sup> N。</p>
+    <p><strong>解法一（柔度觀點）</strong>：拿掉 C，P 只拉長 AB 段，C 端右移</p>
+    <span class="eq">δ<sub>C0</sub> = PL<sub>1</sub>/(EA) = (120 000)(500) / 10<sup>8</sup> = 0.60 mm</span>
+    <p>R<sub>C</sub>（向左）壓縮整根桿，C 端左移 R<sub>C</sub>(L<sub>1</sub> + L<sub>2</sub>)/(EA) = R<sub>C</sub> × 1.5 × 10<sup>−5</sup> mm。諧合：</p>
+    <span class="eq">0.60 = R<sub>C</sub> × 1.5 × 10<sup>−5</sup>　→　R<sub>C</sub> = 40 000 N = 40 kN（←）；平衡：R<sub>A</sub> = 120 − 40 = 80 kN（←）</span>
+    <p><strong>解法二（勁度觀點）</strong>：k<sub>1</sub> = EA/L<sub>1</sub> = 200 000 N/mm，k<sub>2</sub> = EA/L<sub>2</sub> = 100 000 N/mm。</p>
+    <span class="eq">(k<sub>1</sub> + k<sub>2</sub>)u = P　→　u = 120 000 / 300 000 = 0.40 mm；N<sub>AB</sub> = k<sub>1</sub>u = 80 kN（拉），N<sub>BC</sub> = −k<sub>2</sub>u = −40 kN（壓）</span>
+    <span class="eq">σ<sub>AB</sub> = 80 000 / 500 = 160 MPa（拉），σ<sub>BC</sub> = −40 000 / 500 = −80 MPa（壓）</span>
+    <p class="ans">答：R<sub>A</sub> = 80 kN（←），R<sub>C</sub> = 40 kN（←）；σ<sub>AB</sub> = 160 MPa 拉、σ<sub>BC</sub> = 80 MPa 壓；B 點右移 0.40 mm。</p>
+    <p>檢核：δ<sub>AB</sub> + δ<sub>BC</sub> = 0.40 + (−40 000 × 1000 / 10<sup>8</sup>) = 0.40 − 0.40 = 0 ✓（總長不變）；R<sub>A</sub> + R<sub>C</sub> = 120 kN = P ✓。<br>速記：等斷面時 R<sub>A</sub> = P·L<sub>2</sub>/L、R<sub>C</sub> = P·L<sub>1</sub>/L——和簡支梁反力公式長得一樣，<strong>離力越近的那端分得越多</strong>（因為那段比較短、比較硬）。</p>
+  </details>
+</div>
+
+<!-- ============ §3 ============ -->
+<h2>§3 並聯組合構件</h2>
+
+<p>鋼管裡灌混凝土、混凝土柱裡埋鋼筋、兩根不同材料的桿一起頂住剛性板——這類由兩種以上材料<strong>並排、一起變形</strong>的構件，也是一度以上的靜不定：平衡只告訴你 P<sub>1</sub> + P<sub>2</sub> = P，不告訴你怎麼分。諧合條件是<strong>兩者縮短量相同</strong>（兩端都黏在剛性板上），所以：</p>
+<span class="eq">P<sub>1</sub>L/(E<sub>1</sub>A<sub>1</sub>) = P<sub>2</sub>L/(E<sub>2</sub>A<sub>2</sub>)　→　P<sub>i</sub> = P · E<sub>i</sub>A<sub>i</sub> / Σ E A</span>
+<p><strong>載重依軸向剛度 EA 的比例分配</strong>，越硬的分得越多。換成應力：兩材料應變相同，所以 σ<sub>1</sub>/σ<sub>2</sub> = E<sub>1</sub>/E<sub>2</sub> = n。結構設計裡 RC 柱、換算斷面的「彈性模數比 n = E<sub>s</sub>/E<sub>c</sub>」就是從這裡來的。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜組合構件（composite member）</div>
+  由兩種以上材料結合、共同受力的構件，例如鋼筋混凝土柱、鋼管混凝土柱（CFT）、鋼–鋁複合管。兩材料黏結良好時「同一位置應變相同」，應力則與各自的 E 成正比。<br>易混淆：並聯（並排，位移相同、力相加）與串聯（首尾相接，力相同、位移相加）的分配規則剛好相反。
+</div>
+
+<figure>
+<svg viewBox="0 0 600 290" role="img" aria-label="鋼管混凝土柱斷面與並聯彈簧比擬">
+  <defs>
+    <marker id="a3L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+  </defs>
+  <text x="20" y="22" class="hd">(a) 斷面</text>
+  <rect x="50" y="60" width="160" height="160" class="st"/>
+  <rect x="60" y="70" width="140" height="140" class="area"/>
+  <rect x="60" y="70" width="140" height="140" class="thin"/>
+  <text x="96" y="136">混凝土核心</text>
+  <text x="84" y="156" class="mt">A<tspan dy="3" font-size="10">c</tspan><tspan dy="-3"> = 40 000 mm²</tspan></text>
+  <text x="50" y="244" class="mt">外圍鋼管 A<tspan dy="3" font-size="10">s</tspan><tspan dy="-3"> = 5 000 mm²</tspan></text>
+  <line x1="210" y1="60" x2="232" y2="44" class="thin"/>
+  <text x="200" y="40" class="mt">鋼管</text>
+
+  <text x="290" y="22" class="hd">(b) 兩根並聯彈簧</text>
+  <rect x="320" y="70" width="220" height="12" class="thin"/>
+  <rect x="320" y="226" width="220" height="12" class="thin"/>
+  <g class="gnd"><line x1="330" y1="244" x2="322" y2="254"/><line x1="360" y1="244" x2="352" y2="254"/><line x1="390" y1="244" x2="382" y2="254"/><line x1="420" y1="244" x2="412" y2="254"/><line x1="450" y1="244" x2="442" y2="254"/><line x1="480" y1="244" x2="472" y2="254"/><line x1="510" y1="244" x2="502" y2="254"/><line x1="540" y1="244" x2="532" y2="254"/></g>
+  <polyline points="375,82 375,100 360,110 390,125 360,140 390,155 360,170 390,185 360,200 375,210 375,226" class="thin"/>
+  <polyline points="485,82 485,100 470,110 500,125 470,140 500,155 470,170 500,185 470,200 485,210 485,226" class="thin"/>
+  <text x="330" y="160" class="mt">k<tspan dy="3" font-size="10">s</tspan></text>
+  <text x="508" y="160" class="mt">k<tspan dy="3" font-size="10">c</tspan></text>
+  <line x1="430" y1="30" x2="430" y2="66" class="ld" stroke-width="3" marker-end="url(#a3L)"/>
+  <text x="438" y="44" class="ldt hd">P</text>
+  <text x="300" y="280" class="mt">剛性板一起下移 δ：P = (k<tspan dy="3" font-size="10">s</tspan><tspan dy="-3"> + k</tspan><tspan dy="3" font-size="10">c</tspan><tspan dy="-3">)δ，各自分到 kδ</tspan></text>
+</svg>
+<figcaption>圖 3　組合柱就是並聯彈簧：位移相同、力相加，載重依 EA 比例分配</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 9-3　鋼管混凝土短柱</div>
+  <p>短柱長 2 m，混凝土核心 200 mm × 200 mm（A<sub>c</sub> = 40 000 mm²，E<sub>c</sub> = 25 GPa），外包鋼管 A<sub>s</sub> = 5 000 mm²（E<sub>s</sub> = 200 GPa），頂部以剛性板傳遞軸壓力 P = 1000 kN。(1) 求鋼管與混凝土各分擔多少力、應力與柱的縮短量；(2) 若容許應力鋼 160 MPa、混凝土 15 MPa，求容許軸力。</p>
+  <details><summary>看解答</summary>
+    <span class="eq">E<sub>s</sub>A<sub>s</sub> = 200 000 × 5 000 = 1.0 × 10<sup>9</sup> N；E<sub>c</sub>A<sub>c</sub> = 25 000 × 40 000 = 1.0 × 10<sup>9</sup> N</span>
+    <p>兩者 EA 剛好相等，所以各分一半：</p>
+    <span class="eq">(1) P<sub>s</sub> = P<sub>c</sub> = 500 kN；σ<sub>s</sub> = 500 000 / 5 000 = 100 MPa，σ<sub>c</sub> = 500 000 / 40 000 = 12.5 MPa（皆壓）</span>
+    <span class="eq">δ = P<sub>s</sub>L/(E<sub>s</sub>A<sub>s</sub>) = (500 000)(2000) / 10<sup>9</sup> = 1.0 mm</span>
+    <p>(2) 兩材料應變相同 → σ<sub>s</sub> = nσ<sub>c</sub>，n = 200/25 = 8。</p>
+    <ul>
+      <li>若混凝土先達 15 MPa：σ<sub>s</sub> = 8 × 15 = 120 MPa &lt; 160 MPa ✓，P = 15(40 000) + 120(5 000) = 1 200 000 N = 1200 kN。</li>
+      <li>若鋼管先達 160 MPa：σ<sub>c</sub> = 160/8 = 20 MPa &gt; 15 MPa ✗，不成立（混凝土早就超過）。</li>
+    </ul>
+    <p class="ans">答：(1) 鋼管、混凝土各 500 kN，σ<sub>s</sub> = 100 MPa、σ<sub>c</sub> = 12.5 MPa，縮短 1.0 mm；(2) 容許軸力 1200 kN（混凝土控制）。</p>
+    <p>檢核：δ 用混凝土再算一次 = (500 000)(2000)/10<sup>9</sup> = 1.0 mm ✓；σ<sub>s</sub>/σ<sub>c</sub> = 100/12.5 = 8 = n ✓。<br>實務提醒：混凝土長期受壓會潛變，等於 E<sub>c</sub> 變小，鋼材會慢慢分擔更多力——這是 RC 柱設計時要注意的長期效應。</p>
+  </details>
+</div>
+
+<!-- ============ §4 ============ -->
+<h2>§4 溫度應力</h2>
+
+<p>材料受熱膨脹、遇冷收縮，<strong>自由</strong>的桿件溫度改變 ΔT 時，伸長量為：</p>
+<span class="eq">δ<sub>T</sub> = α · ΔT · L　　（溫度應變 ε<sub>T</sub> = αΔT，升溫為正）</span>
+<p>靜定結構可以自由伸縮，溫度改變<strong>只會變形、不會產生應力</strong>。靜不定結構被擋住、伸不出去，才會產生應力。把溫度加進力–變形關係：</p>
+<span class="eq">δ = NL/(EA) + αΔT·L　　（總變形 = 力造成的 ＋ 溫度造成的）</span>
+<p>兩端完全固定時 δ = 0，得到最重要的一條：</p>
+<span class="eq">σ = −E · α · ΔT　　（升溫受壓、降溫受拉；與桿長 L 無關）</span>
+<div class="box term">
+  <div class="box-title">名詞小框｜熱膨脹係數（coefficient of thermal expansion）・溫度應力（thermal stress）</div>
+  <strong>熱膨脹係數</strong> α（又稱線膨脹係數）：溫度每升高 1°C 的應變，單位 1/°C。鋼約 12 × 10<sup>−6</sup>、混凝土約 10 × 10<sup>−6</sup>（與鋼相近，所以 RC 能共同作用）、鋁約 23 × 10<sup>−6</sup>。<br><strong>溫度應力</strong>：溫度變化引起的伸縮被約束時產生的應力；自由伸縮則只有溫度應變、沒有應力。<br>易混淆：溫度應變 αΔT 不會產生應力，「被擋住的那一部分」應變才會。
+</div>
+
+<figure>
+<svg viewBox="0 0 600 300" role="img" aria-label="自由伸長、有間隙與完全約束三種情形的溫度變形">
+  <defs>
+    <marker id="a4R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+    <marker id="a4M" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+  <!-- (a) -->
+  <text x="10" y="22" class="hd">(a) 一端自由：只伸長、無應力</text>
+  <line x1="60" y1="36" x2="60" y2="84" class="st"/>
+  <g class="gnd"><line x1="60" y1="40" x2="50" y2="50"/><line x1="60" y1="56" x2="50" y2="66"/><line x1="60" y1="72" x2="50" y2="82"/></g>
+  <rect x="60" y="52" width="400" height="16" class="thin"/>
+  <rect x="460" y="52" width="50" height="16" class="dim"/>
+  <line x1="460" y1="80" x2="508" y2="80" class="dim" marker-end="url(#a4M)"/>
+  <text x="470" y="98" class="mt">δ<tspan dy="3" font-size="10">T</tspan><tspan dy="-3"> = αΔTL</tspan></text>
+  <!-- (b) -->
+  <text x="10" y="128" class="hd">(b) 有間隙 g：δ<tspan dy="3" font-size="11">T</tspan><tspan dy="-3"> &gt; g 才會頂到牆</tspan></text>
+  <line x1="60" y1="140" x2="60" y2="188" class="st"/>
+  <g class="gnd"><line x1="60" y1="144" x2="50" y2="154"/><line x1="60" y1="160" x2="50" y2="170"/><line x1="60" y1="176" x2="50" y2="186"/></g>
+  <rect x="60" y="156" width="400" height="16" class="thin"/>
+  <line x1="480" y1="140" x2="480" y2="188" class="st"/>
+  <g class="gnd"><line x1="480" y1="144" x2="490" y2="154"/><line x1="480" y1="160" x2="490" y2="170"/><line x1="480" y1="176" x2="490" y2="186"/></g>
+  <line x1="460" y1="196" x2="480" y2="196" class="dim"/>
+  <text x="462" y="212" class="mt">g</text>
+  <rect x="460" y="156" width="50" height="16" class="dim"/>
+  <text x="514" y="168" class="mt">想伸到這裡</text>
+  <!-- (c) -->
+  <text x="10" y="236" class="hd">(c) 牆的反力 R 把多出的 δ<tspan dy="3" font-size="11">T</tspan><tspan dy="-3"> − g 壓回去</tspan></text>
+  <line x1="60" y1="250" x2="60" y2="298" class="st"/>
+  <g class="gnd"><line x1="60" y1="254" x2="50" y2="264"/><line x1="60" y1="270" x2="50" y2="280"/><line x1="60" y1="286" x2="50" y2="296"/></g>
+  <rect x="60" y="266" width="420" height="16" class="thin"/>
+  <line x1="480" y1="250" x2="480" y2="298" class="st"/>
+  <g class="gnd"><line x1="480" y1="254" x2="490" y2="264"/><line x1="480" y1="270" x2="490" y2="280"/><line x1="480" y1="286" x2="490" y2="296"/></g>
+  <line x1="560" y1="274" x2="486" y2="274" class="rx" stroke-width="3" marker-end="url(#a4R)"/>
+  <text x="530" y="262" class="rxt hd">R</text>
+  <text x="150" y="262" class="mt">RL/(EA) = αΔTL − g　→　σ = −E(αΔT − g/L)</text>
+</svg>
+<figcaption>圖 4　溫度應力的來源是「想伸卻伸不出去」的那段長度；有間隙時先扣掉間隙</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 9-4　兩端固定鋼桿升溫（含間隙）</div>
+  <p>鋼桿長 5 m，E = 200 GPa，α = 12 × 10<sup>−6</sup>/°C。(1) 兩端完全固定，溫度上升 40°C，求應力；(2) 若右端與牆之間原有 0.3 mm 間隙，同樣升溫 40°C，求應力；(3) 第 (2) 小題中，升溫多少度時桿端剛好碰到牆？</p>
+  <details><summary>看解答</summary>
+    <span class="eq">(1) σ = −EαΔT = −200 000 × 12 × 10<sup>−6</sup> × 40 = −96 MPa</span>
+    <p>(2) 自由伸長 δ<sub>T</sub> = 12 × 10<sup>−6</sup> × 40 × 5000 = 2.4 mm &gt; 0.3 mm，會頂到牆。被擋住的長度 = 2.4 − 0.3 = 2.1 mm：</p>
+    <span class="eq">σ = −E × 2.1 / 5000 = −200 000 × 0.00042 = −84 MPa</span>
+    <span class="eq">(3) αΔT·L = g　→　ΔT = 0.3 / (12 × 10<sup>−6</sup> × 5000) = 5°C</span>
+    <p class="ans">答：(1) 96 MPa（壓）；(2) 84 MPa（壓）；(3) 升溫 5°C 時接觸。</p>
+    <p>檢核：(2) 也可以看成「前 5°C 自由伸長，後 35°C 被完全擋住」：σ = −200 000 × 12 × 10<sup>−6</sup> × 35 = −84 MPa ✓。另外注意 (1) 的答案與桿長 5 m 無關——長桿短桿被完全擋住時溫度應力一樣大。</p>
+  </details>
+</div>
+
+<div class="ex">
+  <div class="ex-title">例題 9-5　歷屆題：99 年第 1 題（25 分）——雙材料桿升溫</div>
+  <p>兩端固定的桿件 ABC 由兩段串接，斷面積皆為 A：AB 段為材料 ①（E<sub>1</sub>、ν<sub>1</sub>、α<sub>1</sub>，長 L），BC 段為材料 ②（E<sub>2</sub>、ν<sub>2</sub>、α<sub>2</sub>，長 L）。桿件溫度均勻上升 ΔT。求 (一) 端點 A、C 的反力（10 分）；(二) 中點 B 的軸向位移（15 分）。</p>
+  <details><summary>看解答</summary>
+    <p><strong>(一)</strong> 兩端反力大小相等、方向相反，設為 R（桿受壓）。整根桿各斷面軸力都是 N = −R。諧合：總伸長 = 0。</p>
+    <span class="eq">[−RL/(E<sub>1</sub>A) + α<sub>1</sub>ΔT L] + [−RL/(E<sub>2</sub>A) + α<sub>2</sub>ΔT L] = 0</span>
+    <span class="eq">R = (α<sub>1</sub> + α<sub>2</sub>) ΔT · A · E<sub>1</sub>E<sub>2</sub> / (E<sub>1</sub> + E<sub>2</sub>)</span>
+    <p><strong>(二)</strong> A 端固定，B 點位移就等於 AB 段的伸長量（向 C 為正）：</p>
+    <span class="eq">δ<sub>B</sub> = α<sub>1</sub>ΔT L − RL/(E<sub>1</sub>A) = α<sub>1</sub>ΔT L − (α<sub>1</sub> + α<sub>2</sub>)ΔT L · E<sub>2</sub>/(E<sub>1</sub> + E<sub>2</sub>)</span>
+    <span class="eq">δ<sub>B</sub> = ΔT · L · (α<sub>1</sub>E<sub>1</sub> − α<sub>2</sub>E<sub>2</sub>) / (E<sub>1</sub> + E<sub>2</sub>)</span>
+    <p class="ans">答：(一) R = (α<sub>1</sub> + α<sub>2</sub>)ΔT·A·E<sub>1</sub>E<sub>2</sub>/(E<sub>1</sub> + E<sub>2</sub>)，A 端反力向右、C 端反力向左（桿受壓）；(二) δ<sub>B</sub> = ΔT·L·(α<sub>1</sub>E<sub>1</sub> − α<sub>2</sub>E<sub>2</sub>)/(E<sub>1</sub> + E<sub>2</sub>)，正值向 C、負值向 A。</p>
+    <p>檢核：① 兩段相同材料（α<sub>1</sub> = α<sub>2</sub>、E<sub>1</sub> = E<sub>2</sub>）時，R = EAαΔT（回到 σ = −EαΔT）、δ<sub>B</sub> = 0（對稱）✓。② 代數字驗算（鋼 E<sub>1</sub> = 200 GPa、α<sub>1</sub> = 12 × 10<sup>−6</sup>；鋁 E<sub>2</sub> = 70 GPa、α<sub>2</sub> = 23 × 10<sup>−6</sup>；ΔT = 50°C、L = 1 m、A = 1000 mm²）：R = 90.7 kN，δ<sub>B</sub> = +0.146 mm，再算 C 點位移 = 0 ✓。<br>觀念：B 點往哪邊跑，看 αE 誰大——αE 就是「完全擋住時的溫度應力」，誰想推得比較用力，接點就被推向對方。題目給的 ν 在這兩小題用不到。</p>
+  </details>
+</div>
+
+<!-- ============ §5 ============ -->
+<h2>§5 製造誤差、間隙與預應力</h2>
+
+<p>靜不定結構還有第三種「沒有外力也會有應力」的來源：<strong>長度做錯了</strong>。一根桿短了 Δ，硬拉過去裝上，它和相鄰構件就會互相拉扯。解法完全一樣，只是諧合條件裡多了一項 Δ：</p>
+<span class="eq">（各構件變形的幾何組合）＝ 製造誤差 Δ　或　間隙 g</span>
+<p>工程上也會<strong>故意</strong>這樣做：鎖緊螺栓、拉預力鋼腱、反拱施工，都是先製造一個內部應力狀態，用來抵銷之後的外力，這就是預應力。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜製造誤差（misfit）・預應力（prestress）</div>
+  <strong>製造誤差</strong>：構件實際長度與設計長度不同（太長或太短），在靜不定結構中強迫組裝後會產生初始應力；考題常寫「施工瑕疵」「桿件短了 0.02L」。靜定結構則只會變形、不產生應力。<br><strong>預應力</strong>：在承受使用載重之前，刻意施加的內部應力，例如預力混凝土先把混凝土壓緊、螺栓鎖緊讓接合面受壓。
+</div>
+
+<figure>
+<svg viewBox="0 0 600 300" role="img" aria-label="螺栓與套管鎖緊、以及桿端間隙兩種情形">
+  <defs>
+    <marker id="a5L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="a5R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+  </defs>
+  <text x="10" y="22" class="hd">(a) 螺栓穿過套管，螺帽鎖緊 Δ</text>
+  <rect x="120" y="50" width="360" height="56" class="thin"/>
+  <rect x="120" y="50" width="360" height="56" class="area"/>
+  <rect x="80" y="70" width="440" height="16" class="st"/>
+  <rect x="100" y="56" width="20" height="44" class="sup"/>
+  <rect x="480" y="56" width="20" height="44" class="sup"/>
+  <text x="250" y="44" class="mt">銅套管：受壓 F</text>
+  <text x="260" y="124" class="mt">鋼螺栓：受拉 F</text>
+  <line x1="60" y1="78" x2="20" y2="78" class="rx" marker-end="url(#a5R)"/>
+  <line x1="540" y1="78" x2="580" y2="78" class="rx" marker-end="url(#a5R)"/>
+  <line x1="140" y1="112" x2="170" y2="112" class="ld" marker-end="url(#a5L)"/>
+  <line x1="460" y1="112" x2="430" y2="112" class="ld" marker-end="url(#a5L)"/>
+  <text x="40" y="140" class="mt">諧合：螺栓伸長 + 套管縮短 = Δ（螺距 × 圈數）</text>
+
+  <text x="10" y="180" class="hd">(b) 桿端與牆之間有間隙 g</text>
+  <line x1="60" y1="196" x2="60" y2="256" class="st"/>
+  <g class="gnd"><line x1="60" y1="200" x2="50" y2="210"/><line x1="60" y1="216" x2="50" y2="226"/><line x1="60" y1="232" x2="50" y2="242"/><line x1="60" y1="248" x2="50" y2="258"/></g>
+  <rect x="60" y="218" width="400" height="16" class="thin"/>
+  <line x1="260" y1="214" x2="260" y2="238" class="thin"/>
+  <line x1="260" y1="206" x2="320" y2="206" class="ld" stroke-width="3" marker-end="url(#a5L)"/>
+  <text x="326" y="211" class="ldt hd">P = 150 kN</text>
+  <line x1="490" y1="196" x2="490" y2="256" class="st"/>
+  <g class="gnd"><line x1="490" y1="200" x2="500" y2="210"/><line x1="490" y1="216" x2="500" y2="226"/><line x1="490" y1="232" x2="500" y2="242"/><line x1="490" y1="248" x2="500" y2="258"/></g>
+  <line x1="460" y1="246" x2="490" y2="246" class="dim"/>
+  <text x="458" y="270" class="mt">g = 0.5 mm</text>
+  <text x="44" y="274">A</text><text x="255" y="254">B</text><text x="444" y="254">C</text>
+  <text x="140" y="290" class="mt">AB = 1 m</text><text x="340" y="290" class="mt">BC = 1 m</text>
+</svg>
+<figcaption>圖 5　(a) 螺栓與套管是「串聯」：力相同、變形相加；(b) 先假設不接觸，算出 C 端位移，超過 g 才有牆的反力</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 9-6　螺栓鎖緊產生的預力</div>
+  <p>鋼螺栓（A<sub>b</sub> = 300 mm²，E<sub>b</sub> = 200 GPa）穿過銅套管（A<sub>t</sub> = 600 mm²，E<sub>t</sub> = 100 GPa），兩者長度皆為 400 mm（圖 5a）。螺帽輕輕貼緊後再鎖 1/4 圈，螺距 2 mm。求螺栓與套管的應力。</p>
+  <details><summary>看解答</summary>
+    <p>平衡：取螺帽一端為自由體，螺栓拉力 = 套管壓力 = F（串聯，力相同）。</p>
+    <p>諧合：螺帽前進 Δ = 2 × 1/4 = 0.5 mm，這段距離由「螺栓伸長 + 套管縮短」吸收：</p>
+    <span class="eq">F·L/(E<sub>b</sub>A<sub>b</sub>) + F·L/(E<sub>t</sub>A<sub>t</sub>) = Δ</span>
+    <span class="eq">E<sub>b</sub>A<sub>b</sub> = 6.0 × 10<sup>7</sup> N，E<sub>t</sub>A<sub>t</sub> = 6.0 × 10<sup>7</sup> N　→　F × 400 × 2 / (6.0 × 10<sup>7</sup>) = 0.5　→　F = 37 500 N</span>
+    <span class="eq">σ<sub>b</sub> = 37 500 / 300 = 125 MPa（拉），σ<sub>t</sub> = −37 500 / 600 = −62.5 MPa（壓）</span>
+    <p class="ans">答：F = 37.5 kN；螺栓 125 MPa 拉應力，套管 62.5 MPa 壓應力。</p>
+    <p>檢核：螺栓伸長 = 37 500 × 400 / (6 × 10<sup>7</sup>) = 0.25 mm，套管縮短也是 0.25 mm，相加 0.5 mm = Δ ✓。兩者 EA 相同所以各吸收一半。對照 §3：並聯時「位移相同、力依 k 分配」，串聯時「力相同、位移依 f 分配」。</p>
+  </details>
+</div>
+
+<div class="ex">
+  <div class="ex-title">例題 9-7　桿端有間隙（仿 105 年第 1 題型式，數字自編）</div>
+  <p>鋼桿 AC 長 2 m，A 端固定，C 端與右側剛性牆之間有 0.5 mm 間隙（圖 5b）。A = 500 mm²，E = 200 GPa。桿中點 B 受 150 kN 向右的軸力。求 (1) C 端是否碰到牆；(2) 兩端反力、各段應力與 B 點位移。</p>
+  <details><summary>看解答</summary>
+    <p>EA = 1.0 × 10<sup>8</sup> N。<strong>第一步永遠先假設不接觸</strong>：</p>
+    <span class="eq">(1) δ<sub>C</sub> = δ<sub>B</sub> = PL<sub>AB</sub>/(EA) = (150 000)(1000)/10<sup>8</sup> = 1.5 mm &gt; 0.5 mm　→　會碰到牆</span>
+    <p>(2) 設牆的反力 R<sub>C</sub>（向左）。N<sub>AB</sub> = 150 − R<sub>C</sub>（kN，拉），N<sub>BC</sub> = −R<sub>C</sub>（壓）。諧合：C 端位移 = 間隙。</p>
+    <span class="eq">[(150 000 − R<sub>C</sub>)(1000) − R<sub>C</sub>(1000)] / 10<sup>8</sup> = 0.5　→　150 000 − 2R<sub>C</sub> = 50 000　→　R<sub>C</sub> = 50 kN</span>
+    <span class="eq">R<sub>A</sub> = 150 − 50 = 100 kN（←）；σ<sub>AB</sub> = 100 000/500 = 200 MPa（拉），σ<sub>BC</sub> = −50 000/500 = −100 MPa（壓）</span>
+    <span class="eq">δ<sub>B</sub> = (100 000)(1000)/10<sup>8</sup> = 1.0 mm（→）</span>
+    <p class="ans">答：(1) 會接觸；(2) R<sub>A</sub> = 100 kN（←）、R<sub>C</sub> = 50 kN（←）；σ<sub>AB</sub> = 200 MPa 拉、σ<sub>BC</sub> = 100 MPa 壓；B 點右移 1.0 mm。</p>
+    <p>檢核：δ<sub>C</sub> = δ<sub>B</sub> + δ<sub>BC</sub> = 1.0 + (−50 000 × 1000/10<sup>8</sup>) = 1.0 − 0.5 = 0.5 mm = g ✓。若先算出 δ &lt; g，就不接觸、R<sub>C</sub> = 0，題目變成靜定——<strong>這個判斷步驟要寫在答案卷上</strong>，閱卷會看。105 年原題還問 P 所做的功，那要等 Day 19 應變能。</p>
+  </details>
+</div>
+
+<!-- ============ 綜合例題 ============ -->
+<h2>綜合例題</h2>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 A　鐵軌的安全溫度範圍（仿 110 年第 1 題型式，數字自編）</div>
+  <p>長焊鋼軌以強力扣件固定在間距 60 cm 的軌枕上，扣件不會滑動。鋼軌降伏應力 300 MPa，受拉安全係數 2.0、受壓安全係數 3.0；E = 200 GPa，α = 1.25 × 10<sup>−5</sup>/°C。鋼軌在 20°C 時鎖定（此時無應力）。(1) 求安全溫度範圍。(2) 若改用有接縫的鋼軌、每段 12 m，同樣在 20°C 鋪設，希望溫度升到 (1) 的上限時接縫剛好閉合，接縫至少要留多少？(3) 為什麼受壓的安全係數要取得比受拉大？</p>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　容許應力</strong></p>
+    <span class="eq">σ<sub>t,allow</sub> = 300 / 2.0 = 150 MPa，σ<sub>c,allow</sub> = 300 / 3.0 = 100 MPa</span>
+    <p><strong>Step 2　溫度應力</strong>：扣件不滑動 → 鋼軌每一小段都被完全約束，σ = −EαΔT，與扣件間距、鋼軌長度都無關。</p>
+    <span class="eq">Eα = 200 000 × 1.25 × 10<sup>−5</sup> = 2.5 MPa/°C</span>
+    <span class="eq">降溫：2.5 × |ΔT| ≤ 150 → |ΔT| ≤ 60°C；升溫：2.5 × ΔT ≤ 100 → ΔT ≤ 40°C</span>
+    <p class="ans">(1) 答：20 − 60 = −40°C 至 20 + 40 = 60°C。</p>
+    <p><strong>(2)</strong> 接縫要讓每段鋼軌在 60°C 時恰好自由伸到底：</p>
+    <span class="eq">g = αΔT·L = 1.25 × 10<sup>−5</sup> × 40 × 12 000 = 6.0 mm</span>
+    <p class="ans">(2) 答：接縫至少 6 mm。</p>
+    <p><strong>(3)</strong> 鋼軌受壓時除了材料降伏，還可能整段側向挫屈（俗稱「脹軌」或軌道彎曲），屬於穩定問題，發生時沒有預警且會造成出軌；受拉頂多是降伏或斷裂於焊口。所以壓力側要留較大的安全餘裕，這也是長焊鋼軌通常在偏高的溫度「鎖定」的原因——讓夏天升溫的幅度變小。</p>
+    <p>檢核：60°C 時 σ = −2.5 × 40 = −100 MPa = 容許壓應力 ✓；−40°C 時 σ = +2.5 × 60 = 150 MPa = 容許拉應力 ✓。<br>寫作提醒：110 年原題也給了扣件間距，那是干擾條件；在答案卷上寫一句「扣件無滑脫，鋼軌視為完全約束，溫度應力與長度無關」，閱卷老師就知道你懂。</p>
+  </details>
+</div>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 B　剛性梁由鋼、鋁兩根吊桿支撐，再加上升溫</div>
+  <p>剛性梁 ABCD 水平放置，A 端鉸支於牆，B、C 兩點各以一根垂直吊桿吊在上方天花板，D 端受向下載重 P = 40 kN；AB = BC = CD = 1 m（圖 6）。B 桿為鋼：E = 200 GPa、A = 400 mm²、長 1.0 m、α = 12 × 10<sup>−6</sup>/°C；C 桿為鋁：E = 70 GPa、A = 800 mm²、長 1.4 m、α = 24 × 10<sup>−6</sup>/°C。梁重不計。(1) 只有載重時，求兩桿的力、應力與 D 點位移；(2) 只有兩桿同時升溫 25°C（無載重）時，求兩桿的力；(3) 兩者同時作用時，求兩桿應力與 D 點位移。</p>
+  <figure>
+  <svg viewBox="0 0 600 310" role="img" aria-label="剛性梁由兩根吊桿支撐，變形後位移成比例">
+    <defs>
+      <marker id="a6L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+      <marker id="a6R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+    </defs>
+    <!-- wall at A -->
+    <line x1="60" y1="150" x2="60" y2="270" class="st"/>
+    <g class="gnd"><line x1="60" y1="156" x2="48" y2="168"/><line x1="60" y1="180" x2="48" y2="192"/><line x1="60" y1="204" x2="48" y2="216"/><line x1="60" y1="228" x2="48" y2="240"/><line x1="60" y1="252" x2="48" y2="264"/></g>
+    <!-- ceilings -->
+    <line x1="180" y1="100" x2="240" y2="100" class="st"/>
+    <g class="gnd"><line x1="186" y1="100" x2="178" y2="90"/><line x1="202" y1="100" x2="194" y2="90"/><line x1="218" y1="100" x2="210" y2="90"/><line x1="234" y1="100" x2="226" y2="90"/></g>
+    <line x1="330" y1="60" x2="390" y2="60" class="st"/>
+    <g class="gnd"><line x1="336" y1="60" x2="328" y2="50"/><line x1="352" y1="60" x2="344" y2="50"/><line x1="368" y1="60" x2="360" y2="50"/><line x1="384" y1="60" x2="376" y2="50"/></g>
+    <!-- rods -->
+    <line x1="210" y1="100" x2="210" y2="200" class="st" stroke-width="2.5"/>
+    <line x1="360" y1="60" x2="360" y2="200" class="st" stroke-width="2.5"/>
+    <text x="216" y="140" class="mt">鋼</text><text x="216" y="156" class="mt">1.0 m</text>
+    <text x="366" y="120" class="mt">鋁</text><text x="366" y="136" class="mt">1.4 m</text>
+    <!-- beam -->
+    <rect x="60" y="194" width="450" height="12" class="thin"/>
+    <circle cx="66" cy="200" r="5" class="sup"/>
+    <!-- displaced beam -->
+    <line x1="66" y1="200" x2="510" y2="254" class="dim"/>
+    <line x1="210" y1="206" x2="210" y2="218" class="dim"/>
+    <line x1="360" y1="206" x2="360" y2="236" class="dim"/>
+    <line x1="510" y1="206" x2="510" y2="254" class="dim"/>
+    <text x="216" y="234" class="mt">δ<tspan dy="3" font-size="10">B</tspan></text>
+    <text x="366" y="254" class="mt">δ<tspan dy="3" font-size="10">C</tspan><tspan dy="-3"> = 2δ</tspan><tspan dy="3" font-size="10">B</tspan></text>
+    <text x="520" y="262" class="mt">δ<tspan dy="3" font-size="10">D</tspan><tspan dy="-3"> = 3δ</tspan><tspan dy="3" font-size="10">B</tspan></text>
+    <!-- load -->
+    <line x1="510" y1="130" x2="510" y2="190" class="ld" stroke-width="3" marker-end="url(#a6L)"/>
+    <text x="518" y="150" class="ldt hd">P = 40 kN</text>
+    <!-- rod forces on beam -->
+    <line x1="230" y1="190" x2="230" y2="160" class="rx" marker-end="url(#a6R)"/>
+    <line x1="380" y1="190" x2="380" y2="160" class="rx" marker-end="url(#a6R)"/>
+    <text x="236" y="180" class="rxt">F<tspan dy="3" font-size="10">B</tspan></text>
+    <text x="386" y="180" class="rxt">F<tspan dy="3" font-size="10">C</tspan></text>
+    <text x="40" y="196">A</text><text x="194" y="186">B</text><text x="342" y="186">C</text><text x="490" y="186">D</text>
+    <line x1="66" y1="290" x2="510" y2="290" class="dim"/>
+    <text x="126" y="304" class="mt">1 m</text><text x="276" y="304" class="mt">1 m</text><text x="426" y="304" class="mt">1 m</text>
+  </svg>
+  <figcaption>圖 6　剛性梁繞 A 轉動，各點下移量與到 A 的距離成正比：δ<sub>B</sub> : δ<sub>C</sub> : δ<sub>D</sub> = 1 : 2 : 3（虛線為誇大的變形）</figcaption>
+  </figure>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　三組方程式</strong>（F 以拉為正，吊桿伸長 = 吊點下移）</p>
+    <ul>
+      <li>平衡（對 A 取矩，A 的反力不出現）：F<sub>B</sub>(1) + F<sub>C</sub>(2) = P(3)。</li>
+      <li>諧合（剛性梁繞 A 轉）：δ<sub>C</sub> = 2δ<sub>B</sub>。</li>
+      <li>力–變形：δ<sub>B</sub> = F<sub>B</sub>/k<sub>B</sub> + α<sub>s</sub>ΔT L<sub>B</sub>，δ<sub>C</sub> = F<sub>C</sub>/k<sub>C</sub> + α<sub>a</sub>ΔT L<sub>C</sub>。</li>
+    </ul>
+    <span class="eq">k<sub>B</sub> = 200 000 × 400 / 1000 = 80 000 N/mm；k<sub>C</sub> = 70 000 × 800 / 1400 = 40 000 N/mm</span>
+    <p><strong>(1) 只有載重</strong>：F<sub>C</sub>/40 000 = 2F<sub>B</sub>/80 000 → F<sub>C</sub> = F<sub>B</sub>。代入平衡 3F<sub>B</sub> = 3 × 40 → F<sub>B</sub> = F<sub>C</sub> = 40 kN。</p>
+    <span class="eq">σ<sub>B</sub> = 40 000/400 = 100 MPa，σ<sub>C</sub> = 40 000/800 = 50 MPa；δ<sub>B</sub> = 40 000/80 000 = 0.5 mm，δ<sub>D</sub> = 3δ<sub>B</sub> = 1.5 mm</span>
+    <p><strong>(2) 只有升溫 25°C</strong>：自由伸長 δ<sub>TB</sub> = 12 × 10<sup>−6</sup> × 25 × 1000 = 0.30 mm，δ<sub>TC</sub> = 24 × 10<sup>−6</sup> × 25 × 1400 = 0.84 mm。鋁桿想伸 0.84 mm，但幾何只允許它伸 2 × 0.30 = 0.60 mm，所以鋁桿會被壓、鋼桿會被拉。</p>
+    <span class="eq">平衡（P = 0）：F<sub>B</sub> + 2F<sub>C</sub> = 0；諧合：F<sub>C</sub>/40 000 + 0.84 = 2(F<sub>B</sub>/80 000 + 0.30)</span>
+    <span class="eq">→ F<sub>C</sub> − F<sub>B</sub> = −9 600 N，F<sub>B</sub> = −2F<sub>C</sub>　→　F<sub>C</sub> = −3 200 N，F<sub>B</sub> = +6 400 N</span>
+    <p><strong>(3) 疊加</strong>（線彈性，可以直接相加）：</p>
+    <span class="eq">F<sub>B</sub> = 40 + 6.4 = 46.4 kN，F<sub>C</sub> = 40 − 3.2 = 36.8 kN；σ<sub>B</sub> = 46 400/400 = 116 MPa，σ<sub>C</sub> = 36 800/800 = 46 MPa</span>
+    <span class="eq">δ<sub>B</sub> = 46 400/80 000 + 0.30 = 0.88 mm，δ<sub>D</sub> = 3 × 0.88 = 2.64 mm</span>
+    <p class="ans">答：(1) F<sub>B</sub> = F<sub>C</sub> = 40 kN（拉），σ<sub>B</sub> = 100 MPa、σ<sub>C</sub> = 50 MPa，δ<sub>D</sub> = 1.5 mm↓；(2) 鋼桿拉 6.4 kN、鋁桿壓 3.2 kN；(3) σ<sub>B</sub> = 116 MPa（拉）、σ<sub>C</sub> = 46 MPa（拉），δ<sub>D</sub> = 2.64 mm↓。</p>
+    <p>檢核：平衡 46.4(1) + 36.8(2) = 120 = 40 × 3 ✓；諧合 δ<sub>C</sub> = 36 800/40 000 + 0.84 = 1.76 mm = 2 × 0.88 ✓。<br>延伸：97 年第 2 題也是剛性桿由兩根鋼索支撐，只是再加上「理想彈塑性、卸載後求殘留應力」；諧合條件 δ<sub>C</sub> : δ<sub>B</sub> = 距離比，和這題一模一樣。(2) 中鋁桿受壓，若是細長吊桿還要檢查挫屈（Day 16）。</p>
+  </details>
+</div>
+
+<!-- ============ 重點整理 ============ -->
+<h2>重點整理</h2>
+<div class="box key">
+<ol>
+  <li><strong>軸向變形</strong>：δ = ΣNL/(EA)；軸力連續變化時 δ = ∫N dx/(EA) = 軸力圖面積 ÷ EA（摩擦樁 δ = PL/2EA）。</li>
+  <li><strong>勁度與柔度</strong>：k = EA/L、f = L/(EA) = 1/k；並聯「位移相同、力依 k 分配」，串聯「力相同、位移依 f 分配」。</li>
+  <li><strong>靜不定三組方程式</strong>：平衡＋變形諧合＋力–變形關係；未知數多幾個，就要寫幾條諧合條件。</li>
+  <li><strong>兩端固定桿</strong>：等斷面時 R<sub>A</sub> = P·L<sub>2</sub>/L、R<sub>C</sub> = P·L<sub>1</sub>/L，近端分得多。</li>
+  <li><strong>組合構件</strong>：P<sub>i</sub> = P·E<sub>i</sub>A<sub>i</sub>/ΣEA，σ<sub>1</sub>/σ<sub>2</sub> = E<sub>1</sub>/E<sub>2</sub> = n；容許載重要逐一試哪個材料先到。</li>
+  <li><strong>溫度</strong>：δ = NL/(EA) + αΔTL；完全約束 σ = −EαΔT（升溫壓、降溫拉、與長度無關）；靜定結構溫度變化不產生應力。</li>
+  <li><strong>間隙與製造誤差</strong>：先假設不接觸算位移，超過 g 才有反力；諧合條件寫成「變形組合 = Δ 或 g」。</li>
+  <li><strong>剛性梁吊桿</strong>：剛性梁繞支點轉，各點位移與距離成正比；記得溫度可能讓某根桿變成受壓。</li>
+</ol>
+</div>
+
+<!-- ============ 歷屆考題關係 ============ -->
+<h2>與歷屆考題的關係</h2>
+<p>以下為專技高考土木工程技師「結構分析（包括材料力學與結構學）」中，以軸向變形、靜不定軸力構件或溫度應力為主軸的試題（題號依考選部試題）：</p>
+<div class="tablewrap"><table>
+<tr><th>年度・題號</th><th>題目要點</th><th>用到今天的哪一段</th></tr>
+<tr><td>97 年第 1 題（20 分）</td><td>外鋼內鋁的複合圓管兩端固定，受內壓並整體升溫 100°C，求兩管切向與軸向應力</td><td>§3 組合構件、§4 溫度應力（雙材料 α、E 不同）；內壓造成的切向應力屬薄壁壓力容器，搭配 Day 15 平面應力一起看</td></tr>
+<tr><td>97 年第 2 題（20 分）</td><td>剛性桿 ABCD 由鋼索 BE、CF 支撐，D 點受力，鋼索為理想彈塑性，卸載後求殘留應力</td><td>綜合例題 B 的剛性梁諧合條件（位移與距離成正比）</td></tr>
+<tr><td>98 年第 1 題（20 分）</td><td>圓形套管內有同心實心圓棒，圓棒與剛性板間有 0.3 mm 間隙，求套管降伏力、最大承載力、變位與 P–δ 關係圖</td><td>§3 並聯組合構件、§5 間隙（先判斷是否接觸）</td></tr>
+<tr><td>99 年第 1 題（25 分）</td><td>兩端固定、兩種材料串接的桿件均勻升溫 ΔT，求端點反力與中點軸向位移</td><td>§4 例題 9-5 即此題完整解</td></tr>
+<tr><td>105 年第 1 題（25 分）</td><td>桿件右端與固定端間有間隙 Δ，在 b、c 兩點施加軸力 P 使間隙閉合，求 b 點位移與 P 所做的功</td><td>§5 例題 9-7 同型；做功於 Day 19</td></tr>
+<tr><td>110 年第 1 題（25 分）</td><td>鋼軌以扣件固定於軌枕，已知降伏應力、拉壓安全係數、E 與熱膨脹係數，求安全溫度範圍</td><td>§4、綜合例題 A 同型</td></tr>
+<tr><td>113 年第 1 題（20 分）</td><td>彈性圓管 A、B（勁度 k<sub>A</sub>、k<sub>B</sub>）以剛性基板相連，另有線彈簧 k，外力使間隙密合，求兩管壓縮量與 A、B 點位移</td><td>§2 勁度觀點、§3 並聯與串聯、§5 間隙</td></tr>
+</table></div>
+<div class="box tip">
+  <div class="box-title">出題趨勢觀察</div>
+  這個題型在 97、98、99 年連續三年都是<strong>第 1 題</strong>，105、110、113 年又回到第 1 題的位置，配分 20～25 分。命題手法很固定：在基本的「兩端受約束」上加一個轉折——<strong>間隙</strong>（98、105、113 年）、<strong>溫度</strong>（97、99、110 年）、<strong>彈塑性</strong>（97、98 年）、<strong>彈簧</strong>（113 年）。只要答案卷上清楚寫出「平衡、諧合、力–變形」三段，加上「先判斷是否接觸」，就算數字算錯也能拿到大部分分數。98 年第 5 題（桁架升溫加支承下沉）則是把今天的觀念放大到整座桁架，留到 Day 22。
+</div>
+
+<!-- ============ 今日申論 ============ -->
+<h2>今日申論</h2>
+<div class="ex">
+  <div class="ex-title">練習題（自擬，非歷屆原題）</div>
+  <p>試說明靜不定軸力構件之求解原理，並說明溫度變化與製造誤差在靜定結構及靜不定結構中所造成之影響有何不同，各繪簡圖說明。（20 分）</p>
+  <p>建議作答時間：15 分鐘。先自己在紙上寫，再看參考架構。</p>
+  <details><summary>看答題架構與參考答案</summary>
+    <p><strong>一、靜不定軸力構件的意義（約 3 分）</strong></p>
+    <ul>
+      <li>未知反力或內力的數目多於可用的靜力平衡方程式，僅靠平衡無法求解，例如兩端固定桿、並聯組合柱、由兩根以上吊桿支撐的剛性梁。</li>
+    </ul>
+    <p><strong>二、求解原理（約 8 分）</strong></p>
+    <ul>
+      <li>平衡方程式：ΣF = 0、ΣM = 0。</li>
+      <li>變形諧合條件：依支承與幾何關係建立各構件變形間的關係（固定端位移為零、並聯構件變形相同、剛性構件上各點位移成比例、間隙閉合時位移等於間隙）；條件數 = 靜不定度數。</li>
+      <li>力–變形關係：δ = NL/(EA) + αΔTL（＋製造誤差），把諧合條件中的變形以力表示，聯立求解。</li>
+      <li>兩種處理方式：柔度法（以贅餘力為未知數）與勁度法（以節點位移為未知數），結果相同。</li>
+    </ul>
+    <p><strong>三、溫度變化與製造誤差的影響（約 7 分，附簡圖）</strong></p>
+    <ul>
+      <li>靜定結構：構件可自由伸縮或自由調整位置，只產生變形與位移，<strong>不產生應力及反力</strong>（簡圖：一端固定、一端自由的桿升溫伸長 αΔTL）。</li>
+      <li>靜不定結構：伸縮受多餘約束限制，被約束的變形轉為應力與反力。完全約束時 σ = −EαΔT，與構件長度無關；製造誤差 Δ 則依各構件勁度分配（簡圖：兩端固定桿升溫受壓；螺栓與套管鎖緊）。</li>
+      <li>工程意義：靜不定結構需考慮溫度與施工誤差（如長焊鋼軌、伸縮縫、橋梁支承設計）；亦可反過來利用，如預力混凝土、螺栓預拉力。</li>
+    </ul>
+    <p><strong>四、結語（約 2 分）</strong>：靜不定結構安全餘裕較高（贅餘約束可重新分配內力），代價是對溫度、沉陷與施工誤差敏感，設計時須一併檢討。</p>
+    <p><strong>寫作提醒</strong>：申論題最怕只寫公式。這題的得分關鍵是「靜定 vs 靜不定」對照，最好畫成左右兩欄的小簡圖：左邊自由伸長、右邊被牆擋住，旁邊各寫一行結論。</p>
+  </details>
+</div>
+
+<!-- ============ 明日預告 ============ -->
+<h2>明日預告</h2>
+<div class="box goal">
+  <div class="box-title">Day 10｜結構分析：扭轉——圓軸剪應力、扭轉角與複合軸</div>
+  今天的主角是軸力 N 與伸長量 δ = NL/(EA)；明天換成扭矩 T 與扭轉角 φ = TL/(GJ)，公式結構幾乎一模一樣（E → G、A → J）。兩端固定的圓軸、兩種材料套在一起的複合軸，解法就是今天的「平衡＋諧合＋力–變形」三組方程式，只是把伸長換成轉角。
+</div>
+
+<div class="nav-bottom"><a href="d008.html">← Day 8</a><a href="../index.html">回講義目錄</a><span class="meta">下一講：Day 10（明天中午上架）</span></div>
+
+</div>
+</body>
+</html>
