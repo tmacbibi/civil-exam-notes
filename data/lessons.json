@@ -79,5 +79,14 @@
   "title": "軸向變形、靜不定軸力構件與溫度應力",
   "minutes": 60,
   "file": "lessons/d009.html"
+ },
+ {
+  "id": "d010",
+  "day": 10,
+  "date": "2026-12-24",
+  "subject": "結構分析",
+  "title": "扭轉：圓軸剪應力、扭轉角與複合軸",
+  "minutes": 60,
+  "file": "lessons/d010.html"
  }
 ]

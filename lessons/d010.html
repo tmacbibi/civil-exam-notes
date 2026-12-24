@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 10 扭轉：圓軸剪應力、扭轉角與複合軸</title>
+<meta name="description" content="土木技師備考講義 Day 10｜結構分析：扭轉——圓軸剪應力、扭轉角與複合軸">
+<meta name="theme-color" content="#b4532a">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar"><a href="../index.html">← 講義目錄</a><span class="meta">Day 10 / 120</span></div>
+
+<header class="lesson-head">
+  <div class="kicker">DAY 10 · 結構分析 · 第 10 章</div>
+  <h1>扭轉：圓軸剪應力、扭轉角與複合軸</h1>
+  <div class="meta">約 60 分鐘｜2026-12-24｜對應考科：結構分析（包括材料力學與結構學）</div>
+  <div class="box goal">
+    <div class="box-title">今天學完你要會</div>
+    <ol>
+      <li>用右手定則判斷扭矩正負，畫出傳動軸的扭矩圖，並由功率與轉速換算扭矩。</li>
+      <li>用 τ = Tρ/J 算實心與空心圓軸的剪應力，說明為什麼空心軸比較省材料。</li>
+      <li>用 φ = TL/(GJ) 逐段算扭轉角，同時依「容許應力」與「容許扭轉角」設計軸徑。</li>
+      <li>知道純剪狀態在 45° 斜面上會變成一拉一壓，解釋脆性與延性材料扭斷面不同的原因。</li>
+      <li>用 Day 9 的「平衡＋諧合＋力–變形」解兩端固定圓軸與複合軸（114 年第 1 題）。</li>
+    </ol>
+  </div>
+  <div class="box">
+    <div class="box-title">時間分配（建議）</div>
+    <ul class="timeplan">
+      <li>§1 扭矩、扭矩圖與功率：8 分鐘</li>
+      <li>§2 圓軸的剪應力公式：12 分鐘</li>
+      <li>§3 扭轉角與軸的設計：10 分鐘</li>
+      <li>§4 純剪與斜面上的應力：8 分鐘</li>
+      <li>§5 靜不定扭轉與複合軸：12 分鐘</li>
+      <li>綜合例題、重點整理、今日申論：10 分鐘</li>
+    </ul>
+  </div>
+</header>
+
+<div class="box tip">
+  <div class="box-title">為什麼學這個</div>
+  軸力、扭轉、彎曲是桿件的三種基本受力，今天補上第二種。土木的結構分析科純扭轉題不算多，但 <strong>114 年第 1 題（25 分）</strong>就是一題「銅管套鋼軸」的複合軸扭轉，考法和 Day 9 的鋼管混凝土柱幾乎一樣，只是把伸長換成轉角。另外，今天的「剪應力和半徑成正比」「純剪在 45° 方向變成拉應力」會一路用到 Day 13 剪力中心、Day 15 莫爾圓，以及結構設計科 RC 梁的扭力設計。公式不多，把推導的邏輯想通就很好拿分。
+</div>
+
+<!-- ============ §1 ============ -->
+<h2>§1 扭矩、扭矩圖與功率</h2>
+
+<p>讓桿件繞自己的軸線轉的力偶，就叫<strong>扭矩</strong>。主要承受扭矩的構件叫「軸」：馬達的傳動軸、鑽桿、螺旋鑽掘機的鑽桿、受偏心載重的邊梁都是。分析步驟和 Day 2 的斷面法一樣：<strong>在要看的地方切開，取一邊當自由體，對軸線取矩 ΣM<sub>x</sub> = 0</strong>，求出斷面上的內扭矩 T。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜扭矩（torque / twisting moment）</div>
+  使桿件繞其縱軸轉動的力矩，符號 T，單位 kN·m 或 N·mm。圖上畫成繞軸的彎箭頭，或沿軸線的雙箭頭向量（右手四指順著轉向，拇指方向就是向量方向）。<br>正負號：右手拇指指向切開面的<strong>外法線</strong>方向（離開斷面）為正。<br>易混淆：彎矩讓梁「彎」（向量垂直軸線），扭矩讓軸「扭」（向量沿著軸線）。
+</div>
+
+<p>把各段的內扭矩畫成圖，就是<strong>扭矩圖</strong>（和軸力圖一樣，每遇到一個外加扭矩就跳一階）。傳動軸題目通常不直接給扭矩，而是給功率與轉速：</p>
+<span class="eq">P = T · ω = 2π f · T　　（P：W；T：N·m；ω：rad/s；f：Hz）</span>
+<span class="eq">工程速算：T（N·m）= 9549 × P（kW）/ n（rpm）</span>
+<p>同樣的功率，<strong>轉得越慢、扭矩越大</strong>——所以減速機後面的軸都比較粗。</p>
+
+<figure>
+<svg viewBox="0 0 600 340" role="img" aria-label="傳動軸四個齒輪的扭矩與扭矩圖">
+  <defs>
+    <marker id="a1L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="a1R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+  </defs>
+  <text x="10" y="20" class="hd">(a) 傳動軸：B 為馬達輸入，A、C、D 輸出</text>
+  <!-- bearings -->
+  <polygon points="150,96 140,112 160,112" class="sup"/><line x1="134" y1="112" x2="166" y2="112" class="gnd"/>
+  <polygon points="450,96 440,112 460,112" class="sup"/><line x1="434" y1="112" x2="466" y2="112" class="gnd"/>
+  <!-- shaft -->
+  <rect x="70" y="80" width="460" height="16" class="thin"/>
+  <!-- gears -->
+  <rect x="72" y="52" width="16" height="72" class="st"/>
+  <rect x="212" y="44" width="16" height="88" class="st"/>
+  <rect x="372" y="52" width="16" height="72" class="st"/>
+  <rect x="512" y="56" width="16" height="64" class="st"/>
+  <!-- torque arrows -->
+  <path d="M 66 48 Q 80 28 94 48" class="ld" marker-end="url(#a1L)"/>
+  <path d="M 234 40 Q 220 20 206 40" class="rx" stroke-width="2.5" marker-end="url(#a1R)"/>
+  <path d="M 366 48 Q 380 28 394 48" class="ld" marker-end="url(#a1L)"/>
+  <path d="M 506 52 Q 520 32 534 52" class="ld" marker-end="url(#a1L)"/>
+  <text x="58" y="146">A</text><text x="200" y="152">B</text><text x="358" y="146">C</text><text x="540" y="140">D</text>
+  <text x="70" y="166" class="ldt">10 kW</text>
+  <text x="206" y="172" class="rxt hd">40 kW</text>
+  <text x="366" y="166" class="ldt">18 kW</text>
+  <text x="502" y="160" class="ldt">12 kW</text>
+  <text x="470" y="20" class="mt">n = 300 rpm</text>
+  <!-- torque diagram -->
+  <text x="10" y="200" class="hd">(b) 扭矩圖 T（N·m）</text>
+  <line x1="80" y1="260" x2="520" y2="260" class="thin"/>
+  <rect x="80" y="241" width="140" height="19" class="area"/>
+  <polyline points="80,260 80,241 220,241 220,260" class="ld"/>
+  <rect x="220" y="260" width="160" height="57" class="area"/>
+  <polyline points="220,260 220,317 380,317 380,260" class="ld"/>
+  <rect x="380" y="260" width="140" height="23" class="area"/>
+  <polyline points="380,260 380,283 520,283 520,260" class="ld"/>
+  <text x="120" y="234" class="ldt">+318</text>
+  <text x="270" y="334" class="ldt hd">−955（最大）</text>
+  <text x="420" y="300" class="ldt">−382</text>
+  <text x="530" y="264" class="mt">x</text>
+</svg>
+<figcaption>圖 1　馬達的扭矩從 B 輸入，向兩側由齒輪輸出；BC 段同時把 C、D 的扭矩送過去，所以最大</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 10-1　傳動軸的扭矩圖與軸徑</div>
+  <p>實心鋼軸以 300 rpm 轉動，B 處馬達輸入 40 kW，A、C、D 三個齒輪分別輸出 10 kW、18 kW、12 kW（圖 1，順序 A–B–C–D）。(1) 求各齒輪扭矩與各段內扭矩；(2) 容許剪應力 60 MPa，求所需最小直徑（可先看 §2 的公式）。</p>
+  <details><summary>看解答</summary>
+    <p>ω = 2π × 300 / 60 = 31.42 rad/s。</p>
+    <span class="eq">T<sub>B</sub> = 40 000 / 31.42 = 1273 N·m；T<sub>A</sub> = 318.3、T<sub>C</sub> = 573.0、T<sub>D</sub> = 382.0 N·m</span>
+    <p>(1) 從 A 端往右逐段切開，取左段為自由體；B 的輸入扭矩與 A、C、D 的輸出扭矩轉向相反，取 AB 段內扭矩為正：</p>
+    <span class="eq">T<sub>AB</sub> = +318 N·m；T<sub>BC</sub> = 318 − 1273 = −955 N·m；T<sub>CD</sub> = −955 + 573 = −382 N·m</span>
+    <p>(2) 用最大的 |T| = 955 N·m = 9.549 × 10<sup>5</sup> N·mm：</p>
+    <span class="eq">τ<sub>max</sub> = 16T/(πd³) ≤ 60　→　d ≥ [16 × 9.549 × 10<sup>5</sup> / (π × 60)]<sup>1/3</sup> = 43.3 mm</span>
+    <p class="ans">答：(1) T<sub>AB</sub> = 318 N·m、T<sub>BC</sub> = 955 N·m（最大，轉向與 AB 段相反）、T<sub>CD</sub> = 382 N·m；(2) d ≥ 43.3 mm，可選 45 mm（此時 τ<sub>max</sub> = 53.4 MPa）。</p>
+    <p>檢核：最後一段 −382 + 382 = 0，D 端外側扭矩歸零 ✓；輸入 40 kW = 10 + 18 + 12 輸出 ✓。<br>觀念：馬達放在中間（B）比放在端點好——若馬達在 A 端，最大內扭矩會變成整個 1273 N·m。</p>
+  </details>
+</div>
+
+<!-- ============ §2 ============ -->
+<h2>§2 圓軸的剪應力公式</h2>
+
+<p>拿一根橡皮管，在表面畫幾條縱線和圓周線再扭它：圓周線還是圓、間距不變，縱線變成螺旋線。圓軸扭轉理論就建立在這個觀察上，三個基本假設：</p>
+<ol>
+  <li><strong>平面保持平面</strong>：圓斷面扭轉後仍為平面、仍是圓，只是整片轉了一個角度（不翹曲）。</li>
+  <li><strong>半徑保持直線</strong>：斷面上的半徑轉動後還是直線，所以剪應變和到圓心的距離 ρ 成正比。</li>
+  <li><strong>線彈性、小變形</strong>：τ = Gγ（Day 8），轉角很小。</li>
+</ol>
+<p>由假設 2，距圓心 ρ 處的剪應變 γ = ρ · dφ/dx；代入 τ = Gγ，再要求斷面上所有剪應力對圓心的力矩合起來等於 T：</p>
+<span class="eq">T = ∫ τ ρ dA = G (dφ/dx) ∫ ρ² dA = G (dφ/dx) · J</span>
+<span class="eq">τ = T ρ / J　　τ<sub>max</sub> = T c / J　（c：外半徑）</span>
+<p>剪應力<strong>在圓心為 0、沿半徑線性增加、外表面最大</strong>，方向與半徑垂直（沿圓周切線）。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜極慣性矩（polar moment of inertia）</div>
+  J = ∫ρ² dA，斷面各微小面積乘以「到圓心距離的平方」的總和，單位 mm⁴，代表斷面抵抗扭轉的幾何能力。<br>實心圓 J = πd⁴/32；空心圓 J = π(d<sub>o</sub>⁴ − d<sub>i</sub>⁴)/32；薄壁圓管 J ≈ 2πr<sub>m</sub>³t。<br>易混淆：J = I<sub>x</sub> + I<sub>y</sub>，對圓是梁彎曲用的 I = πd⁴/64 的兩倍（Day 11 會細講慣性矩）。
+</div>
+<p>實心圓軸代入 c = d/2、J = πd⁴/32，得到最常用的<strong>τ<sub>max</sub> = 16T/(πd³)</strong>。注意兩件事：</p>
+<ul>
+  <li>這些公式<strong>只適用圓斷面</strong>（實心或空心）。矩形、工字形等非圓斷面扭轉時斷面會翹曲（warping），要用另外的公式，土木技師考試很少考計算。</li>
+  <li>剪應力成對出現：斷面上有 τ，<strong>縱向切面上也有同樣大小的 τ</strong>。木材做的軸常沿著木紋（縱向）裂開，就是這個原因。</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 600 300" role="img" aria-label="圓軸扭轉的剪應變與實心、空心斷面的剪應力分布">
+  <defs>
+    <marker id="a2L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+  </defs>
+  <text x="10" y="20" class="hd">(a) 縱線扭成螺旋線</text>
+  <line x1="40" y1="70" x2="40" y2="200" class="st"/>
+  <g class="gnd"><line x1="40" y1="76" x2="30" y2="86"/><line x1="40" y1="100" x2="30" y2="110"/><line x1="40" y1="124" x2="30" y2="134"/><line x1="40" y1="148" x2="30" y2="158"/><line x1="40" y1="172" x2="30" y2="182"/><line x1="40" y1="196" x2="30" y2="206"/></g>
+  <rect x="40" y="95" width="180" height="80" class="thin"/>
+  <ellipse cx="220" cy="135" rx="14" ry="40" class="thin"/>
+  <line x1="40" y1="115" x2="220" y2="115" class="dim"/>
+  <line x1="40" y1="115" x2="220" y2="140" class="ld"/>
+  <path d="M 80 115 A 40 40 0 0 1 79 121" class="thin"/>
+  <text x="86" y="112" class="ldt">γ</text>
+  <line x1="220" y1="135" x2="210" y2="98" class="thin"/>
+  <line x1="220" y1="135" x2="222" y2="96" class="dim"/>
+  <text x="228" y="112" class="mt">φ</text>
+  <path d="M 246 108 A 18 40 0 0 1 246 162" class="ld" stroke-width="2.5" marker-end="url(#a2L)"/>
+  <text x="252" y="140" class="ldt hd">T</text>
+  <text x="40" y="226" class="mt">表面：γ = c·dφ/dx</text>
+  <text x="40" y="246" class="mt">半徑 ρ 處：γ = ρ·dφ/dx</text>
+  <text x="40" y="266" class="mt">→ τ = Gγ 與 ρ 成正比</text>
+
+  <text x="300" y="20" class="hd">(b) 實心斷面</text>
+  <circle cx="360" cy="150" r="60" class="area"/>
+  <circle cx="360" cy="150" r="60" class="thin"/>
+  <circle cx="360" cy="150" r="2.5" class="ldf"/>
+  <line x1="360" y1="150" x2="420" y2="150" class="dim"/>
+  <line x1="380" y1="150" x2="380" y2="140" class="ld" marker-end="url(#a2L)"/>
+  <line x1="400" y1="150" x2="400" y2="130" class="ld" marker-end="url(#a2L)"/>
+  <line x1="420" y1="150" x2="420" y2="120" class="ld" marker-end="url(#a2L)"/>
+  <line x1="360" y1="150" x2="420" y2="120" class="thin"/>
+  <line x1="340" y1="150" x2="340" y2="160" class="ld" marker-end="url(#a2L)"/>
+  <line x1="320" y1="150" x2="320" y2="170" class="ld" marker-end="url(#a2L)"/>
+  <line x1="300" y1="150" x2="300" y2="180" class="ld" marker-end="url(#a2L)"/>
+  <line x1="360" y1="150" x2="300" y2="180" class="thin"/>
+  <text x="404" y="114" class="ldt">τ<tspan dy="3" font-size="10">max</tspan></text>
+  <text x="320" y="236" class="mt">圓心 τ = 0</text>
+  <text x="300" y="256" class="mt">中心部分「出力」很少</text>
+
+  <text x="460" y="20" class="hd">(c) 空心斷面</text>
+  <path d="M 460 150 a 60 60 0 1 0 120 0 a 60 60 0 1 0 -120 0 Z M 484 150 a 36 36 0 1 0 72 0 a 36 36 0 1 0 -72 0 Z" class="area" fill-rule="evenodd"/>
+  <circle cx="520" cy="150" r="60" class="thin"/>
+  <circle cx="520" cy="150" r="36" class="thin"/>
+  <line x1="556" y1="150" x2="556" y2="132" class="ld" marker-end="url(#a2L)"/>
+  <line x1="568" y1="150" x2="568" y2="126" class="ld" marker-end="url(#a2L)"/>
+  <line x1="580" y1="150" x2="580" y2="120" class="ld" marker-end="url(#a2L)"/>
+  <line x1="484" y1="150" x2="484" y2="168" class="ld" marker-end="url(#a2L)"/>
+  <line x1="472" y1="150" x2="472" y2="174" class="ld" marker-end="url(#a2L)"/>
+  <line x1="460" y1="150" x2="460" y2="180" class="ld" marker-end="url(#a2L)"/>
+  <text x="470" y="236" class="mt">材料都放在</text>
+  <text x="470" y="256" class="mt">高應力區</text>
+</svg>
+<figcaption>圖 2　(a) 縱線扭成螺旋線，剪應變與半徑成正比；(b) 實心軸的剪應力由圓心 0 線性增加到外緣最大；(c) 空心軸把挖掉的「低應力材料」省下來</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 10-2　同重量的實心軸與空心軸</div>
+  <p>兩根鋼軸材料、長度相同：實心軸直徑 60 mm；空心軸外徑 75 mm、內徑 45 mm。兩者都受扭矩 T = 3 kN·m，G = 80 GPa。(1) 證明兩者斷面積（重量）相同；(2) 求各自的最大剪應力；(3) 在同樣容許剪應力下，空心軸可承受的扭矩是實心軸的幾倍？</p>
+  <details><summary>看解答</summary>
+    <span class="eq">(1) A<sub>實</sub> = π(60²)/4 = 2827 mm²；A<sub>空</sub> = π(75² − 45²)/4 = π(3600)/4 = 2827 mm²　✓ 相同</span>
+    <span class="eq">J<sub>實</sub> = π(60⁴)/32 = 1.272 × 10<sup>6</sup> mm⁴；J<sub>空</sub> = π(75⁴ − 45⁴)/32 = 2.704 × 10<sup>6</sup> mm⁴</span>
+    <span class="eq">(2) τ<sub>實</sub> = (3 × 10<sup>6</sup>)(30) / (1.272 × 10<sup>6</sup>) = 70.7 MPa；τ<sub>空</sub> = (3 × 10<sup>6</sup>)(37.5) / (2.704 × 10<sup>6</sup>) = 41.6 MPa</span>
+    <p>(3) 可承受扭矩 T = τ<sub>allow</sub> · J/c，比值看 J/c：</p>
+    <span class="eq">(J/c)<sub>空</sub> / (J/c)<sub>實</sub> = (2.704 × 10<sup>6</sup>/37.5) / (1.272 × 10<sup>6</sup>/30) = 72 100 / 42 412 = 1.70</span>
+    <p class="ans">答：(1) 皆為 2827 mm²；(2) 實心 70.7 MPa、空心 41.6 MPa；(3) 空心軸可承受 1.70 倍扭矩。</p>
+    <p>檢核：空心軸內緣 τ = 3 × 10<sup>6</sup> × 22.5 / (2.704 × 10<sup>6</sup>) = 25.0 MPa，與外緣比 25.0/41.6 = 0.6 = 22.5/37.5 ✓（線性分布）。<br>觀念：同重量下空心軸又強又硬（單位長扭轉角實心 1.69°/m、空心 0.79°/m）。代價是外徑變大、管壁太薄會局部挫屈，所以實務上內外徑比通常不超過 0.8～0.9。</p>
+  </details>
+</div>
+
+<!-- ============ §3 ============ -->
+<h2>§3 扭轉角與軸的設計</h2>
+
+<p>由 §2 的 T = G(dφ/dx)J，整段 T、G、J 都是常數時積分得到：</p>
+<span class="eq">φ = T L / (G J)　　（單位：rad；分段時 φ = Σ T<sub>i</sub>L<sub>i</sub>/(G<sub>i</sub>J<sub>i</sub>)，帶正負號相加）</span>
+<p>和 Day 8 的 δ = NL/(EA) 放在一起看：<strong>N → T、E → G、A → J、δ → φ</strong>，連「分段相加、帶正負號」的做法都一樣。扭轉也有勁度：k<sub>t</sub> = GJ/L（N·mm/rad），等一下靜不定題會用到。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜扭轉角（angle of twist）・扭轉剛度（torsional rigidity）</div>
+  <strong>扭轉角</strong> φ：軸的一端相對另一端轉過的角度，以弧度計，φ = TL/(GJ)。<br><strong>扭轉剛度</strong> GJ：剪力模數 G 乘極慣性矩 J，代表斷面抵抗扭轉變形的能力，單位 N·mm²；GJ 越大，同樣扭矩下轉得越少。95 年第 5 題曾以名詞解釋考出。<br>易混淆：GJ（扭轉剛度）對應 EA（軸向剛度）與 EI（撓曲剛度）；GJ/L 才是「扭轉勁度」。
+</div>
+<p>設計傳動軸時通常有兩個限制，<strong>兩個都要算，取直徑大的</strong>：</p>
+<ul>
+  <li>強度：τ<sub>max</sub> = Tc/J ≤ τ<sub>allow</sub>（實心 d ≥ [16T/(πτ<sub>allow</sub>)]<sup>1/3</sup>）。</li>
+  <li>剛度：單位長扭轉角 T/(GJ) ≤ θ<sub>allow</sub>（題目常給「每公尺不超過 1°」，記得換成 rad/mm：1° = π/180 rad）。</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 600 370" role="img" aria-label="階梯軸受兩個扭矩時的扭矩圖與扭轉角圖">
+  <defs>
+    <marker id="a3L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+  </defs>
+  <text x="10" y="20" class="hd">(a) 階梯軸：A 端固定</text>
+  <line x1="70" y1="36" x2="70" y2="124" class="st"/>
+  <g class="gnd"><line x1="70" y1="40" x2="60" y2="50"/><line x1="70" y1="60" x2="60" y2="70"/><line x1="70" y1="80" x2="60" y2="90"/><line x1="70" y1="100" x2="60" y2="110"/><line x1="70" y1="120" x2="60" y2="130"/></g>
+  <rect x="70" y="62" width="250" height="36" class="thin"/>
+  <rect x="320" y="70" width="200" height="20" class="thin"/>
+  <path d="M 306 54 A 14 30 0 0 0 306 106" class="ld" stroke-width="2.5" marker-end="url(#a3L)"/>
+  <path d="M 534 98 A 12 22 0 0 0 534 62" class="ld" stroke-width="2.5" marker-end="url(#a3L)"/>
+  <text x="270" y="48" class="ldt hd">2.0 kN·m</text>
+  <text x="458" y="40" class="ldt hd">0.8 kN·m（反向）</text>
+  <text x="54" y="146">A</text><text x="314" y="120">B</text><text x="524" y="112">C</text>
+  <text x="140" y="84" class="mt">d = 60 mm</text>
+  <text x="380" y="84" class="mt">d = 40 mm</text>
+  <line x1="70" y1="136" x2="320" y2="136" class="dim"/><line x1="320" y1="136" x2="520" y2="136" class="dim"/>
+  <text x="180" y="152" class="mt">1.0 m</text><text x="400" y="152" class="mt">0.8 m</text>
+
+  <text x="10" y="182" class="hd">(b) 扭矩圖（kN·m）</text>
+  <line x1="70" y1="230" x2="520" y2="230" class="thin"/>
+  <rect x="70" y="230" width="250" height="30" class="area"/>
+  <polyline points="70,230 70,260 320,260 320,230" class="ld"/>
+  <rect x="320" y="210" width="200" height="20" class="area"/>
+  <polyline points="320,230 320,210 520,210 520,230" class="ld"/>
+  <text x="170" y="278" class="ldt">−1.2</text>
+  <text x="404" y="204" class="ldt">+0.8</text>
+
+  <text x="10" y="300" class="hd">(c) 扭轉角 φ(x)（度）</text>
+  <line x1="70" y1="330" x2="520" y2="330" class="thin"/>
+  <polyline points="70,330 320,342 520,298" class="ld"/>
+  <circle cx="320" cy="342" r="3" class="ldf"/><circle cx="520" cy="298" r="3" class="ldf"/>
+  <text x="290" y="362" class="ldt">−0.675°</text>
+  <text x="470" y="290" class="ldt hd">+1.148°</text>
+  <text x="80" y="322" class="mt">固定端 φ = 0</text>
+</svg>
+<figcaption>圖 3　扭轉角從固定端開始逐段累加：AB 段反向轉 0.675°，BC 段細、又反過來轉 1.823°，C 端淨轉 1.148°</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 10-3　階梯軸的扭轉角</div>
+  <p>鋼軸 A 端固定（圖 3），AB 段直徑 60 mm、長 1.0 m，BC 段直徑 40 mm、長 0.8 m，G = 80 GPa。B 處受 2.0 kN·m、C 端受 0.8 kN·m，兩者轉向相反（以 C 端扭矩方向為正）。求 (1) 各段最大剪應力；(2) C 端扭轉角。</p>
+  <details><summary>看解答</summary>
+    <p>內扭矩：從 C 端往左切，BC 段 T = +0.8 kN·m；AB 段 T = 0.8 − 2.0 = −1.2 kN·m。</p>
+    <span class="eq">J<sub>AB</sub> = π(60⁴)/32 = 1.272 × 10<sup>6</sup> mm⁴；J<sub>BC</sub> = π(40⁴)/32 = 2.513 × 10<sup>5</sup> mm⁴</span>
+    <span class="eq">(1) τ<sub>AB</sub> = (1.2 × 10<sup>6</sup>)(30)/(1.272 × 10<sup>6</sup>) = 28.3 MPa；τ<sub>BC</sub> = (0.8 × 10<sup>6</sup>)(20)/(2.513 × 10<sup>5</sup>) = 63.7 MPa</span>
+    <span class="eq">φ<sub>AB</sub> = (−1.2 × 10<sup>6</sup>)(1000) / (80 000 × 1.272 × 10<sup>6</sup>) = −0.01179 rad</span>
+    <span class="eq">φ<sub>BC</sub> = (0.8 × 10<sup>6</sup>)(800) / (80 000 × 2.513 × 10<sup>5</sup>) = +0.03183 rad</span>
+    <span class="eq">(2) φ<sub>C</sub> = −0.01179 + 0.03183 = 0.02004 rad = 1.148°</span>
+    <p class="ans">答：(1) τ<sub>AB</sub> = 28.3 MPa、τ<sub>BC</sub> = 63.7 MPa（細段控制）；(2) φ<sub>C</sub> = 0.0200 rad ≈ 1.15°，與 C 端扭矩同向。</p>
+    <p>檢核：單位 N·mm × mm ÷ (N/mm² × mm⁴) = 無因次（rad）✓。直覺：BC 段扭矩雖然比較小，但直徑只有 2/3，J 只剩 (2/3)⁴ ≈ 0.2 倍，所以它轉得最多、應力也最大——<strong>軸的直徑以四次方影響剛度、三次方影響強度</strong>。</p>
+  </details>
+</div>
+
+<!-- ============ §4 ============ -->
+<h2>§4 純剪與斜面上的應力</h2>
+
+<p>在受扭圓軸的表面取一個小方塊，它四個面上只有剪應力、沒有正向應力，這種狀態叫<strong>純剪</strong>。把方塊轉 45° 再看，同樣的應力狀態會變成<strong>一個方向受拉 +τ、垂直方向受壓 −τ</strong>（Day 15 用莫爾圓會一眼看出，今天先記結論）：</p>
+<span class="eq">純剪 τ　⇔　45° 方向：σ<sub>1</sub> = +τ（拉），σ<sub>2</sub> = −τ（壓）</span>
+<div class="box term">
+  <div class="box-title">名詞小框｜純剪（pure shear）</div>
+  元素各面上只有剪應力 τ、沒有正向應力的應力狀態，受扭圓軸表面就是典型例子。轉 45° 後等價於「一拉一壓、大小都等於 τ」，所以純剪會造成 45° 方向的拉伸。<br>易混淆：「直接剪力」（螺栓、銷）講的是平均剪應力 V/A；純剪講的是一點的應力狀態。
+</div>
+<p>這解釋了扭斷的兩種樣子：</p>
+<ul>
+  <li><strong>延性材料</strong>（低碳鋼）：抗剪比抗拉弱，沿剪應力最大的<strong>橫斷面</strong>平平地剪斷。</li>
+  <li><strong>脆性材料</strong>（粉筆、鑄鐵、混凝土）：抗拉最弱，沿拉應力最大的 <strong>45° 螺旋面</strong>拉斷。拿一根粉筆扭扭看，斷口就是螺旋狀。RC 梁受扭時出現螺旋狀斜裂縫，也是同一個道理。</li>
+</ul>
+<p>量測上也很好用：應變計若貼在 45° 方向，量到的正向應變 ε<sub>45°</sub> = γ/2，所以 τ = Gγ = 2Gε<sub>45°</sub>，就能反推扭矩。</p>
+
+<figure>
+<svg viewBox="0 0 600 290" role="img" aria-label="純剪元素、轉45度後的主應力，以及脆性與延性材料的扭斷面">
+  <defs>
+    <marker id="a4L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="a4R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+  </defs>
+  <text x="10" y="20" class="hd">(a) 純剪元素</text>
+  <rect x="70" y="100" width="80" height="80" class="area"/>
+  <rect x="70" y="100" width="80" height="80" class="thin"/>
+  <line x1="84" y1="90" x2="140" y2="90" class="ld" marker-end="url(#a4L)"/>
+  <line x1="136" y1="190" x2="80" y2="190" class="ld" marker-end="url(#a4L)"/>
+  <line x1="160" y1="170" x2="160" y2="112" class="ld" marker-end="url(#a4L)"/>
+  <line x1="60" y1="110" x2="60" y2="168" class="ld" marker-end="url(#a4L)"/>
+  <text x="104" y="82" class="ldt">τ</text><text x="166" y="146" class="ldt">τ</text>
+  <text x="50" y="226" class="mt">四個面都只有剪應力</text>
+
+  <text x="220" y="20" class="hd">(b) 轉 45° 看</text>
+  <polygon points="300,90 350,140 300,190 250,140" class="area"/>
+  <polygon points="300,90 350,140 300,190 250,140" class="thin"/>
+  <line x1="326" y1="114" x2="350" y2="90" class="rx" stroke-width="2.5" marker-end="url(#a4R)"/>
+  <line x1="274" y1="166" x2="250" y2="190" class="rx" stroke-width="2.5" marker-end="url(#a4R)"/>
+  <line x1="250" y1="90" x2="270" y2="110" class="ld" stroke-width="2.5" marker-end="url(#a4L)"/>
+  <line x1="350" y1="190" x2="330" y2="170" class="ld" stroke-width="2.5" marker-end="url(#a4L)"/>
+  <text x="352" y="86" class="rxt hd">σ₁ = +τ</text>
+  <text x="206" y="84" class="ldt hd">σ₂ = −τ</text>
+  <line x1="300" y1="140" x2="350" y2="140" class="dim"/>
+  <text x="236" y="226" class="mt">藍：拉　紅：壓</text>
+
+  <text x="420" y="20" class="hd">(c) 扭斷的樣子</text>
+  <rect x="420" y="50" width="160" height="50" class="thin"/>
+  <polyline points="470,100 490,75 510,50" class="ld" stroke-width="2.5"/>
+  <path d="M 470 100 Q 485 110 500 100" class="dim"/>
+  <text x="420" y="122" class="mt">脆性：45° 螺旋面拉斷</text>
+  <text x="420" y="140" class="mt">（粉筆、鑄鐵、混凝土）</text>
+  <rect x="420" y="170" width="160" height="50" class="thin"/>
+  <line x1="500" y1="170" x2="500" y2="220" class="ld" stroke-width="2.5"/>
+  <text x="420" y="242" class="mt">延性：橫斷面平平剪斷</text>
+  <text x="420" y="260" class="mt">（低碳鋼）</text>
+</svg>
+<figcaption>圖 4　(a) 扭轉軸表面是純剪；(b) 轉 45° 後變成一拉一壓；(c) 材料怕什麼就沿那個面破壞</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 10-4　用 45° 應變計反推扭矩</div>
+  <p>實心鋼軸直徑 50 mm，G = 80 GPa。在軸表面與軸線成 45° 方向貼一片應變計，受扭後讀數為 ε = 400 × 10<sup>−6</sup>（拉）。求 (1) 表面剪應力；(2) 扭矩；(3) 表面的最大拉、壓應力。</p>
+  <details><summary>看解答</summary>
+    <span class="eq">γ = 2ε<sub>45°</sub> = 2 × 400 × 10<sup>−6</sup> = 800 × 10<sup>−6</sup></span>
+    <span class="eq">(1) τ = Gγ = 80 000 × 800 × 10<sup>−6</sup> = 64 MPa</span>
+    <span class="eq">(2) T = τπd³/16 = 64 × π × 50³ / 16 = 1.571 × 10<sup>6</sup> N·mm = 1.571 kN·m</span>
+    <p>(3) 純剪 → 45° 方向 σ<sub>1</sub> = +64 MPa（拉）、σ<sub>2</sub> = −64 MPa（壓）。</p>
+    <p class="ans">答：(1) τ = 64 MPa；(2) T ≈ 1.57 kN·m；(3) 最大拉應力 64 MPa、最大壓應力 64 MPa，都在 45° 方向。</p>
+    <p>檢核：反算 τ = 16T/(πd³) = 16 × 1.571 × 10<sup>6</sup>/(π × 125 000) = 64.0 MPa ✓。若改貼在軸線方向（0°），純剪下正向應變為 0，量不到東西——應變計一定要貼 45°。</p>
+  </details>
+</div>
+
+<!-- ============ §5 ============ -->
+<h2>§5 靜不定扭轉與複合軸</h2>
+
+<p>兩端都固定的軸、兩種材料套在一起的軸，都是光靠 ΣM<sub>x</sub> = 0 解不出來的靜不定問題。解法和 Day 9 一字不差，只是把軸力換成扭矩：</p>
+<ol>
+  <li><strong>平衡</strong>：ΣM<sub>x</sub> = 0。</li>
+  <li><strong>變形諧合</strong>：兩端固定 → 總扭轉角 = 0；複合軸兩端黏在一起 → 兩材料扭轉角相同。</li>
+  <li><strong>力–變形關係</strong>：φ = TL/(GJ)。</li>
+</ol>
+<p>兩個結論和軸力完全對應：</p>
+<ul>
+  <li><strong>兩端固定的等斷面軸</strong>，距 A 端 a、距 C 端 b 處受 T<sub>0</sub>：T<sub>A</sub> = T<sub>0</sub>b/L、T<sub>C</sub> = T<sub>0</sub>a/L——離扭矩近的那一端分得多（和例題 9-2 一樣）。</li>
+  <li><strong>複合軸（並聯）</strong>：轉角相同，扭矩依扭轉剛度分配，T<sub>i</sub> = T · G<sub>i</sub>J<sub>i</sub> / ΣGJ。</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 600 260" role="img" aria-label="兩端固定圓軸受中間扭矩與兩端反扭矩">
+  <defs>
+    <marker id="a5L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="a5R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+  </defs>
+  <text x="10" y="20" class="hd">(a) 兩端固定，B 點受 T₀</text>
+  <line x1="70" y1="40" x2="70" y2="120" class="st"/>
+  <g class="gnd"><line x1="70" y1="44" x2="60" y2="54"/><line x1="70" y1="64" x2="60" y2="74"/><line x1="70" y1="84" x2="60" y2="94"/><line x1="70" y1="104" x2="60" y2="114"/></g>
+  <line x1="530" y1="40" x2="530" y2="120" class="st"/>
+  <g class="gnd"><line x1="530" y1="44" x2="540" y2="54"/><line x1="530" y1="64" x2="540" y2="74"/><line x1="530" y1="84" x2="540" y2="94"/><line x1="530" y1="104" x2="540" y2="114"/></g>
+  <rect x="70" y="66" width="460" height="28" class="thin"/>
+  <rect x="246" y="56" width="8" height="48" class="st"/>
+  <path d="M 262 50 A 14 30 0 0 1 262 110" class="ld" stroke-width="3" marker-end="url(#a5L)"/>
+  <text x="270" y="48" class="ldt hd">T₀ = 3 kN·m</text>
+  <path d="M 96 106 A 12 26 0 0 1 96 54" class="rx" stroke-width="2.5" marker-end="url(#a5R)"/>
+  <path d="M 504 106 A 12 26 0 0 1 504 54" class="rx" stroke-width="2.5" marker-end="url(#a5R)"/>
+  <text x="80" y="140" class="rxt">T<tspan dy="3" font-size="10">A</tspan></text>
+  <text x="490" y="140" class="rxt">T<tspan dy="3" font-size="10">C</tspan></text>
+  <text x="52" y="160">A</text><text x="244" y="124">B</text><text x="538" y="160">C</text>
+  <line x1="70" y1="172" x2="250" y2="172" class="dim"/><line x1="250" y1="172" x2="530" y2="172" class="dim"/>
+  <text x="140" y="188" class="mt">a = 0.6 m</text><text x="360" y="188" class="mt">b = 0.9 m</text>
+  <text x="70" y="220" class="mt">諧合：φ<tspan dy="3" font-size="10">AB</tspan><tspan dy="-3"> + φ</tspan><tspan dy="3" font-size="10">BC</tspan><tspan dy="-3"> = 0　→　T</tspan><tspan dy="3" font-size="10">A</tspan><tspan dy="-3">·a = T</tspan><tspan dy="3" font-size="10">C</tspan><tspan dy="-3">·b（等斷面）</tspan></text>
+  <text x="70" y="244" class="mt">平衡：T<tspan dy="3" font-size="10">A</tspan><tspan dy="-3"> + T</tspan><tspan dy="3" font-size="10">C</tspan><tspan dy="-3"> = T₀　→　近端分得多</tspan></text>
+</svg>
+<figcaption>圖 5　兩端固定軸：B 點兩側像兩根並聯的扭轉彈簧（勁度 GJ/a 與 GJ/b），一起抵抗 T<sub>0</sub></figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 10-5　兩端固定的圓軸</div>
+  <p>實心鋼軸直徑 60 mm、全長 1.5 m，兩端固定，G = 80 GPa。距 A 端 0.6 m 的 B 點受 T<sub>0</sub> = 3 kN·m（圖 5）。求兩端反扭矩、各段最大剪應力與 B 點轉角。</p>
+  <details><summary>看解答</summary>
+    <p>勁度觀點：設 B 點轉角 φ<sub>B</sub>，AB 段扭轉 φ<sub>B</sub>、BC 段反向扭轉 φ<sub>B</sub>，兩段一起抵抗 T<sub>0</sub>。等斷面時直接用長度比：</p>
+    <span class="eq">T<sub>A</sub> = T<sub>0</sub> · b/L = 3 × 0.9/1.5 = 1.8 kN·m；T<sub>C</sub> = 3 × 0.6/1.5 = 1.2 kN·m</span>
+    <span class="eq">τ<sub>AB</sub> = (1.8 × 10<sup>6</sup>)(30)/(1.272 × 10<sup>6</sup>) = 42.4 MPa；τ<sub>BC</sub> = (1.2 × 10<sup>6</sup>)(30)/(1.272 × 10<sup>6</sup>) = 28.3 MPa</span>
+    <span class="eq">GJ = 80 000 × 1.272 × 10<sup>6</sup> = 1.018 × 10<sup>11</sup> N·mm²；φ<sub>B</sub> = (1.8 × 10<sup>6</sup>)(600)/(1.018 × 10<sup>11</sup>) = 0.01061 rad = 0.608°</span>
+    <p class="ans">答：T<sub>A</sub> = 1.8 kN·m、T<sub>C</sub> = 1.2 kN·m（皆與 T<sub>0</sub> 反向）；τ<sub>AB</sub> = 42.4 MPa、τ<sub>BC</sub> = 28.3 MPa；φ<sub>B</sub> ≈ 0.0106 rad（0.61°）。</p>
+    <p>檢核：從 C 端算 φ<sub>B</sub> = (1.2 × 10<sup>6</sup>)(900)/(1.018 × 10<sup>11</sup>) = 0.01061 rad，兩邊相同 ✓；T<sub>A</sub> + T<sub>C</sub> = 3 kN·m ✓。</p>
+  </details>
+</div>
+
+<div class="box term">
+  <div class="box-title">名詞小框｜複合軸（composite shaft）</div>
+  由兩種以上材料同心結合、共同受扭的軸，例如鋼心外套銅管、鋁管內灌樹脂。兩端剛性連接時兩材料<strong>扭轉角相同</strong>，扭矩依 G<sub>i</sub>J<sub>i</sub> 分配；在交界面上剪應變連續、剪應力<strong>不連續</strong>（G 不同）。<br>易混淆：串接的階梯軸（AB 段鋁、BC 段鋼）是「扭矩相同、轉角相加」，和複合軸的分配規則剛好相反。
+</div>
+
+<figure>
+<svg viewBox="0 0 600 290" role="img" aria-label="銅管套鋼軸的複合軸斷面與剪應力分布">
+  <defs>
+    <marker id="a6M" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+  <text x="10" y="20" class="hd">(a) 斷面</text>
+  <circle cx="130" cy="150" r="90" class="thin"/>
+  <path d="M 40 150 a 90 90 0 1 0 180 0 a 90 90 0 1 0 -180 0 Z M 70 150 a 60 60 0 1 0 120 0 a 60 60 0 1 0 -120 0 Z" class="area" fill-rule="evenodd"/>
+  <circle cx="130" cy="150" r="60" class="st"/>
+  <text x="104" y="146">鋼軸</text>
+  <text x="96" y="166" class="mt">d = 60 mm</text>
+  <text x="96" y="226" class="mt">銅管</text>
+  <text x="56" y="268" class="mt">外徑 90、內徑 60 mm</text>
+
+  <text x="280" y="20" class="hd">(b) 剪應力 τ 沿半徑 r 的分布</text>
+  <line x1="300" y1="250" x2="560" y2="250" class="thin" marker-end="url(#a6M)"/>
+  <line x1="300" y1="260" x2="300" y2="50" class="thin" marker-end="url(#a6M)"/>
+  <text x="566" y="254" class="mt">r</text>
+  <text x="306" y="50" class="mt">τ（MPa）</text>
+  <line x1="420" y1="250" x2="420" y2="70" class="dim"/>
+  <line x1="480" y1="250" x2="480" y2="70" class="dim"/>
+  <line x1="300" y1="250" x2="420" y2="113" class="ld" stroke-width="2.5"/>
+  <line x1="420" y1="190" x2="480" y2="160" class="ld" stroke-width="2.5"/>
+  <circle cx="420" cy="113" r="3" class="ldf"/><circle cx="420" cy="190" r="3" class="ldf"/><circle cx="480" cy="160" r="3" class="ldf"/>
+  <text x="338" y="104" class="ldt">鋼 91.4</text>
+  <text x="426" y="208" class="ldt">銅 40</text>
+  <text x="486" y="152" class="ldt hd">60（達容許）</text>
+  <text x="412" y="270" class="mt">30</text><text x="472" y="270" class="mt">45 mm</text>
+  <text x="330" y="232" class="mt">鋼 G = 80 GPa</text>
+  <text x="428" y="236" class="mt">銅 G = 35</text>
+</svg>
+<figcaption>圖 6　複合軸在最大容許扭矩時的剪應力分布：剪應變沿半徑連續，但交界面 r = 30 mm 處剪應力從 91.4 MPa（鋼）跳到 40 MPa（銅）</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 10-6　歷屆題：114 年第 1 題（25 分）——銅管套鋼軸</div>
+  <p>複合軸由外徑 90 mm、內徑 60 mm 的銅管，緊套在直徑 60 mm 的實心鋼軸外而成，兩者等長、兩端剛性連接；一端固定、另一端受扭矩 T（圖 6）。鋼 E = 208 GPa、銅 E = 91 GPa，蒲松比皆為 0.3；容許剪應力鋼 100 MPa、銅 60 MPa。求此複合軸可承受的最大扭矩。</p>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　先求 G</strong>（題目給 E 與 ν，這是第一個小陷阱，Day 8 的 G = E/[2(1 + ν)]）：</p>
+    <span class="eq">G<sub>s</sub> = 208/(2 × 1.3) = 80 GPa；G<sub>c</sub> = 91/(2 × 1.3) = 35 GPa</span>
+    <span class="eq">J<sub>s</sub> = π(60⁴)/32 = 1.272 × 10<sup>6</sup> mm⁴；J<sub>c</sub> = π(90⁴ − 60⁴)/32 = 5.169 × 10<sup>6</sup> mm⁴</span>
+    <p><strong>Step 2　三組方程式</strong>：平衡 T<sub>s</sub> + T<sub>c</sub> = T；諧合 φ<sub>s</sub> = φ<sub>c</sub>（兩端剛性連接，單位長扭轉角 θ 相同）；力–變形 T<sub>i</sub> = G<sub>i</sub>J<sub>i</sub>θ。</p>
+    <p><strong>Step 3　各材料的容許 θ</strong>（τ<sub>max</sub> = Gθc，各自在自己的外緣）：</p>
+    <span class="eq">鋼：80 000 × θ × 30 ≤ 100　→　θ ≤ 4.167 × 10<sup>−5</sup> rad/mm</span>
+    <span class="eq">銅：35 000 × θ × 45 ≤ 60　→　θ ≤ 3.810 × 10<sup>−5</sup> rad/mm　← 較小，銅管控制</span>
+    <p><strong>Step 4　最大扭矩</strong>：</p>
+    <span class="eq">ΣGJ = 80 000(1.272 × 10<sup>6</sup>) + 35 000(5.169 × 10<sup>6</sup>) = 1.018 × 10<sup>11</sup> + 1.809 × 10<sup>11</sup> = 2.827 × 10<sup>11</sup> N·mm²</span>
+    <span class="eq">T<sub>max</sub> = ΣGJ · θ = 2.827 × 10<sup>11</sup> × 3.810 × 10<sup>−5</sup> = 1.077 × 10<sup>7</sup> N·mm = 10.77 kN·m</span>
+    <p class="ans">答：T<sub>max</sub> ≈ 10.8 kN·m（銅管先達容許剪應力；此時鋼軸分擔 3.88 kN·m、銅管 6.89 kN·m）。</p>
+    <p>檢核：此時鋼軸外緣 τ = 80 000 × 3.810 × 10<sup>−5</sup> × 30 = 91.4 MPa &lt; 100 MPa ✓；銅管外緣 60 MPa = 容許 ✓；3.88 + 6.89 = 10.77 ✓。<br>常見錯誤：① 直接用「T = τJ/c」把兩材料各自的容許扭矩相加（鋼 4.24 + 銅 6.89 = 11.13 kN·m）——忽略了兩者必須轉一樣多：銅管到 60 MPa 時，鋼軸只到 91.4 MPa、分擔 3.88 kN·m，到不了 4.24，所以答案偏大且不安全；② 忘記先由 E、ν 求 G；③ 銅管的 c 誤用內徑 30 mm。題目給的長度 L 用不到，因為比較的是單位長扭轉角。</p>
+  </details>
+</div>
+
+<div class="box key">
+  <div class="box-title">常見失分點</div>
+  <ul>
+    <li>單位混用：T 用 kN·m、J 用 mm⁴ 直接相除。建議全部換成 N、mm，答案就是 MPa 與 rad。</li>
+    <li>扭轉角算出 rad 卻和「1°/m」比較；或把 θ<sub>allow</sub> 的「每公尺」忘了換成每 mm。</li>
+    <li>空心軸的 J 寫成 π(d<sub>o</sub> − d<sub>i</sub>)⁴/32——是四次方相減，不是相減後四次方。</li>
+    <li>把 τ = Tρ/J 用在矩形斷面。</li>
+  </ul>
+</div>
+
+<!-- ============ 綜合例題 ============ -->
+<h2>綜合例題</h2>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 A　傳動軸設計：強度與剛度雙控制（數字自編）</div>
+  <p>某馬達以 600 rpm（10 Hz）傳遞 100 kW 給鋼製傳動軸，G = 80 GPa，容許剪應力 60 MPa，容許單位長扭轉角 1°/m。(1) 設計實心軸直徑（取整數 mm，以 5 mm 為級距）；(2) 若改用內外徑比 0.8 的空心軸，設計外徑；(3) 比較兩者用料。</p>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　扭矩</strong>：T = P/(2πf) = 100 000/(2π × 10) = 1591.5 N·m = 1.592 × 10<sup>6</sup> N·mm。</p>
+    <p><strong>Step 2　實心軸</strong>（θ<sub>allow</sub> = 1° × π/180 ÷ 1000 = 1.745 × 10<sup>−5</sup> rad/mm）：</p>
+    <span class="eq">強度：d ≥ [16T/(π × 60)]<sup>1/3</sup> = 51.3 mm</span>
+    <span class="eq">剛度：T/(G · πd⁴/32) ≤ θ<sub>allow</sub>　→　d ≥ [32T/(πGθ<sub>allow</sub>)]<sup>1/4</sup> = 58.4 mm　← 控制</span>
+    <p>取 d = 60 mm，驗算：τ = 37.5 MPa ≤ 60 ✓；θ = 0.896°/m ≤ 1 ✓。</p>
+    <p><strong>Step 3　空心軸</strong>（d<sub>i</sub> = 0.8d<sub>o</sub>，J = πd<sub>o</sub>⁴(1 − 0.8⁴)/32 = πd<sub>o</sub>⁴(0.5904)/32）：</p>
+    <span class="eq">強度：d<sub>o</sub> ≥ [16T/(π × 60 × 0.5904)]<sup>1/3</sup> = 61.2 mm</span>
+    <span class="eq">剛度：d<sub>o</sub> ≥ [32T/(πGθ<sub>allow</sub> × 0.5904)]<sup>1/4</sup> = 66.6 mm　← 控制</span>
+    <p>取 d<sub>o</sub> = 70 mm、d<sub>i</sub> = 56 mm，驗算：τ = 40.0 MPa ✓；θ = 0.819°/m ✓。</p>
+    <p><strong>Step 4　用料比</strong>：A<sub>空</sub>/A<sub>實</sub> = (70² − 56²)/60² = 1764/3600 = 0.49。</p>
+    <p class="ans">答：(1) 實心 d = 60 mm（剛度控制）；(2) 空心 d<sub>o</sub> = 70 mm、d<sub>i</sub> = 56 mm（剛度控制）；(3) 空心軸用料只有實心的 49%，約省一半。</p>
+    <p>檢核：60 mm 實心 τ = 16(1.592 × 10<sup>6</sup>)/(π × 60³) = 37.5 MPa；單位檢查 rad/mm × 1000 × 180/π = °/m ✓。<br>觀念：長傳動軸通常是<strong>剛度控制</strong>，強度還有餘裕——就像 Day 9 說的，「強」和「硬」是兩回事，設計時兩個都要算。</p>
+  </details>
+</div>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 B　兩端固定的鋁–鋼階梯軸（把例題 9-2 換成扭轉，數字自編）</div>
+  <p>圓軸 ABC 兩端固定。AB 段為鋁：直徑 80 mm、長 1.2 m、G = 27 GPa；BC 段為鋼：直徑 60 mm、長 0.75 m、G = 80 GPa。接頭 B 處受扭矩 T<sub>0</sub>。(1) T<sub>0</sub> = 5 kN·m 時，求兩段扭矩、最大剪應力與 B 點轉角；(2) 若容許剪應力鋁 40 MPa、鋼 80 MPa，求 T<sub>0</sub> 的最大值。</p>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　扭轉勁度</strong>（B 點兩側像兩根並聯彈簧，轉角相同）：</p>
+    <span class="eq">k<sub>1</sub> = G<sub>1</sub>J<sub>1</sub>/L<sub>1</sub> = 27 000 × [π(80⁴)/32] / 1200 = 27 000 × 4.021 × 10<sup>6</sup> / 1200 = 9.048 × 10<sup>7</sup> N·mm/rad</span>
+    <span class="eq">k<sub>2</sub> = G<sub>2</sub>J<sub>2</sub>/L<sub>2</sub> = 80 000 × 1.272 × 10<sup>6</sup> / 750 = 1.357 × 10<sup>8</sup> N·mm/rad　（k<sub>2</sub>/k<sub>1</sub> = 1.5）</span>
+    <p><strong>Step 2　(1) 分配</strong>：T<sub>i</sub> = T<sub>0</sub> · k<sub>i</sub>/(k<sub>1</sub> + k<sub>2</sub>)</p>
+    <span class="eq">T<sub>鋁</sub> = 5 × 1/2.5 = 2.0 kN·m；T<sub>鋼</sub> = 5 × 1.5/2.5 = 3.0 kN·m</span>
+    <span class="eq">τ<sub>鋁</sub> = (2 × 10<sup>6</sup>)(40)/(4.021 × 10<sup>6</sup>) = 19.9 MPa；τ<sub>鋼</sub> = (3 × 10<sup>6</sup>)(30)/(1.272 × 10<sup>6</sup>) = 70.7 MPa</span>
+    <span class="eq">φ<sub>B</sub> = T<sub>0</sub>/(k<sub>1</sub> + k<sub>2</sub>) = 5 × 10<sup>6</sup> / (2.262 × 10<sup>8</sup>) = 0.02210 rad = 1.27°</span>
+    <p><strong>Step 3　(2) 逐一試哪個先到容許</strong>（T<sub>鋼</sub> = 0.6T<sub>0</sub>、T<sub>鋁</sub> = 0.4T<sub>0</sub>）：</p>
+    <span class="eq">鋼：T<sub>鋼,allow</sub> = 80 × 1.272 × 10<sup>6</sup>/30 = 3.393 kN·m　→　T<sub>0</sub> ≤ 3.393/0.6 = 5.65 kN·m</span>
+    <span class="eq">鋁：T<sub>鋁,allow</sub> = 40 × 4.021 × 10<sup>6</sup>/40 = 4.021 kN·m　→　T<sub>0</sub> ≤ 4.021/0.4 = 10.05 kN·m</span>
+    <p class="ans">答：(1) 鋁段 2.0 kN·m、鋼段 3.0 kN·m；τ<sub>鋁</sub> = 19.9 MPa、τ<sub>鋼</sub> = 70.7 MPa；φ<sub>B</sub> ≈ 0.0221 rad（1.27°）。(2) T<sub>0,max</sub> ≈ 5.65 kN·m（鋼段控制）。</p>
+    <p>檢核：從鋼段算 φ<sub>B</sub> = (3 × 10<sup>6</sup>)(750)/(80 000 × 1.272 × 10<sup>6</sup>) = 0.02210 rad，與鋁段相同 ✓；2.0 + 3.0 = 5 ✓。<br>觀念：鋼段雖然比較細，但 G 大、又比較短，勁度反而大，所以分到 60%，也先到容許。這個「依勁度分配、再逐一檢查誰先到」的套路，和 Day 9 鋼管混凝土柱、114 年第 1 題完全一樣。</p>
+  </details>
+</div>
+
+<!-- ============ 重點整理 ============ -->
+<h2>重點整理</h2>
+<div class="box key">
+<ol>
+  <li><strong>扭矩</strong>：右手拇指指向切開面外法線為正；扭矩圖逐段跳階。功率 P = Tω = 2πfT，T（N·m）≈ 9549P（kW）/n（rpm）。</li>
+  <li><strong>剪應力</strong>：τ = Tρ/J，圓心 0、外緣最大；實心 τ<sub>max</sub> = 16T/(πd³)。只適用圓斷面。</li>
+  <li><strong>極慣性矩</strong>：實心 πd⁴/32、空心 π(d<sub>o</sub>⁴ − d<sub>i</sub>⁴)/32；同重量的空心軸強度與剛度都較高。</li>
+  <li><strong>扭轉角</strong>：φ = ΣTL/(GJ)（rad），對應 δ = ΣNL/(EA)；GJ 為扭轉剛度，GJ/L 為扭轉勁度。</li>
+  <li><strong>設計</strong>：強度 τ ≤ τ<sub>allow</sub> 與剛度 θ ≤ θ<sub>allow</sub> 都要算，取大的直徑；長軸常為剛度控制。</li>
+  <li><strong>純剪</strong>：45° 方向 σ = ±τ；脆性材料沿 45° 螺旋面拉斷，延性材料沿橫斷面剪斷；45° 應變計 τ = 2Gε。</li>
+  <li><strong>靜不定</strong>：兩端固定等斷面軸 T<sub>A</sub> = T<sub>0</sub>b/L（近端多）；複合軸轉角相同，T<sub>i</sub> = T·G<sub>i</sub>J<sub>i</sub>/ΣGJ。</li>
+  <li><strong>複合軸容許扭矩</strong>：先比較各材料容許的 θ（τ<sub>allow</sub>/(Gc)），取最小者再乘 ΣGJ；不可把各自容許扭矩直接相加。</li>
+</ol>
+</div>
+
+<!-- ============ 歷屆考題關係 ============ -->
+<h2>與歷屆考題的關係</h2>
+<p>以下為專技高考土木工程技師「結構分析（包括材料力學與結構學）」中，與今天內容直接相關的試題（題號依考選部試題）：</p>
+<div class="tablewrap"><table>
+<tr><th>年度・題號</th><th>題目要點</th><th>用到今天的哪一段</th></tr>
+<tr><td>114 年第 1 題（25 分）</td><td>銅管（外徑 90、內徑 60 mm）套在 60 mm 實心鋼軸外，兩端剛性連接；給 E、ν 與兩材料容許剪應力，求可承受最大扭矩</td><td>§5 複合軸；例題 10-6 即此題完整解</td></tr>
+<tr><td>95 年第 5 題（20 分）</td><td>名詞解釋四小題：梁彎曲之基本假設、波松比、扭轉剛度（torsional rigidity）、彈性模量</td><td>§3 扭轉剛度 GJ；§2 圓軸扭轉的基本假設可對照梁彎曲假設（Day 12）</td></tr>
+<tr><td>111 年第 2 題（20 分）</td><td>兩種薄壁斷面，求剪力中心 S 的偏心距 e<sub>y</sub>、e<sub>z</sub></td><td>剪力不通過剪力中心時梁會「扭」；今天的扭矩觀念是 Day 13 的前置</td></tr>
+<tr><td>113 年第 2 題（20 分）</td><td>V 形開口薄壁斷面受 10 kN 剪力，求剪力中心位置</td><td>同上，Day 13 詳述</td></tr>
+</table></div>
+<div class="box tip">
+  <div class="box-title">出題趨勢觀察</div>
+  以法律人（LawPlayer）整理的 91～114 年結構分析試題來看，純粹的圓軸扭轉計算題只出現在<strong>最近的 114 年第 1 題</strong>，而且考法不是單純套 τ = Tc/J，而是「複合軸＋兩種材料容許應力＋由 E、ν 求 G」——本質上就是 Day 9 靜不定組合構件的扭轉版。可見命題者喜歡把「靜不定、依勁度分配、逐一檢查誰先到」這個套路搬到不同受力型態上，下一次換成兩端固定的階梯軸（綜合例題 B）也很合理。另外，扭轉觀念也間接出現在剪力中心題（111、113 年第 2 題），以及結構設計科 RC 梁的扭力設計中，今天的「純剪 → 45° 斜拉裂縫」就是 RC 受扭螺旋裂縫的由來。
+</div>
+
+<!-- ============ 今日申論 ============ -->
+<h2>今日申論</h2>
+<div class="ex">
+  <div class="ex-title">練習題（自擬，非歷屆原題）</div>
+  <p>試說明圓軸受扭時剪應力公式 τ = Tρ/J 之基本假設與推導要點，並說明 (一) 為何同重量下空心圓軸較實心圓軸經濟；(二) 延性材料與脆性材料受扭破壞面為何不同。請繪簡圖說明。（20 分）</p>
+  <p>建議作答時間：15 分鐘。先自己在紙上寫，再看參考架構。</p>
+  <details><summary>看答題架構與參考答案</summary>
+    <p><strong>一、基本假設（約 4 分）</strong></p>
+    <ul>
+      <li>圓斷面扭轉後仍保持平面與圓形，不發生翹曲；斷面上的半徑保持直線。</li>
+      <li>材料均質、等向、線彈性，遵守 τ = Gγ；變形微小。</li>
+      <li>適用於實心或空心圓斷面；非圓斷面會翹曲，不適用。</li>
+    </ul>
+    <p><strong>二、推導要點（約 6 分，附剪應變示意圖）</strong></p>
+    <ul>
+      <li>幾何：距圓心 ρ 處剪應變 γ = ρ·dφ/dx，與 ρ 成正比。</li>
+      <li>材料：τ = Gρ·dφ/dx。</li>
+      <li>平衡：T = ∫τρ dA = G(dφ/dx)J，J = ∫ρ² dA 為極慣性矩。</li>
+      <li>合併得 τ = Tρ/J、τ<sub>max</sub> = Tc/J；並得 dφ/dx = T/(GJ)，積分 φ = TL/(GJ)，GJ 稱扭轉剛度。</li>
+    </ul>
+    <p><strong>三、空心軸較經濟（約 5 分，附實心與空心剪應力分布圖）</strong></p>
+    <ul>
+      <li>剪應力由圓心 0 線性增至外緣最大，靠近圓心的材料應力低、對抵抗扭矩的貢獻（τ·ρ）更小。</li>
+      <li>把材料移到外圍，J 與 J/c 大幅增加：例如實心 60 mm 與外徑 75、內徑 45 mm 的空心軸面積相同，後者可承受扭矩約為 1.7 倍，扭轉角約為一半。</li>
+      <li>限制：管壁過薄會局部挫屈，外徑增加也占空間，實務上內外徑比約 0.8 以下。</li>
+    </ul>
+    <p><strong>四、破壞面不同（約 5 分，附 45° 元素圖）</strong></p>
+    <ul>
+      <li>軸表面為純剪狀態，橫斷面與縱斷面上剪應力最大；轉 45° 後為主應力 σ<sub>1</sub> = +τ、σ<sub>2</sub> = −τ。</li>
+      <li>延性材料（低碳鋼）抗剪強度較低，沿最大剪應力面即橫斷面剪斷，斷口平整。</li>
+      <li>脆性材料（鑄鐵、粉筆、混凝土）抗拉強度最低，沿最大拉應力方向的 45° 螺旋面拉斷；RC 梁受扭產生螺旋狀斜裂縫亦同理。</li>
+    </ul>
+    <p><strong>寫作提醒</strong>：這題的分數在「圖」。至少畫三張：扭轉剪應變示意（縱線變螺旋線）、實心與空心的剪應力三角形分布、純剪元素與轉 45° 的主應力元素。每張圖旁寫一行結論，閱卷老師一眼就看到重點。</p>
+  </details>
+</div>
+
+<!-- ============ 明日預告 ============ -->
+<h2>明日預告</h2>
+<div class="box goal">
+  <div class="box-title">Day 11｜結構分析：斷面性質——形心、慣性矩與平行軸定理</div>
+  今天的極慣性矩 J = ∫ρ² dA 只是斷面性質的一種。明天把它拆成對 x、y 軸的慣性矩 I<sub>x</sub>、I<sub>y</sub>（J = I<sub>x</sub> + I<sub>y</sub>），並學會找 T 形、工字形等組合斷面的形心，用平行軸定理算慣性矩——這是 Day 12 彎曲應力 σ = My/I 的必備工具，也是 108 年第 1 題倒 T 形斷面的第一步。
+</div>
+
+<div class="nav-bottom"><a href="d009.html">← Day 9</a><a href="../index.html">回講義目錄</a><span class="meta">下一講：Day 11（明天中午上架）</span></div>
+
+</div>
+</body>
+</html>
