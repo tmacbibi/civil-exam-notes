@@ -88,5 +88,14 @@
   "title": "扭轉：圓軸剪應力、扭轉角與複合軸",
   "minutes": 60,
   "file": "lessons/d010.html"
+ },
+ {
+  "id": "d011",
+  "day": 11,
+  "date": "2026-12-25",
+  "subject": "結構分析",
+  "title": "斷面性質：形心、慣性矩與平行軸定理",
+  "minutes": 60,
+  "file": "lessons/d011.html"
  }
 ]

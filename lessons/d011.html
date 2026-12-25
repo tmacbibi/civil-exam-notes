@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 11 斷面性質：形心、慣性矩與平行軸定理</title>
+<meta name="description" content="土木技師備考講義 Day 11｜結構分析：斷面性質——形心、慣性矩與平行軸定理">
+<meta name="theme-color" content="#b4532a">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar"><a href="../index.html">← 講義目錄</a><span class="meta">Day 11 / 120</span></div>
+
+<header class="lesson-head">
+  <div class="kicker">DAY 11 · 結構分析 · 第 11 章</div>
+  <h1>斷面性質：形心、慣性矩與平行軸定理</h1>
+  <div class="meta">約 60 分鐘｜2026-12-25｜對應考科：結構分析（包括材料力學與結構學）</div>
+  <div class="box goal">
+    <div class="box-title">今天學完你要會</div>
+    <ol>
+      <li>用「分塊、ΣAy / ΣA」求 T 形、倒 T 形、挖孔斷面的形心，並用換基準軸的方式驗算。</li>
+      <li>說出慣性矩 I = ∫y² dA 的意義，記住矩形、三角形、圓形的形心慣性矩，並算出迴轉半徑。</li>
+      <li>用平行軸定理 I = I<sub>c</sub> + Ad² 把各塊的慣性矩搬到組合斷面的形心軸上，知道 d 一定要從「形心軸」量起。</li>
+      <li>用表格法（A、y、Ay、I<sub>c</sub>、d、Ad²）一次算完組合斷面，含挖孔的負面積，並求上、下緣的斷面模數。</li>
+      <li>知道慣性積與主軸是什麼，會算 L 形角鋼的主軸方向與 I<sub>max</sub>、I<sub>min</sub>。</li>
+    </ol>
+  </div>
+  <div class="box">
+    <div class="box-title">時間分配（建議）</div>
+    <ul class="timeplan">
+      <li>§1 一次矩與形心：10 分鐘</li>
+      <li>§2 慣性矩、常用斷面公式與迴轉半徑：12 分鐘</li>
+      <li>§3 平行軸定理：10 分鐘</li>
+      <li>§4 組合斷面表格法與斷面模數：12 分鐘</li>
+      <li>§5 慣性積與主軸：6 分鐘</li>
+      <li>綜合例題、重點整理、今日申論：10 分鐘</li>
+    </ul>
+  </div>
+</header>
+
+<div class="box tip">
+  <div class="box-title">為什麼學這個</div>
+  今天是純幾何、沒有力的一章，卻是後面所有「梁」的題目的第一步。彎曲應力 σ = My/I（Day 12）、剪應力 τ = VQ/(Ib)（Day 13）、偏心載重（Day 14）、柱的挫屈 P<sub>cr</sub> = π²EI/L²（Day 16）、梁的變位（Day 17 起）全都要先有 I。歷屆題目很少單獨問「求慣性矩」，但 <strong>104 年第 2 題的 T 形梁、108 年第 1 題的倒 T 形斷面、110 年第 2 題的不對稱 I 形梁</strong>，每一題都是「形心、慣性矩先算對，後面才有分」。這一步錯，整題 25 分就沒了，所以今天把表格法練到閉著眼睛也不會錯。
+</div>
+
+<!-- ============ §1 ============ -->
+<h2>§1 一次矩與形心</h2>
+
+<p>把斷面切成無數個小面積 dA，每個 dA 乘上它到某軸的距離再加總，就是斷面對該軸的<strong>一次矩</strong>（面積矩）：</p>
+<span class="eq">Q<sub>x</sub> = ∫ y dA，　Q<sub>y</sub> = ∫ x dA　（單位 mm³）</span>
+<p>如果找得到一點，使得「整個面積 A 集中在那一點」所產生的一次矩，和原本分散的一次矩一樣，這一點就是<strong>形心</strong>：</p>
+<span class="eq">ȳ = Q<sub>x</sub> / A = ∫ y dA / A，　x̄ = Q<sub>y</sub> / A</span>
+<div class="box term">
+  <div class="box-title">名詞小框｜一次矩（first moment of area）・形心（centroid）</div>
+  <strong>一次矩</strong>：面積乘以「到某軸的距離」的總和，Q = ∫y dA，單位 mm³；可正可負，<strong>對通過形心的軸，一次矩恰好等於 0</strong>。<br><strong>形心</strong>：斷面的幾何中心，ȳ = ΣA<sub>i</sub>y<sub>i</sub> / ΣA<sub>i</sub>。均質等厚的薄板，形心就是重心。<br>易混淆：Day 13 剪應力公式裡的 Q，是「切面以外那一塊」對中性軸的一次矩，不是整個斷面的（整個斷面對形心軸的 Q 一定是 0）。
+</div>
+
+<p>土木常見的斷面幾乎都是幾個矩形拼起來的，所以實務上不必積分，直接用<strong>分塊加總</strong>：</p>
+<span class="eq">ȳ = (A<sub>1</sub>y<sub>1</sub> + A<sub>2</sub>y<sub>2</sub> + …) / (A<sub>1</sub> + A<sub>2</sub> + …)</span>
+<p>三個實用技巧：</p>
+<ol>
+  <li><strong>對稱軸上一定有形心</strong>：T 形左右對稱，x̄ 不用算，只要算 ȳ；工字形上下也對稱時，形心就在正中央。</li>
+  <li><strong>基準軸自己選</strong>：通常選斷面底緣（y 全部為正），但選頂緣也可以。換一條基準軸再算一次，就是最好的檢核。</li>
+  <li><strong>挖孔當負面積</strong>：先算「沒挖孔的整塊」，再把孔當成面積為負的一塊加進去（§4 會用到）。</li>
+</ol>
+<p>形心的力學意義：軸向力<strong>通過形心</strong>時，斷面上的正向應力才會均勻（Day 8 的 σ = P/A）；一旦偏離形心，就會多出彎矩（Day 14 的偏心載重）。所以形心不只是幾何點，它是「軸力不會造成彎曲」的那一點。</p>
+
+<figure>
+<svg viewBox="0 0 560 310" role="img" aria-label="T形斷面分成翼板與腹板兩塊求形心">
+  <!-- section -->
+  <polygon points="160,60 340,60 340,90 265,90 265,270 235,270 235,90 160,90" class="area"/>
+  <polygon points="160,60 340,60 340,90 265,90 265,270 235,270 235,90 160,90" class="thin"/>
+  <line x1="160" y1="90" x2="340" y2="90" class="dim"/>
+  <!-- reference axis -->
+  <line x1="120" y1="270" x2="380" y2="270" class="thin" stroke-dasharray="8 4"/>
+  <text x="300" y="290" class="mt">基準軸（底緣）</text>
+  <!-- component centroids -->
+  <circle cx="250" cy="75" r="4" class="ldf"/><text x="276" y="80" class="ldt">C₁</text>
+  <circle cx="250" cy="180" r="4" class="ldf"/><text x="272" y="185" class="ldt">C₂</text>
+  <!-- overall centroid -->
+  <line x1="140" y1="127.5" x2="380" y2="127.5" class="rx" stroke-dasharray="8 5"/>
+  <circle cx="250" cy="127.5" r="6" class="rxf"/>
+  <text x="384" y="132" class="rxt hd">形心軸</text>
+  <text x="272" y="122" class="rxt hd">C</text>
+  <!-- dims -->
+  <line x1="160" y1="44" x2="340" y2="44" class="dim"/><text x="238" y="38" class="mt">120</text>
+  <line x1="355" y1="60" x2="355" y2="90" class="dim"/><text x="360" y="80" class="mt">20</text>
+  <line x1="355" y1="90" x2="355" y2="270" class="dim"/><text x="360" y="215" class="mt">120</text>
+  <line x1="235" y1="290" x2="265" y2="290" class="dim"/><text x="240" y="305" class="mt">20</text>
+  <line x1="130" y1="127.5" x2="130" y2="270" class="dim"/>
+  <text x="80" y="205" class="rxt">ȳ = 95</text>
+  <line x1="200" y1="180" x2="200" y2="270" class="dim"/><text x="152" y="235" class="mt">y₂=60</text>
+  <line x1="148" y1="75" x2="148" y2="270" class="dim"/>
+  <text x="84" y="76" class="mt">y₁ = 130</text>
+  <!-- table -->
+  <text x="410" y="200" class="mt">A₁ = 120×20 = 2400</text>
+  <text x="410" y="220" class="mt">A₂ = 20×120 = 2400</text>
+  <text x="410" y="246">ȳ = ΣAy / ΣA</text>
+  <text x="410" y="266" class="hd">= 95 mm</text>
+</svg>
+<figcaption>圖 1　T 形斷面（單位 mm）：分成翼板 ① 與腹板 ②，各塊形心 C₁、C₂ 已知，組合形心 C 一定落在兩者連線上</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 11-1　T 形斷面的形心</div>
+  <p>如圖 1，T 形斷面翼板 120 mm × 20 mm，腹板 20 mm × 120 mm，總高 140 mm。求形心距底緣的距離 ȳ。</p>
+  <details><summary>看解答</summary>
+    <p>以底緣為基準軸，分成兩塊：</p>
+    <div class="tablewrap"><table>
+    <tr><th>塊</th><th>A (mm²)</th><th>y (mm)</th><th>Ay (mm³)</th></tr>
+    <tr><td>① 翼板 120×20</td><td>2 400</td><td>120 + 10 = 130</td><td>312 000</td></tr>
+    <tr><td>② 腹板 20×120</td><td>2 400</td><td>60</td><td>144 000</td></tr>
+    <tr><td>合計</td><td>4 800</td><td></td><td>456 000</td></tr>
+    </table></div>
+    <span class="eq">ȳ = 456 000 / 4 800 = 95 mm（距底緣）</span>
+    <p class="ans">答：形心距底緣 95 mm（距頂緣 45 mm），在對稱軸上。</p>
+    <p><strong>檢核</strong>（改以頂緣為基準，向下量）：翼板形心距頂 10 mm、腹板形心距頂 20 + 60 = 80 mm，</p>
+    <span class="eq">ȳ<sub>頂</sub> = (2 400 × 10 + 2 400 × 80) / 4 800 = 45 mm　→　140 − 45 = 95 mm　✓</span>
+    <p>直覺：兩塊面積一樣大，形心就在 C₁ 與 C₂ 的正中間，(130 + 60)/2 = 95，完全吻合。翼板把形心「往上拉」，所以形心偏向寬的那一側。</p>
+  </details>
+</div>
+
+<!-- ============ §2 ============ -->
+<h2>§2 慣性矩、常用斷面公式與迴轉半徑</h2>
+
+<p>一次矩是「面積 × 距離」，<strong>慣性矩</strong>則是「面積 × 距離的平方」：</p>
+<span class="eq">I<sub>x</sub> = ∫ y² dA，　I<sub>y</sub> = ∫ x² dA　（單位 mm⁴，恆為正）</span>
+<p>因為距離被平方，<strong>離軸越遠的材料貢獻越大</strong>。這就是為什麼梁要「立著放」、為什麼鋼梁做成工字形：把材料推到上下兩端，用同樣的鋼料換到最大的 I。Day 12 會看到彎曲應力 σ = My/I，I 越大應力越小；Day 17 會看到變位和 EI 成反比，I 越大梁越不會垂。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜慣性矩（moment of inertia；second moment of area）</div>
+  斷面各微小面積乘以「到某軸距離的平方」的總和，I = ∫y² dA，單位 mm⁴ 或 m⁴，恆為正。代表斷面抵抗<strong>彎曲</strong>的幾何能力：I 越大，同樣彎矩下應力與變形越小。<br>嚴格說應稱「面積二次矩」，和動力學的質量慣性矩（kg·m²）不同，但土木習慣直接叫慣性矩。<br>和 Day 10 極慣性矩的關係：J = ∫ρ² dA = ∫(x² + y²) dA = I<sub>x</sub> + I<sub>y</sub>。
+</div>
+
+<h3>推導：矩形對形心軸</h3>
+<p>寬 b、高 h 的矩形，取一條離形心軸 y、厚 dy 的水平細條，dA = b·dy（圖 2 左）：</p>
+<span class="eq">I<sub>x</sub> = ∫<sub>−h/2</sub><sup>h/2</sup> y² (b dy) = b [y³/3]<sub>−h/2</sub><sup>h/2</sup> = <strong>bh³/12</strong></span>
+<p>高度 h 是<strong>三次方</strong>，寬度 b 只有一次方——這是今天最重要的一句話。同一塊木板，立著放的 I 是平放的 (h/b)² 倍。</p>
+
+<figure>
+<svg viewBox="0 0 600 290" role="img" aria-label="矩形慣性矩推導與立放平放比較">
+  <defs>
+    <marker id="a2M" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+    <marker id="a2L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+  </defs>
+  <text x="20" y="24" class="hd">(a) 取水平細條積分</text>
+  <rect x="60" y="50" width="120" height="180" class="area"/>
+  <rect x="60" y="50" width="120" height="180" class="thin"/>
+  <rect x="60" y="82" width="120" height="12" class="ldf" opacity=".55"/>
+  <line x1="36" y1="140" x2="210" y2="140" class="rx" stroke-dasharray="8 5"/>
+  <text x="214" y="145" class="rxt">x（形心軸）</text>
+  <line x1="196" y1="140" x2="196" y2="92" class="thin" marker-end="url(#a2M)"/>
+  <text x="200" y="118" class="mt">y</text>
+  <text x="104" y="77" class="ldt">dA = b·dy</text>
+  <line x1="60" y1="248" x2="180" y2="248" class="dim"/><text x="116" y="265" class="mt">b</text>
+  <line x1="44" y1="50" x2="44" y2="230" class="dim"/><text x="30" y="200" class="mt">h</text>
+  <text x="44" y="284" class="mt">I = ∫y² dA = bh³/12</text>
+
+  <text x="320" y="24" class="hd">(b) 同一塊板，怎麼放？</text>
+  <line x1="366" y1="40" x2="366" y2="66" class="ld" marker-end="url(#a2L)"/>
+  <rect x="336" y="70" width="60" height="120" class="area"/>
+  <rect x="336" y="70" width="60" height="120" class="thin"/>
+  <line x1="326" y1="130" x2="406" y2="130" class="rx" stroke-dasharray="6 4"/>
+  <text x="330" y="212" class="mt">100 × 200 立放</text>
+  <text x="330" y="232" class="hd">I = 66.7×10⁶</text>
+  <line x1="510" y1="74" x2="510" y2="100" class="ld" marker-end="url(#a2L)"/>
+  <rect x="450" y="104" width="120" height="60" class="area"/>
+  <rect x="450" y="104" width="120" height="60" class="thin"/>
+  <line x1="440" y1="134" x2="580" y2="134" class="rx" stroke-dasharray="6 4"/>
+  <text x="452" y="212" class="mt">200 × 100 平放</text>
+  <text x="452" y="232" class="hd">I = 16.7×10⁶</text>
+  <text x="330" y="268" class="ldt">立放的 I 是平放的 4 倍（mm⁴）</text>
+</svg>
+<figcaption>圖 2　(a) 矩形對形心軸的慣性矩由水平細條積分而得；(b) 載重向下時，彎曲軸是水平的形心軸，高度越高 I 越大</figcaption>
+</figure>
+
+<h3>常用斷面公式（要背）</h3>
+<div class="tablewrap"><table>
+<tr><th>斷面</th><th>面積 A</th><th>形心位置</th><th>對形心軸 I<sub>c</sub></th><th>對底邊 I<sub>底</sub></th></tr>
+<tr><td>矩形 b × h</td><td>bh</td><td>中點，h/2</td><td>bh³/12</td><td>bh³/3</td></tr>
+<tr><td>三角形（底 b、高 h）</td><td>bh/2</td><td>距底 h/3</td><td>bh³/36</td><td>bh³/12</td></tr>
+<tr><td>實心圓（直徑 d）</td><td>πd²/4</td><td>圓心</td><td>πd⁴/64 = πr⁴/4</td><td>—</td></tr>
+<tr><td>空心圓（外徑 D、內徑 d）</td><td>π(D² − d²)/4</td><td>圓心</td><td>π(D⁴ − d⁴)/64</td><td>—</td></tr>
+<tr><td>半圓（半徑 r）</td><td>πr²/2</td><td>距直徑 4r/(3π)</td><td>0.1098 r⁴</td><td>πr⁴/8（對直徑）</td></tr>
+</table></div>
+<p>記憶法：矩形與三角形「對底邊」的 I 都可以用 §3 的平行軸定理從形心的 I 推出來，所以真正要背的只有 bh³/12、bh³/36、πd⁴/64 三個。</p>
+
+<h3>迴轉半徑</h3>
+<p>把慣性矩寫成「面積 × 某個距離的平方」，那個距離就是<strong>迴轉半徑</strong>：</p>
+<span class="eq">r = √(I / A)　　（矩形 r<sub>x</sub> = h/√12 ≈ 0.289h；實心圓 r = d/4）</span>
+<div class="box term">
+  <div class="box-title">名詞小框｜迴轉半徑（radius of gyration）</div>
+  r = √(I/A)，單位 mm。意思是：假想把全部面積集中在離軸 r 的細帶上，會得到同樣的 I。它把「斷面大小」和「材料分布得多開」分開來看。<br>用途：柱的細長比 KL/r（Day 16），r 越小越容易挫屈；斷面有兩個方向時，柱會往 <strong>r<sub>min</sub></strong>（I<sub>min</sub>）那個方向挫屈。
+</div>
+
+<div class="ex">
+  <div class="ex-title">例題 11-2　矩形與圓形的慣性矩、迴轉半徑</div>
+  <p>(1) 100 mm × 200 mm 的木梁，分別以「立放」（高 200）與「平放」（高 100）承受垂直載重，求對水平形心軸的慣性矩與迴轉半徑。(2) 求直徑 60 mm 實心圓對直徑的慣性矩 I，並和 Day 10 例題的極慣性矩 J = 1.272 × 10<sup>6</sup> mm⁴ 比較。</p>
+  <details><summary>看解答</summary>
+    <p><strong>(1)</strong> A = 100 × 200 = 20 000 mm²。</p>
+    <span class="eq">立放：I = 100 × 200³ / 12 = 66.67 × 10<sup>6</sup> mm⁴，　r = √(66.67×10⁶ / 20 000) = 57.7 mm</span>
+    <span class="eq">平放：I = 200 × 100³ / 12 = 16.67 × 10<sup>6</sup> mm⁴，　r = √(16.67×10⁶ / 20 000) = 28.9 mm</span>
+    <p class="ans">答：立放 I = 66.7 × 10⁶ mm⁴、r = 57.7 mm；平放 I = 16.7 × 10⁶ mm⁴、r = 28.9 mm。立放是平放的 4 倍 = (200/100)²。</p>
+    <p><strong>(2)</strong></p>
+    <span class="eq">I = π(60)⁴ / 64 = 0.636 × 10<sup>6</sup> mm⁴</span>
+    <p class="ans">答：I = 0.636 × 10⁶ mm⁴，恰為 J 的一半。</p>
+    <p><strong>檢核</strong>：圓對任何直徑都一樣，I<sub>x</sub> = I<sub>y</sub>，而 J = I<sub>x</sub> + I<sub>y</sub> = 2I = 1.272 × 10⁶ mm⁴ ✓。迴轉半徑 r = d/4 = 15 mm，也可以用 √(0.636×10⁶ / 2 827) = 15.0 mm 驗算。</p>
+  </details>
+</div>
+
+<!-- ============ §3 ============ -->
+<h2>§3 平行軸定理</h2>
+
+<p>表格裡的公式都是對「各塊自己的形心軸」。組合斷面要的是對「整個斷面的形心軸」，兩條軸平行但不重合，中間差距 d。<strong>平行軸定理</strong>告訴我們怎麼搬：</p>
+<span class="eq">I<sub>x</sub> = I<sub>c</sub> + A d²</span>
+<p>推導只要三行。令 y = y′ + d，其中 y′ 從該塊自己的形心軸量起：</p>
+<span class="eq">I<sub>x</sub> = ∫(y′ + d)² dA = ∫y′² dA + 2d∫y′ dA + d²∫dA = I<sub>c</sub> + 0 + Ad²</span>
+<p>中間那項是「對自己形心軸的一次矩」，依 §1 恆為 0——這就是為什麼 <strong>I<sub>c</sub> 一定要是對形心軸</strong>，公式才成立。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜平行軸定理（parallel-axis theorem）</div>
+  面積 A 對任一軸的慣性矩 = 對「與之平行、通過自身形心」之軸的慣性矩 + A × (兩軸距離)²。I = I<sub>c</sub> + Ad²。<br>推論：在一組平行軸中，<strong>通過形心的那條 I 最小</strong>。<br>易錯：不能從一條非形心軸直接搬到另一條非形心軸，要先「退回形心軸」再搬出去。
+</div>
+
+<figure>
+<svg viewBox="0 0 560 300" role="img" aria-label="T形斷面各塊形心軸與組合形心軸的距離">
+  <polygon points="160,60 340,60 340,90 265,90 265,270 235,270 235,90 160,90" class="area"/>
+  <polygon points="160,60 340,60 340,90 265,90 265,270 235,270 235,90 160,90" class="thin"/>
+  <line x1="160" y1="90" x2="340" y2="90" class="dim"/>
+  <!-- own axes -->
+  <line x1="140" y1="75" x2="370" y2="75" class="ld" stroke-dasharray="5 4"/>
+  <text x="374" y="79" class="ldt">x₁（翼板自身形心軸）</text>
+  <line x1="200" y1="180" x2="370" y2="180" class="ld" stroke-dasharray="5 4"/>
+  <text x="374" y="184" class="ldt">x₂（腹板自身形心軸）</text>
+  <!-- global -->
+  <line x1="120" y1="127.5" x2="370" y2="127.5" class="rx" stroke-dasharray="9 5"/>
+  <text x="374" y="132" class="rxt hd">x̄（組合形心軸）</text>
+  <circle cx="250" cy="127.5" r="5" class="rxf"/>
+  <!-- distances -->
+  <line x1="130" y1="75" x2="130" y2="127.5" class="dim"/>
+  <text x="74" y="106" class="mt">d₁ = 35</text>
+  <line x1="130" y1="127.5" x2="130" y2="180" class="dim"/>
+  <text x="74" y="158" class="mt">d₂ = 35</text>
+  <text x="40" y="232">I = Σ(I<tspan dy="4" font-size="11">c</tspan><tspan dy="-4"> + Ad²)</tspan></text>
+  <text x="40" y="256" class="mt">翼板：80 000 + 2400×35²</text>
+  <text x="40" y="276" class="mt">腹板：2 880 000 + 2400×35²</text>
+</svg>
+<figcaption>圖 3　平行軸定理：每一塊先算對自己形心軸的 I<sub>c</sub>，再加上 A·d² 搬到組合形心軸 x̄（d 從 x̄ 量起）</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 11-3　T 形斷面對形心軸的慣性矩</div>
+  <p>延續例題 11-1 的 T 形斷面（ȳ = 95 mm），求對水平形心軸的慣性矩 I。</p>
+  <details><summary>看解答</summary>
+    <p>兩塊形心到組合形心軸的距離：d₁ = 130 − 95 = 35 mm，d₂ = 95 − 60 = 35 mm（平方後正負無所謂）。</p>
+    <span class="eq">翼板：I<sub>c1</sub> = 120 × 20³ / 12 = 80 000，　A₁d₁² = 2 400 × 35² = 2 940 000</span>
+    <span class="eq">腹板：I<sub>c2</sub> = 20 × 120³ / 12 = 2 880 000，　A₂d₂² = 2 400 × 35² = 2 940 000</span>
+    <span class="eq">I = 80 000 + 2 940 000 + 2 880 000 + 2 940 000 = 8 840 000 mm⁴</span>
+    <p class="ans">答：I = 8.84 × 10<sup>6</sup> mm⁴。</p>
+    <p><strong>檢核</strong>：翼板自己的 I<sub>c</sub> 只有 0.08 × 10⁶，但搬到形心軸後的 Ad² 是 2.94 × 10⁶，大了 37 倍——薄而寬的翼板，貢獻幾乎全部來自 Ad²。這也是常見的偷懶近似：薄翼板的 bt³/12 可忽略，但<strong>考試請照寫</strong>，避免被扣分。</p>
+    <p>常見錯誤：直接把 bh³/3（對底緣）加起來，或 d 用「到底緣的距離」。記住流程：先求 ȳ，所有 d 都從 ȳ 量。</p>
+  </details>
+</div>
+
+<div class="ex">
+  <div class="ex-title">例題 11-4　三角形：在形心軸與底邊、頂點之間搬來搬去</div>
+  <p>三角形底 b = 120 mm、高 h = 90 mm。已知對底邊 I<sub>底</sub> = bh³/12（可由積分得到）。用平行軸定理求 (1) 對形心軸的 I<sub>c</sub>；(2) 對通過頂點、平行底邊之軸的 I<sub>頂</sub>。</p>
+  <details><summary>看解答</summary>
+    <p>A = ½ × 120 × 90 = 5 400 mm²；形心距底 h/3 = 30 mm、距頂 2h/3 = 60 mm。I<sub>底</sub> = 120 × 90³ / 12 = 7 290 000 mm⁴。</p>
+    <p>(1) 由底邊「退回」形心軸（減號！）：</p>
+    <span class="eq">I<sub>c</sub> = I<sub>底</sub> − A(h/3)² = 7 290 000 − 5 400 × 30² = 2 430 000 mm⁴　（= bh³/36 ✓）</span>
+    <p>(2) 再由形心軸「搬出去」到頂點：</p>
+    <span class="eq">I<sub>頂</sub> = I<sub>c</sub> + A(2h/3)² = 2 430 000 + 5 400 × 60² = 21 870 000 mm⁴　（= bh³/4）</span>
+    <p class="ans">答：I<sub>c</sub> = 2.43 × 10⁶ mm⁴，I<sub>頂</sub> = 21.87 × 10⁶ mm⁴。</p>
+    <p><strong>檢核</strong>：若錯誤地從底邊直接加 A·h² 到頂點：7.29 × 10⁶ + 5 400 × 90² = 51.03 × 10⁶，差了一倍多。I<sub>c</sub> 是三者中最小的，符合「形心軸最小」。</p>
+  </details>
+</div>
+
+<!-- ============ §4 ============ -->
+<h2>§4 組合斷面表格法與斷面模數</h2>
+
+<p>把 §1 與 §3 合起來，任何由矩形、三角形、圓拼成（或挖掉）的斷面，都用同一張表解決：</p>
+<div class="tablewrap"><table>
+<tr><th>欄</th><th>A</th><th>y</th><th>A·y</th><th>I<sub>c</sub></th><th>d = y − ȳ</th><th>A·d²</th></tr>
+<tr><td>做什麼</td><td>各塊面積（孔為負）</td><td>各塊形心到基準軸</td><td>加總後 ÷ ΣA 得 ȳ</td><td>各塊自身 bh³/12（孔為負）</td><td>到組合形心軸</td><td>孔也是負</td></tr>
+</table></div>
+<span class="eq">ȳ = ΣAy / ΣA，　I = ΣI<sub>c</sub> + ΣAd²</span>
+<p>考試時把這張表寫在答案卷上，閱卷老師一眼就看到你的每一步，就算最後加錯也能拿到大部分分數。</p>
+
+<h3>斷面模數</h3>
+<p>Day 12 會證明，梁受彎時最大應力出現在離形心軸最遠的纖維，σ<sub>max</sub> = M·c / I。把 I/c 合起來叫<strong>斷面模數</strong>：</p>
+<span class="eq">S = I / c　→　σ<sub>max</sub> = M / S</span>
+<p>不對稱斷面（T 形、挖孔）上下緣到形心軸的距離不同，就有兩個 S：S<sub>頂</sub> = I/c<sub>頂</sub>、S<sub>底</sub> = I/c<sub>底</sub>。<strong>c 大的那一側 S 小、應力大</strong>。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜斷面模數（section modulus）</div>
+  S = I/c，c 為形心軸到最外緣的距離，單位 mm³。彈性階段最大彎曲應力 σ = M/S，S 越大越能抗彎。矩形 S = bh²/6；實心圓 S = πd³/32。<br>易混淆：鋼結構設計用的<strong>塑性斷面模數 Z</strong>（plastic section modulus）是全斷面降伏時用的，Z ≥ S（矩形 Z = bh²/4，Z/S = 1.5）。
+</div>
+
+<figure>
+<svg viewBox="0 0 560 300" role="img" aria-label="矩形斷面挖一個方孔的形心與慣性矩">
+  <rect x="180" y="44" width="144" height="216" class="area"/>
+  <rect x="180" y="44" width="144" height="216" class="thin"/>
+  <rect x="216" y="152" width="72" height="72" class="sup"/>
+  <text x="232" y="176" class="mt">孔 −A₂</text>
+  <!-- centroid lines -->
+  <line x1="150" y1="152" x2="350" y2="152" class="ld" stroke-dasharray="4 4"/>
+  <text x="354" y="150" class="ldt">整塊形心 90</text>
+  <line x1="200" y1="188" x2="350" y2="188" class="ld" stroke-dasharray="4 4"/>
+  <text x="354" y="192" class="ldt">孔形心 60</text>
+  <line x1="140" y1="144.8" x2="350" y2="144.8" class="rx" stroke-dasharray="9 5"/>
+  <circle cx="252" cy="144.8" r="5" class="rxf"/>
+  <text x="354" y="130" class="rxt hd">形心軸 ȳ = 96</text>
+  <!-- dims -->
+  <line x1="180" y1="30" x2="324" y2="30" class="dim"/><text x="242" y="24" class="mt">120</text>
+  <line x1="160" y1="44" x2="160" y2="260" class="dim"/><text x="128" y="110" class="mt">180</text>
+  <line x1="216" y1="276" x2="288" y2="276" class="dim"/><text x="242" y="292" class="mt">60</text>
+  <line x1="300" y1="224" x2="300" y2="260" class="dim"/><text x="304" y="248" class="mt">30</text>
+  <line x1="120" y1="144.8" x2="120" y2="260" class="dim"/><text x="80" y="210" class="rxt">96</text>
+  <line x1="120" y1="44" x2="120" y2="144.8" class="dim"/><text x="68" y="100" class="mt">c頂 84</text>
+  <text x="400" y="230" class="mt">A = 21 600 − 3 600</text>
+  <text x="400" y="250" class="mt">　= 18 000 mm²</text>
+  <text x="400" y="274" class="hd">I = 53.35×10⁶ mm⁴</text>
+</svg>
+<figcaption>圖 4　挖孔斷面（單位 mm）：方孔 60 × 60，中心距底 60 mm。孔當作負面積，形心被「推」離孔的方向</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 11-5　挖孔斷面的形心、慣性矩與斷面模數</div>
+  <p>如圖 4，120 mm × 180 mm 矩形斷面，內有 60 mm × 60 mm 方孔，孔左右置中、孔中心距底 60 mm。求 (1) 形心位置 ȳ；(2) 對水平形心軸的慣性矩 I；(3) 上、下緣斷面模數；(4) 和實心斷面比較，面積與 I 各減少多少百分比。</p>
+  <details><summary>看解答</summary>
+    <div class="tablewrap"><table>
+    <tr><th>塊</th><th>A</th><th>y</th><th>A·y</th><th>I<sub>c</sub></th><th>d = y − ȳ</th><th>A·d²</th></tr>
+    <tr><td>① 整塊 120×180</td><td>21 600</td><td>90</td><td>1 944 000</td><td>58 320 000</td><td>−6</td><td>777 600</td></tr>
+    <tr><td>② 孔 60×60</td><td>−3 600</td><td>60</td><td>−216 000</td><td>−1 080 000</td><td>−36</td><td>−4 665 600</td></tr>
+    <tr><td>合計</td><td>18 000</td><td></td><td>1 728 000</td><td>57 240 000</td><td></td><td>−3 888 000</td></tr>
+    </table></div>
+    <span class="eq">(1) ȳ = 1 728 000 / 18 000 = 96 mm（距底緣）</span>
+    <span class="eq">(2) I = 57 240 000 + (−3 888 000) = 53 352 000 mm⁴ = 53.35 × 10<sup>6</sup> mm⁴</span>
+    <span class="eq">(3) c<sub>頂</sub> = 180 − 96 = 84 mm，S<sub>頂</sub> = 53.352×10⁶ / 84 = 0.635 × 10<sup>6</sup> mm³；　c<sub>底</sub> = 96 mm，S<sub>底</sub> = 53.352×10⁶ / 96 = 0.556 × 10<sup>6</sup> mm³</span>
+    <span class="eq">(4) 面積減少 3 600 / 21 600 = 16.7%；I 減少 (58.32 − 53.35) / 58.32 = 8.5%</span>
+    <p class="ans">答：ȳ = 96 mm；I = 53.35 × 10⁶ mm⁴；S<sub>頂</sub> = 0.635 × 10⁶ mm³、S<sub>底</sub> = 0.556 × 10⁶ mm³；面積少 16.7%，I 只少 8.5%。</p>
+    <p><strong>檢核</strong>：孔在下半部，挖掉後下面變輕，形心應往上移——ȳ 從 90 變 96 ✓。孔的 Ad² 一定要用「孔形心到新形心軸」的距離 36 mm，不是到 90 mm 那條線的 30 mm。</p>
+    <p>觀念：孔靠近形心軸，那裡的材料 y 小、y² 更小，對 I 貢獻很少，所以挖掉 1/6 的面積只損失 8.5% 的 I。這就是空心板、箱形梁、工字梁省材料的原理（和 Day 10 空心軸是同一個道理）。102 年第 2 題的木梁就有一個 30 × 30 mm 方孔，正是這種算法。</p>
+  </details>
+</div>
+
+<!-- ============ §5 ============ -->
+<h2>§5 慣性積與主軸</h2>
+
+<p>前面的 T 形、矩形都有對稱軸，所以只要 I<sub>x</sub>、I<sub>y</sub> 就夠了。遇到 L 形角鋼、Z 形斷面這種<strong>沒有對稱軸</strong>的斷面，還需要第三個量——<strong>慣性積</strong>：</p>
+<span class="eq">I<sub>xy</sub> = ∫ x y dA　（可正、可負、可為 0）；平行軸定理：I<sub>xy</sub> = I<sub>x′y′,c</sub> + A·d<sub>x</sub>·d<sub>y</sub></span>
+<p>只要 x 或 y 其中一軸是對稱軸，I<sub>xy</sub> = 0（左右兩邊的 xy 正負抵消）。矩形對自己的形心軸 I<sub>xy</sub> = 0，所以組合斷面的 I<sub>xy</sub> 只剩各塊的 A·d<sub>x</sub>·d<sub>y</sub>，d<sub>x</sub>、d<sub>y</sub> 要<strong>帶正負號</strong>。</p>
+<p>把座標軸轉一個角度 θ，I 會跟著變。存在一組互相垂直的軸使 I<sub>xy</sub> = 0，此時 I 分別是最大與最小，稱為<strong>主軸</strong>：</p>
+<span class="eq">tan 2θ<sub>p</sub> = −2I<sub>xy</sub> / (I<sub>x</sub> − I<sub>y</sub>)，　I<sub>max, min</sub> = (I<sub>x</sub> + I<sub>y</sub>)/2 ± √[((I<sub>x</sub> − I<sub>y</sub>)/2)² + I<sub>xy</sub>²]</span>
+<p>這組公式和 Day 15 的應力轉換、莫爾圓<strong>長得一模一樣</strong>（I<sub>x</sub>、I<sub>y</sub> 對應 σ<sub>x</sub>、σ<sub>y</sub>，−I<sub>xy</sub> 對應 τ<sub>xy</sub>），今天先會套公式，Day 15 再用莫爾圓一次看懂。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜慣性積（product of inertia）・主軸（principal axes）</div>
+  <strong>慣性積</strong>：I<sub>xy</sub> = ∫xy dA，單位 mm⁴，可正可負；任一軸為對稱軸時 I<sub>xy</sub> = 0。<br><strong>主軸</strong>：通過形心、使 I<sub>xy</sub> = 0 的一對垂直軸，對應的 I 為最大值與最小值（主慣性矩）。對稱軸一定是主軸。<br>工程意義：載重不沿主軸作用時，梁會「斜著彎」（非對稱彎曲）；角鋼柱會繞 I<sub>min</sub> 軸挫屈。
+</div>
+
+<figure>
+<svg viewBox="0 0 600 310" role="img" aria-label="L形斷面的形心軸與主軸">
+  <polygon points="120,80 150,80 150,230 270,230 270,260 120,260" class="area"/>
+  <polygon points="120,80 150,80 150,230 270,230 270,260 120,260" class="thin"/>
+  <line x1="150" y1="230" x2="150" y2="260" class="dim"/>
+  <!-- centroidal axes -->
+  <line x1="90" y1="200" x2="305" y2="200" class="thin" stroke-dasharray="6 4"/>
+  <text x="300" y="216" class="mt">x</text>
+  <line x1="165" y1="60" x2="165" y2="290" class="thin" stroke-dasharray="6 4"/>
+  <text x="170" y="66" class="mt">y</text>
+  <!-- principal axes -->
+  <line x1="40" y1="283" x2="290" y2="117" class="rx"/>
+  <text x="270" y="108" class="rxt hd">u（I<tspan dy="4" font-size="11">max</tspan><tspan dy="-4">）</tspan></text>
+  <line x1="104" y1="108.5" x2="226" y2="291.5" class="ld"/>
+  <text x="66" y="104" class="ldt hd">v（I<tspan dy="4" font-size="11">min</tspan><tspan dy="-4">）</tspan></text>
+  <path d="M 205 200 A 40 40 0 0 0 198.3 177.8" class="thin"/>
+  <text x="210" y="192" class="mt">33.7°</text>
+  <circle cx="165" cy="200" r="5" class="rxf"/>
+  <!-- dims -->
+  <line x1="120" y1="276" x2="270" y2="276" class="dim"/><text x="186" y="292" class="mt">100</text>
+  <line x1="100" y1="80" x2="100" y2="260" class="dim"/><text x="66" y="160" class="mt">120</text>
+  <text x="124" y="74" class="mt">20</text>
+  <text x="276" y="250" class="mt">20</text>
+  <!-- results -->
+  <text x="350" y="60" class="mt">形心 (x̄, ȳ) = (30, 40)</text>
+  <text x="350" y="86">I<tspan dy="4" font-size="11">x</tspan><tspan dy="-4"> = 5.33×10⁶</tspan></text>
+  <text x="350" y="110">I<tspan dy="4" font-size="11">y</tspan><tspan dy="-4"> = 3.33×10⁶</tspan></text>
+  <text x="350" y="134">I<tspan dy="4" font-size="11">xy</tspan><tspan dy="-4"> = −2.40×10⁶</tspan></text>
+  <text x="350" y="166" class="rxt">I<tspan dy="4" font-size="11">max</tspan><tspan dy="-4"> = 6.93×10⁶</tspan></text>
+  <text x="350" y="190" class="ldt">I<tspan dy="4" font-size="11">min</tspan><tspan dy="-4"> = 1.73×10⁶</tspan></text>
+  <text x="350" y="216" class="mt">（單位 mm⁴）</text>
+  <text x="350" y="250" class="mt">材料沿 v 方向排開 → 繞 v 的 I 最小</text>
+</svg>
+<figcaption>圖 5　L 形斷面（單位 mm，兩肢厚 20）：x、y 不是主軸；主軸 u 自 x 軸逆時針轉 33.7°，v 與之垂直</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 11-6　L 形斷面的主軸與主慣性矩</div>
+  <p>如圖 5，L 形斷面垂直肢 20 × 120 mm，水平肢總寬 100 mm、厚 20 mm（外角在左下）。以外角為原點，求形心、I<sub>x</sub>、I<sub>y</sub>、I<sub>xy</sub>（對形心軸），以及主軸方向與 I<sub>max</sub>、I<sub>min</sub>、最小迴轉半徑。</p>
+  <details><summary>看解答</summary>
+    <p>分成 ① 垂直肢 20 × 120（形心 (10, 60)）與 ② 水平肢剩下的 80 × 20（形心 (60, 10)）。</p>
+    <span class="eq">A = 2 400 + 1 600 = 4 000；x̄ = (2 400×10 + 1 600×60)/4 000 = 30 mm；ȳ = (2 400×60 + 1 600×10)/4 000 = 40 mm</span>
+    <p>各塊相對形心的距離：① d<sub>x</sub> = −20、d<sub>y</sub> = +20；② d<sub>x</sub> = +30、d<sub>y</sub> = −30。</p>
+    <span class="eq">I<sub>x</sub> = [20×120³/12 + 2 400×20²] + [80×20³/12 + 1 600×30²] = 3 840 000 + 1 493 333 = 5.333 × 10<sup>6</sup></span>
+    <span class="eq">I<sub>y</sub> = [120×20³/12 + 2 400×20²] + [20×80³/12 + 1 600×30²] = 1 040 000 + 2 293 333 = 3.333 × 10<sup>6</sup></span>
+    <span class="eq">I<sub>xy</sub> = 2 400(−20)(+20) + 1 600(+30)(−30) = −960 000 − 1 440 000 = −2.400 × 10<sup>6</sup></span>
+    <p>主軸：</p>
+    <span class="eq">tan 2θ<sub>p</sub> = −2(−2.4) / (5.333 − 3.333) = 2.4　→　2θ<sub>p</sub> = 67.38°，θ<sub>p</sub> = 33.7°（逆時針）</span>
+    <span class="eq">I<sub>avg</sub> = 4.333 × 10⁶，R = √(1.0² + 2.4²) × 10⁶ = 2.6 × 10⁶　→　I<sub>max</sub> = 6.933 × 10⁶，I<sub>min</sub> = 1.733 × 10⁶</span>
+    <span class="eq">r<sub>min</sub> = √(1.733×10⁶ / 4 000) = 20.8 mm</span>
+    <p class="ans">答：形心 (30, 40) mm；I<sub>x</sub> = 5.33 × 10⁶、I<sub>y</sub> = 3.33 × 10⁶、I<sub>xy</sub> = −2.40 × 10⁶ mm⁴；主軸 u 自 x 軸逆時針 33.7°，I<sub>max</sub> = 6.93 × 10⁶ mm⁴；v 軸 I<sub>min</sub> = 1.73 × 10⁶ mm⁴，r<sub>min</sub> = 20.8 mm。</p>
+    <p><strong>檢核</strong>：① I<sub>max</sub> + I<sub>min</sub> = 8.667 × 10⁶ = I<sub>x</sub> + I<sub>y</sub> ✓（極慣性矩不隨轉軸改變）。② 把 θ = 33.7° 代回 I<sub>u</sub> = I<sub>avg</sub> + (I<sub>x</sub>−I<sub>y</sub>)/2·cos2θ − I<sub>xy</sub>sin2θ = 4.333 + 1.0(5/13) + 2.4(12/13) = 6.933 ✓，確認 33.7° 對應的是最大值。③ 直覺：兩肢沿「左上—右下」排開，繞這個方向（v 軸）轉最容易，I<sub>min</sub> 在 v，合理。</p>
+    <p>工程提醒：角鋼的 r<sub>min</sub> 比 r<sub>x</sub>（= √(5.333×10⁶/4 000) = 36.5 mm）小很多，所以角鋼當壓桿時，細長比要用 r<sub>min</sub>（斜向的 v 軸）算，鋼結構規範的角鋼表也特別列出 r<sub>z</sub>。</p>
+  </details>
+</div>
+
+<!-- ============ 綜合例題 ============ -->
+<h2>綜合例題</h2>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 A　倒 T 形簡支梁（仿 104 年第 2 題型式，數字自編）</div>
+  <p>簡支梁跨度 8 m，全跨承受 3 kN/m 均布載重（含自重）。斷面為倒 T 形：底部翼板 150 mm × 40 mm，腹板 30 mm × 200 mm，總高 240 mm（圖 6）。</p>
+  <p>(1) 求形心位置與對水平形心軸的慣性矩。(2) 求上、下緣斷面模數。(3) 利用 σ = M·c/I（明天推導）求跨中最大壓應力與最大拉應力。(4) 若把斷面翻成正 T 形（翼板在上），最大拉、壓應力變成多少？材料若為抗拉弱的鑄鐵，哪一種擺法較好？</p>
+  <figure>
+  <svg viewBox="0 0 520 290" role="img" aria-label="倒T形斷面與彎曲應力分布">
+    <polygon points="82.5,224 217.5,224 217.5,260 82.5,260" class="area"/>
+    <polygon points="136.5,44 163.5,44 163.5,224 136.5,224" class="area"/>
+    <polygon points="136.5,44 163.5,44 163.5,224 217.5,224 217.5,260 82.5,260 82.5,224 136.5,224" class="thin"/>
+    <line x1="60" y1="188" x2="470" y2="188" class="rx" stroke-dasharray="9 5"/>
+    <text x="226" y="182" class="rxt hd">形心軸（中性軸）</text>
+    <circle cx="150" cy="188" r="5" class="rxf"/>
+    <!-- dims -->
+    <line x1="60" y1="44" x2="60" y2="260" class="dim"/><text x="28" y="120" class="mt">240</text>
+    <line x1="40" y1="188" x2="40" y2="260" class="dim"/><text x="8" y="230" class="rxt">80</text>
+    <line x1="82.5" y1="276" x2="217.5" y2="276" class="dim"/><text x="138" y="290" class="mt">150</text>
+    <line x1="228" y1="224" x2="228" y2="260" class="dim"/><text x="233" y="248" class="mt">40</text>
+    <line x1="136.5" y1="32" x2="163.5" y2="32" class="dim"/><text x="140" y="26" class="mt">30</text>
+    <!-- stress diagram -->
+    <line x1="380" y1="44" x2="380" y2="260" class="thin"/>
+    <polygon points="380,44 308,44 380,188" class="ldf" opacity=".25"/>
+    <polyline points="380,44 308,44 380,188" class="ld"/>
+    <polygon points="380,188 416,260 380,260" class="rxf" opacity=".25"/>
+    <polyline points="380,188 416,260 380,260" class="rx"/>
+    <text x="296" y="36" class="ldt hd">壓 60 MPa</text>
+    <text x="392" y="280" class="rxt hd">拉 30 MPa</text>
+    <text x="400" y="120" class="mt">c頂 = 160</text>
+    <text x="420" y="234" class="mt">c底 = 80</text>
+  </svg>
+  <figcaption>圖 6　倒 T 形斷面（單位 mm）與跨中正彎矩下的應力分布：離形心軸越遠應力越大，上緣 c 較大，壓應力是拉應力的 2 倍</figcaption>
+  </figure>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　形心</strong>（以底緣為基準）：</p>
+    <div class="tablewrap"><table>
+    <tr><th>塊</th><th>A</th><th>y</th><th>A·y</th><th>I<sub>c</sub></th><th>d</th><th>A·d²</th></tr>
+    <tr><td>① 翼板 150×40</td><td>6 000</td><td>20</td><td>120 000</td><td>800 000</td><td>−60</td><td>21 600 000</td></tr>
+    <tr><td>② 腹板 30×200</td><td>6 000</td><td>40 + 100 = 140</td><td>840 000</td><td>20 000 000</td><td>+60</td><td>21 600 000</td></tr>
+    <tr><td>合計</td><td>12 000</td><td></td><td>960 000</td><td>20 800 000</td><td></td><td>43 200 000</td></tr>
+    </table></div>
+    <span class="eq">ȳ = 960 000 / 12 000 = 80 mm（距底緣）；　I = 20 800 000 + 43 200 000 = 64.0 × 10<sup>6</sup> mm⁴</span>
+    <p class="ans">(1) 答：形心距底緣 80 mm（距頂緣 160 mm），I = 64.0 × 10⁶ mm⁴。</p>
+    <p><strong>Step 2　斷面模數</strong>：</p>
+    <span class="eq">S<sub>頂</sub> = 64.0×10⁶ / 160 = 0.40 × 10<sup>6</sup> mm³；　S<sub>底</sub> = 64.0×10⁶ / 80 = 0.80 × 10<sup>6</sup> mm³</span>
+    <p class="ans">(2) 答：S<sub>頂</sub> = 0.40 × 10⁶ mm³，S<sub>底</sub> = 0.80 × 10⁶ mm³。</p>
+    <p><strong>Step 3　應力</strong>：簡支梁均布載重，跨中最大彎矩（Day 3）</p>
+    <span class="eq">M<sub>max</sub> = wL²/8 = 3 × 8² / 8 = 24 kN·m = 24 × 10<sup>6</sup> N·mm（正彎矩，上壓下拉）</span>
+    <span class="eq">σ<sub>頂</sub> = M/S<sub>頂</sub> = 24×10⁶ / 0.40×10⁶ = 60 MPa（壓）；　σ<sub>底</sub> = 24×10⁶ / 0.80×10⁶ = 30 MPa（拉）</span>
+    <p class="ans">(3) 答：最大壓應力 60 MPa（上緣），最大拉應力 30 MPa（下緣）。</p>
+    <p><strong>Step 4　翻面</strong>：正 T 形時翼板在上，c<sub>頂</sub> = 80、c<sub>底</sub> = 160，I 不變：</p>
+    <span class="eq">σ<sub>頂</sub> = 24×10⁶ × 80 / 64×10⁶ = 30 MPa（壓）；　σ<sub>底</sub> = 24×10⁶ × 160 / 64×10⁶ = 60 MPa（拉）</span>
+    <p class="ans">(4) 答：正 T 形時最大壓 30 MPa、最大拉 60 MPa。鑄鐵抗拉遠弱於抗壓，應採用<strong>倒 T 形</strong>，讓受拉側 c 小、拉應力只有 30 MPa。</p>
+    <p><strong>檢核</strong>：① 應力比 60 : 30 = c<sub>頂</sub> : c<sub>底</sub> = 160 : 80 ✓。② 形心軸以上的一次矩 = 30 × 160 × 80 = 384 000；以下 = 30 × 40 × 20 + 6 000 × 60 = 24 000 + 360 000 = 384 000，兩者相等 ✓（§1：對形心軸一次矩為 0）。這個 384 000 mm³ 就是 Day 13 求最大剪應力要用的 Q<sub>max</sub>。</p>
+    <p>104 年第 2 題（8 m 簡支梁、3 kN/m、T 型斷面，求最大拉、壓應力）與 108 年第 1 題（倒 T 形斷面受 M = 20 kN·m，求最大拉、壓應力）都是這個流程；差別只在斷面尺寸，以及要不要自己先求 M<sub>max</sub>。</p>
+  </details>
+</div>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 B　兩種材料的柱：載重要打在哪裡才不會彎？（仿 106 年第 2 題型式，數字自編）</div>
+  <p>100 mm × 100 mm 的短柱由兩種材料各占一半寬度黏合而成：左半為鋁（E₁ = 70 GPa），右半為鋼（E₂ = 210 GPa），兩端以剛性板承壓。總壓力 P = 1 400 kN 作用在剛性板上。若要使柱只產生均勻壓縮（斷面每一點應變相同、不產生彎曲），求 (1) 兩材料的應力與分擔的軸力；(2) P 應作用在離幾何中心多遠處（偏心距 e）。</p>
+  <figure>
+  <svg viewBox="0 0 600 300" role="img" aria-label="鋁鋼雙材料柱斷面與應力分布">
+    <defs>
+      <marker id="a7L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    </defs>
+    <text x="100" y="30" class="hd">(a) 斷面</text>
+    <rect x="100" y="50" width="100" height="200" class="area"/>
+    <rect x="200" y="50" width="100" height="200" class="rxf" opacity=".22"/>
+    <rect x="100" y="50" width="200" height="200" class="thin"/>
+    <line x1="200" y1="50" x2="200" y2="250" class="thin"/>
+    <text x="120" y="100">鋁</text><text x="108" y="122" class="mt">E₁ = 70 GPa</text>
+    <text x="220" y="100">鋼</text><text x="208" y="122" class="mt">E₂ = 210 GPa</text>
+    <circle cx="200" cy="150" r="4" class="sup"/>
+    <text x="150" y="172" class="mt">幾何中心</text>
+    <circle cx="225" cy="150" r="6" class="ldf"/>
+    <text x="232" y="145" class="ldt hd">P</text>
+    <line x1="200" y1="196" x2="225" y2="196" class="dim"/>
+    <text x="200" y="214" class="ldt">e = 12.5</text>
+    <line x1="100" y1="268" x2="300" y2="268" class="dim"/><text x="186" y="286" class="mt">100</text>
+    <text x="360" y="30" class="hd">(b) 均勻應變下的應力</text>
+    <line x1="350" y1="250" x2="570" y2="250" class="thin"/>
+    <rect x="360" y="215" width="100" height="35" class="area"/>
+    <rect x="360" y="215" width="100" height="35" class="thin"/>
+    <rect x="460" y="145" width="100" height="105" class="rxf" opacity=".22"/>
+    <rect x="460" y="145" width="100" height="105" class="thin"/>
+    <text x="370" y="208" class="mt">σ₁ = 70 MPa</text>
+    <text x="472" y="176" class="mt">σ₂ = 210 MPa</text>
+    <line x1="485" y1="60" x2="485" y2="140" class="ld" stroke-width="3" marker-end="url(#a7L)"/>
+    <text x="492" y="76" class="ldt hd">P 合力位置</text>
+    <text x="360" y="276" class="mt">鋼承擔 3/4 的力 → 合力偏向鋼側</text>
+  </svg>
+  <figcaption>圖 7　雙材料柱：應變均勻時，鋼的應力是鋁的 3 倍，合力不在幾何中心，而在「以 E 加權的形心」上</figcaption>
+  </figure>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　諧合</strong>：剛性板讓兩材料應變相同 ε。每半面積 A<sub>h</sub> = 50 × 100 = 5 000 mm²。</p>
+    <span class="eq">P = (E₁ + E₂) A<sub>h</sub> ε　→　ε = 1 400 000 / [(70 000 + 210 000) × 5 000] = 0.001</span>
+    <span class="eq">σ₁ = 70 000 × 0.001 = 70 MPa，P₁ = 70 × 5 000 = 350 kN；　σ₂ = 210 000 × 0.001 = 210 MPa，P₂ = 210 × 5 000 = 1 050 kN</span>
+    <p class="ans">(1) 答：鋁 70 MPa（分擔 350 kN），鋼 210 MPa（分擔 1 050 kN），均為壓。</p>
+    <p><strong>Step 2　合力位置</strong>：P 必須和 P₁、P₂ 的合力共線，才不會產生彎矩。以左緣為基準，P₁ 作用在鋁的形心 x = 25、P₂ 在鋼的形心 x = 75：</p>
+    <span class="eq">x̄* = (P₁·25 + P₂·75) / P = (350 × 25 + 1 050 × 75) / 1 400 = 62.5 mm　→　e = 62.5 − 50 = 12.5 mm（偏向鋼側）</span>
+    <p class="ans">(2) 答：P 須作用在幾何中心往鋼側偏 12.5 mm 處。</p>
+    <p><strong>檢核</strong>：① 對幾何中心取矩：P·e = 1 400 × 12.5 = 17 500 kN·mm；P₂·25 − P₁·25 = (1 050 − 350) × 25 = 17 500 kN·mm ✓。② 改用「以 E 加權的形心」公式 x̄* = ΣE<sub>i</sub>A<sub>i</sub>x<sub>i</sub> / ΣE<sub>i</sub>A<sub>i</sub> = (70×25 + 210×75)/(70 + 210) = 62.5 mm，同一答案。③ 鋼 210 MPa 仍低於一般結構鋼降伏強度 250 MPa，合理。</p>
+    <p>觀念：§1 說「軸力通過形心，應力才均勻」，那是指單一材料。兩種材料時，要通過的是<strong>以 E 加權的形心</strong>，也就是把鋼的寬度放大 n = E₂/E₁ = 3 倍後的「轉換斷面」形心。Day 12 的組合梁（102 年第 2 題的木材＋鋼板、104 年第 3 題的兩材料組合斷面）就是用這個轉換斷面求中性軸。</p>
+  </details>
+</div>
+
+<!-- ============ 重點整理 ============ -->
+<h2>重點整理</h2>
+<div class="box key">
+<ol>
+  <li><strong>形心</strong>：ȳ = ΣA<sub>i</sub>y<sub>i</sub> / ΣA<sub>i</sub>；有對稱軸就在對稱軸上；挖孔當負面積；換基準軸再算一次就是檢核。</li>
+  <li><strong>形心的意義</strong>：對形心軸的一次矩 = 0；軸力通過形心才不產生彎曲（兩種材料時要通過 E 加權形心）。</li>
+  <li><strong>慣性矩</strong>：I = ∫y² dA，恆正，離軸越遠貢獻越大。背三個：矩形 bh³/12、三角形 bh³/36、圓 πd⁴/64；J = I<sub>x</sub> + I<sub>y</sub>。</li>
+  <li><strong>平行軸定理</strong>：I = I<sub>c</sub> + Ad²，I<sub>c</sub> 必須對自身形心軸，d 從組合形心軸量起；平行軸中形心軸的 I 最小。</li>
+  <li><strong>表格法</strong>：A、y、Ay → ȳ；I<sub>c</sub>、d、Ad² → I = ΣI<sub>c</sub> + ΣAd²。孔的 A、I<sub>c</sub>、Ad² 全部帶負號。</li>
+  <li><strong>斷面模數</strong>：S = I/c，不對稱斷面有 S<sub>頂</sub>、S<sub>底</sub> 兩個，c 大的一側應力大；σ<sub>max</sub> = M/S。</li>
+  <li><strong>迴轉半徑</strong>：r = √(I/A)，矩形 h/√12、實心圓 d/4；柱會往 r<sub>min</sub> 方向挫屈。</li>
+  <li><strong>慣性積與主軸</strong>：I<sub>xy</sub> = ΣA·d<sub>x</sub>·d<sub>y</sub>（帶正負號），對稱軸使 I<sub>xy</sub> = 0；tan2θ<sub>p</sub> = −2I<sub>xy</sub>/(I<sub>x</sub> − I<sub>y</sub>)，I<sub>max</sub> + I<sub>min</sub> = I<sub>x</sub> + I<sub>y</sub>。</li>
+</ol>
+</div>
+
+<!-- ============ 歷屆考題關係 ============ -->
+<h2>與歷屆考題的關係</h2>
+<p>以下為專技高考土木工程技師「結構分析（包括材料力學與結構學）」中，第一步就要算形心、慣性矩的試題（題號依考選部試題）：</p>
+<div class="tablewrap"><table>
+<tr><th>年度・題號</th><th>題目要點</th><th>用到今天的哪一段</th></tr>
+<tr><td>104 年第 2 題（25 分）</td><td>8 m 簡支梁承受 3 kN/m 均布載重，斷面為 T 型，求最大拉應力與最大壓應力</td><td>§1 形心、§3 平行軸定理、§4 S<sub>頂</sub>／S<sub>底</sub>；綜合例題 A 同型</td></tr>
+<tr><td>108 年第 1 題（25 分）</td><td>倒 T 形斷面受彎矩 M = 20 kN·m，求最大拉應力與最大壓應力</td><td>同上；倒 T 形的 c<sub>頂</sub> &gt; c<sub>底</sub>（綜合例題 A 第 (4) 小題）</td></tr>
+<tr><td>110 年第 2 題（25 分）</td><td>8 m 上下不對稱 I 型懸臂梁受 15 kN/m 均布載重，自由端另受偏心軸壓 1 500 kN，求不產生張應力的最小偏心距與最大壓應力</td><td>§4 不對稱斷面形心與 I；偏心部分 Day 14 詳述</td></tr>
+<tr><td>102 年第 2 題（25 分）</td><td>木材（100 × 150 mm，中有 30 × 30 mm 方孔）與鋼板（100 × 8 mm）組合梁，簡支中央受 4 kN，求中性軸位置與兩材料最大彎曲應力</td><td>§4 挖孔負面積（例題 11-5）；E 加權形心（綜合例題 B 觀念），Day 12 轉換斷面</td></tr>
+<tr><td>104 年第 3 題（25 分）</td><td>材料 A（100 × 150 mm）與材料 B（100 × 10 mm）組合斷面，給兩材料容許應力與彈性係數，求容許彎矩</td><td>E 加權形心與轉換斷面的 I（綜合例題 B 觀念，Day 12 詳述）</td></tr>
+<tr><td>106 年第 2 題（25 分）</td><td>2b × 2b 斷面由 E₁、E₂ 兩材料組成，兩端受偏心壓力 P；若只產生均勻軸壓，求 P₁、P₂ 與偏心距 e</td><td>綜合例題 B 即此題型（數字自編）</td></tr>
+<tr><td>103 年第 2 題（25 分）</td><td>24 cm × 12 cm 矩形木梁作 3 m 懸臂梁承受 8 kN/m，下方黏貼木條補強，依容許彎曲、剪應力與膠層剪應力求木條長度</td><td>§2 矩形 bh³/12、疊合後的組合斷面 I；剪力流 Day 13</td></tr>
+<tr><td>111 年第 2 題（20 分）、113 年第 2 題（20 分）</td><td>薄壁開口斷面求剪力中心位置</td><td>§4 先求 I、§5 非對稱斷面觀念；Day 13 詳述</td></tr>
+</table></div>
+<div class="box tip">
+  <div class="box-title">出題趨勢觀察</div>
+  以法律人（LawPlayer）整理的 102～114 年結構分析試題來看，「求形心＋慣性矩」從來不是一整題，而是<strong>每兩三年就出現一次的第一小步</strong>：T 形（104）、倒 T 形（108）、不對稱 I 形（110）、挖孔組合梁（102）、雙材料斷面（104、106）。這類題目通常配 20～25 分，形心或 I 一算錯，後面的應力、偏心距全部連帶錯。準備策略：① 表格法寫在卷面上，讓閱卷者看得到過程；② 一定做「換基準軸」或「上下一次矩相等」的檢核；③ 兩種材料的題目要先想到 E 加權形心。另外，結構設計科的 RC 梁開裂斷面 I<sub>cr</sub>、鋼梁的 S 與 Z，也都是今天的延伸。
+</div>
+
+<!-- ============ 今日申論 ============ -->
+<h2>今日申論</h2>
+<div class="ex">
+  <div class="ex-title">練習題（自擬，非歷屆原題）</div>
+  <p>試說明斷面之「形心」、「慣性矩」、「迴轉半徑」與「平行軸定理」之定義及其在結構分析上之意義，並說明為何工字形（I 形）斷面是受彎構件的經濟斷面。請繪簡圖說明。（20 分）</p>
+  <p>建議作答時間：15 分鐘。先自己在紙上寫，再看參考架構。</p>
+  <details><summary>看答題架構與參考答案</summary>
+    <p><strong>一、形心（約 4 分）</strong></p>
+    <ul>
+      <li>定義：ȳ = ∫y dA / A，斷面對通過形心之軸的一次矩為零；組合斷面 ȳ = ΣA<sub>i</sub>y<sub>i</sub>/ΣA<sub>i</sub>。</li>
+      <li>意義：軸力通過形心時應力均勻分布、不產生彎曲；線彈性梁受純彎時，中性軸通過形心。</li>
+    </ul>
+    <p><strong>二、慣性矩（約 4 分）</strong></p>
+    <ul>
+      <li>定義：I = ∫y² dA，單位長度⁴，恆為正；矩形對形心軸 bh³/12。</li>
+      <li>意義：代表斷面抵抗彎曲的幾何能力，彎曲應力 σ = My/I、曲率 1/ρ = M/(EI)、挫屈載重 P<sub>cr</sub> = π²EI/(KL)² 皆與之相關。</li>
+    </ul>
+    <p><strong>三、迴轉半徑（約 3 分）</strong></p>
+    <ul>
+      <li>定義：r = √(I/A)，為等效集中面積距軸之距離。</li>
+      <li>意義：柱的細長比 KL/r 由此計算，斷面會沿 r<sub>min</sub> 方向挫屈。</li>
+    </ul>
+    <p><strong>四、平行軸定理（約 4 分，附圖）</strong></p>
+    <ul>
+      <li>I = I<sub>c</sub> + Ad²，I<sub>c</sub> 為對自身形心軸之慣性矩，d 為兩平行軸距離；推導時交叉項為對形心軸之一次矩，等於零。</li>
+      <li>意義：用以計算組合斷面對整體形心軸之慣性矩；並可知平行軸中以形心軸之 I 最小。</li>
+    </ul>
+    <p><strong>五、I 形斷面之經濟性（約 5 分，附矩形與 I 形斷面及應力分布圖）</strong></p>
+    <ul>
+      <li>彎曲應力沿斷面高度線性分布，靠近中性軸處應力小，該處材料利用率低。</li>
+      <li>I 形將大部分材料集中於離中性軸最遠的上、下翼板，由 Ad² 項大幅提高 I 與 S；腹板主要承受剪力並維持兩翼板間距。</li>
+      <li>同重量下 I 形之 S 可達實心矩形的數倍，故為受彎構件的經濟斷面；限制為翼板、腹板太薄時會局部挫屈，且側向扭轉挫屈需另行檢核。</li>
+    </ul>
+    <p><strong>寫作提醒</strong>：五個小標各配一句定義＋一句意義，最後一段一定附圖（矩形與 I 形的線性應力分布並排），比文字更有說服力。</p>
+  </details>
+</div>
+
+<!-- ============ 明日預告 ============ -->
+<h2>明日預告</h2>
+<div class="box goal">
+  <div class="box-title">Day 12｜結構分析：梁的彎曲應力</div>
+  今天的綜合例題 A 已經先借用了 σ = M·c/I。明天從「平面保持平面」的假設出發，推導撓曲公式 σ = −My/I，證明中性軸一定通過形心，並處理兩種材料的組合梁（轉換斷面法）——104 年第 2 題、108 年第 1 題、102 年第 2 題都能完整寫完。今天的 ȳ、I、S 表格，明天會一直用到。
+</div>
+
+<div class="nav-bottom"><a href="d010.html">← Day 10</a><a href="../index.html">回講義目錄</a><span class="meta">下一講：Day 12（明天中午上架）</span></div>
+
+</div>
+</body>
+</html>
