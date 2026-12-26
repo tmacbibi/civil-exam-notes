@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 12 梁的彎曲應力</title>
+<meta name="description" content="土木技師備考講義 Day 12｜結構分析：梁的彎曲應力——純彎曲、撓曲公式、斷面模數與轉換斷面法">
+<meta name="theme-color" content="#b4532a">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar"><a href="../index.html">← 講義目錄</a><span class="meta">Day 12 / 120</span></div>
+
+<header class="lesson-head">
+  <div class="kicker">DAY 12 · 結構分析 · 第 12 章</div>
+  <h1>梁的彎曲應力</h1>
+  <div class="meta">約 60 分鐘｜2026-12-26｜對應考科：結構分析（包括材料力學與結構學）</div>
+  <div class="box goal">
+    <div class="box-title">今天學完你要會</div>
+    <ol>
+      <li>說出梁彎曲的基本假設（平面保持平面等），並由幾何推出 ε = −y/ρ。</li>
+      <li>由平衡推導撓曲公式 σ = −My/I 與 1/ρ = M/EI，說明中性軸為什麼一定通過形心。</li>
+      <li>用 σ<sub>max</sub> = M/S 檢核應力、求容許載重、選擇斷面尺寸，知道矩形梁「立放」比「平放」強多少。</li>
+      <li>遇到不對稱斷面又有正、負彎矩的梁（例如外伸梁），會把拉、壓應力在每個關鍵斷面都檢查一次。</li>
+      <li>用轉換斷面法處理兩種材料的組合梁，算出各材料的最大應力與界面的應力跳躍。</li>
+    </ol>
+  </div>
+  <div class="box">
+    <div class="box-title">時間分配（建議）</div>
+    <ul class="timeplan">
+      <li>§1 純彎曲與基本假設：10 分鐘</li>
+      <li>§2 撓曲公式的推導：10 分鐘</li>
+      <li>§3 最大應力、斷面模數與梁的設計：10 分鐘</li>
+      <li>§4 不對稱斷面與正負彎矩的檢核：10 分鐘</li>
+      <li>§5 組合梁與轉換斷面法：10 分鐘</li>
+      <li>綜合例題、重點整理、今日申論：10 分鐘</li>
+    </ul>
+  </div>
+</header>
+
+<div class="box tip">
+  <div class="box-title">為什麼學這個</div>
+  Day 3、4 你學會畫彎矩圖、找出 M<sub>max</sub>；Day 11 你學會算 ȳ 與 I。今天把兩者接起來：<strong>彎矩到底在斷面上造成多大的應力？</strong>這是材料力學最常考的一條公式。歷屆題目裡，104 年第 2 題（T 形梁）、108 年第 1 題（倒 T 形斷面）直接問最大拉、壓應力；102 年第 2 題、104 年第 3 題、93 年第 1 題是兩種材料的組合梁；95 年第 5 題更直接考名詞解釋「梁彎曲之基本假設」。之後的剪應力（Day 13）、偏心載重（Day 14）、梁的變位（Day 17 起），以及結構設計科的 RC 梁、鋼梁，全部從今天的 σ = My/I 出發。
+</div>
+
+<!-- ============ §1 ============ -->
+<h2>§1 純彎曲與基本假設</h2>
+
+<p>先看最單純的情形：一段梁只受彎矩、不受剪力。例如簡支梁在距兩端各 a 處各受一個 P（四點彎曲），中間那一段剪力 V = 0、彎矩 M = Pa 處處相同。由 Day 3、4 的 dM/dx = V，V = 0 就代表 M 是常數。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜純彎曲（pure bending）・非均勻彎曲（nonuniform bending）</div>
+  <strong>純彎曲</strong>：梁段只受固定的彎矩、剪力為 0（例如四點彎曲的中段）。<br><strong>非均勻彎曲</strong>：彎矩沿梁長改變、同時有剪力（一般梁大多是這種）。撓曲公式是從純彎曲推導出來的，但對細長梁的非均勻彎曲一樣準確，可以直接使用。
+</div>
+
+<p>純彎曲的梁段會彎成一段圓弧。要推導應力，教科書用下面幾條<strong>基本假設</strong>（95 年第 5 題的名詞解釋就是問這個，要背）：</p>
+<ol>
+  <li><strong>平面保持平面</strong>：變形前垂直梁軸的橫斷面，變形後仍是平面，且仍垂直於彎曲後的梁軸（不翹曲、不歪斜）。</li>
+  <li><strong>材料均質、等向、線彈性</strong>，服從虎克定律，且拉、壓的彈性模數 E 相同。</li>
+  <li><strong>小變形</strong>：曲率半徑 ρ 遠大於梁深，梁長的改變可忽略。</li>
+  <li><strong>梁有一個縱向對稱面，載重作用在這個平面內</strong>，所以梁只在這個平面內彎曲（不扭轉、不側彎）。</li>
+  <li><strong>縱向纖維只受單軸拉或壓</strong>：纖維之間沒有側向擠壓，σ<sub>y</sub>、σ<sub>z</sub> 忽略。</li>
+</ol>
+
+<figure>
+<svg viewBox="0 0 600 310" role="img" aria-label="純彎曲梁段變形前後：斷面保持平面，上縮下伸，中性面長度不變">
+  <defs>
+    <marker id="a1M" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+  </defs>
+  <text x="30" y="24" class="hd">(a) 變形前</text>
+  <rect x="40" y="170" width="200" height="60" class="st"/>
+  <g class="thin"><line x1="90" y1="170" x2="90" y2="230"/><line x1="140" y1="170" x2="140" y2="230"/><line x1="190" y1="170" x2="190" y2="230"/></g>
+  <line x1="40" y1="200" x2="240" y2="200" class="rx" stroke-dasharray="8 5"/>
+  <text x="96" y="160" class="rxt">中性面</text>
+  <path d="M 40 224 A 24 24 0 0 1 40 176" class="ld" marker-end="url(#a1M)"/>
+  <path d="M 240 224 A 24 24 0 0 0 240 176" class="ld" marker-end="url(#a1M)"/>
+  <text x="4" y="168" class="ldt hd">M</text><text x="262" y="168" class="ldt hd">M</text>
+  <text x="140" y="256" text-anchor="middle" class="mt">斷面為平面、互相平行</text>
+
+  <text x="330" y="24" class="hd">(b) 變形後</text>
+  <circle cx="440" cy="30" r="4" class="rxf"/>
+  <text x="450" y="36" class="rxt hd">O（曲率中心）</text>
+  <line x1="440" y1="30" x2="355.5" y2="211.3" class="dim"/>
+  <line x1="440" y1="30" x2="524.5" y2="211.3" class="dim"/>
+  <text x="488" y="120" class="hd">ρ</text>
+  <path d="M 368.2 184.1 A 170 170 0 0 0 511.8 184.1" class="st"/>
+  <path d="M 342.8 238.4 A 230 230 0 0 0 537.2 238.4" class="st"/>
+  <path d="M 355.5 211.3 A 200 200 0 0 0 524.5 211.3" class="rx" stroke-dasharray="8 5"/>
+  <g class="thin">
+    <line x1="368.2" y1="184.1" x2="342.8" y2="238.4"/>
+    <line x1="403.2" y1="196.0" x2="390.2" y2="254.5"/>
+    <line x1="440" y1="200" x2="440" y2="260"/>
+    <line x1="476.8" y1="196.0" x2="489.8" y2="254.5"/>
+    <line x1="511.8" y1="184.1" x2="537.2" y2="238.4"/>
+  </g>
+  <path d="M 343 233 A 22 22 0 0 1 343 189" class="ld" marker-end="url(#a1M)"/>
+  <path d="M 537 233 A 22 22 0 0 0 537 189" class="ld" marker-end="url(#a1M)"/>
+  <text x="304" y="186" class="ldt hd">M</text><text x="562" y="186" class="ldt hd">M</text>
+  <text x="440" y="178" text-anchor="middle" class="ldt">上側縮短（壓）</text>
+  <text x="440" y="280" text-anchor="middle" class="rxt">下側伸長（拉）</text>
+  <text x="300" y="302" text-anchor="middle" class="mt">斷面仍是平面，只是轉向曲率中心 O；中性面（虛線）長度不變</text>
+</svg>
+<figcaption>圖 1　純彎曲（正彎矩）：斷面保持平面、繞中性軸轉動，上側纖維縮短、下側伸長</figcaption>
+</figure>
+
+<p>由圖 1 的幾何：取兩個相距 dx 的斷面，變形後夾角 dθ，中性面長度不變 → dx = ρ dθ。中性面以上距離 y 的纖維，弧長變成 (ρ − y) dθ，所以</p>
+<span class="eq">ε<sub>x</sub> = [(ρ − y)dθ − ρ dθ] / (ρ dθ) = −y / ρ = −κ y</span>
+<p><strong>應變與 y 成正比</strong>——這一行只用到「平面保持平面」，跟材料是什麼無關，所以兩種材料的組合梁（§5）也成立。y 向上為正，正彎矩時上側（y &gt; 0）ε 為負（壓）、下側為正（拉）。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜中性面（neutral surface）・中性軸（neutral axis）</div>
+  <strong>中性面</strong>：梁彎曲時，長度不伸也不縮、應力為 0 的那一層縱向纖維面。<br><strong>中性軸</strong>：中性面與橫斷面的交線，彎曲應力在這條線上為 0。純彎曲、單一材料時，中性軸通過斷面形心（§2 證明）；有軸力或兩種材料時就不一定（Day 14、§5）。
+</div>
+<div class="box term">
+  <div class="box-title">名詞小框｜曲率（curvature）・曲率半徑（radius of curvature）</div>
+  <strong>曲率半徑 ρ</strong>：彎曲後中性面圓弧的半徑；<strong>曲率 κ = 1/ρ</strong>，單位 1/m 或 1/mm，彎得越厲害 κ 越大。<br>小變形時 κ ≈ d²v/dx²（v 為撓度），這就是 Day 17「撓度曲線微分方程式」的起點。
+</div>
+
+<div class="ex">
+  <div class="ex-title">例題 12-1　由應變計讀數求曲率</div>
+  <p>簡支梁 AB 跨度 6 m，在距 A 2 m 與 4 m 處各受 10 kN 向下集中載重。斷面上下對稱、梁深 300 mm。在跨中下緣貼應變計，讀得 ε = +400 × 10⁻⁶。(1) 哪一段是純彎曲？該段 M 為多少？(2) 求該段的曲率半徑 ρ 與曲率 κ。(3) 求上緣應變，以及距下緣 50 mm 處的應變。</p>
+  <details><summary>看解答</summary>
+    <p>(1) 反力各 10 kN。中段 2～4 m：V = 10 − 10 = 0，M = 10 × 2 = 20 kN·m（定值）→ <strong>中段為純彎曲</strong>。</p>
+    <p>(2) 斷面對稱，中性軸在中間，下緣 y = −150 mm：</p>
+    <span class="eq">ε = −y/ρ　→　ρ = 150 / (400 × 10⁻⁶) = 375 000 mm = 375 m；κ = 1/375 = 2.67 × 10⁻³ 1/m</span>
+    <p>(3) 上緣 y = +150 mm：ε = −150/375 000 = −400 × 10⁻⁶（壓）。距下緣 50 mm → y = −100 mm：ε = 100/375 000 = +267 × 10⁻⁶（拉）。</p>
+    <p class="ans">答：(1) 中段 2～4 m 為純彎曲，M = 20 kN·m；(2) ρ = 375 m，κ = 2.67 × 10⁻³ m⁻¹；(3) 上緣 −400 × 10⁻⁶（壓），距下緣 50 mm 處 +267 × 10⁻⁶（拉）。</p>
+    <p>檢核：應變沿梁深線性分布，267/400 = 100/150 = 2/3 ✓。ρ 有 375 m，比梁深大一千倍以上，符合「小變形」假設。</p>
+  </details>
+</div>
+
+<!-- ============ §2 ============ -->
+<h2>§2 撓曲公式的推導</h2>
+
+<p>有了應變，代入虎克定律就得到應力：</p>
+<span class="eq">σ<sub>x</sub> = E ε<sub>x</sub> = −E y / ρ</span>
+<p>應力也和 y 成正比。接下來只要兩條平衡方程式，就能把未知的 ρ 消掉：</p>
+<p><strong>① 軸向力為零（純彎曲沒有軸力）</strong>：</p>
+<span class="eq">∫ σ<sub>x</sub> dA = −(E/ρ) ∫ y dA = 0　→　∫ y dA = 0</span>
+<p>斷面對中性軸的一次矩等於 0——Day 11 說過，<strong>只有通過形心的軸，一次矩才等於 0</strong>。所以<strong>中性軸一定通過形心</strong>。這就是為什麼求彎曲應力前一定要先求 ȳ。</p>
+<p><strong>② 內力的力矩等於彎矩 M</strong>（σ 為壓時在 y &gt; 0 處，對中性軸產生正彎矩，所以有負號）：</p>
+<span class="eq">M = −∫ σ<sub>x</sub> y dA = (E/ρ) ∫ y² dA = E I / ρ</span>
+<span class="eq">1/ρ = κ = M / (E I)　（彎矩–曲率關係）</span>
+<p>把 E/ρ = M/I 代回 σ<sub>x</sub> = −E y/ρ：</p>
+<span class="eq">σ<sub>x</sub> = −M y / I　；　最大值 σ<sub>max</sub> = M c / I = M / S</span>
+<p>c 是中性軸到最遠纖維的距離，S = I/c 是 Day 11 的斷面模數。<strong>實務作答</strong>：用 σ = M·y/I 算大小，再由「正彎矩上壓下拉、負彎矩上拉下壓」判斷拉壓，比硬套負號不容易錯。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜撓曲公式（flexure formula）</div>
+  σ = −My/I（或 σ<sub>max</sub> = Mc/I = M/S）：梁彎曲時，斷面上的正向應力與到中性軸的距離 y 成正比、與彎矩 M 成正比、與慣性矩 I 成反比。適用條件：線彈性、均質材料、中性軸通過形心（沒有軸力）、載重在對稱面內。
+</div>
+<div class="box term">
+  <div class="box-title">名詞小框｜撓曲剛度（flexural rigidity, EI）</div>
+  彈性模數 E 與慣性矩 I 的乘積，單位 kN·m²。由 1/ρ = M/EI，EI 越大，同樣彎矩下彎得越少，是梁「抗彎」的勁度。<br>易混淆：軸向剛度 EA（Day 9）、扭轉剛度 GJ（Day 10）、撓曲剛度 EI——三種變形各有自己的剛度。
+</div>
+
+<figure>
+<svg viewBox="0 0 600 290" role="img" aria-label="斷面、線性應變分布、線性應力分布與合壓力合拉力">
+  <defs>
+    <marker id="a2L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="a2R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+    <marker id="a2M" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+  <text x="100" y="26" text-anchor="middle" class="hd">斷面</text>
+  <rect x="60" y="50" width="80" height="180" class="area"/>
+  <rect x="60" y="50" width="80" height="180" class="thin"/>
+  <rect x="60" y="78" width="80" height="10" class="ldf" opacity=".45"/>
+  <text x="146" y="88" class="ldt">dA</text>
+  <line x1="40" y1="140" x2="570" y2="140" class="rx" stroke-dasharray="9 5"/>
+  <text x="146" y="134" class="rxt">中性軸（過形心）</text>
+  <circle cx="100" cy="140" r="4" class="rxf"/>
+  <line x1="100" y1="140" x2="100" y2="40" class="dim" marker-end="url(#a2M)"/>
+  <text x="104" y="46" class="mt">y</text>
+  <line x1="48" y1="140" x2="48" y2="83" class="dim"/>
+  <text x="30" y="116" class="mt">y</text>
+  <text x="100" y="254" text-anchor="middle" class="mt">寬 b、高 h</text>
+
+  <text x="280" y="26" text-anchor="middle" class="hd">應變</text>
+  <line x1="280" y1="50" x2="280" y2="230" class="thin"/>
+  <polygon points="280,50 250,50 280,140" class="ldf" opacity=".25"/>
+  <polyline points="280,50 250,50 280,140" class="ld"/>
+  <polygon points="280,140 310,230 280,230" class="rxf" opacity=".25"/>
+  <polyline points="280,140 310,230 280,230" class="rx"/>
+  <text x="280" y="254" text-anchor="middle" class="mt">ε = −y/ρ（線性）</text>
+
+  <text x="440" y="26" text-anchor="middle" class="hd">應力</text>
+  <line x1="440" y1="50" x2="440" y2="230" class="thin"/>
+  <polygon points="440,50 390,50 440,140" class="ldf" opacity=".25"/>
+  <polyline points="440,50 390,50 440,140" class="ld"/>
+  <polygon points="440,140 490,230 440,230" class="rxf" opacity=".25"/>
+  <polyline points="440,140 490,230 440,230" class="rx"/>
+  <text x="380" y="44" class="ldt">σ<tspan dy="3" font-size="10">max</tspan><tspan dy="-3">（壓）</tspan></text>
+  <text x="452" y="226" class="rxt">σ<tspan dy="3" font-size="10">max</tspan><tspan dy="-3">（拉）</tspan></text>
+  <text x="440" y="254" text-anchor="middle" class="mt">σ = −My/I（線性）</text>
+
+  <line x1="560" y1="80" x2="508" y2="80" class="ld" stroke-width="3" marker-end="url(#a2L)"/>
+  <text x="540" y="72" class="ldt hd">C</text>
+  <line x1="508" y1="200" x2="560" y2="200" class="rx" stroke-width="3" marker-end="url(#a2R)"/>
+  <text x="540" y="222" class="rxt hd">T</text>
+  <line x1="580" y1="80" x2="580" y2="200" class="dim"/>
+  <text x="586" y="146" class="mt" transform="rotate(-90 590 146)">2h/3</text>
+  <text x="300" y="282" text-anchor="middle" class="mt">ΣF = 0：C = T → 中性軸過形心；C·(2h/3) = M → 矩形 σmax = 6M/(bh²)</text>
+</svg>
+<figcaption>圖 2　應變、應力都沿梁深線性分布；合壓力 C 與合拉力 T 大小相等，形成力偶抵抗彎矩 M</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 12-2　鋼帶繞滾筒</div>
+  <p>寬 20 mm、厚 2 mm 的鋼帶（E = 200 GPa）緊貼繞在直徑 1 998 mm 的滾筒上。(1) 求鋼帶最大彎曲應力。(2) 求使鋼帶彎成此形狀所需的彎矩。(3) 若鋼帶降伏強度 σ<sub>y</sub> = 250 MPa，要不留下永久彎曲，滾筒直徑最小為多少？</p>
+  <details><summary>看解答</summary>
+    <p>鋼帶中心線（中性軸）的曲率半徑 = 滾筒半徑 + 半個厚度：ρ = 999 + 1 = 1 000 mm，c = 1 mm。</p>
+    <p>(1) 這題沒給 M，但給了 ρ，所以直接用 σ = E y/ρ：</p>
+    <span class="eq">σ<sub>max</sub> = E c / ρ = 200 000 × 1 / 1 000 = 200 MPa</span>
+    <p>(2) I = b t³/12 = 20 × 2³ / 12 = 13.33 mm⁴：</p>
+    <span class="eq">M = E I / ρ = 200 000 × 13.33 / 1 000 = 2 667 N·mm ≈ 2.67 N·m</span>
+    <p>(3) 要彈性：σ<sub>max</sub> = E c/ρ ≤ σ<sub>y</sub> → ρ ≥ E c/σ<sub>y</sub> = 200 000 × 1 / 250 = 800 mm → 滾筒直徑 D ≥ 2 × (800 − 1) = 1 598 mm。</p>
+    <p class="ans">答：(1) σ<sub>max</sub> = 200 MPa（外側拉、內側壓）；(2) M ≈ 2.67 N·m；(3) 滾筒直徑至少 1 598 mm。</p>
+    <p>檢核：用撓曲公式反算 σ = Mc/I = 2 667 × 1 / 13.33 = 200 MPa ✓。觀念：<strong>給定曲率時，應力只和 E、c、ρ 有關，與寬度無關</strong>——鋼帶再寬，應力也是 200 MPa（只是需要的彎矩變大）。</p>
+  </details>
+</div>
+
+<!-- ============ §3 ============ -->
+<h2>§3 最大應力、斷面模數與梁的設計</h2>
+
+<p>一根梁的最大彎曲應力發生在<strong>|M| 最大的斷面、離中性軸最遠的纖維</strong>：</p>
+<span class="eq">σ<sub>max</sub> = |M|<sub>max</sub> / S　；　設計時　S<sub>需要</sub> ≥ |M|<sub>max</sub> / σ<sub>allow</sub></span>
+<p>S 只和斷面形狀有關。矩形 S = bh²/6，<strong>高度 h 是平方</strong>，所以同一根木料「立著放」比「平躺放」強得多；I 形鋼把材料集中到離中性軸最遠的翼板，同樣的重量能得到最大的 S，這就是鋼梁幾乎都是 I 形的原因。</p>
+
+<figure>
+<svg viewBox="0 0 560 230" role="img" aria-label="同一矩形斷面立放與平放的斷面模數比較，以及I形斷面">
+  <text x="90" y="24" text-anchor="middle" class="hd">立放</text>
+  <rect x="60" y="40" width="60" height="120" class="area"/>
+  <rect x="60" y="40" width="60" height="120" class="thin"/>
+  <line x1="40" y1="100" x2="140" y2="100" class="rx" stroke-dasharray="8 5"/>
+  <text x="90" y="176" text-anchor="middle" class="mt">b = 100，h = 200</text>
+  <text x="90" y="196" text-anchor="middle">S = 6.67 × 10⁵ mm³</text>
+
+  <text x="280" y="24" text-anchor="middle" class="hd">平放</text>
+  <rect x="220" y="70" width="120" height="60" class="area"/>
+  <rect x="220" y="70" width="120" height="60" class="thin"/>
+  <line x1="200" y1="100" x2="360" y2="100" class="rx" stroke-dasharray="8 5"/>
+  <text x="280" y="176" text-anchor="middle" class="mt">b = 200，h = 100</text>
+  <text x="280" y="196" text-anchor="middle">S = 3.33 × 10⁵ mm³</text>
+
+  <text x="470" y="24" text-anchor="middle" class="hd">I 形</text>
+  <polygon points="430,40 510,40 510,52 476,52 476,148 510,148 510,160 430,160 430,148 464,148 464,52 430,52" class="area"/>
+  <polygon points="430,40 510,40 510,52 476,52 476,148 510,148 510,160 430,160 430,148 464,148 464,52 430,52" class="thin"/>
+  <line x1="410" y1="100" x2="530" y2="100" class="rx" stroke-dasharray="8 5"/>
+  <text x="470" y="176" text-anchor="middle" class="mt">材料集中在上下翼板</text>
+  <text x="470" y="196" text-anchor="middle">S / A 最大</text>
+  <text x="280" y="222" text-anchor="middle" class="mt">同樣面積：立放的 S 是平放的 h/b = 2 倍（藍色虛線為中性軸）</text>
+</svg>
+<figcaption>圖 3　斷面模數 S = I/c：材料離中性軸越遠，抗彎效率越高</figcaption>
+</figure>
+
+<div class="box term">
+  <div class="box-title">名詞小框｜破裂模數（modulus of rupture）</div>
+  符號 f<sub>r</sub>。把試體做抗彎試驗直到破壞，用破壞時的彎矩代入 σ = M/S 反算出的「名義」最大拉應力。混凝土、木材、石材這類脆性材料常用它代表抗彎拉強度。<br>結構設計科會用到：RC 梁的開裂彎矩 M<sub>cr</sub> = f<sub>r</sub> I<sub>g</sub> / y<sub>t</sub>，就是撓曲公式倒過來用。
+</div>
+
+<div class="ex">
+  <div class="ex-title">例題 12-3　木梁怎麼放、要多高</div>
+  <p>木材容許彎曲應力 σ<sub>allow</sub> = 12 MPa。簡支梁跨度 4 m，承受均布載重 w（已含自重）。斷面為 100 mm × 200 mm 矩形。(1) 立放（h = 200）時，容許 w 為多少？(2) 平放（h = 100）時呢？(3) 若寬度固定 100 mm、要承受 w = 6 kN/m，梁高至少要多少（取 10 mm 的倍數）？</p>
+  <details><summary>看解答</summary>
+    <p>簡支梁均布載重 M<sub>max</sub> = wL²/8 = w × 4²/8 = 2w（kN·m）。</p>
+    <p>(1) 立放：S = 100 × 200²/6 = 6.667 × 10⁵ mm³</p>
+    <span class="eq">M<sub>allow</sub> = σ<sub>allow</sub> S = 12 × 6.667 × 10⁵ = 8.0 × 10⁶ N·mm = 8.0 kN·m　→　w = 8.0 / 2 = 4.0 kN/m</span>
+    <p>(2) 平放：S = 200 × 100²/6 = 3.333 × 10⁵ mm³ → M<sub>allow</sub> = 4.0 kN·m → w = 2.0 kN/m。</p>
+    <p>(3) M<sub>max</sub> = 2 × 6 = 12 kN·m：</p>
+    <span class="eq">S<sub>需要</sub> = 12 × 10⁶ / 12 = 1.0 × 10⁶ mm³ = 100 h²/6　→　h ≥ √60 000 = 244.9 mm　→　取 h = 250 mm</span>
+    <p class="ans">答：(1) w = 4.0 kN/m；(2) w = 2.0 kN/m；(3) h = 250 mm。</p>
+    <p>檢核：(3) 取 h = 250 → S = 100 × 250²/6 = 1.042 × 10⁶ mm³，σ = 12 × 10⁶ / 1.042 × 10⁶ = 11.5 MPa ≤ 12 MPa ✓。(1)、(2) 比值 4 : 2 = h/b = 2 ✓。</p>
+  </details>
+</div>
+
+<!-- ============ §4 ============ -->
+<h2>§4 不對稱斷面與正負彎矩的檢核</h2>
+
+<p>矩形、I 形上下對稱，c<sub>頂</sub> = c<sub>底</sub>，拉、壓應力一樣大。T 形、倒 T 形不對稱，<strong>離中性軸較遠的那一側應力較大</strong>。如果材料的容許拉、壓應力又不同（鑄鐵、混凝土抗拉弱），梁上同時有正彎矩與負彎矩（外伸梁、連續梁），最大拉應力和最大壓應力就<strong>不一定出現在 |M| 最大的斷面</strong>。保險做法是把下面四項全部算一次：</p>
+<div class="tablewrap"><table>
+<tr><th>斷面</th><th>上緣</th><th>下緣</th></tr>
+<tr><td>最大正彎矩 M⁺</td><td>壓：M⁺ c<sub>頂</sub> / I</td><td>拉：M⁺ c<sub>底</sub> / I</td></tr>
+<tr><td>最大負彎矩 M⁻</td><td>拉：|M⁻| c<sub>頂</sub> / I</td><td>壓：|M⁻| c<sub>底</sub> / I</td></tr>
+</table></div>
+
+<figure>
+<svg viewBox="0 0 600 340" role="img" aria-label="鑄鐵T形外伸梁的載重、反力與彎矩圖">
+  <defs>
+    <marker id="a4L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="a4R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+  </defs>
+  <line x1="60" y1="40" x2="420" y2="40" class="ld"/>
+  <g class="ld">
+    <line x1="60" y1="40" x2="60" y2="66" marker-end="url(#a4L)"/><line x1="120" y1="40" x2="120" y2="66" marker-end="url(#a4L)"/><line x1="180" y1="40" x2="180" y2="66" marker-end="url(#a4L)"/><line x1="240" y1="40" x2="240" y2="66" marker-end="url(#a4L)"/><line x1="300" y1="40" x2="300" y2="66" marker-end="url(#a4L)"/><line x1="360" y1="40" x2="360" y2="66" marker-end="url(#a4L)"/><line x1="420" y1="40" x2="420" y2="66" marker-end="url(#a4L)"/>
+  </g>
+  <text x="200" y="32" class="ldt">w = 8 kN/m</text>
+  <line x1="540" y1="16" x2="540" y2="66" class="ld" stroke-width="3" marker-end="url(#a4L)"/>
+  <text x="530" y="28" text-anchor="end" class="ldt hd">P = 12 kN</text>
+  <line x1="60" y1="70" x2="540" y2="70" class="st"/>
+  <polygon points="60,70 48,90 72,90" class="sup"/><line x1="40" y1="90" x2="80" y2="90" class="gnd"/>
+  <polygon points="420,70 408,88 432,88" class="sup"/><circle cx="413" cy="93" r="4" class="sup"/><circle cx="427" cy="93" r="4" class="sup"/><line x1="400" y1="98" x2="440" y2="98" class="gnd"/>
+  <line x1="30" y1="130" x2="30" y2="92" class="rx" marker-end="url(#a4R)"/>
+  <text x="4" y="170" class="rxt">A = 20 kN</text>
+  <line x1="450" y1="135" x2="450" y2="100" class="rx" marker-end="url(#a4R)"/>
+  <text x="456" y="130" class="rxt">B = 40 kN</text>
+  <text x="56" y="112">A</text><text x="402" y="116">B</text><text x="536" y="90">C</text>
+  <line x1="60" y1="150" x2="420" y2="150" class="dim"/><line x1="420" y1="150" x2="540" y2="150" class="dim"/>
+  <text x="232" y="146" class="mt">6 m</text><text x="472" y="146" class="mt">2 m</text>
+
+  <text x="8" y="206" class="hd">M 圖</text>
+  <line x1="60" y1="240" x2="540" y2="240" class="thin"/>
+  <polygon points="60.0,240.0 90.0,213.0 120.0,192.0 150.0,177.0 180.0,168.0 210.0,165.0 240.0,168.0 270.0,177.0 300.0,192.0 330.0,213.0 360.0,240.0" class="rxf" opacity=".18"/>
+  <polygon points="360.0,240.0 390.0,273.0 420.0,312.0 540.0,240.0" class="ldf" opacity=".18"/>
+  <polyline points="60.0,240.0 90.0,213.0 120.0,192.0 150.0,177.0 180.0,168.0 210.0,165.0 240.0,168.0 270.0,177.0 300.0,192.0 330.0,213.0 360.0,240.0 390.0,273.0 420.0,312.0 540.0,240.0" class="st"/>
+  <line x1="210" y1="165" x2="210" y2="240" class="dim"/>
+  <text x="218" y="214" class="hd">+25 kN·m</text>
+  <text x="186" y="258" class="mt">x = 2.5 m</text>
+  <text x="436" y="332" class="hd">−24 kN·m（B）</text>
+  <text x="300" y="258" class="mt">x = 5 m</text>
+</svg>
+<figcaption>圖 4　例題 12-4 的外伸梁：跨內最大正彎矩 +25 kN·m，支承 B 負彎矩 −24 kN·m，兩者幾乎一樣大</figcaption>
+</figure>
+
+<figure>
+<svg viewBox="0 0 600 280" role="img" aria-label="T形斷面在正彎矩與負彎矩斷面的應力分布比較">
+  <polygon points="53.75,50 166.25,50 166.25,80 121.25,80 121.25,230 98.75,230 98.75,80 53.75,80" class="area"/>
+  <polygon points="53.75,50 166.25,50 166.25,80 121.25,80 121.25,230 98.75,230 98.75,80 53.75,80" class="thin"/>
+  <line x1="30" y1="110" x2="580" y2="110" class="rx" stroke-dasharray="9 5"/>
+  <text x="128" y="104" class="rxt">中性軸</text>
+  <line x1="36" y1="50" x2="36" y2="110" class="dim"/><text x="4" y="84" class="mt">80</text>
+  <line x1="36" y1="110" x2="36" y2="230" class="dim"/><text x="4" y="174" class="mt">160</text>
+  <text x="110" y="252" text-anchor="middle" class="mt">翼板 150×40、腹板 30×200</text>
+  <text x="110" y="268" text-anchor="middle" class="mt">I = 64.0 × 10⁶ mm⁴</text>
+
+  <text x="300" y="22" text-anchor="middle" class="hd">跨內 x = 2.5 m</text>
+  <text x="300" y="38" text-anchor="middle" class="mt">M = +25 kN·m</text>
+  <line x1="300" y1="50" x2="300" y2="230" class="thin"/>
+  <polygon points="300,50 262.5,50 300,110" class="ldf" opacity=".25"/>
+  <polyline points="300,50 262.5,50 300,110" class="ld"/>
+  <polygon points="300,110 375,230 300,230" class="rxf" opacity=".25"/>
+  <polyline points="300,110 375,230 300,230" class="rx"/>
+  <text x="202" y="66" class="ldt">壓 31.25</text>
+  <text x="310" y="250" class="rxt hd">拉 62.5</text>
+
+  <text x="500" y="22" text-anchor="middle" class="hd">支承 B</text>
+  <text x="500" y="38" text-anchor="middle" class="mt">M = −24 kN·m</text>
+  <line x1="500" y1="50" x2="500" y2="230" class="thin"/>
+  <polygon points="500,50 536,50 500,110" class="rxf" opacity=".25"/>
+  <polyline points="500,50 536,50 500,110" class="rx"/>
+  <polygon points="500,110 428,230 500,230" class="ldf" opacity=".25"/>
+  <polyline points="500,110 428,230 500,230" class="ld"/>
+  <text x="540" y="66" class="rxt">拉 30</text>
+  <text x="430" y="250" class="ldt hd">壓 60</text>
+</svg>
+<figcaption>圖 5　同一個 T 形斷面（單位 mm、MPa）：正彎矩時下緣（c = 160）受拉最大；負彎矩時下緣改為受壓，壓應力 60 MPa 反而是全梁最大壓應力</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 12-4　鑄鐵 T 形外伸梁</div>
+  <p>如圖 4，外伸梁 A 鉸、B 滾，AB = 6 m 受 w = 8 kN/m，外伸段 BC = 2 m，C 端受 P = 12 kN。斷面沿用 Day 11 綜合例題 A 的尺寸，但改成<strong>正 T 形（翼板在上）</strong>：翼板 150 × 40、腹板 30 × 200 mm，形心距頂緣 80 mm、距底緣 160 mm，I = 64.0 × 10⁶ mm⁴。求全梁最大拉應力與最大壓應力，以及發生位置。</p>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　反力</strong>：</p>
+    <span class="eq">ΣM<sub>A</sub> = 0：B(6) − 48(3) − 12(8) = 0　→　B = 240/6 = 40 kN（↑）；A = 48 + 12 − 40 = 20 kN（↑）</span>
+    <p><strong>Step 2　彎矩</strong>：AB 段 M(x) = 20x − 4x²，V = 20 − 8x = 0 → x = 2.5 m，M⁺ = 20(2.5) − 4(2.5)² = 25 kN·m。B 點 M<sub>B</sub> = −12 × 2 = −24 kN·m（由右側算）；由左側 20(6) − 4(36) = −24 ✓。</p>
+    <p><strong>Step 3　四項檢查</strong>（M 以 N·mm、I = 64 × 10⁶ mm⁴）：</p>
+    <div class="tablewrap"><table>
+    <tr><th>斷面</th><th>上緣（c = 80）</th><th>下緣（c = 160）</th></tr>
+    <tr><td>x = 2.5 m，M = +25</td><td>壓 25×10⁶×80/64×10⁶ = 31.25 MPa</td><td>拉 25×10⁶×160/64×10⁶ = <strong>62.5 MPa</strong></td></tr>
+    <tr><td>B，M = −24</td><td>拉 24×10⁶×80/64×10⁶ = 30.0 MPa</td><td>壓 24×10⁶×160/64×10⁶ = <strong>60.0 MPa</strong></td></tr>
+    </table></div>
+    <p class="ans">答：最大拉應力 62.5 MPa，在 x = 2.5 m 斷面下緣；最大壓應力 60.0 MPa，在支承 B 斷面下緣。</p>
+    <p>檢核：每一列拉、壓比 = c 比 = 160 : 80 = 2 ✓；M 圖在 x = 5 m 處通過 0（反曲點，20x − 4x² = 0），之後轉負，符合外伸梁特性 ✓。</p>
+    <p>重點：如果只檢查 |M| 最大的 x = 2.5 m，你會以為最大壓應力只有 31.25 MPa，<strong>漏掉 B 點的 60 MPa</strong>。鑄鐵抗壓雖強，但換成容許壓應力較小的材料時，這一漏就是錯誤的設計。</p>
+  </details>
+</div>
+
+<!-- ============ §5 ============ -->
+<h2>§5 組合梁與轉換斷面法</h2>
+
+<p>木梁底部貼鋼板、鋼梁上面澆混凝土樓板、RC 梁裡的鋼筋——兩種材料黏在一起共同受彎，就是<strong>組合梁</strong>。關鍵觀念只有兩句：</p>
+<ol>
+  <li><strong>應變仍然線性</strong>：ε = −y/ρ 只用到「平面保持平面」，和材料無關（前提是兩材料完全黏結、不滑動）。</li>
+  <li><strong>應力 = 各自的 E × ε</strong>：E 大的材料，同樣應變下應力大，所以應力圖在界面處<strong>跳一下</strong>。</li>
+</ol>
+<p>中性軸不再通過幾何形心，而是由 ∫E y dA = 0 決定。最方便的算法是<strong>轉換斷面法</strong>：選一種材料當基準（E<sub>1</sub>），令模數比 n = E<sub>2</sub>/E<sub>1</sub>，把材料 2 的<strong>寬度乘以 n、高度不變</strong>，就得到一個「全部是材料 1」的等效斷面。之後照 Day 11 算 ȳ、I<sub>t</sub>，再用：</p>
+<span class="eq">σ<sub>1</sub> = −M y / I<sub>t</sub>　；　σ<sub>2</sub> = −n M y / I<sub>t</sub></span>
+<p>為什麼寬度乘 n？材料 2 的一小塊面積 dA，承受的力是 E<sub>2</sub>ε dA = E<sub>1</sub>ε (n dA)，等於 n 倍面積的材料 1。只改寬度不改高度，y 才不會變、應變分布才一樣。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜轉換斷面法（transformed-section method）・模數比（modular ratio, n）</div>
+  <strong>模數比</strong> n = E<sub>2</sub>/E<sub>1</sub>，兩材料彈性模數的比值。<br><strong>轉換斷面法</strong>：把組合梁中材料 2 的寬度乘以 n（高度不變），換成全由材料 1 構成的等效斷面，求出中性軸與 I<sub>t</sub>；材料 1 的應力 = My/I<sub>t</sub>，材料 2 的應力要再乘 n。<br>結構設計科的 RC 開裂斷面就是這個方法：鋼筋面積乘 n = E<sub>s</sub>/E<sub>c</sub> 換成混凝土。
+</div>
+
+<figure>
+<svg viewBox="0 0 620 300" role="img" aria-label="木材加鋼板組合梁的原斷面、轉換斷面、應變分布與應力分布">
+  <text x="90" y="24" text-anchor="middle" class="hd">(a) 原斷面</text>
+  <rect x="30" y="60" width="120" height="128" class="area"/>
+  <rect x="30" y="60" width="120" height="128" class="thin"/>
+  <rect x="30" y="188" width="120" height="7" class="rxf"/>
+  <text x="90" y="128" text-anchor="middle">木 150×160</text>
+  <text x="90" y="216" text-anchor="middle" class="rxt">鋼板 150×8</text>
+  <text x="90" y="236" text-anchor="middle" class="mt">E 木 = 10，E 鋼 = 200 GPa</text>
+
+  <text x="300" y="24" text-anchor="middle" class="hd">(b) 轉換斷面（全換成木）</text>
+  <rect x="240" y="60" width="120" height="128" class="area"/>
+  <rect x="240" y="60" width="120" height="128" class="thin"/>
+  <rect x="196" y="188" width="208" height="7" class="rxf"/>
+  <path d="M 196 182 l -6 8 l 6 4 l -6 8" class="thin"/>
+  <path d="M 404 182 l 6 8 l -6 4 l 6 8" class="thin"/>
+  <text x="300" y="216" text-anchor="middle" class="rxt">寬 n·b = 20 × 150 = 3 000</text>
+  <text x="300" y="236" text-anchor="middle" class="mt">（未依比例，高度仍為 8）</text>
+
+  <line x1="20" y1="157.6" x2="600" y2="157.6" class="rx" stroke-dasharray="9 5"/>
+  <text x="366" y="152" class="rxt">中性軸 ȳ = 46</text>
+
+  <text x="470" y="24" text-anchor="middle" class="hd">(c) 應變</text>
+  <line x1="470" y1="60" x2="470" y2="195" class="thin"/>
+  <polygon points="470,60 436,60 470,157.6" class="ldf" opacity=".25"/>
+  <polyline points="470,60 436,60 470,157.6" class="ld"/>
+  <polygon points="470,157.6 483,195 470,195" class="rxf" opacity=".25"/>
+  <polyline points="470,157.6 483,195 470,195" class="rx"/>
+  <text x="470" y="236" text-anchor="middle" class="mt">連續、線性</text>
+
+  <text x="565" y="24" text-anchor="middle" class="hd">(d) 應力</text>
+  <line x1="548" y1="60" x2="548" y2="195" class="thin"/>
+  <polygon points="548,60 518,60 548,157.6" class="ldf" opacity=".25"/>
+  <polyline points="548,60 518,60 548,157.6" class="ld"/>
+  <polygon points="548,157.6 557,188 548,188" class="rxf" opacity=".25"/>
+  <polyline points="548,157.6 557,188 548,188" class="rx"/>
+  <polygon points="548,188 606,188 612,195 548,195" class="rxf" opacity=".5"/>
+  <text x="508" y="54" class="ldt">8.97</text>
+  <text x="614" y="216" text-anchor="end" class="rxt">鋼 55.9～67.6</text>
+  <text x="560" y="180" class="rxt">2.79</text>
+  <text x="300" y="276" text-anchor="middle" class="mt">M = 10 kN·m 時（單位 mm、MPa）：界面處木 2.79 MPa、鋼 = 20 × 2.79 = 55.9 MPa，應力在界面跳躍 n 倍</text>
+</svg>
+<figcaption>圖 6　轉換斷面法：應變連續且線性；應力在界面跳躍，鋼的應力是同高度木材的 n = 20 倍</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 12-5　木梁底部貼鋼板</div>
+  <p>木梁斷面 150 mm（寬）× 160 mm（高），底面以膠完全黏結一塊 150 mm × 8 mm 鋼板（圖 6）。E<sub>木</sub> = 10 GPa、E<sub>鋼</sub> = 200 GPa。此梁為 4 m 簡支梁，跨中受集中載重 P = 10 kN（自重不計）。求 (1) 中性軸位置與轉換斷面慣性矩；(2) 木材最大應力、鋼板最大應力；(3) 若不貼鋼板，木材最大應力為多少？</p>
+  <details><summary>看解答</summary>
+    <p>M<sub>max</sub> = PL/4 = 10 × 4 / 4 = 10 kN·m = 10 × 10⁶ N·mm（正彎矩，上壓下拉）。</p>
+    <p><strong>Step 1　轉換</strong>：以木為基準，n = 200/10 = 20，鋼板換成寬 20 × 150 = 3 000 mm、高 8 mm 的「木」。</p>
+    <div class="tablewrap"><table>
+    <tr><th>塊</th><th>A（mm²）</th><th>y（距底，mm）</th><th>A·y</th><th>I<sub>c</sub></th><th>d</th><th>A·d²</th></tr>
+    <tr><td>木 150×160</td><td>24 000</td><td>88</td><td>2 112 000</td><td>51 200 000</td><td>+42</td><td>42 336 000</td></tr>
+    <tr><td>鋼（轉換）3 000×8</td><td>24 000</td><td>4</td><td>96 000</td><td>128 000</td><td>−42</td><td>42 336 000</td></tr>
+    <tr><td>合計</td><td>48 000</td><td></td><td>2 208 000</td><td>51 328 000</td><td></td><td>84 672 000</td></tr>
+    </table></div>
+    <span class="eq">ȳ = 2 208 000 / 48 000 = 46 mm（距底）；I<sub>t</sub> = 51 328 000 + 84 672 000 = 136.0 × 10⁶ mm⁴</span>
+    <p><strong>Step 2　應力</strong>（木頂緣 c = 168 − 46 = 122 mm；鋼底緣 c = 46 mm）：</p>
+    <span class="eq">σ<sub>木,頂</sub> = 10×10⁶ × 122 / 136×10⁶ = 8.97 MPa（壓）</span>
+    <span class="eq">σ<sub>鋼,底</sub> = n M c / I<sub>t</sub> = 20 × 10×10⁶ × 46 / 136×10⁶ = 67.6 MPa（拉）</span>
+    <p>界面（y = 46 − 8 = 38 mm 以下）：木 = 10×10⁶ × 38 / 136×10⁶ = 2.79 MPa（拉），鋼 = 20 × 2.79 = 55.9 MPa（拉）。</p>
+    <p>(3) 不貼鋼板：S = 150 × 160²/6 = 6.4 × 10⁵ mm³，σ = 10×10⁶ / 6.4×10⁵ = 15.6 MPa。</p>
+    <p class="ans">答：(1) 中性軸距底 46 mm，I<sub>t</sub> = 136.0 × 10⁶ mm⁴（以木為準）；(2) 木材最大 8.97 MPa（壓，頂緣），鋼板最大 67.6 MPa（拉，底緣）；(3) 不貼鋼板時木材 15.6 MPa，貼了 8 mm 鋼板後降到 8.97 MPa。</p>
+    <p>檢核：對中性軸的一次矩 E 加權後應相等——木 24 000 × (88 − 46) = 1 008 000；鋼（轉換）24 000 × (46 − 4) = 1 008 000 ✓。鋼板只有 8 mm 厚，但轉換後面積和整塊木頭一樣大，所以把中性軸拉低到 46 mm。</p>
+  </details>
+</div>
+
+<!-- ============ 綜合例題 ============ -->
+<h2>綜合例題</h2>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 A　鑄鐵 T 形簡支梁：應力、曲率與容許載重（仿 104 年第 2 題型式，數字自編）</div>
+  <p>鑄鐵簡支梁跨度 8 m，全跨承受均布載重 w（含自重）。斷面為 T 形：翼板 200 mm × 60 mm 在上，腹板 40 mm × 300 mm，總高 360 mm。E = 100 GPa，容許拉應力 30 MPa、容許壓應力 90 MPa。</p>
+  <p>(1) 求形心位置與慣性矩。(2) w = 3 kN/m 時，求跨中最大拉、壓應力。(3) 同上，求跨中的曲率半徑與下緣應變。(4) 求容許 w。(5) 若把斷面上下翻轉（翼板在下），容許 w 變成多少？哪一種擺法較好？</p>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　形心與 I</strong>（以底緣為基準）：</p>
+    <div class="tablewrap"><table>
+    <tr><th>塊</th><th>A</th><th>y</th><th>A·y</th><th>I<sub>c</sub></th><th>d</th><th>A·d²</th></tr>
+    <tr><td>翼板 200×60</td><td>12 000</td><td>330</td><td>3 960 000</td><td>3 600 000</td><td>+90</td><td>97 200 000</td></tr>
+    <tr><td>腹板 40×300</td><td>12 000</td><td>150</td><td>1 800 000</td><td>90 000 000</td><td>−90</td><td>97 200 000</td></tr>
+    <tr><td>合計</td><td>24 000</td><td></td><td>5 760 000</td><td>93 600 000</td><td></td><td>194 400 000</td></tr>
+    </table></div>
+    <span class="eq">ȳ = 5 760 000 / 24 000 = 240 mm（距底）→ c<sub>底</sub> = 240、c<sub>頂</sub> = 120 mm；I = 288 × 10⁶ mm⁴</span>
+    <p class="ans">(1) 答：形心距底緣 240 mm（距頂緣 120 mm），I = 288 × 10⁶ mm⁴。</p>
+    <p><strong>Step 2　應力</strong>：M<sub>max</sub> = wL²/8 = 3 × 64 / 8 = 24 kN·m（正彎矩，上壓下拉）。</p>
+    <span class="eq">σ<sub>頂</sub> = 24×10⁶ × 120 / 288×10⁶ = 10 MPa（壓）；σ<sub>底</sub> = 24×10⁶ × 240 / 288×10⁶ = 20 MPa（拉）</span>
+    <p class="ans">(2) 答：最大壓應力 10 MPa（上緣），最大拉應力 20 MPa（下緣）。</p>
+    <p><strong>Step 3　曲率</strong>：</p>
+    <span class="eq">ρ = E I / M = 100 000 × 288×10⁶ / 24×10⁶ = 1.2 × 10⁶ mm = 1 200 m；ε<sub>底</sub> = σ/E = 20 / 100 000 = 200 × 10⁻⁶</span>
+    <p class="ans">(3) 答：ρ = 1 200 m，下緣應變 +200 × 10⁻⁶（伸長）。</p>
+    <p>（104 年第 2 題也給了 E，就是可能追問變形量，這一步要會。）</p>
+    <p><strong>Step 4　容許 w</strong>：拉、壓各算一個容許彎矩，取小者。</p>
+    <span class="eq">拉控制（下緣 c = 240）：M = 30 × 288×10⁶ / 240 = 36 kN·m</span>
+    <span class="eq">壓控制（上緣 c = 120）：M = 90 × 288×10⁶ / 120 = 216 kN·m</span>
+    <p>拉控制 → M<sub>allow</sub> = 36 kN·m = wL²/8 → w = 36 × 8 / 64 = 4.5 kN/m。</p>
+    <p class="ans">(4) 答：容許 w = 4.5 kN/m（由拉應力控制）。</p>
+    <p><strong>Step 5　翻轉</strong>（翼板在下：c<sub>底</sub> = 120 受拉、c<sub>頂</sub> = 240 受壓）：</p>
+    <span class="eq">拉：M = 30 × 288×10⁶ / 120 = 72 kN·m；壓：M = 90 × 288×10⁶ / 240 = 108 kN·m　→　M<sub>allow</sub> = 72 kN·m，w = 9.0 kN/m</span>
+    <p class="ans">(5) 答：翻轉後容許 w = 9.0 kN/m，是原來的 2 倍；鑄鐵應<strong>讓翼板在受拉側</strong>（正彎矩梁翼板朝下）。</p>
+    <p>檢核：① 一次矩：翼板 12 000 × 90 = 1 080 000 = 腹板 12 000 × 90 ✓（形心正確）。② ε<sub>底</sub> = c/ρ = 240 / 1.2×10⁶ = 200 × 10⁻⁶，與 σ/E 一致 ✓。③ w = 9 時 M = 72，下緣拉 = 72×10⁶ × 120 / 288×10⁶ = 30 MPa、上緣壓 = 60 MPa ≤ 90 ✓。</p>
+    <p>延伸：這個「翼板放受拉側」的結論只對全梁都是正彎矩成立；若像例題 12-4 一樣有大的負彎矩，就得兩個方向都檢查。</p>
+  </details>
+</div>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 B　兩種材料組合斷面的容許彎矩（仿 104 年第 3 題型式，數字自編）</div>
+  <p>組合斷面由材料 A（100 mm 寬 × 140 mm 高，在上）與材料 B（100 mm 寬 × 10 mm 高，在下）完全黏結而成。E<sub>A</sub> = 12.5 GPa、E<sub>B</sub> = 200 GPa；容許應力 σ<sub>A</sub> = 11 MPa、σ<sub>B</sub> = 140 MPa。斷面承受正彎矩。</p>
+  <p>(1) 求中性軸位置與轉換斷面慣性矩。(2) 求此斷面的容許彎矩，並指出由哪個材料控制。(3) 若作 4 m 簡支梁承受均布載重，容許 w 為多少？(4) 與只用材料 A 相比，容許彎矩提高多少？</p>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　轉換</strong>：以 A 為基準，n = 200 / 12.5 = 16，B 換成寬 16 × 100 = 1 600 mm、高 10 mm。</p>
+    <div class="tablewrap"><table>
+    <tr><th>塊</th><th>A（mm²）</th><th>y（距底）</th><th>A·y</th><th>I<sub>c</sub></th><th>d</th><th>A·d²</th></tr>
+    <tr><td>A 100×140</td><td>14 000</td><td>80</td><td>1 120 000</td><td>22 866 667</td><td>+40</td><td>22 400 000</td></tr>
+    <tr><td>B（轉換）1 600×10</td><td>16 000</td><td>5</td><td>80 000</td><td>133 333</td><td>−35</td><td>19 600 000</td></tr>
+    <tr><td>合計</td><td>30 000</td><td></td><td>1 200 000</td><td>23 000 000</td><td></td><td>42 000 000</td></tr>
+    </table></div>
+    <span class="eq">ȳ = 1 200 000 / 30 000 = 40 mm（距底）；I<sub>t</sub> = 23.0 + 42.0 = 65.0 × 10⁶ mm⁴</span>
+    <p class="ans">(1) 答：中性軸距底 40 mm（距頂 110 mm），I<sub>t</sub> = 65.0 × 10⁶ mm⁴（以 A 為準）。</p>
+    <p><strong>Step 2　兩個材料各算容許 M</strong>：</p>
+    <span class="eq">A（頂緣受壓，c = 110）：M = σ<sub>A</sub> I<sub>t</sub> / c = 11 × 65×10⁶ / 110 = 6.5 × 10⁶ N·mm = 6.5 kN·m</span>
+    <span class="eq">B（底緣受拉，c = 40）：M = σ<sub>B</sub> I<sub>t</sub> / (n c) = 140 × 65×10⁶ / (16 × 40) = 14.2 kN·m</span>
+    <p class="ans">(2) 答：容許彎矩 6.5 kN·m，由材料 A 控制。</p>
+    <p>此時 B 的應力只有 16 × 6.5×10⁶ × 40 / 65×10⁶ = 64 MPa，不到容許值的一半——中性軸被 B 拉得很低，A 的頂緣離中性軸太遠，先到極限。</p>
+    <p>(3) M = wL²/8 → w = 8 × 6.5 / 4² = 3.25 kN/m。</p>
+    <p>(4) 只用 A：S = 100 × 140²/6 = 3.27 × 10⁵ mm³，M = 11 × 3.27×10⁵ = 3.59 kN·m；組合後 6.5 / 3.59 = 1.81 倍。</p>
+    <p class="ans">(3) 答：w = 3.25 kN/m；(4) 容許彎矩由 3.59 提高到 6.5 kN·m，約提高 81%。</p>
+    <p>檢核：① 一次矩：A 14 000 × 40 = 560 000；B（轉換）16 000 × 35 = 560 000 ✓。② 界面（距中性軸 30 mm）A 側 = 6.5×10⁶ × 30 / 65×10⁶ = 3.0 MPa，B 側 = 16 × 3.0 = 48 MPa，跳躍 n 倍 ✓。</p>
+    <p>104 年第 3 題原題的模數比 n = 160/20 = 8，作法完全相同：<strong>轉換 → ȳ → I<sub>t</sub> → 兩材料各求一個 M → 取小值</strong>。</p>
+  </details>
+</div>
+
+<!-- ============ 重點整理 ============ -->
+<h2>重點整理</h2>
+<div class="box key">
+<ol>
+  <li><strong>基本假設</strong>：平面保持平面、均質線彈性（拉壓 E 相同）、小變形、載重在對稱面內、纖維單軸受力。</li>
+  <li><strong>應變</strong>：ε = −y/ρ，沿梁深線性分布——只靠幾何，與材料無關。</li>
+  <li><strong>撓曲公式</strong>：σ = −My/I，σ<sub>max</sub> = Mc/I = M/S；彎矩–曲率 1/ρ = M/EI。</li>
+  <li><strong>中性軸過形心</strong>：來自 ΣF = 0 → ∫y dA = 0。有軸力（Day 14）或兩種材料（§5）時例外。</li>
+  <li><strong>設計</strong>：S<sub>需要</sub> ≥ M<sub>max</sub>/σ<sub>allow</sub>；矩形 S = bh²/6，立放比平放強 h/b 倍；I 形最有效率。</li>
+  <li><strong>不對稱斷面＋正負彎矩</strong>：M⁺、M⁻ 兩個斷面 × 上下緣共四項全部檢查，最大應力不一定在 |M| 最大處。</li>
+  <li><strong>轉換斷面法</strong>：n = E<sub>2</sub>/E<sub>1</sub>，材料 2 寬度乘 n；σ<sub>1</sub> = My/I<sub>t</sub>，σ<sub>2</sub> = nMy/I<sub>t</sub>；應變連續、應力在界面跳 n 倍。</li>
+  <li><strong>求容許彎矩</strong>：每個材料（或拉、壓各一）算一個 M，取最小者，並說明由誰控制。</li>
+</ol>
+</div>
+
+<!-- ============ 歷屆考題關係 ============ -->
+<h2>與歷屆考題的關係</h2>
+<p>以下為專技高考土木工程技師「結構分析（包括材料力學與結構學）」中，以梁的彎曲應力為主軸的試題（題號依考選部試題）：</p>
+<div class="tablewrap"><table>
+<tr><th>年度・題號</th><th>題目要點</th><th>用到今天的哪一段</th></tr>
+<tr><td>95 年第 5 題（20 分）</td><td>名詞解釋四小題各 5 分，第（一）小題「梁彎曲之基本假設」</td><td>§1 基本假設；今日申論即此小題</td></tr>
+<tr><td>104 年第 2 題（25 分）</td><td>8 m 簡支梁承受 3 kN/m 均布載重，T 型斷面，E = 200 GPa，求最大拉應力與最大壓應力</td><td>§2 撓曲公式、§4 不對稱斷面；綜合例題 A 同型</td></tr>
+<tr><td>108 年第 1 題（25 分）</td><td>倒 T 型斷面受彎矩 M = 20 kN·m，求最大拉應力與壓應力</td><td>§3 σ = Mc/I、§4 c<sub>頂</sub> ≠ c<sub>底</sub></td></tr>
+<tr><td>104 年第 3 題（25 分）</td><td>材料 A（100 × 150 mm）與材料 B（100 × 10 mm）組合斷面，容許應力 15、80 MPa，彈性係數 20、160 GPa，求對中性軸的容許彎矩</td><td>§5 轉換斷面法；綜合例題 B 同型</td></tr>
+<tr><td>102 年第 2 題（25 分）</td><td>簡支梁中央受 4 kN；木材 100 × 150 mm（中有 30 × 30 mm 方孔）與鋼板 100 × 8 mm 組合，E 為 10、200 GPa；求 M<sub>max</sub>、中性軸位置、木材與鋼的最大彎曲應力並說明拉壓</td><td>§5、例題 12-5 同型（加上 Day 11 挖孔負面積）</td></tr>
+<tr><td>93 年第 1 題（25 分）</td><td>兩種金屬接合的矩形斷面懸臂梁，自由端受集中載重，E₁ = 7.0 × 10³、E₂ = 2.1 × 10⁴ kN/cm²；求最大彎曲應力、最大剪力流與自由端轉角</td><td>§5 轉換斷面（n = 3）；剪力流 Day 13、轉角 Day 17 起</td></tr>
+<tr><td>103 年第 2 題（25 分）</td><td>矩形木材懸臂梁下方黏貼木條補強，依容許彎曲應力與容許剪應力求木條長度</td><td>§3 依容許應力反求 M → 決定哪一段需要補強；剪應力 Day 13</td></tr>
+<tr><td>114 年第 2 題（25 分）、110 年第 2 題（25 分）</td><td>木梁以水平鋼纜支撐，求 B、C 點最大壓應力；不對稱 I 型懸臂梁受偏心軸壓，求不產生張應力的偏心距</td><td>彎曲應力 M c/I 是其中一半，再疊加軸力 P/A（Day 14）</td></tr>
+</table></div>
+<div class="box tip">
+  <div class="box-title">出題趨勢觀察</div>
+  依法律人（LawPlayer）整理的考選部試題，彎曲應力在 93、95、102、103、104（兩題）、108 年都是整題的主角，110、114 年再和軸力組合出題——<strong>平均不到兩年就出現一次，是材料力學部分最穩定的得分題</strong>。題型可以歸成三類：① 不對稱斷面求最大拉壓應力（104-2、108-1）；② 兩種材料的組合梁（93-1、102-2、104-3）；③ 加上軸力的組合應力（110-2、114-2）。三類的共同第一步都是 Day 11 的形心與慣性矩，第二步都是今天的 σ = My/I。作答時把「中性軸位置、I、c、M」分行寫清楚，並<strong>明寫拉或壓</strong>（102 年第 2 題就明文要求說明拉壓）。名詞解釋方面，「梁彎曲之基本假設」（95 年）要能條列 4～5 點。
+</div>
+
+<!-- ============ 今日申論 ============ -->
+<h2>今日申論</h2>
+<div class="ex">
+  <div class="ex-title">歷屆原題：95 年第 5 題（20 分）第（一）小題（5 分）</div>
+  <p>敘述或解釋下列名詞：（一）梁彎曲之基本假設。</p>
+  <p>延伸練習（自擬，非歷屆原題）：承上，請依據這些假設推導梁的撓曲公式 σ = −My/I，並說明為何純彎曲時中性軸通過斷面形心。（15 分）</p>
+  <p>建議作答時間：名詞解釋 4 分鐘、延伸練習 12 分鐘。先自己寫，再看參考答案。</p>
+  <details><summary>看答題架構與參考答案</summary>
+    <p><strong>一、名詞解釋參考答案（5 分）</strong></p>
+    <p>梁彎曲理論（Euler–Bernoulli 梁理論）推導撓曲公式時採用下列假設：</p>
+    <ol>
+      <li>平面保持平面：變形前垂直於梁軸之橫斷面，變形後仍為平面且垂直於彎曲後之梁軸（忽略剪力造成之翹曲）。</li>
+      <li>材料均質、等向且為線彈性，服從虎克定律，拉、壓彈性模數相同。</li>
+      <li>小變形：曲率半徑遠大於斷面尺寸，梁長變化可忽略。</li>
+      <li>梁具有縱向對稱面，載重作用於此平面內，梁僅在該平面內彎曲，無扭轉。</li>
+      <li>縱向纖維僅受單軸應力，纖維間無側向擠壓（σ<sub>y</sub> = σ<sub>z</sub> = 0）。</li>
+    </ol>
+    <p><strong>二、延伸練習架構（15 分）</strong></p>
+    <ol>
+      <li><strong>幾何（4 分）</strong>：取相距 dx 之兩斷面，彎曲後夾角 dθ，中性面長度不變 dx = ρ dθ；距中性面 y 之纖維長 (ρ − y)dθ → ε = −y/ρ。附圖 1 簡圖。</li>
+      <li><strong>材料（2 分）</strong>：虎克定律 σ = Eε = −Ey/ρ。</li>
+      <li><strong>軸力平衡（4 分）</strong>：∫σ dA = −(E/ρ)∫y dA = 0 → ∫y dA = 0，斷面對中性軸之一次矩為零，故中性軸通過形心。</li>
+      <li><strong>力矩平衡（4 分）</strong>：M = −∫σy dA = (E/ρ)∫y² dA = EI/ρ → 1/ρ = M/EI；代回得 σ = −My/I，σ<sub>max</sub> = Mc/I = M/S。</li>
+      <li><strong>適用限制（1 分）</strong>：線彈性、均質；有軸力時中性軸偏移；組合材料須用轉換斷面。</li>
+    </ol>
+    <p><strong>寫作提醒</strong>：名詞解釋 5 分只要條列、不必推導；但寫出「平面保持平面」與「線彈性」兩點是必拿分。延伸題的推導一定要配一張變形圖，閱卷者一看就知道你懂 ε = −y/ρ 從哪裡來。</p>
+  </details>
+</div>
+
+<!-- ============ 明日預告 ============ -->
+<h2>明日預告</h2>
+<div class="box goal">
+  <div class="box-title">Day 13｜結構分析：梁的剪應力、剪力流與剪力中心</div>
+  今天只處理了彎矩造成的正向應力 σ；但非均勻彎曲的梁還有剪力 V，它在斷面上造成剪應力 τ = VQ/(Ib)。明天會用到今天的中性軸與 I，以及 Day 11 綜合例題 A 預告過的 Q<sub>max</sub>，並延伸到組合梁的剪力流（膠層、釘子、螺栓間距——103 年第 2 題、93 年第 1 題）和薄壁斷面的剪力中心（111、113 年第 2 題）。
+</div>
+
+<div class="nav-bottom"><a href="d011.html">← Day 11</a><a href="../index.html">回講義目錄</a><span class="meta">下一講：Day 13（明天中午上架）</span></div>
+
+</div>
+</body>
+</html>

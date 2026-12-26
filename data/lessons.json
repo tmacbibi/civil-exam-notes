@@ -97,5 +97,14 @@
   "title": "斷面性質：形心、慣性矩與平行軸定理",
   "minutes": 60,
   "file": "lessons/d011.html"
+ },
+ {
+  "id": "d012",
+  "day": 12,
+  "date": "2026-12-26",
+  "subject": "結構分析",
+  "title": "梁的彎曲應力",
+  "minutes": 60,
+  "file": "lessons/d012.html"
  }
 ]
