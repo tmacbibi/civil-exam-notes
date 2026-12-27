@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 13 梁的剪應力、剪力流與剪力中心</title>
+<meta name="description" content="土木技師備考講義 Day 13｜結構分析：梁的剪應力 τ = VQ/(Ib)、剪力流與組合梁接合、薄壁斷面的剪力中心">
+<meta name="theme-color" content="#b4532a">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar"><a href="../index.html">← 講義目錄</a><span class="meta">Day 13 / 120</span></div>
+
+<header class="lesson-head">
+  <div class="kicker">DAY 13 · 結構分析 · 第 13 章</div>
+  <h1>梁的剪應力、剪力流與剪力中心</h1>
+  <div class="meta">約 60 分鐘｜2026-12-27｜對應考科：結構分析（包括材料力學與結構學）</div>
+  <div class="box goal">
+    <div class="box-title">今天學完你要會</div>
+    <ol>
+      <li>說明梁裡為什麼會有「水平」剪應力，並由一小塊梁的平衡推出 τ = VQ/(Ib)。</li>
+      <li>正確找出公式裡的 Q（切面以外那一塊的一次矩）與 b（切面寬度），畫出矩形與工字形斷面的剪應力分布。</li>
+      <li>記住矩形 τ<sub>max</sub> = 1.5V/A，工字形腹板 τ<sub>max</sub> ≈ V/(h<sub>w</sub>t<sub>w</sub>)，並知道接合處剪應力為什麼會跳躍。</li>
+      <li>用剪力流 q = VQ/I 設計組合梁的釘子、螺栓間距，以及檢核膠層剪應力。</li>
+      <li>求槽形等開口薄壁斷面的剪力中心，說明載重沒通過剪力中心時梁會扭轉。</li>
+    </ol>
+  </div>
+  <div class="box">
+    <div class="box-title">時間分配（建議）</div>
+    <ul class="timeplan">
+      <li>§1 水平剪應力與剪應力公式：12 分鐘</li>
+      <li>§2 矩形、T 形與工字形斷面的剪應力分布：12 分鐘</li>
+      <li>§3 剪力流與組合梁的接合：10 分鐘</li>
+      <li>§4 薄壁斷面的剪力流與剪力中心：14 分鐘</li>
+      <li>綜合例題、重點整理、今日申論：12 分鐘</li>
+    </ul>
+  </div>
+</header>
+
+<div class="box tip">
+  <div class="box-title">為什麼學這個</div>
+  Day 12 的 σ = My/I 只處理了彎矩；但一般梁同時有剪力 V，它在斷面上造成剪應力。剪應力很少單獨當一整題，卻常常是<strong>決定答案的那一關</strong>：103 年第 2 題木梁貼木條補強，要同時檢核彎曲應力、木材剪應力與<strong>膠層剪應力</strong>；93 年第 1 題雙材料懸臂梁要求「最大剪力流」；而 111 年第 2 題、113 年第 2 題連續兩次各以 20 分考<strong>薄壁斷面的剪力中心</strong>。結構設計科的 RC 梁剪力筋、鋼梁腹板剪力強度，也都從今天的觀念出發。
+</div>
+
+<!-- ============ §1 ============ -->
+<h2>§1 水平剪應力與剪應力公式</h2>
+
+<p>先做一個思考實驗：把兩片相同的木板疊在一起當簡支梁，中央加載重。兩片木板<strong>各自</strong>彎曲，上片的下緣伸長、下片的上緣縮短，所以在接觸面上會互相<strong>滑動</strong>，兩端看得到錯開。如果把兩片用膠黏死，滑動被擋住，整根梁就像一塊實心梁一起彎曲——此時膠層必須承受一個<strong>沿梁軸方向（水平）的剪應力</strong>。</p>
+
+<figure>
+<svg viewBox="0 0 620 270" role="img" aria-label="疊放木板與黏合木板的比較">
+  <defs>
+    <marker id="a1L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+  </defs>
+  <text x="20" y="22" class="hd">(a) 疊放、不黏合</text>
+  <path d="M24,62 Q150,102 276,62 L276,78 Q150,118 24,78 Z" class="sup"/>
+  <path d="M36,78 Q150,118 264,78 L264,94 Q150,134 36,94 Z" class="sup"/>
+  <line x1="150" y1="20" x2="150" y2="78" class="ld" stroke-width="3" marker-end="url(#a1L)"/>
+  <text x="158" y="34" class="ldt">P</text>
+  <polygon points="44,96 34,112 54,112" class="sup"/><line x1="28" y1="112" x2="60" y2="112" class="gnd"/>
+  <polygon points="256,96 246,110 266,110" class="sup"/><circle cx="251" cy="115" r="4" class="sup"/><circle cx="261" cy="115" r="4" class="sup"/><line x1="240" y1="120" x2="272" y2="120" class="gnd"/>
+  <circle cx="24" cy="78" r="11" class="dim"/><circle cx="276" cy="78" r="11" class="dim"/>
+  <text x="14" y="146" class="mt">端部錯開＝接觸面滑動</text>
+  <text x="150" y="176" text-anchor="middle">兩片各自繞自己的中性軸彎曲</text>
+  <text x="150" y="198" text-anchor="middle" class="mt">I = 2 × bh³/12，S = 2 × bh²/6</text>
+
+  <text x="330" y="22" class="hd">(b) 用膠黏合</text>
+  <path d="M340,62 Q460,102 580,62 L580,94 Q460,134 340,94 Z" class="sup"/>
+  <path d="M340,78 Q460,118 580,78" class="dim"/>
+  <line x1="460" y1="20" x2="460" y2="78" class="ld" stroke-width="3" marker-end="url(#a1L)"/>
+  <text x="468" y="34" class="ldt">P</text>
+  <polygon points="350,96 340,112 360,112" class="sup"/><line x1="334" y1="112" x2="366" y2="112" class="gnd"/>
+  <polygon points="570,96 560,110 580,110" class="sup"/><circle cx="565" cy="115" r="4" class="sup"/><circle cx="575" cy="115" r="4" class="sup"/><line x1="554" y1="120" x2="586" y2="120" class="gnd"/>
+  <line x1="350" y1="140" x2="386" y2="140" class="ld" marker-end="url(#a1L)"/>
+  <line x1="386" y1="152" x2="350" y2="152" class="ld" marker-end="url(#a1L)"/>
+  <line x1="570" y1="140" x2="534" y2="140" class="ld" marker-end="url(#a1L)"/>
+  <line x1="534" y1="152" x2="570" y2="152" class="ld" marker-end="url(#a1L)"/>
+  <text x="460" y="150" text-anchor="middle" class="ldt">膠層水平剪應力 τ</text>
+  <text x="460" y="176" text-anchor="middle">整塊一起彎曲，端部不再錯開</text>
+  <text x="460" y="198" text-anchor="middle" class="mt">I = b(2h)³/12 = 8 × bh³/12，S = 4 × bh²/6</text>
+  <text x="310" y="238" text-anchor="middle" class="hd">黏合後：勁度變 4 倍、彎曲強度變 2 倍——代價是膠層要扛得住水平剪力</text>
+  <text x="310" y="260" text-anchor="middle" class="mt">（紅色箭頭：膠層對上片、下片的作用力，阻止上片下緣往兩端伸出）</text>
+</svg>
+<figcaption>圖 1　疊放木板 vs. 黏合木板：黏合面上的水平剪應力，就是讓梁「一起彎」的代價</figcaption>
+</figure>
+
+<p>Day 10 說過剪應力成對出現：斷面（垂直面）上有 τ，<strong>和它垂直的水平面上一定有同樣大小的 τ</strong>。所以「斷面上的垂直剪應力」和「梁軸方向的水平剪應力」是同一件事的兩面，今天只要求出其中一個。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜剪應力互等（complementary shear stress）</div>
+  在一點取一個小方塊，若某一面上有剪應力 τ，與它垂直的面上必有大小相同的剪應力（方向使方塊不旋轉，兩兩「頭碰頭」或「尾碰尾」）。由小方塊的力矩平衡得到，與材料無關。<br>應用：梁斷面上的垂直剪應力 = 同一點水平面上的水平剪應力，所以膠層、釘子要扛的就是它。
+</div>
+
+<h3>推導 τ = VQ/(Ib)</h3>
+<p>取相距 dx 的一小段梁，再從距中性軸 y<sub>1</sub> 處<strong>水平切開</strong>，只看切面以上那一塊（圖 2 右）。左右兩面上的彎曲應力分別由 M 與 M + dM 產生：</p>
+<span class="eq">左面合力 F<sub>1</sub> = ∫(My/I) dA = (M/I)·Q，　右面合力 F<sub>2</sub> = ((M + dM)/I)·Q</span>
+<p>其中 <strong>Q = ∫y dA</strong> 是「切面以外那一塊」對中性軸的一次矩（Day 11 名詞小框提醒過，不是整個斷面的）。兩面差了 dM·Q/I，只能由切面上的水平剪力 τ·b·dx 來平衡：</p>
+<span class="eq">τ·b·dx = (dM/I)·Q　→　τ = (dM/dx)·Q/(I·b)　→　<strong>τ = VQ / (I b)</strong>（用了 Day 4 的 dM/dx = V）</span>
+
+<figure>
+<svg viewBox="0 0 620 300" role="img" aria-label="剪應力公式推導的自由體圖">
+  <defs>
+    <marker id="a2L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="a2R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+  </defs>
+  <text x="20" y="22" class="hd">(a) 長 dx 的一小段梁</text>
+  <rect x="70" y="60" width="150" height="160" class="area"/>
+  <rect x="70" y="60" width="150" height="160" class="thin"/>
+  <rect x="70" y="60" width="150" height="40" class="ldf" opacity=".22"/>
+  <line x1="70" y1="140" x2="220" y2="140" class="dim"/>
+  <text x="176" y="134" class="mt">中性軸</text>
+  <line x1="70" y1="100" x2="220" y2="100" class="ld" stroke-dasharray="6 4"/>
+  <text x="160" y="94" class="ldt">切面 y₁</text>
+  <path d="M 52 190 A 50 50 0 0 1 52 90" class="rx" marker-end="url(#a2R)"/>
+  <text x="18" y="86" class="rxt">M</text>
+  <path d="M 238 190 A 50 50 0 0 0 238 90" class="rx" marker-end="url(#a2R)"/>
+  <text x="236" y="210" class="rxt">M+dM</text>
+  <line x1="80" y1="250" x2="80" y2="226" class="rx" marker-end="url(#a2R)"/>
+  <text x="86" y="250" class="rxt">V</text>
+  <line x1="210" y1="226" x2="210" y2="250" class="rx" marker-end="url(#a2R)"/>
+  <text x="150" y="250" class="rxt">V+dV</text>
+  <line x1="70" y1="276" x2="220" y2="276" class="dim"/>
+  <text x="138" y="292" class="mt">dx</text>
+
+  <text x="340" y="22" class="hd">(b) 切面以上那一塊的自由體</text>
+  <rect x="400" y="70" width="150" height="60" class="ldf" opacity=".22"/>
+  <rect x="400" y="70" width="150" height="60" class="thin"/>
+  <g class="ld">
+    <line x1="360" y1="78" x2="398" y2="78" marker-end="url(#a2L)"/>
+    <line x1="368" y1="100" x2="398" y2="100" marker-end="url(#a2L)"/>
+    <line x1="376" y1="122" x2="398" y2="122" marker-end="url(#a2L)"/>
+    <line x1="606" y1="78" x2="552" y2="78" marker-end="url(#a2L)"/>
+    <line x1="596" y1="100" x2="552" y2="100" marker-end="url(#a2L)"/>
+    <line x1="586" y1="122" x2="552" y2="122" marker-end="url(#a2L)"/>
+  </g>
+  <text x="340" y="60" class="ldt">F₁ = MQ/I</text>
+  <text x="484" y="60" class="ldt">F₂ = (M+dM)Q/I</text>
+  <g class="rx">
+    <line x1="410" y1="140" x2="446" y2="140" marker-end="url(#a2R)"/>
+    <line x1="456" y1="140" x2="492" y2="140" marker-end="url(#a2R)"/>
+    <line x1="502" y1="140" x2="538" y2="140" marker-end="url(#a2R)"/>
+  </g>
+  <line x1="400" y1="130" x2="550" y2="130" class="ld" stroke-dasharray="6 4"/>
+  <text x="400" y="166" class="rxt">切面上的水平剪力 τ·b·dx</text>
+  <text x="340" y="236">ΣF<tspan dy="4" font-size="11">x</tspan><tspan dy="-4"> = 0：F₂ − F₁ = τ·b·dx</tspan></text>
+  <text x="340" y="262" class="hd">→ τ = VQ/(Ib)</text>
+  <text x="340" y="286" class="mt">（正彎矩時上緣受壓，壓力推向這一塊）</text>
+</svg>
+<figcaption>圖 2　左右兩面的彎曲壓力不相等（差 dM·Q/I），差額由切面上的水平剪力補足，於是得到 τ = VQ/(Ib)</figcaption>
+</figure>
+
+<div class="box term">
+  <div class="box-title">名詞小框｜剪應力公式（shear formula）</div>
+  τ = VQ/(Ib)：梁斷面上距中性軸 y<sub>1</sub> 處的剪應力。V：該斷面剪力；I：<strong>整個斷面</strong>對中性軸的慣性矩；Q：<strong>切線以外那一塊</strong>面積對中性軸的一次矩（= 該塊面積 × 該塊形心到中性軸距離）；b：<strong>切線處的寬度</strong>。單位：N·mm³/(mm⁴·mm) = MPa。<br>適用：線彈性、斷面寬度變化不劇烈；求得的是沿寬度的平均值，寬扁斷面誤差較大。
+</div>
+
+<div class="box key">
+  <div class="box-title">Q 和 b 的三個易錯點</div>
+  <ul>
+    <li><strong>Q 取切線的哪一側都可以</strong>（上面一塊或下面一塊），因為對中性軸整個斷面一次矩為 0，兩側 Q 大小相等。選形狀簡單的一側算。</li>
+    <li><strong>b 是切線那一刀的寬度</strong>，不是整個斷面的寬度。T 形梁在腹板上的 b 是腹板厚，不是翼板寬。</li>
+    <li><strong>Q 最大在中性軸</strong>（切在中性軸時，一側包含了所有同號的 y dA），所以 b 不變時 τ<sub>max</sub> 在中性軸；但若中性軸處特別寬，最大值可能出現在別處。</li>
+  </ul>
+</div>
+
+<div class="ex">
+  <div class="ex-title">例題 13-1　矩形梁的剪應力</div>
+  <p>矩形梁斷面寬 b = 100 mm、高 h = 300 mm，某斷面剪力 V = 30 kN。求 (1) 中性軸處、(2) 中性軸上方 75 mm 處、(3) 上緣的剪應力，並與平均剪應力 V/A 比較。</p>
+  <details><summary>看解答</summary>
+    <p>I = bh³/12 = 100 × 300³ / 12 = 225 × 10<sup>6</sup> mm⁴；A = 30 000 mm²；V/A = 30 000 / 30 000 = 1.0 MPa。</p>
+    <p>(1) 切在中性軸：上半塊面積 100 × 150 = 15 000 mm²，形心距中性軸 75 mm：</p>
+    <span class="eq">Q = 15 000 × 75 = 1.125 × 10<sup>6</sup> mm³；τ = 30 000 × 1.125×10⁶ / (225×10⁶ × 100) = 1.5 MPa</span>
+    <p>(2) 切在 y<sub>1</sub> = 75 mm：上方那塊高 150 − 75 = 75 mm，形心距中性軸 75 + 37.5 = 112.5 mm：</p>
+    <span class="eq">Q = 100 × 75 × 112.5 = 843 750 mm³；τ = 30 000 × 843 750 / (225×10⁶ × 100) = 1.125 MPa</span>
+    <p>(3) 上緣：切線以上沒有面積，Q = 0 → τ = 0。</p>
+    <p class="ans">答：中性軸 1.5 MPa（= 1.5 × V/A），y = 75 mm 處 1.125 MPa，上緣 0。</p>
+    <p><strong>檢核</strong>：矩形的分布公式 τ = (1.5V/A)[1 − (2y/h)²]，y = 75 時 = 1.5 × (1 − 0.25) = 1.125 MPa ✓。上下緣是自由表面，不可能有剪應力，τ = 0 合理。</p>
+  </details>
+</div>
+
+<!-- ============ §2 ============ -->
+<h2>§2 矩形、T 形與工字形斷面的剪應力分布</h2>
+
+<p><strong>矩形斷面</strong>：Q 隨 y<sub>1</sub> 呈二次曲線變化、b 固定，所以剪應力是<strong>拋物線分布</strong>，上下緣為 0、中性軸最大：</p>
+<span class="eq">矩形：τ<sub>max</sub> = 3V / (2A) = 1.5 V/A　　實心圓形：τ<sub>max</sub> = 4V / (3A)</span>
+<p>剪應力集中在梁深中間，正好和彎曲應力（上下緣最大、中性軸為 0）相反。這是工字形斷面的道理：<strong>翼板負責彎矩、腹板負責剪力</strong>。</p>
+
+<p><strong>工字形（I 形）斷面</strong>：在腹板裡 b = t<sub>w</sub> 很窄，剪應力大；一進到翼板 b 突然變成 b<sub>f</sub>，同一個 Q 除以大很多的寬度，剪應力<strong>跳躍式變小</strong>。腹板上的剪應力變化不大（拋物線很扁），所以工程上常用近似式：</p>
+<span class="eq">工字形腹板：τ<sub>max</sub> ≈ V / (h<sub>w</sub> t<sub>w</sub>)　（腹板約承擔 90～98% 的剪力）</span>
+
+<figure>
+<svg viewBox="0 0 620 300" role="img" aria-label="矩形與工字形斷面剪應力分布">
+  <defs>
+    <marker id="a3M" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="fill:var(--muted)"/></marker>
+  </defs>
+  <text x="20" y="24" class="hd">(a) 矩形</text>
+  <rect x="40" y="50" width="70" height="180" class="sup"/>
+  <line x1="30" y1="140" x2="300" y2="140" class="dim"/>
+  <text x="44" y="134" class="mt">中性軸</text>
+  <path d="M150,50 Q330,140 150,230 Z" class="area"/>
+  <path d="M150,50 Q330,140 150,230" class="ld"/>
+  <line x1="150" y1="50" x2="150" y2="230" class="thin"/>
+  <line x1="150" y1="140" x2="236" y2="140" class="ld" stroke-width="1.5" marker-end="url(#a3M)"/>
+  <text x="196" y="128" class="ldt hd">τmax = 1.5V/A</text>
+  <text x="160" y="46" class="mt">上緣 τ = 0</text>
+  <text x="160" y="246" class="mt">下緣 τ = 0</text>
+  <text x="160" y="268" text-anchor="middle">拋物線分布</text>
+
+  <text x="340" y="24" class="hd">(b) 工字形</text>
+  <rect x="360" y="50" width="80" height="14" class="sup"/>
+  <rect x="395" y="64" width="10" height="152" class="sup"/>
+  <rect x="360" y="216" width="80" height="14" class="sup"/>
+  <path d="M480,50 L488,64 L550,64 Q578,140 550,216 L488,216 L480,230 Z" class="area"/>
+  <path d="M480,50 L488,64 L550,64 Q578,140 550,216 L488,216 L480,230" class="ld"/>
+  <line x1="480" y1="44" x2="480" y2="236" class="thin"/>
+  <text x="556" y="58" class="mt">接合處跳躍</text>
+  <text x="582" y="144" class="ldt hd">τmax</text>
+  <text x="490" y="250" class="mt">翼板內很小</text>
+  <text x="470" y="276" text-anchor="middle">腹板近似均勻 ≈ V/(h_w·t_w)</text>
+  <text x="310" y="296" text-anchor="middle" class="mt">b 從 t_w 變成 b_f，同一個 Q 除以大很多的寬度 → 剪應力突然變小</text>
+</svg>
+<figcaption>圖 3　剪應力分布：矩形為拋物線（中性軸最大）；工字形腹板扛下大部分剪力，翼板與腹板交界處剪應力跳躍</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 13-2　倒 T 形梁的最大剪應力（接 Day 11 綜合例題 A）</div>
+  <p>Day 11 的倒 T 形斷面：底部翼板 150 × 40 mm、腹板 30 × 200 mm，形心距底緣 80 mm，I = 64.0 × 10⁶ mm⁴。梁為 8 m 簡支梁、承受 3 kN/m 均布載重。求 (1) 最大剪應力；(2) 翼板與腹板交界處，分別在腹板側與翼板側的剪應力。</p>
+  <details><summary>看解答</summary>
+    <p>最大剪力在支承處：V<sub>max</sub> = wL/2 = 3 × 8 / 2 = 12 kN。</p>
+    <p>(1) 切在中性軸，取<strong>上方</strong>（只有腹板，形狀簡單）：高 160 mm、寬 30 mm，形心距中性軸 80 mm：</p>
+    <span class="eq">Q<sub>max</sub> = 30 × 160 × 80 = 384 000 mm³（Day 11 已驗算過上下相等）</span>
+    <span class="eq">τ<sub>max</sub> = 12 000 × 384 000 / (64×10⁶ × 30) = 2.4 MPa</span>
+    <p>(2) 交界處距底緣 40 mm，即中性軸下方 40 mm。取<strong>下方</strong>的翼板：面積 6 000 mm²，形心距中性軸 80 − 20 = 60 mm：</p>
+    <span class="eq">Q = 6 000 × 60 = 360 000 mm³</span>
+    <span class="eq">腹板側 b = 30：τ = 12 000 × 360 000 / (64×10⁶ × 30) = 2.25 MPa；翼板側 b = 150：τ = 0.45 MPa</span>
+    <p class="ans">答：(1) τ<sub>max</sub> = 2.4 MPa（中性軸處）；(2) 交界處腹板側 2.25 MPa、翼板側 0.45 MPa（相差 150/30 = 5 倍）。</p>
+    <p><strong>檢核</strong>：平均剪應力 V/A = 12 000 / 12 000 = 1.0 MPa；若假設只有腹板扛剪力，V/(30 × 200) = 2.0 MPa，和精確值 2.4 MPa 同一量級 ✓。最大值比平均大很多，是因為剪力幾乎都集中在窄窄的腹板。</p>
+  </details>
+</div>
+
+<div class="ex">
+  <div class="ex-title">例題 13-3　工字形鋼梁腹板剪應力與近似式</div>
+  <p>工字形斷面：翼板 200 × 20 mm（上下各一）、腹板 10 × 360 mm，總深 400 mm。斷面剪力 V = 150 kN。求 (1) I；(2) 腹板最大剪應力；(3) 腹板頂端（接翼板處）剪應力；(4) 和近似式 V/(h<sub>w</sub>t<sub>w</sub>) 比較。</p>
+  <details><summary>看解答</summary>
+    <p>(1) 用「大矩形減兩塊空的」：</p>
+    <span class="eq">I = 200 × 400³/12 − 190 × 360³/12 = 1 066.67×10⁶ − 738.72×10⁶ = 327.95 × 10<sup>6</sup> mm⁴</span>
+    <p>(2) 中性軸以上：翼板 Q<sub>f</sub> = 200 × 20 × 190 = 760 000；半個腹板 10 × 180 × 90 = 162 000：</p>
+    <span class="eq">Q<sub>max</sub> = 922 000 mm³；τ<sub>max</sub> = 150 000 × 922 000 / (327.95×10⁶ × 10) = 42.2 MPa</span>
+    <p>(3) 腹板頂端，切線以上只有翼板：</p>
+    <span class="eq">τ = 150 000 × 760 000 / (327.95×10⁶ × 10) = 34.8 MPa</span>
+    <p>(4) 近似：</p>
+    <span class="eq">V/(h<sub>w</sub>t<sub>w</sub>) = 150 000 / (360 × 10) = 41.7 MPa（與精確 42.2 MPa 只差約 1%）</span>
+    <p class="ans">答：I = 327.95 × 10⁶ mm⁴；腹板 τ<sub>max</sub> = 42.2 MPa、腹板頂 34.8 MPa；近似式 41.7 MPa。</p>
+    <p><strong>檢核</strong>：把腹板上的拋物線積分：34.8 × 10 × 360 + ⅔ × (42.2 − 34.8) × 10 × 360 ≈ 143 kN，約占 V 的 95%，剩下約 5% 由翼板承擔 ✓——「腹板扛剪力」的說法有數字根據。鋼結構設計的腹板剪力強度就是用 h<sub>w</sub>t<sub>w</sub> 當剪力面積。</p>
+  </details>
+</div>
+
+<!-- ============ §3 ============ -->
+<h2>§3 剪力流與組合梁的接合</h2>
+
+<p>用木板、鋼板拼成的梁，接合面靠釘子、螺栓、銲道或膠來傳遞 §1 那個水平剪力。這時比起「應力」，我們更關心<strong>每單位梁長要傳多少力</strong>，也就是把 τ 乘上接合面寬度 b：</p>
+<span class="eq"><strong>q = τ·b = VQ / I</strong>　（單位 N/mm 或 kN/m）</span>
+<div class="box term">
+  <div class="box-title">名詞小框｜剪力流（shear flow）</div>
+  沿梁軸每單位長度、經由某一接合面（或薄壁上某一處）傳遞的剪力，q = VQ/I，單位 N/mm。Q 取「被接合上去的那一塊」對中性軸的一次矩。<br>名稱由來：薄壁斷面裡 q 沿著壁厚中線像水一樣「流動」，在交會點流入 = 流出（§4）。<br>易混淆：剪應力 τ = q/t，要除以厚度才是應力。
+</div>
+
+<div class="box term">
+  <div class="box-title">名詞小框｜組合梁（built-up beam）</div>
+  由兩塊以上的板材（木板、鋼板）以釘、螺栓、銲接或膠接合而成、共同受彎的梁，例如箱形木梁、鋼板梁（plate girder）。設計重點：接合件要扛得住剪力流 q，整根梁才能當成一個斷面計算 I。<br>易混淆：Day 12 的「兩種材料組合梁」（composite beam）講的是材料不同、用轉換斷面；這裡講的是同一材料拼裝，重點在接合。兩者可以同時出現（93 年第 1 題）。
+</div>
+
+<p><strong>釘子、螺栓間距</strong>：若每個接合件容許剪力為 F，沿梁長每隔 s 放 n 個（n 排），一段 s 長要傳的力 q·s 必須 ≤ n·F：</p>
+<span class="eq">s ≤ n·F / q　　（膠層、連續銲道：τ<sub>膠</sub> = q / b<sub>接合面</sub> ≤ 容許值）</span>
+<p>剪力 V 越大的地方 q 越大，所以支承附近釘子要比較密、跨中可以比較疏。</p>
+
+<figure>
+<svg viewBox="0 0 620 300" role="img" aria-label="箱形木梁斷面與釘子間距">
+  <defs>
+    <marker id="a4R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+  </defs>
+  <text x="20" y="24" class="hd">(a) 斷面（mm）</text>
+  <rect x="50" y="50" width="120" height="30" class="area"/>
+  <rect x="50" y="50" width="120" height="30" class="sup" fill-opacity="0"/>
+  <rect x="50" y="80" width="15" height="120" class="sup"/>
+  <rect x="155" y="80" width="15" height="120" class="sup"/>
+  <rect x="50" y="200" width="120" height="30" class="sup"/>
+  <g class="thin">
+    <line x1="57.5" y1="42" x2="57.5" y2="100"/><line x1="52" y1="42" x2="63" y2="42"/>
+    <line x1="162.5" y1="42" x2="162.5" y2="100"/><line x1="157" y1="42" x2="168" y2="42"/>
+    <line x1="57.5" y1="180" x2="57.5" y2="238"/><line x1="52" y1="238" x2="63" y2="238"/>
+    <line x1="162.5" y1="180" x2="162.5" y2="238"/><line x1="157" y1="238" x2="168" y2="238"/>
+  </g>
+  <line x1="36" y1="140" x2="190" y2="140" class="dim"/>
+  <text x="194" y="144" class="mt">中性軸</text>
+  <text x="80" y="70" class="ldt">Q 取這塊</text>
+  <line x1="50" y1="258" x2="170" y2="258" class="dim"/><text x="98" y="274" class="mt">200</text>
+  <line x1="24" y1="50" x2="24" y2="230" class="dim"/><text x="6" y="144" class="mt">300</text>
+  <text x="176" y="70" class="mt">50</text>
+  <text x="70" y="160" class="mt">25</text>
+  <text x="56" y="296" class="mt">釘子穿過翼板釘入腹板</text>
+
+  <text x="250" y="24" class="hd">(b) 側面：兩排釘子，間距 s</text>
+  <rect x="250" y="70" width="350" height="30" class="area"/>
+  <rect x="250" y="70" width="350" height="30" class="thin"/>
+  <rect x="250" y="100" width="350" height="120" class="thin"/>
+  <rect x="250" y="220" width="350" height="30" class="thin"/>
+  <g class="thin">
+    <line x1="290" y1="62" x2="290" y2="122"/><line x1="284" y1="62" x2="296" y2="62"/>
+    <line x1="370" y1="62" x2="370" y2="122"/><line x1="364" y1="62" x2="376" y2="62"/>
+    <line x1="450" y1="62" x2="450" y2="122"/><line x1="444" y1="62" x2="456" y2="62"/>
+    <line x1="530" y1="62" x2="530" y2="122"/><line x1="524" y1="62" x2="536" y2="62"/>
+  </g>
+  <g class="rx">
+    <line x1="300" y1="108" x2="336" y2="108" marker-end="url(#a4R)"/>
+    <line x1="380" y1="108" x2="416" y2="108" marker-end="url(#a4R)"/>
+    <line x1="460" y1="108" x2="496" y2="108" marker-end="url(#a4R)"/>
+  </g>
+  <text x="300" y="134" class="rxt">接合面每 mm 要傳 q = VQ/I</text>
+  <line x1="370" y1="44" x2="450" y2="44" class="dim"/>
+  <text x="402" y="40" class="mt">s</text>
+  <text x="270" y="172">一段 s 內：q·s = n·F</text>
+  <text x="270" y="198" class="hd">→ s = n·F / q</text>
+  <text x="270" y="280" class="mt">剪力大的支承附近 q 大 → 釘子要排得比較密</text>
+</svg>
+<figcaption>圖 4　箱形木梁：上翼板（紅色陰影）靠兩排釘子把水平剪力傳到腹板；Q 取「被釘上去的那一塊」</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 13-4　箱形木梁的釘距</div>
+  <p>如圖 4，箱形木梁由上下翼板 200 × 50 mm 與兩片腹板 25 × 200 mm 釘成，總寬 200 mm、總深 300 mm。斷面剪力 V = 7 kN，每根釘子容許剪力 F = 1.0 kN，翼板與兩片腹板各以一排釘子接合。求 (1) 翼板與腹板接合面的剪力流；(2) 釘子最大間距；(3) 腹板最大剪應力。</p>
+  <details><summary>看解答</summary>
+    <p>I（外框減內空）= 200 × 300³/12 − 150 × 200³/12 = 450×10⁶ − 100×10⁶ = 350 × 10<sup>6</sup> mm⁴。</p>
+    <p>(1) 被釘上去的是上翼板：面積 200 × 50 = 10 000 mm²，形心距中性軸 150 − 25 = 125 mm：</p>
+    <span class="eq">Q = 10 000 × 125 = 1.25 × 10<sup>6</sup> mm³；q = VQ/I = 7 000 × 1.25×10⁶ / 350×10⁶ = 25 N/mm</span>
+    <p>(2) 兩排釘子（n = 2）：</p>
+    <span class="eq">s = n·F / q = 2 × 1 000 / 25 = 80 mm</span>
+    <p>(3) 中性軸處：Q = 1.25×10⁶ + 2 × (25 × 100 × 50) = 1.5 × 10⁶ mm³，b = 兩片腹板合計 50 mm：</p>
+    <span class="eq">τ<sub>max</sub> = 7 000 × 1.5×10⁶ / (350×10⁶ × 50) = 0.6 MPa</span>
+    <p class="ans">答：(1) q = 25 N/mm；(2) 釘距 s ≤ 80 mm；(3) 腹板 τ<sub>max</sub> = 0.6 MPa。</p>
+    <p><strong>檢核</strong>：單位 N·mm³/mm⁴ = N/mm ✓。直覺：每 80 mm 要傳 25 × 80 = 2 000 N，左右兩根釘子各 1 000 N，剛好等於容許值 ✓。下翼板與上翼板對稱，釘距相同。</p>
+  </details>
+</div>
+
+<div class="box tip">
+  <div class="box-title">雙材料的剪力流（93 年第 1 題的考法）</div>
+  兩種材料黏合的梁，先依 Day 12 把材料 2 的寬度乘 n 得轉換斷面，再用 q = VQ<sub>t</sub>/I<sub>t</sub>：Q<sub>t</sub>、I<sub>t</sub> 都用轉換後的斷面計算。剪力流是「力」，本來就不分材料，所以<strong>不必再乘 n</strong>；要換成某材料的剪應力，再除以該處的實際寬度。
+</div>
+
+<!-- ============ §4 ============ -->
+<h2>§4 薄壁斷面的剪力流與剪力中心</h2>
+
+<p>鋼結構常用的槽形、工字形、角鋼、箱形管都是<strong>薄壁斷面</strong>。在薄壁裡，剪應力會順著壁厚中線方向流動，沿厚度幾乎均勻，所以用剪力流 q = VQ/I 描述最方便（Q 取「從自由端算到這一刀」那一段的一次矩）。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜薄壁斷面（thin-walled section）</div>
+  壁厚 t 遠小於斷面其他尺寸（一般 t 小於寬、高的 1/10）的斷面，計算時把每片板簡化成「中心線＋厚度 t」。分<strong>開口</strong>（槽形、工字形、角鋼，有自由端）與<strong>閉口</strong>（圓管、箱形管）兩種；開口薄壁的抗扭能力很差。
+</div>
+
+<h3>槽形斷面的剪力流</h3>
+<p>以中心線尺寸表示：腹板高 h、翼板寬 b、厚度 t 均勻。從翼板自由端往內量 s：</p>
+<ul>
+  <li><strong>翼板</strong>：Q = t·s·(h/2)，q = V t s h / (2I)，<strong>從自由端的 0 線性增加</strong>到角隅 q<sub>1</sub> = V t b h /(2I)。翼板裡的剪力流是<strong>水平</strong>的，合力 F = ½ q<sub>1</sub> b = V t b² h /(4I)。</li>
+  <li><strong>腹板</strong>：從角隅 q<sub>1</sub> 起，拋物線增加，中性軸最大；腹板剪力流的合力 = V（垂直）。</li>
+</ul>
+<p>問題來了：上下翼板的 F 大小相等、方向相反，形成一個力偶 F·h。若外載重 V 作用在腹板上，斷面除了彎曲還會被這個力偶<strong>扭轉</strong>。要不扭轉，V 必須作用在腹板外側某一點 S，使 V 的力矩剛好和翼板力偶抵消：</p>
+<span class="eq">對腹板中心取矩：V·e = F·h　→　e = t b² h² / (4I)</span>
+<span class="eq">代入 I = t h³/12 + 2·(b t)(h/2)²：　<strong>e = 3b² / (h + 6b)</strong>（自腹板中心線量起，位於翼板的反側）</span>
+
+<figure>
+<svg viewBox="0 0 560 300" role="img" aria-label="槽形斷面剪力流與剪力中心">
+  <defs>
+    <marker id="a5L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="a5R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+  </defs>
+  <polygon points="400,44 300,44 300,22" class="area"/>
+  <polyline points="400,44 300,22 300,44" class="rx" stroke-width="1.5"/>
+  <text x="330" y="20" class="mt">翼板 q 線性增加</text>
+  <rect x="295" y="45" width="105" height="10" class="sup"/>
+  <rect x="295" y="45" width="10" height="210" class="sup"/>
+  <rect x="295" y="245" width="105" height="10" class="sup"/>
+  <g class="rx">
+    <line x1="392" y1="72" x2="322" y2="72" marker-end="url(#a5R)"/>
+    <line x1="322" y1="228" x2="392" y2="228" marker-end="url(#a5R)"/>
+    <line x1="324" y1="96" x2="324" y2="204" marker-end="url(#a5R)"/>
+  </g>
+  <text x="360" y="90" class="rxt hd">F</text>
+  <text x="360" y="220" class="rxt hd">F</text>
+  <text x="332" y="154" class="rxt">腹板合力 = V</text>
+  <circle cx="325" cy="150" r="4" class="sup"/>
+  <text x="332" y="174" class="mt">C 形心</text>
+  <line x1="262" y1="80" x2="262" y2="144" class="ld" stroke-width="3" marker-end="url(#a5L)"/>
+  <circle cx="262" cy="150" r="5" class="ldf"/>
+  <text x="232" y="74" class="ldt hd">P</text>
+  <text x="240" y="172" class="ldt hd">S</text>
+  <line x1="262" y1="270" x2="300" y2="270" class="dim"/>
+  <line x1="262" y1="156" x2="262" y2="276" class="dim"/>
+  <text x="262" y="292" class="mt">e = 37.5</text>
+  <line x1="300" y1="258" x2="300" y2="280" class="dim"/>
+  <line x1="420" y1="50" x2="420" y2="250" class="dim"/>
+  <text x="426" y="154" class="mt">h = 200</text>
+  <text x="432" y="40" class="mt">b = 100</text>
+  <text x="430" y="290" class="mt">t = 10（mm）</text>
+  <text x="14" y="40" class="hd">翼板力偶 F·h</text>
+  <text x="14" y="62" class="hd">＝ 載重力矩 V·e</text>
+  <text x="14" y="96" class="mt">載重過 S：只彎曲</text>
+  <text x="14" y="116" class="mt">載重過腹板或 C：</text>
+  <text x="14" y="134" class="mt">又彎又扭，扭矩 = V × 偏離量</text>
+  <text x="14" y="214" class="mt">S 在翼板的反側（腹板外面）</text>
+</svg>
+<figcaption>圖 5　槽形斷面：上下翼板的水平剪力流合力 F 構成力偶 F·h，必須由偏在腹板外側 e 處的載重來平衡——那一點就是剪力中心 S</figcaption>
+</figure>
+
+<div class="box term">
+  <div class="box-title">名詞小框｜剪力中心（shear center）</div>
+  斷面上的一個點：橫向載重的作用線通過它時，梁只彎曲、不扭轉。它是斷面內剪力流合力的作用點，只和斷面形狀有關，與載重大小無關。<br>找法口訣：<strong>雙對稱斷面＝形心</strong>（工字形、矩形、圓管）；<strong>單對稱斷面在對稱軸上</strong>（槽形要計算 e）；<strong>兩片薄板交成的斷面（角鋼、T 形）在兩板中心線交點</strong>。<br>易混淆：形心是彎曲的中性軸位置；剪力中心是「不扭轉」的位置，非對稱斷面兩者不重合。
+</div>
+
+<div class="ex">
+  <div class="ex-title">例題 13-5　槽形斷面的剪力中心</div>
+  <p>如圖 5，槽形薄壁斷面（中心線尺寸）h = 200 mm、b = 100 mm、t = 10 mm，承受垂直剪力 V = 10 kN。求 (1) I；(2) 角隅剪力流 q<sub>1</sub> 與翼板合力 F；(3) 剪力中心位置 e，並用公式 3b²/(h + 6b) 驗算。</p>
+  <details><summary>看解答</summary>
+    <p>(1) 薄壁近似（翼板對自身形心軸的 I 忽略）：</p>
+    <span class="eq">I = t h³/12 + 2(b t)(h/2)² = 10 × 200³/12 + 2 × 1 000 × 100² = 6.667×10⁶ + 20×10⁶ = 26.67 × 10<sup>6</sup> mm⁴</span>
+    <p>(2) 角隅處，切線外側是整片翼板：Q = b t (h/2) = 100 × 10 × 100 = 100 000 mm³</p>
+    <span class="eq">q<sub>1</sub> = VQ/I = 10 000 × 100 000 / 26.67×10⁶ = 37.5 N/mm；F = ½ × 37.5 × 100 = 1 875 N</span>
+    <p>(3) 對腹板中心線上的點取矩（腹板剪力過此點，力臂 0）：</p>
+    <span class="eq">V·e = F·h　→　e = 1 875 × 200 / 10 000 = 37.5 mm</span>
+    <span class="eq">公式：e = 3b²/(h + 6b) = 3 × 100² / (200 + 600) = 30 000 / 800 = 37.5 mm ✓</span>
+    <p class="ans">答：I = 26.67 × 10⁶ mm⁴；q<sub>1</sub> = 37.5 N/mm、F = 1 875 N；剪力中心在腹板中心線外側（翼板反側）e = 37.5 mm 處。</p>
+    <p><strong>檢核</strong>：e 與 V 無關（V 加倍，F 也加倍，比值不變）✓。形心在腹板「內側」25 mm（x̄ = 2 × 1 000 × 50 / 4 000），剪力中心在「外側」37.5 mm，兩者相距 62.5 mm——載重若打在形心上，會產生 10 × 0.0625 = 0.625 kN·m 的扭矩。</p>
+  </details>
+</div>
+
+<div class="box key">
+  <div class="box-title">實務意義</div>
+  <ul>
+    <li>槽鋼當簷桁（C 型鋼桁條）時，屋面載重通常作用在腹板附近，不在剪力中心，所以 C 型鋼會扭轉，需要拉桿或成對背靠背使用。</li>
+    <li>開口薄壁斷面的扭轉剛度很小（和 t³ 成正比），一點點扭矩就會造成大的扭轉角；閉口箱形斷面抗扭好得多，所以曲線橋常用箱形梁。</li>
+    <li>剪力中心題的標準步驟：① 求 I；② 寫出各板 q 的分布（自由端 q = 0 起算）；③ 積分得各板合力；④ 對一個方便的點（多個合力的交點）取矩，令 V·e = Σ(合力 × 力臂)。</li>
+  </ul>
+</div>
+
+<!-- ============ 綜合例題 ============ -->
+<h2>綜合例題</h2>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 A　懸臂木梁黏貼補強木條（仿 103 年第 2 題型式，數字自編）</div>
+  <p>矩形木梁斷面寬 150 mm、高 100 mm，作長 1.5 m 的懸臂梁，全長承受均布載重 w = 5 kN/m。木材容許彎曲應力 10 MPa、容許剪應力 0.6 MPa，膠層容許剪應力 0.45 MPa。為提高強度，在梁<strong>下方</strong>靠固定端處以膠黏貼一條寬 150 mm、高 50 mm 的同材質木條（組合後斷面 150 × 150 mm）。求 (1) 木條的最小長度 L<sub>1</sub>；(2) 檢核固定端的彎曲應力；(3) 檢核固定端的木材剪應力與膠層剪應力；(4) 檢核木條末端處（只剩原梁）的剪應力。</p>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　原梁能承受的彎矩</strong>：S<sub>1</sub> = bh²/6 = 150 × 100²/6 = 250 000 mm³</p>
+    <span class="eq">M<sub>1,allow</sub> = 10 × 250 000 = 2.5 × 10⁶ N·mm = 2.5 kN·m</span>
+    <p>懸臂梁距自由端 x 處 M = wx²/2（負彎矩，上拉下壓）。令 5x²/2 = 2.5 → x = 1.0 m：距自由端 1.0 m 以內原梁就夠，再往固定端就需要補強。</p>
+    <p class="ans">(1) 答：木條最小長度 L<sub>1</sub> = 1.5 − 1.0 = 0.5 m（自固定端起）。</p>
+    <p><strong>Step 2　固定端彎曲</strong>：M = 5 × 1.5²/2 = 5.625 kN·m；組合斷面 S<sub>2</sub> = 150 × 150²/6 = 562 500 mm³</p>
+    <span class="eq">σ = 5.625×10⁶ / 562 500 = 10.0 MPa ≤ 10 MPa　✓（剛好用滿）</span>
+    <p class="ans">(2) 答：固定端最大彎曲應力 10.0 MPa，恰等於容許值，OK。</p>
+    <p><strong>Step 3　固定端剪應力</strong>：V = wL = 5 × 1.5 = 7.5 kN；組合斷面 A = 22 500 mm²、I = 150 × 150³/12 = 42.19 × 10⁶ mm⁴。</p>
+    <span class="eq">木材（中性軸，距底 75 mm，在原梁內）：τ<sub>max</sub> = 1.5 × 7 500 / 22 500 = 0.50 MPa ≤ 0.6　✓</span>
+    <p>膠層在距底 50 mm 處（中性軸下方 25 mm）。取膠層以下的木條：Q = 150 × 50 × (75 − 25) = 375 000 mm³，b = 150 mm：</p>
+    <span class="eq">τ<sub>膠</sub> = 7 500 × 375 000 / (42.19×10⁶ × 150) = 0.444 MPa ≤ 0.45　✓</span>
+    <p class="ans">(3) 答：木材 τ<sub>max</sub> = 0.50 MPa、膠層 τ = 0.444 MPa，皆 OK（膠層已用到 99%）。</p>
+    <p><strong>Step 4　木條末端</strong>（距自由端 1.0 m）：V = 5 × 1.0 = 5 kN，只剩原梁 A = 15 000 mm²：</p>
+    <span class="eq">τ<sub>max</sub> = 1.5 × 5 000 / 15 000 = 0.50 MPa ≤ 0.6　✓</span>
+    <p class="ans">(4) 答：0.50 MPa，OK。</p>
+    <p><strong>檢核與觀念</strong>：① 膠層若放在組合斷面的中性軸上，τ<sub>膠</sub> 會等於 τ<sub>max</sub> = 0.50 MPa，超過 0.45——這就是為什麼補強木條比原梁薄時，膠層比較安全（Q 比較小）。② 若膠層容許值只有 0.40 MPa，可承受的 V = 0.40 × 42.19×10⁶ × 150 / 375 000 = 6.75 kN，代表固定端剪力 7.5 kN 時膠層不夠，要改用更寬的接合面或釘、螺栓輔助。103 年原題正是「彎曲、木材剪、膠層剪」三個條件一起控制木條長度，要逐一寫出檢核。</p>
+  </details>
+</div>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 B　槽形鋼的剪力流分布、剪力中心與附加扭矩（數字自編）</div>
+  <p>槽形薄壁斷面（中心線尺寸）腹板高 h = 120 mm、翼板寬 b = 80 mm、厚度 t = 6 mm，斷面剪力 V = 12 kN（向下）。求 (1) I；(2) 角隅與中性軸處的剪力流及剪應力；(3) 驗證腹板剪力流合力等於 V；(4) 剪力中心位置 e；(5) 若載重作用在腹板中心線上，斷面另外承受多大扭矩？</p>
+  <details><summary>看解答</summary>
+    <p>(1) I = t h³/12 + 2(b t)(h/2)² = 6 × 120³/12 + 2 × 480 × 60² = 864 000 + 3 456 000 = 4.32 × 10<sup>6</sup> mm⁴</p>
+    <p>(2) 角隅：Q<sub>1</sub> = b t (h/2) = 80 × 6 × 60 = 28 800 mm³</p>
+    <span class="eq">q<sub>1</sub> = 12 000 × 28 800 / 4.32×10⁶ = 80 N/mm；τ<sub>1</sub> = q<sub>1</sub>/t = 13.3 MPa</span>
+    <p>中性軸：Q<sub>max</sub> = 28 800 + t(h/2)(h/4) = 28 800 + 6 × 60 × 30 = 39 600 mm³</p>
+    <span class="eq">q<sub>max</sub> = 12 000 × 39 600 / 4.32×10⁶ = 110 N/mm；τ<sub>max</sub> = 110/6 = 18.3 MPa</span>
+    <p>(3) 腹板上 q 由角隅 80 拋物線增至 110 再降回 80：</p>
+    <span class="eq">V<sub>web</sub> = 80 × 120 + ⅔ × (110 − 80) × 120 = 9 600 + 2 400 = 12 000 N = V　✓</span>
+    <p>(4) 翼板合力 F = ½ × 80 × 80 = 3 200 N；對腹板中心取矩：</p>
+    <span class="eq">e = F·h / V = 3 200 × 120 / 12 000 = 32 mm；公式 3b²/(h + 6b) = 3 × 6 400 / 600 = 32 mm ✓</span>
+    <p>(5) 載重過腹板中心線，相對於剪力中心偏了 e = 32 mm：</p>
+    <span class="eq">T = V·e = 12 000 × 32 = 384 000 N·mm = 0.384 kN·m</span>
+    <p class="ans">答：(1) I = 4.32 × 10⁶ mm⁴；(2) 角隅 q = 80 N/mm（τ = 13.3 MPa），中性軸 q = 110 N/mm（τ = 18.3 MPa）；(3) 腹板合力 12 kN = V ✓；(4) e = 32 mm（腹板外側）；(5) 附加扭矩 0.384 kN·m。</p>
+    <p><strong>檢核</strong>：近似式 V/(h t) = 12 000/720 = 16.7 MPa，比精確 18.3 MPa 略小，同一量級 ✓。113 年第 2 題（t = 15 mm、a = 80 mm、h = 100 mm、V = 10 kN，求剪力中心與 O 點距離 e）就是這套步驟；題目給 V 只是讓你算 q，e 最後與 V 無關。</p>
+  </details>
+</div>
+
+<!-- ============ 重點整理 ============ -->
+<h2>重點整理</h2>
+<div class="box key">
+<ol>
+  <li><strong>水平剪應力</strong>：彎矩沿梁長改變（V ≠ 0）時，切面兩側壓力不平衡，靠水平剪應力補足；剪應力互等 → 斷面上的垂直 τ 等於同一點的水平 τ。</li>
+  <li><strong>剪應力公式</strong>：τ = VQ/(Ib)；I 是整個斷面的，Q 是切線以外那一塊的，b 是切線處的寬度。</li>
+  <li><strong>分布</strong>：矩形為拋物線，τ<sub>max</sub> = 1.5V/A（中性軸）；圓形 4V/(3A)；上下緣 τ = 0。</li>
+  <li><strong>工字形</strong>：腹板扛 90% 以上剪力，τ<sub>max</sub> ≈ V/(h<sub>w</sub>t<sub>w</sub>)；翼板–腹板交界處因 b 突變而跳躍。</li>
+  <li><strong>剪力流</strong>：q = VQ/I（N/mm），Q 取被接合的那一塊；釘距 s = nF/q，膠層 τ = q/b。剪力大處釘子要密。</li>
+  <li><strong>雙材料</strong>：先轉換斷面，q = VQ<sub>t</sub>/I<sub>t</sub>，剪力流不必乘 n。</li>
+  <li><strong>剪力中心</strong>：載重過此點只彎不扭。雙對稱＝形心、單對稱在對稱軸上、角鋼與 T 形在兩板交點；槽形 e = 3b²/(h + 6b)，在翼板反側。</li>
+  <li><strong>剪力中心解題四步</strong>：求 I → 自由端 q = 0 寫出各板 q → 積分得合力 → 取矩令 V·e = Σ合力 × 力臂。</li>
+</ol>
+</div>
+
+<!-- ============ 歷屆考題關係 ============ -->
+<h2>與歷屆考題的關係</h2>
+<p>以下為專技高考土木工程技師「結構分析（包括材料力學與結構學）」中，用到梁的剪應力、剪力流或剪力中心的試題（題號依考選部試題）：</p>
+<div class="tablewrap"><table>
+<tr><th>年度・題號</th><th>題目要點</th><th>用到今天的哪一段</th></tr>
+<tr><td>113 年第 2 題（20 分）</td><td>均勻厚度開口薄壁梁，t = 15 mm、a = 80 mm、h = 100 mm，承受剪力 V = 10 kN，求剪力中心 S 與 O 點的距離 e</td><td>§4 剪力流分布與取矩求 e；綜合例題 B 同一套步驟</td></tr>
+<tr><td>111 年第 2 題（20 分）</td><td>兩個薄管壁梁斷面，分別求剪力中心 S 的座標 e<sub>y</sub>、e<sub>z</sub></td><td>§4 剪力中心（先用對稱性判斷其中一個座標，再計算另一個）</td></tr>
+<tr><td>103 年第 2 題（25 分）</td><td>寬 24 cm、高 12 cm 矩形木梁作 3 m 懸臂梁，承受 8 kN/m；下方以膠黏貼一至兩層相同斷面、不同長度的木條；木材容許彎曲應力 10 MPa、容許剪應力 0.5 MPa、膠層容許剪應力 0.4 MPa，求木條長度 L<sub>1</sub>、L<sub>2</sub></td><td>§2 τ<sub>max</sub> = 1.5V/A、§3 膠層剪應力；綜合例題 A 同型</td></tr>
+<tr><td>93 年第 1 題（25 分）</td><td>兩種金屬緊密接合的矩形斷面懸臂梁，自由端受集中載重，E₁ = 7.0 × 10³、E₂ = 2.1 × 10⁴ kN/cm²；求最大彎曲應力與<strong>最大剪力流</strong>，以及自由端轉角</td><td>§3 雙材料剪力流 q = VQ<sub>t</sub>/I<sub>t</sub>（接 Day 12 轉換斷面，n = 3）</td></tr>
+</table></div>
+<div class="box tip">
+  <div class="box-title">出題趨勢觀察</div>
+  依法律人（LawPlayer）整理的考選部 91～114 年結構分析試題，剪應力相關題目雖不算多，但<strong>近年明顯升溫</strong>：剪力中心在 111、113 年兩度以 20 分整題出現，題目只給一張斷面圖、要你自己寫出剪力流分布再取矩——公式背了但不會推，就拿不到分。準備策略：① 槽形 e = 3b²/(h + 6b) 要會<strong>推導</strong>，不只是背；② 熟練「對稱斷面一眼判斷」，111 年那種兩個座標的題目可以先拿一半；③ 組合梁題（93、103 年）一定是「彎曲＋剪力＋接合」三關一起檢核，答案卷上每一關都要寫出「≤ 容許值 OK」或「不足」。結構設計科的 RC 梁剪力、鋼梁腹板剪力強度（V/(h<sub>w</sub>t<sub>w</sub>)）也用同一套觀念。
+</div>
+
+<!-- ============ 今日申論 ============ -->
+<h2>今日申論</h2>
+<div class="ex">
+  <div class="ex-title">練習題（自擬，非歷屆原題）</div>
+  <p>試解釋「剪力流（shear flow）」與「剪力中心（shear center）」之意義，並以槽形薄壁斷面為例，說明剪力中心為何不在形心、其位置如何求得，以及載重未通過剪力中心時對梁之影響。（20 分）</p>
+  <p>建議作答時間：15 分鐘。先自己寫，再看參考架構。</p>
+  <details><summary>看答題架構與參考答案</summary>
+    <p><strong>一、剪力流（約 5 分）</strong></p>
+    <ul>
+      <li>定義：沿梁軸每單位長度經由斷面上某一截線所傳遞之剪力，q = τ t = VQ/I，單位 N/mm。</li>
+      <li>由來：梁段兩斷面彎矩不同，切出之部分兩側正向應力合力不平衡，其差值由截線上之剪力平衡。</li>
+      <li>應用：組合梁接合件設計（釘距 s = nF/q、膠層與銲道強度）、薄壁斷面剪應力分析；薄壁交會點流入 = 流出。</li>
+    </ul>
+    <p><strong>二、剪力中心（約 4 分）</strong></p>
+    <ul>
+      <li>定義：橫向載重通過該點時，梁僅產生彎曲而不產生扭轉；即斷面上剪力流合力之作用點。僅與斷面幾何有關。</li>
+      <li>位置規則：雙對稱斷面與形心重合；單對稱斷面位於對稱軸上；由兩片薄板交成之斷面（角鋼、T 形）位於兩板中心線交點。</li>
+    </ul>
+    <p><strong>三、槽形斷面說明（約 8 分，附圖）</strong></p>
+    <ol>
+      <li>畫出斷面與剪力流：翼板 q 自自由端 0 線性增至角隅 q<sub>1</sub> = Vtbh/(2I)；腹板呈拋物線，中性軸最大。</li>
+      <li>翼板合力 F = Vtb²h/(4I)，上下翼板方向相反，形成力偶 F·h；腹板合力為 V。</li>
+      <li>剪力流之合力須為一個大小 V 之力，故其作用線須偏離腹板 e，使 V·e = F·h → e = tb²h²/(4I) = 3b²/(h + 6b)，位於腹板外側（翼板之反側）。</li>
+      <li>形心位於腹板內側，故剪力中心與形心不重合。</li>
+    </ol>
+    <p><strong>四、載重未通過剪力中心之影響（約 3 分）</strong></p>
+    <ul>
+      <li>產生扭矩 T = V × 偏心距，梁同時彎曲與扭轉，增加剪應力並產生扭轉角。</li>
+      <li>開口薄壁斷面抗扭剛度小（∝ t³），扭轉變形大，並可能誘發側向扭轉挫屈；實務上以拉桿、成對背靠背或改用閉口斷面改善。</li>
+    </ul>
+    <p><strong>寫作提醒</strong>：這題的分數在圖——一張槽形斷面，標上 q 的分布方向、F、V、e，再寫出 V·e = F·h，閱卷者立刻知道你懂。公式推導寫兩三行即可，不必從 τ = VQ/(Ib) 重推。</p>
+  </details>
+</div>
+
+<!-- ============ 明日預告 ============ -->
+<h2>明日預告</h2>
+<div class="box goal">
+  <div class="box-title">Day 14｜結構分析：組合應力——軸力加彎矩與偏心載重</div>
+  Day 8 的 P/A、Day 12 的 My/I、今天的 VQ/(Ib)，都是單一內力造成的應力。明天把它們疊加：構件同時受軸力與彎矩時 σ = P/A ± My/I，偏心載重則先換成「軸力＋彎矩」，再找中性軸位置與「斷面核心」（不產生拉應力的範圍）。110 年第 2 題（不對稱 I 型懸臂梁受偏心軸壓，求不產生張應力的偏心距）、114 年第 2 題（木梁以鋼纜支撐，求最大壓應力）都是這個題型。
+</div>
+
+<div class="nav-bottom"><a href="d012.html">← Day 12</a><a href="../index.html">回講義目錄</a><span class="meta">下一講：Day 14（明天中午上架）</span></div>
+
+</div>
+</body>
+</html>

@@ -106,5 +106,14 @@
   "title": "梁的彎曲應力",
   "minutes": 60,
   "file": "lessons/d012.html"
+ },
+ {
+  "id": "d013",
+  "day": 13,
+  "date": "2026-12-27",
+  "subject": "結構分析",
+  "title": "梁的剪應力、剪力流與剪力中心",
+  "minutes": 60,
+  "file": "lessons/d013.html"
  }
 ]
