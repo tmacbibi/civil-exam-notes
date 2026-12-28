@@ -115,5 +115,14 @@
   "title": "梁的剪應力、剪力流與剪力中心",
   "minutes": 60,
   "file": "lessons/d013.html"
+ },
+ {
+  "id": "d014",
+  "day": 14,
+  "date": "2026-12-28",
+  "subject": "結構分析",
+  "title": "組合應力：軸力加彎矩與偏心載重",
+  "minutes": 60,
+  "file": "lessons/d014.html"
  }
 ]

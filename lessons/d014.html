@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 14 組合應力：軸力加彎矩與偏心載重</title>
+<meta name="description" content="土木技師備考講義 Day 14｜結構分析：軸力與彎矩疊加 σ = N/A ± Mc/I、偏心載重、中性軸位置、斷面核心與基礎接觸壓力、雙向偏心">
+<meta name="theme-color" content="#b4532a">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar"><a href="../index.html">← 講義目錄</a><span class="meta">Day 14 / 120</span></div>
+
+<header class="lesson-head">
+  <div class="kicker">DAY 14 · 結構分析 · 第 14 章</div>
+  <h1>組合應力：軸力加彎矩與偏心載重</h1>
+  <div class="meta">約 60 分鐘｜2026-12-28｜對應考科：結構分析（包括材料力學與結構學）</div>
+  <div class="box goal">
+    <div class="box-title">今天學完你要會</div>
+    <ol>
+      <li>用疊加原理寫出 σ = N/A ± Mc/I，畫出「均勻＋三角形」的合成應力圖，並求出偏移後的中性軸位置。</li>
+      <li>把偏心載重換成「通過形心的軸力＋彎矩 M = P·e」，算出短柱斷面的最大、最小應力。</li>
+      <li>說明斷面核心的意義，記住矩形 h/6（中間三分之一）、圓形 d/8，並會求不對稱斷面上下兩側不同的核心界限。</li>
+      <li>用同一套觀念算基礎的接觸壓力，包含 e &gt; B/6 時基礎底部局部脫離的情形。</li>
+      <li>處理雙向偏心：四個角點應力、菱形核心與中性軸截距。</li>
+    </ol>
+  </div>
+  <div class="box">
+    <div class="box-title">時間分配（建議）</div>
+    <ul class="timeplan">
+      <li>§1 軸力＋彎矩的疊加與中性軸偏移：12 分鐘</li>
+      <li>§2 偏心軸力：短柱的應力分布：10 分鐘</li>
+      <li>§3 斷面核心與基礎接觸壓力：12 分鐘</li>
+      <li>§4 雙向偏心與雙向彎曲：10 分鐘</li>
+      <li>綜合例題、重點整理、今日申論：16 分鐘</li>
+    </ul>
+  </div>
+</header>
+
+<div class="box tip">
+  <div class="box-title">為什麼學這個</div>
+  真實構件很少只受一種內力：柱子的載重不會剛好壓在形心、斜纜拉住的梁同時有軸壓與彎矩、擋土牆與基腳的合力總是偏一邊。今天沒有新公式，只是把 Day 8 的 P/A 和 Day 12 的 My/I <strong>疊加</strong>，但這個疊加是歷屆常見的 25 分題：<strong>110 年第 2 題</strong>（不對稱 I 型懸臂梁受均布載重＋偏心軸壓，求不產生張應力的最小偏心距）、<strong>114 年第 2 題</strong>（木梁以鋼纜支撐，求最大壓應力）、<strong>106 年第 3 題</strong>（由應變量測反推偏心載重）。「斷面核心」與 e ≤ B/6 也是大地工程科基礎、擋土牆穩定的核心觀念，一次學會、兩科都用得到。
+</div>
+
+<!-- ============ §1 ============ -->
+<h2>§1 軸力＋彎矩的疊加與中性軸偏移</h2>
+
+<p>Day 4 學過<strong>疊加原理</strong>（principle of superposition）：材料在線彈性範圍、變形很小時，幾個載重一起作用的效果＝各自作用效果的和。斷面上同時有軸力 N 與彎矩 M 時，正向應力就是兩者相加：</p>
+<span class="eq">σ(y) = N / A − M y / I　（y 向上為正、拉為正；正彎矩使上緣受壓）</span>
+<p>考試時更實用的寫法是「大小分開算、拉壓用判斷」：</p>
+<span class="eq">σ<sub>上緣、下緣</sub> = ± N/A ± M c / I = ± N/A ± M / S</span>
+<p>N/A 在整個斷面均勻分布；My/I 呈線性、形心處為 0。兩者相加後是一條<strong>斜直線</strong>，但零應力點不再通過形心——中性軸移動了。令 σ = 0：</p>
+<span class="eq">y<sub>0</sub> = N I / (M A) = N r² / M　（r² = I/A，r 為迴轉半徑）</span>
+<p>軸壓力（N &lt; 0）配正彎矩時 y<sub>0</sub> &lt; 0，中性軸往下移，受壓區變大、受拉區變小；軸壓夠大時，中性軸甚至移出斷面，整個斷面都受壓——這就是<strong>預力混凝土</strong>用軸壓「抵消」彎曲拉應力的原理。</p>
+
+<div class="box term">
+  <div class="box-title">名詞小框｜組合應力（combined stress）</div>
+  構件同時承受兩種以上內力（軸力、彎矩、剪力、扭矩）時，把各自產生的應力在同一點疊加得到的應力狀態。今天處理的是「同方向的正向應力相加」（N/A 與 My/I）；正向應力與剪應力同時存在時，要靠明天的應力轉換求主應力。
+</div>
+
+<figure>
+<svg viewBox="0 0 620 270" role="img" aria-label="軸力均勻應力加上彎曲線性應力等於合成應力，中性軸下移">
+  <text x="20" y="24" class="hd">(a) N/A：均勻</text>
+  <text x="225" y="24" class="hd">(b) My/I：線性</text>
+  <text x="430" y="24" class="hd">(c) 疊加</text>
+  <!-- centroid line -->
+  <line x1="20" y1="130" x2="600" y2="130" class="dim"/>
+  <text x="22" y="124" class="mt">形心軸</text>
+  <!-- (a) -->
+  <line x1="110" y1="50" x2="110" y2="210" class="thin"/>
+  <rect x="86" y="50" width="24" height="160" class="area"/>
+  <line x1="86" y1="50" x2="86" y2="210" class="ld"/>
+  <text x="60" y="44" class="ldt">−6</text>
+  <text x="96" y="232" class="mt">全斷面受壓</text>
+  <text x="168" y="135" class="hd">＋</text>
+  <!-- (b) -->
+  <line x1="300" y1="50" x2="300" y2="210" class="thin"/>
+  <polygon points="300,50 252,50 300,130" class="area"/>
+  <polygon points="300,130 348,210 300,210" class="rxf" opacity="0.25"/>
+  <line x1="252" y1="50" x2="348" y2="210" class="ld"/>
+  <text x="232" y="44" class="ldt">−12</text>
+  <text x="340" y="228" class="rxt">+12</text>
+  <text x="308" y="126" class="mt">0</text>
+  <text x="385" y="135" class="hd">＝</text>
+  <!-- (c) -->
+  <line x1="520" y1="50" x2="520" y2="210" class="thin"/>
+  <polygon points="520,50 448,50 520,170" class="area"/>
+  <polygon points="520,170 544,210 520,210" class="rxf" opacity="0.25"/>
+  <line x1="448" y1="50" x2="544" y2="210" class="ld"/>
+  <text x="430" y="44" class="ldt">−18（壓）</text>
+  <text x="530" y="228" class="rxt">+6（拉）</text>
+  <line x1="430" y1="170" x2="600" y2="170" class="thin" stroke-dasharray="6 3"/>
+  <text x="552" y="164" class="hd">中性軸</text>
+  <line x1="590" y1="130" x2="590" y2="170" class="dim"/>
+  <text x="532" y="192" class="mt">下移 75 mm</text>
+  <text x="310" y="258" text-anchor="middle" class="mt">單位 MPa；紅色＝壓、藍色＝拉（例題 14-1：N = −360 kN、M = +36 kN·m，200 × 300 mm）</text>
+</svg>
+<figcaption>圖 1　軸力的均勻應力加上彎曲的線性應力，合成一條斜直線；零應力點（中性軸）離開形心</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 14-1　受軸壓的簡支梁</div>
+  <p>矩形斷面簡支梁 b × h = 200 × 300 mm，跨長 6 m，承受 8 kN/m 均布載重；梁另以通過形心的鋼腱施加 360 kN 軸壓力。求 (1) 跨中斷面上、下緣應力；(2) 中性軸位置；(3) 要使下緣恰好不受拉，軸壓力需多大？</p>
+  <details><summary>看解答</summary>
+    <p>斷面性質：A = 200 × 300 = 60 000 mm²；S = bh²/6 = 200 × 300²/6 = 3.0 × 10⁶ mm³。</p>
+    <p>跨中彎矩：M = wL²/8 = 8 × 6²/8 = 36 kN·m（正彎矩，上壓下拉）。</p>
+    <span class="eq">N/A = 360 000 / 60 000 = 6 MPa（壓）；M/S = 36 × 10⁶ / 3.0 × 10⁶ = 12 MPa</span>
+    <p>(1) 上緣：−6 − 12 = −18 MPa；下緣：−6 + 12 = +6 MPa。</p>
+    <p>(2) r² = h²/12 = 7 500 mm²：</p>
+    <span class="eq">y<sub>0</sub> = N r² / M = (−360 000)(7 500) / (36 × 10⁶) = −75 mm</span>
+    <p>(3) 下緣不受拉：N/A ≥ M/S → N ≥ 12 × 60 000 = 720 000 N。</p>
+    <p class="ans">答：(1) 上緣 18 MPa（壓）、下緣 6 MPa（拉）；(2) 中性軸在形心下方 75 mm；(3) N ≥ 720 kN。</p>
+    <p><strong>檢核</strong>：上下緣平均 (−18 + 6)/2 = −6 MPa = N/A ✓；從 −18 線性變到 +6，零點在全深的 18/24 = 3/4 處，即距上緣 225 mm、形心下方 75 mm ✓。</p>
+  </details>
+</div>
+
+<p>同時受軸力與橫向彎曲的構件，在結構上有個專門的名字：</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜梁柱（beam-column）</div>
+  同時承受明顯軸力與彎矩的構件，例如剛架的柱、斜纜拉住的梁、受側向土壓的樁。軸力小、變形小時可直接用 σ = N/A ± Mc/I 疊加（一階分析）；軸壓大而細長時，側向變位 δ 會讓軸力再產生附加彎矩 P·δ（二次效應），疊加就不再準確——Day 16 柱的挫屈會接著談。
+</div>
+
+<div class="ex">
+  <div class="ex-title">例題 14-2　纜索支撐梁的最大壓應力（延續 Day 1、Day 2 綜合例題 A，仿 114 年第 2 題型式，數字自編）</div>
+  <p>Day 1、Day 2 的水平梁 AB 長 6 m，A 鉸接於牆，B 以斜纜索拉住；已求得全梁軸力 N = −16 kN（壓），最大彎矩 M = 20 kN·m（正彎矩，位於 9 kN 載重處 x = 4 m）。若梁為 200 × 200 mm 方形木梁，求該斷面的最大壓應力與最大拉應力。</p>
+  <details><summary>看解答</summary>
+    <p>A = 200 × 200 = 40 000 mm²；S = 200 × 200²/6 = 1.333 × 10⁶ mm³。</p>
+    <span class="eq">N/A = 16 000 / 40 000 = 0.4 MPa（壓）；M/S = 20 × 10⁶ / 1.333 × 10⁶ = 15.0 MPa</span>
+    <span class="eq">上緣：−0.4 − 15.0 = −15.4 MPa；下緣：−0.4 + 15.0 = +14.6 MPa</span>
+    <p class="ans">答：最大壓應力 15.4 MPa（x = 4 m 斷面上緣）；最大拉應力 14.6 MPa（同斷面下緣）。</p>
+    <p><strong>檢核</strong>：上下緣平均 (−15.4 + 14.6)/2 = −0.4 MPa = N/A ✓。軸力只占 0.4 MPa，彎矩才是主角——這種梁的軸力「看起來很小」，但題目問最大壓應力時漏掉它就會被扣分。114 年原題要求 B、C 兩點，作法相同：每一點都先求該斷面的 N 與 M，再疊加。</p>
+  </details>
+</div>
+
+<!-- ============ §2 ============ -->
+<h2>§2 偏心軸力：短柱的應力分布</h2>
+
+<p>軸力 P 的作用線若偏離形心一段距離 e，可以用「力的平移」把它換成<strong>通過形心的同一個 P，再加一個力偶 M = P·e</strong>（Day 1：把力平移時要補上它對新位置的力矩）。於是偏心載重就變成 §1 的「軸力＋彎矩」：</p>
+<span class="eq">σ = P/A ± P e c / I = (P/A)(1 ± e c / r²)</span>
+<span class="eq">矩形斷面（偏心方向深度 h）：σ = (P/A)(1 ± 6e/h)</span>
+<p>載重那一側應力較大；e 越大，另一側越小，<strong>e = h/6 時另一側恰好為 0</strong>，再偏下去就出現拉應力。中性軸位置由 σ = 0 得到：</p>
+<span class="eq">y<sub>0</sub> = −r² / e　（在載重的另一側，距形心 r²/e）</span>
+<p>e 很小時 y<sub>0</sub> 很大（中性軸在斷面外很遠，全斷面受壓）；e 越大，中性軸越靠近斷面。這個「e 和 y<sub>0</sub> 互為反比」的關係，§4 的雙向偏心還會用到。</p>
+
+<div class="box term">
+  <div class="box-title">名詞小框｜偏心載重（eccentric load）・偏心距（eccentricity, e）</div>
+  作用線平行於構件軸、但不通過斷面形心的軸向載重；作用線到形心的距離稱為偏心距 e。偏心載重等於「通過形心的軸力 P」加上「彎矩 P·e」，且這個彎矩沿構件全長不變。<br>易混淆：偏心距是到<strong>形心</strong>的距離，不是到斷面邊緣；不對稱斷面要先求形心（Day 11）。
+</div>
+
+<div class="box term">
+  <div class="box-title">名詞小框｜短柱（short column）</div>
+  長度相對斷面很小、受壓時不會挫屈的柱，破壞由材料強度控制，可直接用 σ = P/A ± Mc/I 計算。細長柱（slender column）則會在應力達到強度前先側向挫屈，Day 16 再談。
+</div>
+
+<figure>
+<svg viewBox="0 0 620 300" role="img" aria-label="偏心載重等效為軸力加彎矩，柱底應力呈梯形分布">
+  <defs>
+    <marker id="a2L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+  </defs>
+  <text x="20" y="22" class="hd">(a) 偏心載重</text>
+  <rect x="60" y="80" width="80" height="170" class="sup"/>
+  <line x1="100" y1="60" x2="100" y2="270" class="dim"/>
+  <line x1="120" y1="30" x2="120" y2="76" class="ld" stroke-width="3" marker-end="url(#a2L)"/>
+  <text x="126" y="44" class="ldt hd">P</text>
+  <line x1="100" y1="66" x2="120" y2="66" class="thin"/>
+  <text x="100" y="62" class="mt">e</text>
+  <line x1="44" y1="256" x2="156" y2="256" class="gnd"/>
+  <text x="100" y="290" text-anchor="middle" class="mt">h = 400 mm</text>
+  <text x="182" y="170" class="hd">＝</text>
+
+  <text x="215" y="22" class="hd">(b) 軸力＋彎矩</text>
+  <rect x="235" y="80" width="80" height="170" class="sup"/>
+  <line x1="275" y1="60" x2="275" y2="270" class="dim"/>
+  <line x1="275" y1="30" x2="275" y2="76" class="ld" stroke-width="3" marker-end="url(#a2L)"/>
+  <text x="281" y="44" class="ldt hd">P</text>
+  <path d="M 248 66 A 30 22 0 0 1 302 66" class="ld" marker-end="url(#a2L)"/>
+  <text x="304" y="58" class="ldt">M = P·e</text>
+  <line x1="219" y1="256" x2="331" y2="256" class="gnd"/>
+
+  <text x="390" y="22" class="hd">(c) 柱底斷面應力</text>
+  <line x1="420" y1="120" x2="580" y2="120" class="st"/>
+  <polygon points="420,120 580,120 580,190 420,130" class="area"/>
+  <line x1="420" y1="130" x2="580" y2="190" class="ld"/>
+  <line x1="500" y1="104" x2="500" y2="200" class="dim"/>
+  <text x="492" y="98" class="mt">形心</text>
+  <text x="396" y="150" class="ldt">2.5</text>
+  <text x="570" y="210" class="ldt">17.5</text>
+  <text x="424" y="232" class="mt">σ = (P/A)(1 ± 6e/h)，單位 MPa（壓）</text>
+  <text x="424" y="252" class="mt">載重那一側應力大</text>
+  <text x="424" y="272" class="mt">e = h/6 時另一側為 0</text>
+</svg>
+<figcaption>圖 2　偏心載重＝通過形心的 P＋彎矩 P·e；柱底應力呈梯形（例題 14-3：P = 1 200 kN、e = 50 mm）</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 14-3　偏心受壓短柱</div>
+  <p>矩形短柱斷面 300 × 400 mm，承受 P = 1 200 kN 壓力，作用點在 400 mm 方向偏離形心 e = 50 mm。求 (1) 柱斷面最大與最小應力；(2) 中性軸位置；(3) 斷面不出現拉應力的最大偏心距。</p>
+  <details><summary>看解答</summary>
+    <p>A = 300 × 400 = 120 000 mm²；S = 300 × 400²/6 = 8.0 × 10⁶ mm³；M = 1 200 × 0.05 = 60 kN·m。</p>
+    <span class="eq">P/A = 1 200 000 / 120 000 = 10 MPa；M/S = 60 × 10⁶ / 8.0 × 10⁶ = 7.5 MPa</span>
+    <span class="eq">σ<sub>max</sub> = 10 + 7.5 = 17.5 MPa（壓）；σ<sub>min</sub> = 10 − 7.5 = 2.5 MPa（壓）</span>
+    <p>(2) r² = h²/12 = 400²/12 = 13 333 mm²；y<sub>0</sub> = r²/e = 13 333/50 = 266.7 mm，在載重另一側、形心外 266.7 mm——已在斷面外（半深只有 200 mm），所以全斷面受壓。</p>
+    <p>(3) 1 − 6e/h = 0 → e = h/6 = 66.7 mm。</p>
+    <p class="ans">答：(1) σ<sub>max</sub> = 17.5 MPa、σ<sub>min</sub> = 2.5 MPa，皆為壓；(2) 中性軸在載重另一側、距形心 266.7 mm（斷面外）；(3) e<sub>max</sub> = 66.7 mm。</p>
+    <p><strong>檢核</strong>：公式法 (P/A)(1 ± 6e/h) = 10(1 ± 0.75) = 17.5、2.5 ✓。應力合力：平均 (17.5 + 2.5)/2 = 10 MPa × A = 1 200 kN ✓。</p>
+  </details>
+</div>
+
+<div class="box tip">
+  <div class="box-title">反過來用：合力要通過哪裡才不彎曲？</div>
+  偏心距 e = 0 才沒有彎矩，所以「只產生均勻應力」等於「合力通過形心」。兩種材料組成的斷面，形心要用 E 加權（Day 11 綜合例題 B）——這正是 106 年第 2 題問的「僅承受均勻軸壓時的偏心距 e」。
+</div>
+
+<!-- ============ §3 ============ -->
+<h2>§3 斷面核心與基礎接觸壓力</h2>
+
+<p>磚石、無筋混凝土、基礎底下的土壤都<strong>不能受拉</strong>。對這類構件，設計條件就是「載重點不能離形心太遠」。把 §2 另一側應力 = 0 的條件寫成一般式：載重偏向某一側 e，遠側（距形心 c<sub>遠</sub>）的應力為</p>
+<span class="eq">σ<sub>遠側</sub> = P/A − P e c<sub>遠</sub> / I ≥ 0　→　e ≤ I / (A c<sub>遠</sub>) = r² / c<sub>遠</sub></span>
+<p>每個方向都有這樣一個界限，圍起來的區域就是斷面核心：</p>
+<ul>
+  <li><strong>矩形</strong>：e ≤ h/6、b/6，核心是對角線長 h/3 與 b/3 的<strong>菱形</strong>（兩向同時偏心時見 §4）。沿單一方向就是「載重落在中間三分之一」。</li>
+  <li><strong>實心圓</strong>：r² = d²/16，c = d/2 → e ≤ d/8，核心是直徑 d/4 的同心圓。</li>
+  <li><strong>不對稱斷面</strong>：上下兩側的界限不同，要分別用 I/(A c<sub>下</sub>) 和 I/(A c<sub>上</sub>) 計算。注意：往上偏的界限由「下緣」控制，所以核心往形心較遠那一側（c 較大的對側）伸得比較短。</li>
+</ul>
+
+<div class="box term">
+  <div class="box-title">名詞小框｜斷面核心（kern / core of section）</div>
+  斷面上的一個區域：壓力作用點落在這個區域內（含邊界）時，整個斷面只有壓應力、沒有拉應力。界限 e = r²/c 只與斷面幾何有關，與載重大小無關。<br><strong>中間三分之一法則</strong>（middle-third rule）：矩形斷面沿單一方向，合力落在中間 1/3 內就不產生拉應力；擋土牆、重力壩、基腳的檢核都用它。
+</div>
+
+<figure>
+<svg viewBox="0 0 640 300" role="img" aria-label="矩形、圓形與T形斷面的斷面核心">
+  <text x="20" y="22" class="hd">(a) 矩形：菱形</text>
+  <rect x="40" y="60" width="160" height="180" class="sup"/>
+  <line x1="120" y1="48" x2="120" y2="252" class="dim"/>
+  <line x1="28" y1="150" x2="212" y2="150" class="dim"/>
+  <polygon points="120,120 146.7,150 120,180 93.3,150" class="area"/>
+  <polygon points="120,120 146.7,150 120,180 93.3,150" class="ld" fill="none"/>
+  <text x="126" y="116" class="ldt">h/6</text>
+  <text x="150" y="146" class="ldt">b/6</text>
+  <text x="120" y="270" text-anchor="middle" class="mt">b（橫向）× h（縱向）</text>
+
+  <text x="235" y="22" class="hd">(b) 實心圓：d/8</text>
+  <circle cx="320" cy="150" r="80" class="sup"/>
+  <circle cx="320" cy="150" r="20" class="area"/>
+  <circle cx="320" cy="150" r="20" class="ld" fill="none"/>
+  <line x1="320" y1="150" x2="340" y2="150" class="thin"/>
+  <text x="300" y="186" class="ldt">半徑 d/8</text>
+  <text x="320" y="270" text-anchor="middle" class="mt">核心直徑 d/4</text>
+
+  <text x="440" y="22" class="hd">(c) T 形：上下不同</text>
+  <rect x="460" y="60" width="100" height="30" class="sup"/>
+  <rect x="500" y="90" width="20" height="150" class="sup"/>
+  <line x1="450" y1="120" x2="600" y2="120" class="dim"/>
+  <line x1="510" y1="95" x2="510" y2="170" class="ld" stroke-width="5"/>
+  <line x1="560" y1="95" x2="600" y2="95" class="thin"/>
+  <line x1="530" y1="170" x2="600" y2="170" class="thin"/>
+  <text x="566" y="90" class="ldt">↑ 50 mm</text>
+  <text x="566" y="186" class="ldt">↓ 100 mm</text>
+  <text x="566" y="116" class="mt">形心</text>
+  <text x="440" y="262" class="mt">翼板 200 × 60、腹板 40 × 300</text>
+  <text x="440" y="280" class="mt">形心距底 240 mm、距頂 120 mm</text>
+</svg>
+<figcaption>圖 3　斷面核心（紅色）：壓力作用點落在其中，全斷面受壓。矩形為菱形、圓形為 d/4 圓；T 形沿對稱軸上下界限不同（例題 14-4）</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 14-4　T 形短柱的核心與應力</div>
+  <p>T 形短柱：翼板 200 × 60 mm 在上、腹板 40 × 300 mm 在下，總深 360 mm。承受 P = 720 kN 壓力，作用在對稱軸上。(1) 求形心、I 及沿對稱軸的核心上、下界限；(2) 若載重在形心下方 80 mm（偏向腹板端），求上、下緣應力。</p>
+  <details><summary>看解答</summary>
+    <p>(1) 以底緣為基準（表格法）：翼板 A = 12 000 mm²、ȳ = 330 mm；腹板 A = 12 000 mm²、ȳ = 150 mm。</p>
+    <span class="eq">A = 24 000 mm²；ȳ = (12 000 × 330 + 12 000 × 150) / 24 000 = 240 mm（距底），c<sub>上</sub> = 120 mm</span>
+    <span class="eq">I = [200 × 60³/12 + 12 000 × 90²] + [40 × 300³/12 + 12 000 × 90²] = 100.8 × 10⁶ + 187.2 × 10⁶ = 288 × 10⁶ mm⁴</span>
+    <p>r² = I/A = 12 000 mm²。</p>
+    <span class="eq">往上偏（下緣控制）：e ≤ r²/c<sub>下</sub> = 12 000/240 = 50 mm；往下偏（上緣控制）：e ≤ r²/c<sub>上</sub> = 12 000/120 = 100 mm</span>
+    <p>(2) e = 80 mm &lt; 100 mm，在核心內，應全斷面受壓。M = 720 × 0.08 = 57.6 kN·m（使下緣更壓）。</p>
+    <span class="eq">P/A = 720 000 / 24 000 = 30 MPa</span>
+    <span class="eq">下緣：30 + 57.6 × 10⁶ × 240 / 288 × 10⁶ = 30 + 48 = 78 MPa（壓）</span>
+    <span class="eq">上緣：30 − 57.6 × 10⁶ × 120 / 288 × 10⁶ = 30 − 24 = 6 MPa（壓）</span>
+    <p class="ans">答：(1) 形心距底 240 mm、I = 288 × 10⁶ mm⁴；核心沿對稱軸自形心往上 50 mm、往下 100 mm。(2) 下緣 78 MPa（壓）、上緣 6 MPa（壓）。</p>
+    <p><strong>檢核</strong>：上緣仍為壓、且 e = 80 接近 100 時上緣應趨近 0：30(1 − 80/100) = 6 MPa ✓（因為 Pec<sub>上</sub>/I ÷ P/A = e/100）。也驗證了「核心往翼板方向反而比較短」：翼板側面積大、形心靠上，下緣離形心遠（240 mm），很容易被拉。110 年第 2 題的不對稱 I 型梁就要這樣分兩側處理。</p>
+  </details>
+</div>
+
+<h3>同一套觀念：基礎的接觸壓力</h3>
+<p>基腳把柱載重傳給土壤，土壤只能「推」不能「拉」。條形基礎（取每公尺長）寬 B、合力 P 偏心 e 時，基底壓力就是矩形斷面的偏心公式：</p>
+<span class="eq">e ≤ B/6：q<sub>max, min</sub> = (P/B)(1 ± 6e/B)</span>
+<span class="eq">e &gt; B/6：基底局部脫離，接觸寬度 = 3(B/2 − e)，q<sub>max</sub> = 4P / [3(B − 2e)]</span>
+<p>第二式的由來：土壤壓力變成三角形，三角形的合力（面積）必須等於 P、且合力位置（距趾端 1/3 接觸寬度）必須和 P 的作用線重合，所以接觸寬度 = 3 × (B/2 − e)，q<sub>max</sub> = 2P / 接觸寬度。</p>
+
+<div class="box term">
+  <div class="box-title">名詞小框｜接觸壓力（contact pressure）</div>
+  基礎底面與土壤之間的壓應力，單位 kPa（kN/m²）。剛性基礎在偏心載重下近似直線分布；最大值要小於土壤容許承載力，且一般要求合力落在中間三分之一（e ≤ B/6），避免基底與土壤分離。大地工程科「基礎工程」與擋土牆穩定分析會一再出現。
+</div>
+
+<figure>
+<svg viewBox="0 0 640 260" role="img" aria-label="基礎接觸壓力在三種偏心距下的分布">
+  <defs>
+    <marker id="a4L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="a4R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+  </defs>
+  <!-- (a) -->
+  <text x="20" y="22" class="hd">(a) e &lt; B/6：梯形</text>
+  <rect x="30" y="90" width="160" height="20" class="sup"/>
+  <rect x="100" y="55" width="20" height="35" class="sup"/>
+  <line x1="110" y1="80" x2="110" y2="125" class="dim"/>
+  <line x1="131" y1="36" x2="131" y2="86" class="ld" stroke-width="3" marker-end="url(#a4L)"/>
+  <text x="138" y="50" class="ldt">P</text>
+  <polygon points="30,110 190,110 190,178 30,118" class="rxf" opacity="0.2"/>
+  <line x1="30" y1="118" x2="190" y2="178" class="rx"/>
+  <g class="rx"><line x1="60" y1="129" x2="60" y2="113" marker-end="url(#a4R)"/><line x1="110" y1="148" x2="110" y2="113" marker-end="url(#a4R)"/><line x1="160" y1="167" x2="160" y2="113" marker-end="url(#a4R)"/></g>
+  <text x="20" y="200" class="rxt">40 kPa</text>
+  <text x="150" y="200" class="rxt">360 kPa</text>
+  <text x="110" y="232" text-anchor="middle" class="mt">B = 3 m、e = 0.4 m</text>
+  <!-- (b) -->
+  <text x="225" y="22" class="hd">(b) e = B/6：三角形</text>
+  <rect x="240" y="90" width="160" height="20" class="sup"/>
+  <rect x="310" y="55" width="20" height="35" class="sup"/>
+  <line x1="320" y1="80" x2="320" y2="125" class="dim"/>
+  <line x1="346.7" y1="36" x2="346.7" y2="86" class="ld" stroke-width="3" marker-end="url(#a4L)"/>
+  <text x="352" y="50" class="ldt">P</text>
+  <polygon points="240,110 400,110 400,180" class="rxf" opacity="0.2"/>
+  <line x1="240" y1="110" x2="400" y2="180" class="rx"/>
+  <g class="rx"><line x1="300" y1="136" x2="300" y2="113" marker-end="url(#a4R)"/><line x1="360" y1="163" x2="360" y2="113" marker-end="url(#a4R)"/></g>
+  <text x="236" y="132" class="rxt">0</text>
+  <text x="320" y="200" class="rxt">2P/B</text>
+  <text x="320" y="232" text-anchor="middle" class="mt">合力在中間三分之一邊界</text>
+  <!-- (c) -->
+  <text x="430" y="22" class="hd">(c) e &gt; B/6：局部脫離</text>
+  <rect x="450" y="90" width="160" height="20" class="sup"/>
+  <rect x="520" y="55" width="20" height="35" class="sup"/>
+  <line x1="530" y1="80" x2="530" y2="125" class="dim"/>
+  <line x1="570" y1="36" x2="570" y2="86" class="ld" stroke-width="3" marker-end="url(#a4L)"/>
+  <text x="576" y="50" class="ldt">P</text>
+  <polygon points="490,110 610,110 610,196" class="rxf" opacity="0.2"/>
+  <line x1="490" y1="110" x2="610" y2="196" class="rx"/>
+  <g class="rx"><line x1="540" y1="146" x2="540" y2="113" marker-end="url(#a4R)"/><line x1="590" y1="182" x2="590" y2="113" marker-end="url(#a4R)"/></g>
+  <text x="452" y="132" class="mt">脫離</text>
+  <line x1="490" y1="214" x2="610" y2="214" class="dim"/>
+  <text x="496" y="232" class="mt">接觸寬 3(B/2 − e)</text>
+  <text x="600" y="206" class="rxt">q<tspan dy="3" font-size="10">max</tspan></text>
+  <text x="320" y="254" text-anchor="middle" class="mt">土壤只能受壓：合力越偏，最大壓力越大；超過 B/6 後一部分基底與土壤分開</text>
+</svg>
+<figcaption>圖 4　基礎接觸壓力（藍色）隨偏心距變化：梯形 → 三角形 → 局部脫離的三角形</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 14-5　條形基礎的接觸壓力</div>
+  <p>條形基礎寬 B = 3 m，每公尺長承受合力 P = 600 kN（已含基礎自重）。求 (1) e = 0.4 m；(2) e = 0.75 m 時的基底最大、最小接觸壓力。</p>
+  <details><summary>看解答</summary>
+    <p>B/6 = 0.5 m。</p>
+    <p>(1) e = 0.4 m &lt; 0.5 m，全面接觸：</p>
+    <span class="eq">q = (600/3)(1 ± 6 × 0.4/3) = 200(1 ± 0.8) = 360 kPa、40 kPa</span>
+    <p>(2) e = 0.75 m &gt; 0.5 m，局部脫離：</p>
+    <span class="eq">接觸寬度 = 3(1.5 − 0.75) = 2.25 m；q<sub>max</sub> = 4 × 600 / [3(3 − 1.5)] = 533.3 kPa；q<sub>min</sub> = 0</span>
+    <p class="ans">答：(1) q<sub>max</sub> = 360 kPa、q<sub>min</sub> = 40 kPa；(2) q<sub>max</sub> = 533.3 kPa，基底有 3 − 2.25 = 0.75 m 寬與土壤脫離。</p>
+    <p><strong>檢核</strong>：(2) 三角形合力 ½ × 533.3 × 2.25 = 600 kN ✓；合力距趾端 2.25/3 = 0.75 m，等於 B/2 − e = 1.5 − 0.75 = 0.75 m ✓。若誤用 (P/B)(1 − 6e/B) 會得到 −100 kPa 的「拉力」，而土壤不能受拉——這是常見錯誤。</p>
+  </details>
+</div>
+
+<!-- ============ §4 ============ -->
+<h2>§4 雙向偏心與雙向彎曲</h2>
+
+<p>柱子的載重點常同時偏離兩個主軸：P 作用在 (e<sub>x</sub>, e<sub>y</sub>)。換成形心處的 P，加上兩個彎矩 M<sub>x</sub> = P·e<sub>y</sub>（繞 x 軸）、M<sub>y</sub> = P·e<sub>x</sub>（繞 y 軸），三者疊加：</p>
+<span class="eq">σ = P/A ± M<sub>x</sub> y / I<sub>x</sub> ± M<sub>y</sub> x / I<sub>y</sub></span>
+<span class="eq">矩形四個角點：σ = (P/A)(1 ± 6e<sub>x</sub>/b ± 6e<sub>y</sub>/h)</span>
+<p>最大應力在載重所在象限的角點，最小在對角。不產生拉應力的條件，就是對角那一點 ≥ 0：</p>
+<span class="eq">|e<sub>x</sub>| / (b/6) + |e<sub>y</sub>| / (h/6) ≤ 1　（菱形核心）</span>
+<p>中性軸是一條斜線，與兩軸的截距和 §2 一樣是「迴轉半徑平方除以偏心距」：</p>
+<span class="eq">x<sub>0</sub> = −r<sub>y</sub>² / e<sub>x</sub>，　y<sub>0</sub> = −r<sub>x</sub>² / e<sub>y</sub></span>
+
+<div class="box term">
+  <div class="box-title">名詞小框｜雙向彎曲（biaxial bending）・非對稱彎曲（unsymmetric bending）</div>
+  <strong>雙向彎曲</strong>：斷面同時承受繞兩個主軸的彎矩 M<sub>x</sub>、M<sub>y</sub>，應力為兩者分別計算後疊加。<br><strong>非對稱彎曲</strong>：彎矩向量不沿斷面主軸（例如斜放的梁、屋頂的桁條），要先把 M 分解成主軸分量 M cos θ、M sin θ 再疊加；此時中性軸<strong>不垂直</strong>於載重平面（除非 I<sub>x</sub> = I<sub>y</sub>），梁會往斜側方向撓曲。
+</div>
+
+<figure>
+<svg viewBox="0 0 600 300" role="img" aria-label="雙向偏心柱斷面的載重點、菱形核心、中性軸與角點應力">
+  <defs>
+    <marker id="a5M" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="fill:var(--muted)"/></marker>
+  </defs>
+  <rect x="120" y="25" width="160" height="240" class="sup"/>
+  <polygon points="120,185 120,265 173.3,265" class="rxf" opacity="0.25"/>
+  <line x1="100" y1="145" x2="300" y2="145" class="thin" marker-end="url(#a5M)"/>
+  <line x1="200" y1="280" x2="200" y2="12" class="thin" marker-end="url(#a5M)"/>
+  <text x="304" y="150">x</text><text x="206" y="18">y</text>
+  <polygon points="200,105 226.7,145 200,185 173.3,145" class="ld" fill="none" stroke-dasharray="4 3"/>
+  <circle cx="220" cy="115" r="5" class="ldf"/>
+  <text x="228" y="110" class="ldt hd">P</text>
+  <line x1="200" y1="115" x2="220" y2="115" class="dim"/>
+  <line x1="220" y1="145" x2="220" y2="115" class="dim"/>
+  <line x1="106.7" y1="165" x2="190" y2="290" class="thin" stroke-dasharray="7 4"/>
+  <text x="58" y="210" class="hd">中性軸</text>
+  <text x="124" y="258" class="rxt">拉</text>
+  <text x="246" y="20" class="ldt">15（壓）</text>
+  <text x="96" y="20" class="mt">6（壓）</text>
+  <text x="286" y="280" class="mt">6（壓）</text>
+  <text x="70" y="282" class="rxt">−3（拉）</text>
+  <text x="330" y="60">b = 400 mm（x 向）</text>
+  <text x="330" y="82">h = 600 mm（y 向）</text>
+  <text x="330" y="104">P = 1 440 kN</text>
+  <text x="330" y="126">e<tspan dy="3" font-size="11">x</tspan><tspan dy="-3"> = 50 mm，e</tspan><tspan dy="3" font-size="11">y</tspan><tspan dy="-3"> = 75 mm</tspan></text>
+  <text x="330" y="160" class="mt">虛線菱形＝斷面核心</text>
+  <text x="330" y="180" class="mt">50/66.7 + 75/100 = 1.5 &gt; 1</text>
+  <text x="330" y="200" class="mt">載重在核心外 → 對角出現拉應力</text>
+  <text x="330" y="230" class="mt">角點應力單位 MPa</text>
+</svg>
+<figcaption>圖 5　雙向偏心：載重點 P 落在菱形核心外，中性軸切過左下角，該角落受拉（例題 14-6）</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 14-6　雙向偏心柱的角點應力</div>
+  <p>矩形柱 b × h = 400 × 600 mm（b 沿 x、h 沿 y），P = 1 440 kN 作用於 e<sub>x</sub> = 50 mm、e<sub>y</sub> = 75 mm。求 (1) 四個角點應力；(2) 中性軸截距；(3) 判斷載重是否在核心內。</p>
+  <details><summary>看解答</summary>
+    <p>A = 240 000 mm²；S<sub>x</sub> = bh²/6 = 400 × 600²/6 = 24 × 10⁶ mm³；S<sub>y</sub> = hb²/6 = 600 × 400²/6 = 16 × 10⁶ mm³。</p>
+    <span class="eq">P/A = 6 MPa；M<sub>x</sub> = 1 440 × 0.075 = 108 kN·m → M<sub>x</sub>/S<sub>x</sub> = 4.5 MPa；M<sub>y</sub> = 1 440 × 0.05 = 72 kN·m → M<sub>y</sub>/S<sub>y</sub> = 4.5 MPa</span>
+    <p>(1) 以壓為正：</p>
+    <span class="eq">(+x, +y)：6 + 4.5 + 4.5 = 15；(−x, +y)：6 − 4.5 + 4.5 = 6；(+x, −y)：6 + 4.5 − 4.5 = 6；(−x, −y)：6 − 4.5 − 4.5 = −3</span>
+    <p>(2) r<sub>y</sub>² = b²/12 = 13 333 mm²，r<sub>x</sub>² = h²/12 = 30 000 mm²：</p>
+    <span class="eq">x<sub>0</sub> = −13 333 / 50 = −266.7 mm；y<sub>0</sub> = −30 000 / 75 = −400 mm</span>
+    <p>(3) 50/66.7 + 75/100 = 0.75 + 0.75 = 1.5 &gt; 1，載重在核心外。</p>
+    <p class="ans">答：(1) 載重象限角點 15 MPa（壓），相鄰兩角 6 MPa（壓），對角 3 MPa（拉）；(2) 中性軸過 (−266.7, 0) 與 (0, −400) mm；(3) 在核心外，所以左下角受拉。</p>
+    <p><strong>檢核</strong>：四角平均 (15 + 6 + 6 − 3)/4 = 6 MPa = P/A ✓。中性軸方程式 6 + 4.5(y/300) + 4.5(x/200) = 0，代入角點 (−200, −300) 得 −3 &lt; 0，代入 (−200, 0) 得 1.5 &gt; 0，所以中性軸確實切過左下角附近的兩條邊 ✓。</p>
+  </details>
+</div>
+
+<div class="box key">
+  <div class="box-title">常見失分點</div>
+  <ul>
+    <li>偏心距量到斷面邊緣而不是形心；不對稱斷面忘了先求形心。</li>
+    <li>疊加時拉、壓號混亂。建議每一項先寫大小，再在旁邊註明「上壓下拉」，最後才加減。</li>
+    <li>不對稱斷面的核心只算一個值。上、下界限分別是 r²/c<sub>下</sub> 與 r²/c<sub>上</sub>。</li>
+    <li>基礎 e &gt; B/6 還用 (P/B)(1 − 6e/B)，算出土壤「受拉」。</li>
+    <li>斜向彎矩直接用 Mc/I。要先分解到兩個主軸，再分別計算後疊加。</li>
+  </ul>
+</div>
+
+<!-- ============ 綜合例題 ============ -->
+<h2>綜合例題</h2>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 A　懸臂梁＋偏心軸壓：不產生張應力的最小偏心距（仿 110 年第 2 題型式，數字自編）</div>
+  <p>懸臂梁長 L = 4 m，A 端固定、B 端自由，矩形斷面 b × h = 300 × 600 mm。全長承受 w = 36 kN/m 向下均布載重；B 端以端板施加 P = 1 800 kN 水平軸壓力，作用點位於形心<strong>上方</strong> e 處。不計自重與二次效應。</p>
+  <p>(1) 求全梁不產生張應力的最小偏心距 e<sub>min</sub>，以及 e 的容許範圍；(2) 在 e = e<sub>min</sub> 時求最大壓應力及位置；(3) 若 P 通過形心（e = 0），固定端最大拉應力為多少？</p>
+  <figure>
+  <svg viewBox="0 0 620 250" role="img" aria-label="懸臂梁受均布載重與自由端偏心軸壓">
+    <defs>
+      <marker id="a6L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    </defs>
+    <line x1="60" y1="70" x2="60" y2="200" class="st"/>
+    <g class="gnd"><line x1="60" y1="80" x2="48" y2="92"/><line x1="60" y1="105" x2="48" y2="117"/><line x1="60" y1="130" x2="48" y2="142"/><line x1="60" y1="155" x2="48" y2="167"/><line x1="60" y1="180" x2="48" y2="192"/></g>
+    <rect x="60" y="115" width="400" height="40" class="sup"/>
+    <line x1="40" y1="135" x2="560" y2="135" class="dim"/>
+    <text x="500" y="152" class="mt">形心軸</text>
+    <line x1="60" y1="82" x2="460" y2="82" class="ld"/>
+    <g class="ld"><line x1="80" y1="82" x2="80" y2="112" marker-end="url(#a6L)"/><line x1="140" y1="82" x2="140" y2="112" marker-end="url(#a6L)"/><line x1="200" y1="82" x2="200" y2="112" marker-end="url(#a6L)"/><line x1="260" y1="82" x2="260" y2="112" marker-end="url(#a6L)"/><line x1="320" y1="82" x2="320" y2="112" marker-end="url(#a6L)"/><line x1="380" y1="82" x2="380" y2="112" marker-end="url(#a6L)"/><line x1="440" y1="82" x2="440" y2="112" marker-end="url(#a6L)"/></g>
+    <text x="220" y="74" class="ldt">w = 36 kN/m</text>
+    <rect x="460" y="110" width="8" height="50" class="sup"/>
+    <line x1="545" y1="123" x2="472" y2="123" class="ld" stroke-width="3" marker-end="url(#a6L)"/>
+    <text x="500" y="114" class="ldt hd">P</text>
+    <line x1="548" y1="123" x2="572" y2="123" class="thin"/>
+    <line x1="566" y1="123" x2="566" y2="135" class="thin"/>
+    <text x="574" y="134" class="hd">e</text>
+    <text x="44" y="216">A</text><text x="462" y="186">B</text>
+    <line x1="60" y1="226" x2="460" y2="226" class="dim"/>
+    <text x="250" y="242" class="mt">L = 4 m</text>
+    <text x="80" y="40" class="mt">均布載重使固定端上緣受拉（負彎矩）；</text>
+    <text x="80" y="58" class="mt">形心上方的軸壓 P·e 使全梁上緣多受壓，正好抵銷</text>
+  </svg>
+  <figcaption>圖 6　懸臂梁：均布載重的負彎矩在固定端最大；偏心軸壓產生全長不變的彎矩 P·e，方向與之相反</figcaption>
+  </figure>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　斷面與內力</strong>：A = 180 000 mm²；S = 300 × 600²/6 = 18 × 10⁶ mm³；r²/c = S/A = 100 mm（＝h/6）。</p>
+    <span class="eq">P/A = 1 800 000 / 180 000 = 10 MPa（壓）；固定端 M<sub>w</sub> = wL²/2 = 36 × 4²/2 = 288 kN·m（上拉下壓），M<sub>w</sub>/S = 16 MPa</span>
+    <p>偏心軸壓的彎矩 P·e 全長不變，使上緣受壓、下緣受拉，大小 P e / S。</p>
+    <p><strong>Step 2　兩個控制點</strong>：</p>
+    <ul>
+      <li>固定端上緣（均布載重拉得最兇）：−10 − Pe/S + 16 ≤ 0 → Pe/S ≥ 6 MPa → Pe ≥ 108 kN·m → <strong>e ≥ 60 mm</strong>。</li>
+      <li>自由端下緣（M<sub>w</sub> = 0，只剩偏心的拉）：−10 + Pe/S ≤ 0 → <strong>e ≤ S/A = 100 mm</strong>（就是核心界限）。</li>
+    </ul>
+    <p class="ans">(1) 答：e<sub>min</sub> = 60 mm；不產生張應力的範圍 60 mm ≤ e ≤ 100 mm（形心上方）。</p>
+    <p><strong>Step 3　e = 60 mm 時的應力</strong>（Pe/S = 6 MPa）：</p>
+    <span class="eq">固定端：上緣 −10 − 6 + 16 = 0；下緣 −10 + 6 − 16 = −20 MPa</span>
+    <span class="eq">自由端：上緣 −10 − 6 = −16 MPa；下緣 −10 + 6 = −4 MPa</span>
+    <p class="ans">(2) 答：最大壓應力 20 MPa，位於固定端下緣。</p>
+    <p><strong>Step 4　e = 0</strong>：固定端上緣 −10 + 16 = +6 MPa。</p>
+    <p class="ans">(3) 答：固定端上緣出現 6 MPa 拉應力。</p>
+    <p><strong>檢核</strong>：固定端上下緣平均 (0 − 20)/2 = −10 = P/A ✓；自由端平均 (−16 − 4)/2 = −10 ✓。(3) 對照 (1) 可看出偏心的好處：同樣的 P 放在形心上方 60 mm，就把 6 MPa 拉應力完全消掉——預力梁把鋼腱放在偏心位置就是這個道理。110 年原題是上下不對稱 I 型斷面，作法一樣，只是上、下緣要分別用 c<sub>上</sub>、c<sub>下</sub>（例題 14-4 的作法）。</p>
+  </details>
+</div>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 B　由應變反推偏心載重（仿 106 年第 3 題型式，數字自編）</div>
+  <p>矩形鋼桿斷面寬 50 mm、深 100 mm，兩端承受平行於桿軸的拉力 P，作用點在深度方向偏離形心 d。在桿件中段的上表面 A 與下表面 B 各貼一片沿桿軸方向的應變計，讀得 ε<sub>A</sub> = 480 × 10⁻⁶、ε<sub>B</sub> = 120 × 10⁻⁶。已知 G = 80 GPa、ν = 0.25。求 P 與 d，並判斷載重偏向哪一側。</p>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　由 G、ν 求 E</strong>（Day 9）：E = 2G(1 + ν) = 2 × 80 × 1.25 = 200 GPa。</p>
+    <p><strong>Step 2　應變換成應力</strong>（單軸應力，σ = Eε）：σ<sub>A</sub> = 200 000 × 480 × 10⁻⁶ = 96 MPa；σ<sub>B</sub> = 24 MPa。</p>
+    <p><strong>Step 3　拆成均勻部分與彎曲部分</strong>：上下緣到形心等距，所以</p>
+    <span class="eq">P/A = (σ<sub>A</sub> + σ<sub>B</sub>)/2 = 60 MPa；Pd/S = (σ<sub>A</sub> − σ<sub>B</sub>)/2 = 36 MPa</span>
+    <span class="eq">P = 60 × 5 000 = 300 000 N = 300 kN；Pd/S ÷ P/A = 6d/h = 36/60 = 0.6 → d = 0.1 × 100 = 10 mm</span>
+    <p class="ans">答：P = 300 kN（拉），d = 10 mm，偏向 A 側（上表面，應變較大的那一側）。</p>
+    <p><strong>檢核</strong>：反算 (P/A)(1 ± 6d/h) = 60(1 ± 0.6) = 96、24 MPa ✓；d = 10 mm &lt; h/6 = 16.7 mm，在核心內，全斷面同號（皆受拉），與兩片應變計都是正值一致 ✓。考場訣竅：兩點應變「平均」給軸力、「半差」給彎矩，不必解聯立。若應變計不在上下表面，就改用 σ = P/A ± Pd·y/I 寫兩條方程式聯立。</p>
+  </details>
+</div>
+
+<!-- ============ 重點整理 ============ -->
+<h2>重點整理</h2>
+<div class="box key">
+<ol>
+  <li><strong>疊加</strong>：σ = ± N/A ± Mc/I；大小分開算，拉壓用判斷，最後加減。上下緣平均值必等於 N/A，可當檢核。</li>
+  <li><strong>中性軸偏移</strong>：y<sub>0</sub> = N r²/M；軸壓讓中性軸往受拉側移動，受壓區變大。</li>
+  <li><strong>偏心載重</strong>＝通過形心的 P＋彎矩 P·e（全長不變）；矩形 σ = (P/A)(1 ± 6e/h)，中性軸在對側 r²/e。</li>
+  <li><strong>斷面核心</strong>：e ≤ r²/c<sub>遠</sub>；矩形 h/6（中間三分之一）、實心圓 d/8；不對稱斷面上下界限要分開算。</li>
+  <li><strong>基礎接觸壓力</strong>：e ≤ B/6 用 (P/B)(1 ± 6e/B)；e &gt; B/6 局部脫離，接觸寬 3(B/2 − e)、q<sub>max</sub> = 4P/[3(B − 2e)]。</li>
+  <li><strong>雙向偏心</strong>：σ = (P/A)(1 ± 6e<sub>x</sub>/b ± 6e<sub>y</sub>/h)；菱形核心 |e<sub>x</sub>|/(b/6) + |e<sub>y</sub>|/(h/6) ≤ 1；中性軸截距 −r²/e。</li>
+  <li><strong>斜向彎矩</strong>先分解到兩主軸再疊加；中性軸一般不垂直於載重平面。</li>
+  <li><strong>反推題</strong>：兩點應力的平均給 P/A、半差給 Pe/S，可直接求 P 與 e。</li>
+</ol>
+</div>
+
+<!-- ============ 歷屆考題關係 ============ -->
+<h2>與歷屆考題的關係</h2>
+<p>以下為專技高考土木工程技師「結構分析（包括材料力學與結構學）」中，用到軸力與彎矩疊加、偏心載重或斜向彎曲的試題（題號依考選部試題）：</p>
+<div class="tablewrap"><table>
+<tr><th>年度・題號</th><th>題目要點</th><th>用到今天的哪一段</th></tr>
+<tr><td>110 年第 2 題（25 分）</td><td>8 m 長、上下不對稱 I 型懸臂梁，承受 15 kN/m 均布載重，自由端受偏心距 e 的 1 500 kN 軸壓力；求不使斷面產生張應力的最小偏心距，及該偏心距下的最大壓應力</td><td>§2 偏心＝軸力＋彎矩、§3 不對稱斷面上下分開檢核；綜合例題 A 同型</td></tr>
+<tr><td>114 年第 2 題（25 分）</td><td>木梁 AD 於 A 點鉸接，並以水平鋼纜 CE 支撐，B、D 分別承受 6 kN、3 kN 垂直載重；求 B 點與 C 點的最大壓應力</td><td>§1 N/A 與 Mc/I 疊加；例題 14-2 同一套步驟</td></tr>
+<tr><td>106 年第 3 題（25 分）</td><td>矩形斷面梁承受偏心載重 P，已知 G = 75 GPa、ν = 0.333 及斷面上 A、B 兩點的應變量測值，求偏心距 d 與作用力 P</td><td>§2 偏心應力分布反推；綜合例題 B 同型</td></tr>
+<tr><td>106 年第 2 題（25 分）</td><td>2b × 2b 斷面由彈性模數 E<sub>1</sub>、E<sub>2</sub> 兩材料組成，兩端受偏心距 e 的壓力 P；若桿件只承受均勻軸壓應力，求 P<sub>1</sub>、P<sub>2</sub> 與 e</td><td>§2 tip 框：合力通過（E 加權）形心才不彎曲</td></tr>
+<tr><td>108 年第 1 題（25 分）</td><td>倒 T 型斷面受彎矩 M = 20 kN·m，題目給定角度 θ = 45°（b = 200 mm、a = 300 mm、t<sub>w</sub> = 20 mm、t<sub>f</sub> = 25 mm），求斷面最大拉應力與壓應力</td><td>§4 彎矩不沿主軸時，分解成兩主軸分量再疊加</td></tr>
+</table></div>
+<div class="box tip">
+  <div class="box-title">出題趨勢觀察</div>
+  依法律人（LawPlayer）整理的考選部 91～114 年結構分析試題，組合應力很少出名詞解釋，而是以 <strong>25 分計算題</strong>出現，而且常和前幾天的內容綁在一起：110 年要先算不對稱斷面的形心與 I（Day 11），114 年要先求纜力與反力（Day 1、2），106 年要先由 G、ν 換出 E（Day 9）。準備策略：① 固定「先求斷面性質 → 再求該斷面 N、M → 疊加 → 檢核」四步；② 不對稱斷面上、下緣分開寫，一定標明拉壓；③ 把「上下緣平均 = N/A」當作交卷前的檢核。此外，大地工程科的基腳偏心（e ≤ B/6）、擋土牆合力位置，結構設計科的 RC 柱軸力–彎矩互制，也都建立在今天的觀念上。
+</div>
+
+<!-- ============ 今日申論 ============ -->
+<h2>今日申論</h2>
+<div class="ex">
+  <div class="ex-title">練習題（自擬，非歷屆原題）</div>
+  <p>試說明「斷面核心（kern）」之意義，推導矩形斷面與實心圓形斷面之斷面核心範圍，並舉例說明其在土木工程上之應用。（20 分）</p>
+  <p>建議作答時間：15 分鐘。先自己寫，再看參考架構。</p>
+  <details><summary>看答題架構與參考答案</summary>
+    <p><strong>一、定義（約 4 分）</strong></p>
+    <ul>
+      <li>斷面核心為斷面上之一區域：軸向壓力之作用點落於該區域內（含邊界）時，全斷面僅產生壓應力而無拉應力。</li>
+      <li>其範圍僅與斷面幾何（A、I、形心位置）有關，與載重大小無關。</li>
+    </ul>
+    <p><strong>二、推導（約 9 分，附圖）</strong></p>
+    <ol>
+      <li>偏心壓力 P 作用於偏心距 e，等於形心軸力 P 加彎矩 Pe：σ = P/A ± Pe c/I。</li>
+      <li>遠側應力為零之臨界條件：P/A − Pe c<sub>遠</sub>/I = 0 → e = I/(A c<sub>遠</sub>) = r²/c<sub>遠</sub>。</li>
+      <li>矩形 b × h：沿 h 方向 r² = h²/12、c = h/2 → e = h/6；同理沿 b 方向 e = b/6。雙向偏心時條件為 |e<sub>x</sub>|/(b/6) + |e<sub>y</sub>|/(h/6) ≤ 1，核心為對角線長 b/3、h/3 之菱形（中間三分之一法則）。</li>
+      <li>實心圓直徑 d：r² = d²/16、c = d/2 → e = d/8，核心為直徑 d/4 之同心圓。</li>
+      <li>不對稱斷面：上下兩側之界限分別為 r²/c<sub>下</sub> 與 r²/c<sub>上</sub>，並不相等。</li>
+    </ol>
+    <p><strong>三、應用（約 7 分）</strong></p>
+    <ul>
+      <li>不能受拉之材料：磚石砌體、無筋混凝土墩柱、重力壩，載重合力應落於核心內。</li>
+      <li>淺基礎：合力偏心 e ≤ B/6 時基底全面接觸，q = (P/B)(1 ± 6e/B)；e &gt; B/6 時基底局部脫離，最大接觸壓力急增。</li>
+      <li>擋土牆：傾倒穩定檢核要求合力作用於底版中間三分之一。</li>
+      <li>預力混凝土：鋼腱置於核心界限附近，可在不產生拉應力之前提下得到最大反向彎矩。</li>
+    </ul>
+    <p><strong>寫作提醒</strong>：這題的分數在「推導＋圖」。畫一個矩形斷面、標出菱形核心與 h/6、b/6，再畫一張梯形→三角形的應力圖，閱卷者立刻知道你懂；應用舉兩到三個不同科目的例子（結構、基礎、擋土牆），顯示你能跨科連結。</p>
+  </details>
+</div>
+
+<!-- ============ 明日預告 ============ -->
+<h2>明日預告</h2>
+<div class="box goal">
+  <div class="box-title">Day 15｜結構分析：應力轉換與莫爾圓</div>
+  今天疊加的都是「同一個方向」的正向應力，直接加減就好。但梁裡同一點常同時有彎曲正向應力 σ = My/I 和剪應力 τ = VQ/(Ib)，軸同時受軸力與扭矩時也一樣——這時要把應力「轉到別的方向」看，才找得到最大正向應力（主應力）與最大剪應力。明天用應力轉換公式與莫爾圓處理這件事，107 年第 1 題（應變計求主應力）、105 年第 2 題與 101 年第 1 題（求主應力）都是這個題型。
+</div>
+
+<div class="nav-bottom"><a href="d013.html">← Day 13</a><a href="../index.html">回講義目錄</a><span class="meta">下一講：Day 15（明天中午上架）</span></div>
+
+</div>
+</body>
+</html>
