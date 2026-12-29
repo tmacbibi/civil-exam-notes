@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 15 應力轉換與莫爾圓</title>
+<meta name="description" content="土木技師備考講義 Day 15｜結構分析：平面應力元素、應力轉換公式、主應力與最大剪應力、莫爾圓、絕對最大剪應力與 45° 應變花">
+<meta name="theme-color" content="#b4532a">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar"><a href="../index.html">← 講義目錄</a><span class="meta">Day 15 / 120</span></div>
+
+<header class="lesson-head">
+  <div class="kicker">DAY 15 · 結構分析 · 第 15 章</div>
+  <h1>應力轉換與莫爾圓</h1>
+  <div class="meta">約 60 分鐘｜2026-12-29｜對應考科：結構分析（包括材料力學與結構學）</div>
+  <div class="box goal">
+    <div class="box-title">今天學完你要會</div>
+    <ol>
+      <li>畫出平面應力元素，照正負號規定判讀 σ<sub>x</sub>、σ<sub>y</sub>、τ<sub>xy</sub>（尤其是 τ<sub>xy</sub> 的正負）。</li>
+      <li>用應力轉換公式求任意斜面上的 σ<sub>x′</sub>、τ<sub>x′y′</sub>，並知道公式是怎麼從楔形元素的平衡推出來的。</li>
+      <li>求主應力 σ<sub>1</sub>、σ<sub>2</sub>、主平面角 θ<sub>p</sub>、平面內最大剪應力與其方向，並判斷哪個角度對應 σ<sub>1</sub>。</li>
+      <li>畫莫爾圓，用「圓上轉 2θ、元素轉 θ、方向相同」一眼讀出各種應力。</li>
+      <li>分辨平面內最大剪應力與絕對最大剪應力；會用 45° 應變花的讀數反推主應變與主應力。</li>
+    </ol>
+  </div>
+  <div class="box">
+    <div class="box-title">時間分配（建議）</div>
+    <ul class="timeplan">
+      <li>§1 應力元素與正負號：7 分鐘</li>
+      <li>§2 應力轉換公式：10 分鐘</li>
+      <li>§3 主應力與最大剪應力：11 分鐘</li>
+      <li>§4 莫爾圓：12 分鐘</li>
+      <li>§5 絕對最大剪應力與應變花：8 分鐘</li>
+      <li>綜合例題、重點整理、今日申論：12 分鐘</li>
+    </ul>
+  </div>
+</header>
+
+<div class="box tip">
+  <div class="box-title">為什麼學這個</div>
+  前幾天算的 P/A、Tc/J、My/I、VQ/(Ib) 都是「沿著構件軸向或斷面」的應力。可是材料不會照你選的座標破壞：粉筆扭斷在 45°、RC 梁靠近支承出現斜裂縫，都是因為<strong>某個斜方向的應力</strong>才是最大的。應力轉換就是把同一點的應力「轉個角度看」，找出最大正向應力（主應力）和最大剪應力。這在土木技師結構分析科是很穩定的 20 分題：<strong>101 年第 1 題</strong>（已知 σ<sub>xx</sub>、σ<sub>yy</sub>、σ<sub>xy</sub> 求主應力與應變）、<strong>105 年第 2 題</strong>（兩個應力元素以 τ 表示主應力與主應變）、<strong>107 年第 1 題</strong>（45° 應變花求主應變、主應力、絕對最大剪應力）、<strong>111 年第 1 題</strong>（旋轉 20° 的應力元素反求 x、y 方向應力與應變）。另外，大地工程科的三軸試驗與莫爾–庫倫破壞準則也用莫爾圓，今天一次打好基礎。
+</div>
+
+<!-- ============ §1 ============ -->
+<h2>§1 應力元素與正負號</h2>
+
+<p>構件內某一點的「應力狀態」，用一個無限小的正方體（應力元素）來表示：每個面上有一個正向應力、兩個剪應力。土木常見的狀況是<strong>平面應力</strong>：只有 x、y 平面內的 σ<sub>x</sub>、σ<sub>y</sub>、τ<sub>xy</sub>，垂直紙面的 z 方向應力都是 0。梁的側面、受扭圓軸的表面、薄板、薄壁壓力容器，都是平面應力。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜應力元素（stress element）・平面應力（plane stress）</div>
+  <strong>應力元素</strong>：在構件某一點取出的無限小方塊，用它各面上的正向應力與剪應力代表該點的應力狀態；方塊轉個角度，各面應力的數值會變，但代表的是同一個應力狀態。<br><strong>平面應力</strong>：σ<sub>z</sub> = τ<sub>xz</sub> = τ<sub>yz</sub> = 0，只剩 σ<sub>x</sub>、σ<sub>y</sub>、τ<sub>xy</sub> 三個分量。<br>易混淆：平面應力的 σ<sub>z</sub> = 0，但 ε<sub>z</sub> 通常<strong>不是</strong> 0（蒲松效應）；平面應變（plane strain）則相反，ε<sub>z</sub> = 0、σ<sub>z</sub> ≠ 0，用於擋土牆、隧道等長條結構。
+</div>
+
+<h3>正負號規定（全講義統一）</h3>
+<ul>
+  <li><strong>正向應力</strong>：拉為正、壓為負。</li>
+  <li><strong>剪應力 τ<sub>xy</sub></strong>：在「正面」（外法線指向 +x 或 +y 的面）上，指向正座標方向為正；在「負面」上指向負座標方向為正。白話：+x 面（右面）上的剪應力<strong>向上</strong>，τ<sub>xy</sub> 就是正的。</li>
+  <li>四個面的剪應力一定成對出現、大小相同（Day 13 的剪應力互等 τ<sub>xy</sub> = τ<sub>yx</sub>），而且「頭對頭、尾對尾」，所以只要看右面一個箭頭就能判斷正負。</li>
+  <li><strong>角度 θ</strong>：從 x 軸量到 x′ 軸，<strong>逆時針為正</strong>。</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 620 300" role="img" aria-label="正的平面應力元素與旋轉θ後的元素">
+  <defs>
+    <marker id="a1L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="a1B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+  </defs>
+  <text x="10" y="20" class="hd">(a) x–y 方向的元素（全部畫成正的）</text>
+  <rect x="105" y="120" width="90" height="90" class="area"/>
+  <rect x="105" y="120" width="90" height="90" class="thin"/>
+  <!-- normal stresses -->
+  <line x1="215" y1="165" x2="260" y2="165" class="ld" marker-end="url(#a1L)"/>
+  <line x1="85" y1="165" x2="40" y2="165" class="ld" marker-end="url(#a1L)"/>
+  <line x1="150" y1="100" x2="150" y2="58" class="ld" marker-end="url(#a1L)"/>
+  <line x1="150" y1="230" x2="150" y2="272" class="ld" marker-end="url(#a1L)"/>
+  <!-- shear -->
+  <line x1="203" y1="192" x2="203" y2="138" class="ld" marker-end="url(#a1L)"/>
+  <line x1="97" y1="138" x2="97" y2="192" class="ld" marker-end="url(#a1L)"/>
+  <line x1="123" y1="112" x2="177" y2="112" class="ld" marker-end="url(#a1L)"/>
+  <line x1="177" y1="218" x2="123" y2="218" class="ld" marker-end="url(#a1L)"/>
+  <text x="236" y="156" class="ldt">σ<tspan dy="4" font-size="11">x</tspan></text>
+  <text x="158" y="70" class="ldt">σ<tspan dy="4" font-size="11">y</tspan></text>
+  <text x="209" y="136" class="ldt">τ<tspan dy="4" font-size="11">xy</tspan></text>
+  <text x="180" y="106" class="ldt">τ<tspan dy="4" font-size="11">yx</tspan></text>
+  <!-- axes -->
+  <line x1="20" y1="285" x2="62" y2="285" class="thin" marker-end="url(#a1L)"/>
+  <line x1="20" y1="285" x2="20" y2="243" class="thin" marker-end="url(#a1L)"/>
+  <text x="66" y="290" class="mt">x</text><text x="26" y="246" class="mt">y</text>
+  <text x="200" y="262" class="mt">右面剪應力向上 → τxy &gt; 0</text>
+
+  <text x="330" y="20" class="hd">(b) 逆時針轉 θ 後的元素</text>
+  <polygon points="460.4,107.6 387.6,149.6 429.6,222.4 502.4,180.4" class="area"/>
+  <polygon points="460.4,107.6 387.6,149.6 429.6,222.4 502.4,180.4" class="thin"/>
+  <line x1="491.8" y1="138.0" x2="521.2" y2="121.0" class="rx" marker-end="url(#a1B)"/>
+  <line x1="398.2" y1="192.0" x2="368.8" y2="209.0" class="rx" marker-end="url(#a1B)"/>
+  <line x1="418.0" y1="118.2" x2="401.0" y2="88.8" class="rx" marker-end="url(#a1B)"/>
+  <line x1="472.0" y1="211.8" x2="489.0" y2="241.2" class="rx" marker-end="url(#a1B)"/>
+  <line x1="497.6" y1="160.1" x2="475.6" y2="121.9" class="rx" marker-end="url(#a1B)"/>
+  <line x1="392.4" y1="169.9" x2="414.4" y2="208.1" class="rx" marker-end="url(#a1B)"/>
+  <line x1="401.9" y1="134.4" x2="440.1" y2="112.4" class="rx" marker-end="url(#a1B)"/>
+  <line x1="488.1" y1="195.6" x2="449.9" y2="217.6" class="rx" marker-end="url(#a1B)"/>
+  <text x="529.3" y="136.0" class="rxt">σ<tspan dy="4" font-size="11">x′</tspan></text>
+  <text x="384.0" y="76.7" class="rxt">σ<tspan dy="4" font-size="11">y′</tspan></text>
+  <text x="473.6" y="109.6" class="rxt">τ<tspan dy="4" font-size="11">x′y′</tspan></text>
+  <line x1="445" y1="165" x2="590" y2="165" class="dim"/>
+  <line x1="445" y1="165" x2="574.9" y2="90.0" class="dim"/>
+  <text x="586" y="182" class="mt">x</text>
+  <text x="566.9" y="84.0" class="mt">x′</text>
+  <path d="M 565 165 A 120 120 0 0 0 548.9 105.0" class="thin"/>
+  <text x="570" y="140" class="mt">θ</text>
+</svg>
+<figcaption>圖 1　(a) 正的 σ<sub>x</sub>、σ<sub>y</sub>、τ<sub>xy</sub>：拉為正，右面剪應力向上為正；(b) 同一點轉 θ 後，x′ 面上的應力變成 σ<sub>x′</sub>、τ<sub>x′y′</sub></figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 15-1　受拉又受扭的圓軸表面</div>
+  <p>實心圓軸直徑 d = 100 mm，同時承受軸拉力 P = 150π kN（≈ 471.2 kN）與扭矩 T = 2.5π kN·m（≈ 7.854 kN·m）。取軸表面一點，x 沿軸向、y 沿圓周切線方向，扭矩方向使該元素右面（+x 面）的剪應力向上。寫出這一點的 σ<sub>x</sub>、σ<sub>y</sub>、τ<sub>xy</sub>。</p>
+  <details><summary>看解答</summary>
+    <p>① 斷面性質：A = π(50)² = 7 854 mm²，J = π(100)⁴/32 = 9.817 × 10⁶ mm⁴，c = 50 mm。</p>
+    <span class="eq">σ<sub>x</sub> = P/A = 471 239 / 7 854 = 60.0 MPa（拉）</span>
+    <span class="eq">τ = Tc/J = (7.854 × 10⁶)(50) / (9.817 × 10⁶) = 40.0 MPa</span>
+    <p>② 圓周方向沒有載重，σ<sub>y</sub> = 0；右面剪應力向上，τ<sub>xy</sub> 取正。</p>
+    <p class="ans">答：σ<sub>x</sub> = 60 MPa，σ<sub>y</sub> = 0，τ<sub>xy</sub> = +40 MPa。</p>
+    <p>檢核：P = 150π kN 剛好讓 P/A = 150π × 10³ / (2 500π) = 60；T = 2.5π kN·m 讓 Tc/J = 2.5π × 10⁶ × 50 / (π × 10⁸ / 32) = 40，數字是刻意設計的。這一點的主應力在例題 15-3(2) 算。</p>
+  </details>
+</div>
+
+<!-- ============ §2 ============ -->
+<h2>§2 應力轉換公式</h2>
+
+<p>想知道與 x 軸夾 θ 的斜面上應力多大，就沿那個斜面把元素切開，取一塊<strong>楔形元素</strong>做自由體。注意：平衡的是「力」，所以每個面的應力要乘上該面的面積。斜面面積設為 dA，左面（x 面）面積就是 dA cos θ，底面（y 面）是 dA sin θ。</p>
+
+<figure>
+<svg viewBox="0 0 600 350" role="img" aria-label="楔形元素自由體圖，推導應力轉換公式">
+  <defs>
+    <marker id="a2L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="a2B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+  </defs>
+  <polygon points="140,280 140,20 290,280" class="area"/>
+  <polygon points="140,280 140,20 290,280" class="thin"/>
+  <!-- left face (-x face): sigma_x leftward, tau downward -->
+  <line x1="128" y1="150" x2="72" y2="150" class="ld" marker-end="url(#a2L)"/>
+  <line x1="118" y1="105" x2="118" y2="195" class="ld" marker-end="url(#a2L)"/>
+  <text x="10" y="140" class="ldt">σ<tspan dy="4" font-size="11">x</tspan><tspan dy="-4"> dA cosθ</tspan></text>
+  <text x="34" y="222" class="ldt">τ<tspan dy="4" font-size="11">xy</tspan><tspan dy="-4"> dA cosθ</tspan></text>
+  <!-- bottom face (-y face): sigma_y downward, tau leftward -->
+  <line x1="215" y1="292" x2="215" y2="336" class="ld" marker-end="url(#a2L)"/>
+  <line x1="262" y1="296" x2="168" y2="296" class="ld" marker-end="url(#a2L)"/>
+  <text x="222" y="330" class="ldt">σ<tspan dy="4" font-size="11">y</tspan><tspan dy="-4"> dA sinθ</tspan></text>
+  <text x="270" y="300" class="ldt">τ<tspan dy="4" font-size="11">xy</tspan><tspan dy="-4"> dA sinθ</tspan></text>
+  <!-- inclined face -->
+  <line x1="223.7" y1="145" x2="280" y2="112.5" class="rx" stroke-width="2.5" marker-end="url(#a2B)"/>
+  <line x1="247.3" y1="166" x2="217.3" y2="114" class="rx" stroke-width="2.5" marker-end="url(#a2B)"/>
+  <text x="284" y="108" class="rxt">σ<tspan dy="4" font-size="11">x′</tspan><tspan dy="-4"> dA</tspan></text>
+  <text x="196" y="84" class="rxt">τ<tspan dy="4" font-size="11">x′y′</tspan><tspan dy="-4"> dA</tspan></text>
+  <line x1="215" y1="150" x2="300" y2="150" class="dim"/>
+  <path d="M 265 150 A 50 50 0 0 0 258.3 125" class="thin"/>
+  <text x="268" y="140" class="mt">θ</text>
+  <text x="146" y="250" class="mt">左面：dA cosθ</text>
+  <text x="168" y="54" class="mt">斜面：dA</text>
+  <text x="150" y="272" class="mt">底面：dA sinθ</text>
+  <text x="350" y="40" class="hd">沿 x′、y′ 兩方向取力平衡</text>
+  <text x="350" y="66" class="mt">ΣF<tspan dy="3" font-size="10">x′</tspan><tspan dy="-3"> = 0 → 求出 σx′</tspan></text>
+  <text x="350" y="88" class="mt">ΣF<tspan dy="3" font-size="10">y′</tspan><tspan dy="-3"> = 0 → 求出 τx′y′</tspan></text>
+  <text x="350" y="116" class="mt">x′ 是斜面的外法線方向，</text>
+  <text x="350" y="134" class="mt">與 x 軸夾 θ（逆時針為正）</text>
+  <text x="350" y="232" class="mt">紅：原來的應力 × 面積</text>
+  <text x="350" y="250" class="mt">藍：斜面上的未知應力 × 面積</text>
+</svg>
+<figcaption>圖 2　楔形元素：左面、底面是原來的應力乘上面積，斜面上是要求的 σ<sub>x′</sub>、τ<sub>x′y′</sub></figcaption>
+</figure>
+
+<p>沿 x′ 方向（斜面法線）取力平衡：</p>
+<span class="eq">σ<sub>x′</sub>dA − σ<sub>x</sub>(dA cosθ)cosθ − τ<sub>xy</sub>(dA cosθ)sinθ − σ<sub>y</sub>(dA sinθ)sinθ − τ<sub>xy</sub>(dA sinθ)cosθ = 0</span>
+<span class="eq">→ σ<sub>x′</sub> = σ<sub>x</sub>cos²θ + σ<sub>y</sub>sin²θ + 2τ<sub>xy</sub> sinθ cosθ</span>
+<p>再用倍角公式 cos²θ = (1 + cos2θ)/2、sin²θ = (1 − cos2θ)/2、2sinθcosθ = sin2θ 整理，沿 y′ 方向同理，就得到考試要背的三條<strong>應力轉換公式</strong>：</p>
+<span class="eq">σ<sub>x′</sub> = (σ<sub>x</sub> + σ<sub>y</sub>)/2 + (σ<sub>x</sub> − σ<sub>y</sub>)/2 · cos2θ + τ<sub>xy</sub> sin2θ</span>
+<span class="eq">σ<sub>y′</sub> = (σ<sub>x</sub> + σ<sub>y</sub>)/2 − (σ<sub>x</sub> − σ<sub>y</sub>)/2 · cos2θ − τ<sub>xy</sub> sin2θ</span>
+<span class="eq">τ<sub>x′y′</sub> = −(σ<sub>x</sub> − σ<sub>y</sub>)/2 · sin2θ + τ<sub>xy</sub> cos2θ</span>
+<div class="box term">
+  <div class="box-title">名詞小框｜應力轉換（stress transformation）</div>
+  把同一點的應力分量，從 x–y 座標換算到轉了 θ 角的 x′–y′ 座標。應力不是一般向量（它跟「面」的方向有關，是二階張量），所以公式裡出現的是 <strong>2θ</strong>，不是 θ。<br>易混淆：轉換的是「看的角度」，應力狀態本身沒有變；所以 σ<sub>x′</sub> + σ<sub>y′</sub> = σ<sub>x</sub> + σ<sub>y</sub> 永遠成立（稱為應力不變量），是最好用的檢核。
+</div>
+
+<p>兩個觀察：① 公式裡全是 2θ，所以元素轉 90°（2θ 轉 180°），σ<sub>x′</sub> 就變成原來的 σ<sub>y′</sub>，合理；② 公式是<strong>可逆</strong>的：已知轉了 θ 的元素要反求 x–y 方向，就代 −θ 回去。111 年第 1 題（元素逆時針轉 20°，反求 σ<sub>x</sub>、σ<sub>y</sub>）就是考這個。</p>
+
+<div class="ex">
+  <div class="ex-title">例題 15-2　斜面上的應力</div>
+  <p>某點 σ<sub>x</sub> = 50 MPa，σ<sub>y</sub> = −10 MPa，τ<sub>xy</sub> = 40 MPa。求元素逆時針轉 θ = 30° 後的 σ<sub>x′</sub>、σ<sub>y′</sub>、τ<sub>x′y′</sub>。</p>
+  <details><summary>看解答</summary>
+    <p>先算三個常用量：平均 (σ<sub>x</sub> + σ<sub>y</sub>)/2 = 20，半差 (σ<sub>x</sub> − σ<sub>y</sub>)/2 = 30，2θ = 60°（cos60° = 0.5，sin60° = 0.866）。</p>
+    <span class="eq">σ<sub>x′</sub> = 20 + 30(0.5) + 40(0.866) = 20 + 15 + 34.64 = 69.64 MPa</span>
+    <span class="eq">σ<sub>y′</sub> = 20 − 15 − 34.64 = −29.64 MPa</span>
+    <span class="eq">τ<sub>x′y′</sub> = −30(0.866) + 40(0.5) = −25.98 + 20 = −5.98 MPa</span>
+    <p class="ans">答：σ<sub>x′</sub> = 69.64 MPa（拉），σ<sub>y′</sub> = −29.64 MPa（壓），τ<sub>x′y′</sub> = −5.98 MPa（x′ 面上的剪應力指向 −y′）。</p>
+    <p>檢核：σ<sub>x′</sub> + σ<sub>y′</sub> = 69.64 − 29.64 = 40 = σ<sub>x</sub> + σ<sub>y</sub> ✓。另外剪應力只剩 −5.98，很小——代表 30° 已經很接近「剪應力為 0」的方向，§3 會算出那個方向是 26.57°，σ<sub>1</sub> = 70 MPa。</p>
+  </details>
+</div>
+
+<!-- ============ §3 ============ -->
+<h2>§3 主應力與最大剪應力</h2>
+
+<p>σ<sub>x′</sub> 隨 θ 變化，對 θ 微分令其為 0，可得最大、最小正向應力發生的角度 θ<sub>p</sub>；很巧的是，代回 τ<sub>x′y′</sub> 公式會發現<strong>這兩個面上的剪應力剛好是 0</strong>。</p>
+<span class="eq">tan 2θ<sub>p</sub> = 2τ<sub>xy</sub> / (σ<sub>x</sub> − σ<sub>y</sub>)</span>
+<span class="eq">σ<sub>1,2</sub> = (σ<sub>x</sub> + σ<sub>y</sub>)/2 ± √[ ((σ<sub>x</sub> − σ<sub>y</sub>)/2)² + τ<sub>xy</sub>² ] = C ± R</span>
+<div class="box term">
+  <div class="box-title">名詞小框｜主應力（principal stress）・主平面（principal plane）</div>
+  <strong>主應力</strong>：一點所有方向中最大與最小的正向應力，記作 σ<sub>1</sub>（代數最大）、σ<sub>2</sub>（代數最小）。<strong>主平面</strong>：主應力作用的面，面上剪應力為 0，兩個主平面互相垂直（θ<sub>p</sub> 與 θ<sub>p</sub> + 90°）。<br>易混淆：「代數最大」——σ<sub>1</sub> = 10、σ<sub>2</sub> = −70 時，σ<sub>1</sub> 是 10，雖然 70 的絕對值比較大。
+</div>
+
+<p><strong>tan 2θ<sub>p</sub> 會給出兩個相差 90° 的角，哪一個是 σ<sub>1</sub>？</strong>三種判法，考試至少用一種寫清楚：</p>
+<ol>
+  <li><strong>代回去</strong>：把其中一個 θ<sub>p</sub> 代入 σ<sub>x′</sub> 公式，算出來是大的那個就是 σ<sub>1</sub>。最保險。</li>
+  <li><strong>看剪應力箭頭</strong>：σ<sub>1</sub> 的方向偏向「剪應力箭頭頭對頭」的那個角落。例如 τ<sub>xy</sub> &gt; 0 時，右面向上、上面向右，兩個箭頭在右上角相會，σ<sub>1</sub> 就落在第一象限。</li>
+  <li><strong>莫爾圓</strong>（§4）：直接看。</li>
+</ol>
+<p>另外，σ<sub>1</sub> 的方向一定落在 σ<sub>x</sub>、σ<sub>y</sub> 中<strong>代數較大那一軸的 ±45° 以內</strong>，可當作快速檢核。</p>
+
+<h3>平面內最大剪應力</h3>
+<p>同樣對 τ<sub>x′y′</sub> 微分，最大剪應力發生在主平面轉 45° 的面上，大小就是莫爾圓的半徑 R；而且這個面上的正向應力<strong>不是 0</strong>，而是平均值 C：</p>
+<span class="eq">τ<sub>max</sub> = R = (σ<sub>1</sub> − σ<sub>2</sub>)/2，　θ<sub>s</sub> = θ<sub>p</sub> ± 45°，　該面 σ = (σ<sub>x</sub> + σ<sub>y</sub>)/2</span>
+<div class="box term">
+  <div class="box-title">名詞小框｜平面內最大剪應力（maximum in-plane shear stress）</div>
+  只在 x–y 平面內轉動元素時能得到的最大剪應力，τ<sub>max</sub> = (σ<sub>1</sub> − σ<sub>2</sub>)/2，作用面與主平面夾 45°，面上同時有正向應力 (σ<sub>x</sub> + σ<sub>y</sub>)/2。<br>易混淆：它不一定是這一點「真正」最大的剪應力，還要和 §5 的絕對最大剪應力比較。
+</div>
+
+<div class="ex">
+  <div class="ex-title">例題 15-3　主應力、主平面與最大剪應力</div>
+  <p>(1) 某點 σ<sub>x</sub> = 20 MPa，σ<sub>y</sub> = −60 MPa，τ<sub>xy</sub> = −30 MPa。求主應力及主平面方向、平面內最大剪應力及其作用面，並畫出主應力元素。<br>(2) 求例題 15-1 圓軸表面那一點的主應力與平面內最大剪應力。</p>
+  <details><summary>看解答</summary>
+    <p><strong>(1)</strong> C = (20 − 60)/2 = −20，半差 = (20 + 60)/2 = 40，R = √(40² + 30²) = 50。</p>
+    <span class="eq">σ<sub>1</sub> = −20 + 50 = 30 MPa，　σ<sub>2</sub> = −20 − 50 = −70 MPa</span>
+    <span class="eq">tan 2θ<sub>p</sub> = 2(−30)/(20 + 60) = −0.75　→　2θ<sub>p</sub> = −36.87°　→　θ<sub>p</sub> = −18.43°</span>
+    <p>代回判斷：σ<sub>x′</sub>(−18.43°) = −20 + 40 cos(−36.87°) + (−30) sin(−36.87°) = −20 + 32 + 18 = 30 = σ<sub>1</sub>。所以 σ<sub>1</sub> 的方向是 x 軸<strong>順時針轉 18.43°</strong>，σ<sub>2</sub> 在它的垂直方向（θ = 71.57°）。</p>
+    <p>箭頭法檢核：τ<sub>xy</sub> &lt; 0，右面剪應力向下、底面向右，在右下角頭對頭 → σ<sub>1</sub> 在第四象限（θ 為負）✓；且 σ<sub>x</sub> &gt; σ<sub>y</sub>，σ<sub>1</sub> 離 x 軸不到 45° ✓。</p>
+    <span class="eq">τ<sub>max</sub> = R = 50 MPa，θ<sub>s</sub> = −18.43° + 45° = 26.57°，該面 σ = C = −20 MPa</span>
+    <p>代 θ = 26.57° 入 τ<sub>x′y′</sub> 公式得 −50 MPa：x′ 面上的剪應力指向 −y′。</p>
+    <p class="ans">答：σ<sub>1</sub> = 30 MPa（θ<sub>p</sub> = −18.43°），σ<sub>2</sub> = −70 MPa（θ = 71.57°）；τ<sub>max</sub> = 50 MPa，作用於 θ<sub>s</sub> = 26.57° 的面（τ<sub>x′y′</sub> = −50），面上正向應力 −20 MPa。</p>
+    <p>檢核：σ<sub>1</sub> + σ<sub>2</sub> = −40 = σ<sub>x</sub> + σ<sub>y</sub> ✓；(σ<sub>1</sub> − σ<sub>2</sub>)/2 = 50 = R ✓。</p>
+    <p><strong>(2)</strong> σ<sub>x</sub> = 60，σ<sub>y</sub> = 0，τ<sub>xy</sub> = 40：C = 30，R = √(30² + 40²) = 50。</p>
+    <span class="eq">σ<sub>1</sub> = 80 MPa，σ<sub>2</sub> = −20 MPa，tan 2θ<sub>p</sub> = 80/60 → θ<sub>p</sub> = 26.57°，τ<sub>max</sub> = 50 MPa</span>
+    <p class="ans">答：σ<sub>1</sub> = 80 MPa（x 軸逆時針 26.57°），σ<sub>2</sub> = −20 MPa，τ<sub>max</sub> = 50 MPa。</p>
+    <p>觀念：只受拉時最大正向應力是 60，加上扭矩後變成 80——設計受拉又受扭的軸，不能只檢查 P/A。</p>
+  </details>
+</div>
+
+<figure>
+<svg viewBox="0 0 600 300" role="img" aria-label="例題15-3的主應力元素與最大剪應力元素">
+  <defs>
+    <marker id="a3L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="a3B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+  </defs>
+  <text x="10" y="20" class="hd">(a) 主應力元素（無剪應力）</text>
+  <polygon points="200.6,134.7 124.7,109.4 99.4,185.3 175.3,210.6" class="area"/>
+  <polygon points="200.6,134.7 124.7,109.4 99.4,185.3 175.3,210.6" class="thin"/>
+  <line x1="199.3" y1="176.4" x2="227.8" y2="185.9" class="rx" marker-end="url(#a3B)"/>
+  <line x1="100.7" y1="143.6" x2="72.2" y2="134.1" class="rx" marker-end="url(#a3B)"/>
+  <line x1="180.3" y1="68.9" x2="166.4" y2="110.7" class="ld" marker-end="url(#a3L)"/>
+  <line x1="119.7" y1="251.1" x2="133.6" y2="209.3" class="ld" marker-end="url(#a3L)"/>
+  <text x="232" y="200" class="rxt hd">σ₁ = 30</text>
+  <text x="174.8" y="51.6" class="ldt hd">σ₂ = −70</text>
+  <line x1="150" y1="160" x2="280" y2="160" class="dim"/>
+  <text x="284" y="164" class="mt">x</text>
+  <path d="M 250 160 A 100 100 0 0 1 244.9 191.6" class="thin"/>
+  <text x="110" y="262" class="mt">θp = −18.43°（順時針）</text>
+  <text x="320" y="20" class="hd">(b) 最大剪應力元素</text>
+  <polygon points="467.9,106.3 396.3,142.1 432.1,213.7 503.7,177.9" class="area"/>
+  <polygon points="467.9,106.3 396.3,142.1 432.1,213.7 503.7,177.9" class="thin"/>
+  <line x1="518.0" y1="126.0" x2="496.5" y2="136.7" class="ld" marker-end="url(#a3L)"/>
+  <line x1="382.0" y1="194.0" x2="403.5" y2="183.3" class="ld" marker-end="url(#a3L)"/>
+  <line x1="416.0" y1="92.0" x2="426.7" y2="113.5" class="ld" marker-end="url(#a3L)"/>
+  <line x1="484.0" y1="228.0" x2="473.3" y2="206.5" class="ld" marker-end="url(#a3L)"/>
+  <line x1="480.9" y1="118.9" x2="501.4" y2="160.0" class="rx" marker-end="url(#a3B)"/>
+  <line x1="419.1" y1="201.1" x2="398.6" y2="160.0" class="rx" marker-end="url(#a3B)"/>
+  <line x1="450.0" y1="108.6" x2="408.9" y2="129.1" class="rx" marker-end="url(#a3B)"/>
+  <line x1="450.0" y1="211.4" x2="491.1" y2="190.9" class="rx" marker-end="url(#a3B)"/>
+  <line x1="450" y1="160" x2="590" y2="160" class="dim"/>
+  <text x="584" y="176" class="mt">x</text>
+  <path d="M 560 160 A 110 110 0 0 0 548.4 110.8" class="thin"/>
+  <text x="530" y="232" class="mt">θs = +26.57°</text>
+  <text x="526" y="122" class="ldt">−20</text>
+  <text x="478" y="72" class="rxt hd">τ = 50</text>
+  <text x="10" y="288" class="mt">藍：拉應力或剪應力　紅：壓應力（單位 MPa）</text>
+</svg>
+<figcaption>圖 3　例題 15-3(1)：(a) 順時針轉 18.43° 時只剩 σ<sub>1</sub> = 30、σ<sub>2</sub> = −70；(b) 再轉 45°（θ<sub>s</sub> = 26.57°）剪應力最大 50，四個面都還有 −20 的壓應力</figcaption>
+</figure>
+
+<!-- ============ §4 ============ -->
+<h2>§4 莫爾圓</h2>
+
+<p>把 §2 的前兩條公式移項、平方相加，θ 會消失，得到：</p>
+<span class="eq">(σ<sub>x′</sub> − C)² + τ<sub>x′y′</sub>² = R²，　C = (σ<sub>x</sub> + σ<sub>y</sub>)/2，R = √[((σ<sub>x</sub> − σ<sub>y</sub>)/2)² + τ<sub>xy</sub>²]</span>
+<p>這是一個圓：橫軸 σ、縱軸 τ、圓心 (C, 0)、半徑 R。元素轉到任何角度，那個面的 (σ, τ) 都落在這個圓上。這就是<strong>莫爾圓</strong>：一張圖把所有方向的應力都畫出來，主應力、最大剪應力直接用看的。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜莫爾圓（Mohr's circle）</div>
+  以正向應力 σ 為橫軸、剪應力 τ 為縱軸，圓心 ((σ<sub>x</sub> + σ<sub>y</sub>)/2, 0)、半徑 R 的圓；圓上每一點代表元素某一個面上的應力。圓與 σ 軸的兩個交點是 σ<sub>1</sub>、σ<sub>2</sub>，最高、最低點是 ±τ<sub>max</sub>。<br>易混淆：大地工程（土壤力學）習慣<strong>壓為正</strong>，圓會畫在右邊、方向相反；兩科各用各的規定，但同一題內不可混用。
+</div>
+
+<h3>畫法（本講義規定：τ 軸向下為正）</h3>
+<ol>
+  <li>畫 σ 軸（向右為正）與 τ 軸（<strong>向下為正</strong>）。</li>
+  <li>點 X = (σ<sub>x</sub>, τ<sub>xy</sub>)，代表元素的 x 面；點 Y = (σ<sub>y</sub>, −τ<sub>xy</sub>)，代表 y 面。</li>
+  <li>連 XY，與 σ 軸的交點就是圓心 C；以 CX 為半徑畫圓。</li>
+  <li>讀主應力：σ<sub>1</sub> = C + R、σ<sub>2</sub> = C − R；最低、最高點的 |τ| = R。</li>
+  <li><strong>轉角規則</strong>：元素轉 θ（逆時針），圓上從 X 點沿<strong>同方向</strong>轉 2θ，就是 x′ 面的應力。</li>
+</ol>
+<p>為什麼要「τ 向下為正」？因為這樣圓上轉的方向才會和元素轉的方向一致，不必另外記正負。有些課本用「τ 向上為正，但剪應力使元素順時針轉的畫在上面」，兩種畫法畫出來的圖其實一樣；考場上挑一種、寫清楚就好。</p>
+
+<figure>
+<svg viewBox="0 0 600 330" role="img" aria-label="例題15-4的莫爾圓">
+  <defs>
+    <marker id="a4M" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="fill:var(--muted)"/></marker>
+  </defs>
+  <line x1="36" y1="170" x2="420" y2="170" class="thin" marker-end="url(#a4M)"/>
+  <line x1="60" y1="30" x2="60" y2="318" class="thin" marker-end="url(#a4M)"/>
+  <text x="424" y="175">σ</text>
+  <text x="68" y="324" class="mt">τ（向下為正）</text>
+  <text x="44" y="186" class="mt">O</text>
+  <circle cx="204" cy="170" r="120" class="st"/>
+  <line x1="132" y1="266" x2="276" y2="74" class="dim"/>
+  <circle cx="132" cy="266" r="5" class="ldf"/>
+  <circle cx="276" cy="74" r="5" class="ldf"/>
+  <circle cx="204" cy="170" r="4" class="ldf"/>
+  <circle cx="324" cy="170" r="5" class="rxf"/>
+  <circle cx="84" cy="170" r="5" class="rxf"/>
+  <circle cx="204" cy="50" r="4" class="rxf"/>
+  <circle cx="204" cy="290" r="4" class="rxf"/>
+  <circle cx="251.1" cy="280.4" r="4.5" class="rxf"/>
+  <line x1="204" y1="170" x2="251.1" y2="280.4" class="rx" stroke-dasharray="5 3"/>
+  <text x="112" y="286" class="ldt hd">X</text>
+  <text x="284" y="70" class="ldt hd">Y</text>
+  <text x="184" y="190" class="ldt">C</text>
+  <text x="330" y="162" class="rxt">σ₁ = 110</text>
+  <text x="92" y="160" class="rxt">σ₂ = 10</text>
+  <text x="212" y="44" class="rxt">τ = −50</text>
+  <text x="168" y="312" class="rxt">τ = 50</text>
+  <text x="258" y="300" class="rxt">θ = 30° 的面</text>
+  <path d="M 180 202 A 40 40 0 0 1 164 170" class="ld"/>
+  <text x="92" y="206" class="ldt">2θ = 53.13°</text>
+  <text x="440" y="56" class="hd">讀圖</text>
+  <text x="440" y="80" class="mt">X = (σx, τxy) = (30, 40)</text>
+  <text x="440" y="100" class="mt">Y = (σy, −τxy) = (90, −40)</text>
+  <text x="440" y="120" class="mt">C = (30 + 90)/2 = 60</text>
+  <text x="440" y="140" class="mt">R = √(30² + 40²) = 50</text>
+  <text x="440" y="160" class="mt">σ₁ = 60 + 50 = 110</text>
+  <text x="440" y="180" class="mt">σ₂ = 60 − 50 = 10</text>
+  <text x="440" y="200" class="mt">τmax = R = 50</text>
+  <text x="440" y="228" class="mt">X → σ₂：順時針 53.13°</text>
+  <text x="440" y="246" class="mt">→ 元素順時針 26.57°</text>
+  <text x="440" y="274" class="mt">X → θ=30° 的面：</text>
+  <text x="440" y="292" class="mt">逆時針 60°</text>
+</svg>
+<figcaption>圖 4　例題 15-4 的莫爾圓（單位 MPa）：X 代表 x 面、Y 代表 y 面；圓上轉 2θ、元素轉 θ，方向相同</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 15-4　用莫爾圓求主應力與斜面應力</div>
+  <p>某點 σ<sub>x</sub> = 30 MPa，σ<sub>y</sub> = 90 MPa，τ<sub>xy</sub> = 40 MPa。以莫爾圓求 (1) 主應力與主平面方向；(2) 平面內最大剪應力；(3) 元素逆時針轉 30° 時 x′ 面上的應力。</p>
+  <details><summary>看解答</summary>
+    <p>如圖 4：X = (30, 40)，Y = (90, −40)，C = 60，R = √(30² + 40²) = 50。</p>
+    <p><strong>(1)</strong> σ<sub>1</sub> = 60 + 50 = 110 MPa，σ<sub>2</sub> = 60 − 50 = 10 MPa。從 C 看 X，X 在左下方，CX 與負 σ 軸夾角 = tan⁻¹(40/30) = 53.13°。X 順時針轉 53.13° 到達 σ<sub>2</sub>，所以元素<strong>順時針轉 26.57°</strong> 時，x′ 面上是 σ<sub>2</sub> = 10 MPa；σ<sub>1</sub> 在它的垂直面，也就是逆時針 63.43°。</p>
+    <p>公式檢核：tan 2θ<sub>p</sub> = 2(40)/(30 − 90) = −1.333；代 θ = 63.43° 入 σ<sub>x′</sub> 公式得 110 ✓。</p>
+    <p><strong>(2)</strong> τ<sub>max</sub> = R = 50 MPa，作用面上正向應力 = C = 60 MPa。</p>
+    <p><strong>(3)</strong> X 點沿圓逆時針轉 2θ = 60°：CX 原本在 233.13°（從 +σ 軸起算、在圖上逆時針量），轉 60° 到 293.13°，落在 σ 軸下方：</p>
+    <span class="eq">σ<sub>x′</sub> = 60 + 50 cos(293.13°) = 60 + 19.64 = 79.64 MPa</span>
+    <span class="eq">τ<sub>x′y′</sub> = 50 × |sin(293.13°)| = 45.98 MPa（點在 σ 軸下方 → 正）</span>
+    <p class="ans">答：(1) σ<sub>1</sub> = 110 MPa（θ = 63.43°），σ<sub>2</sub> = 10 MPa（θ = −26.57°）；(2) τ<sub>max</sub> = 50 MPa；(3) σ<sub>x′</sub> = 79.64 MPa，τ<sub>x′y′</sub> = +45.98 MPa。</p>
+    <p>檢核：用 §2 公式，σ<sub>x′</sub> = 60 + (−30)(0.5) + 40(0.866) = 79.64 ✓，τ<sub>x′y′</sub> = −(−30)(0.866) + 40(0.5) = 45.98 ✓。</p>
+  </details>
+</div>
+
+<div class="tablewrap"><table>
+<tr><th>特殊應力狀態</th><th>莫爾圓長相</th><th>結論</th></tr>
+<tr><td>單軸拉力 σ（Day 8）</td><td>圓通過原點，C = σ/2</td><td>τ<sub>max</sub> = σ/2，在 45° 斜面——延性鋼材拉伸時 45° 滑移線的由來</td></tr>
+<tr><td>純剪 τ（Day 10）</td><td>圓心在原點，R = τ</td><td>σ<sub>1</sub> = +τ、σ<sub>2</sub> = −τ，在 ±45°——粉筆扭斷成螺旋面</td></tr>
+<tr><td>σ<sub>x</sub> = σ<sub>y</sub>、τ = 0（等向）</td><td>縮成一個點</td><td>每個方向都一樣，沒有剪應力</td></tr>
+</table></div>
+
+<!-- ============ §5 ============ -->
+<h2>§5 絕對最大剪應力與應變花</h2>
+
+<h3>絕對最大剪應力</h3>
+<p>平面應力其實是三維應力的一種特例：第三個主應力 σ<sub>3</sub> = 0（z 方向）。三個主應力兩兩配對可以畫<strong>三個莫爾圓</strong>，最大的那個圓的半徑才是這一點真正的最大剪應力：</p>
+<span class="eq">τ<sub>abs max</sub> = (σ<sub>最大</sub> − σ<sub>最小</sub>)/2，三者取自 {σ<sub>1</sub>, σ<sub>2</sub>, 0}</span>
+<ul>
+  <li>σ<sub>1</sub>、σ<sub>2</sub> <strong>異號</strong>：τ<sub>abs max</sub> = (σ<sub>1</sub> − σ<sub>2</sub>)/2 = 平面內 τ<sub>max</sub>。</li>
+  <li>σ<sub>1</sub>、σ<sub>2</sub> <strong>同號</strong>（都拉或都壓）：τ<sub>abs max</sub> = |σ<sub>1</sub>|/2 或 |σ<sub>2</sub>|/2 取大者，比平面內 τ<sub>max</sub> 還大，作用在與 z 軸夾 45° 的面上。</li>
+</ul>
+<div class="box term">
+  <div class="box-title">名詞小框｜絕對最大剪應力（absolute maximum shear stress）</div>
+  一點在三維所有方向中最大的剪應力，等於三個主應力中最大值與最小值之差的一半。平面應力時要把 σ<sub>3</sub> = 0 一起比。<br>易混淆：薄壁壓力容器 σ<sub>1</sub>、σ<sub>2</sub> 都是拉，平面內 τ<sub>max</sub> 很小，但 τ<sub>abs max</sub> = σ<sub>1</sub>/2，鋼材降伏要用後者檢核。
+</div>
+
+<figure>
+<svg viewBox="0 0 600 270" role="img" aria-label="平面應力的三個莫爾圓，比較同號與異號主應力">
+  <text x="10" y="18" class="hd">(a) σ₁ = 110、σ₂ = 10（同號）</text>
+  <line x1="16" y1="130" x2="286" y2="130" class="thin"/>
+  <circle cx="128" cy="130" r="88" class="rx" stroke-dasharray="7 4"/>
+  <circle cx="136" cy="130" r="80" class="st" stroke-width="2"/>
+  <circle cx="48" cy="130" r="8" class="thin" stroke-dasharray="3 2"/>
+  <circle cx="40" cy="130" r="3" class="ldf"/><circle cx="56" cy="130" r="3" class="ldf"/><circle cx="216" cy="130" r="3" class="ldf"/>
+  <text x="14" y="150" class="mt">σ₃=0</text>
+  <text x="50" y="166" class="mt">σ₂=10</text>
+  <text x="220" y="150" class="mt">σ₁=110</text>
+  <text x="10" y="240" class="mt">黑實線：平面內圓，τmax = 50</text>
+  <text x="10" y="258" class="rxt">藍虛線：最大圓，τabs = 110/2 = 55</text>
+
+  <text x="316" y="18" class="hd">(b) σ₁ = 180、σ₂ = −20（異號）</text>
+  <line x1="322" y1="130" x2="592" y2="130" class="thin"/>
+  <circle cx="452" cy="130" r="90" class="rx" stroke-width="3"/>
+  <circle cx="461" cy="130" r="81" class="thin" stroke-dasharray="3 2"/>
+  <circle cx="371" cy="130" r="9" class="thin" stroke-dasharray="3 2"/>
+  <circle cx="362" cy="130" r="3" class="ldf"/><circle cx="380" cy="130" r="3" class="ldf"/><circle cx="542" cy="130" r="3" class="ldf"/>
+  <text x="322" y="150" class="mt">σ₂=−20</text>
+  <text x="378" y="166" class="mt">σ₃=0</text>
+  <text x="530" y="150" class="mt">σ₁=180</text>
+  <text x="316" y="240" class="rxt">藍實線：平面內圓就是最大圓</text>
+  <text x="316" y="258" class="rxt">τabs = τmax = (180 + 20)/2 = 100</text>
+</svg>
+<figcaption>圖 5　平面應力的三個莫爾圓：(a) 主應力同號時，最大圓通過原點，τ<sub>abs</sub> 大於平面內 τ<sub>max</sub>；(b) 異號時兩者相等</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 15-5　歷屆原題：101 年第 1 題（20 分）</div>
+  <p>材料為均向性、線彈性，E = 50 GPa，ν = 0.25。平面應力問題中某點的應力為 σ<sub>xx</sub> = 140 MPa、σ<sub>yy</sub> = 20 MPa、σ<sub>xy</sub> = 80 MPa。(一) 求此點的主應力（10 分）。(二) 求此點的剪應變 γ<sub>xy</sub> 與正應變 ε<sub>xx</sub>（10 分）。（補充：再求絕對最大剪應力。）</p>
+  <details><summary>看解答</summary>
+    <p><strong>(一)</strong> C = (140 + 20)/2 = 80，半差 = 60，R = √(60² + 80²) = 100。</p>
+    <span class="eq">σ<sub>1</sub> = 80 + 100 = 180 MPa，　σ<sub>2</sub> = 80 − 100 = −20 MPa（σ<sub>3</sub> = 0）</span>
+    <span class="eq">tan 2θ<sub>p</sub> = 2(80)/(140 − 20) = 1.333　→　θ<sub>p</sub> = 26.57°（代回得 180，為 σ<sub>1</sub> 方向）</span>
+    <p><strong>(二)</strong> G = E / [2(1 + ν)] = 50 000 / 2.5 = 20 000 MPa（Day 8 的關係式）。</p>
+    <span class="eq">γ<sub>xy</sub> = τ<sub>xy</sub>/G = 80 / 20 000 = 0.004 rad</span>
+    <span class="eq">ε<sub>xx</sub> = (σ<sub>xx</sub> − νσ<sub>yy</sub>)/E = (140 − 0.25 × 20) / 50 000 = 135 / 50 000 = 0.0027</span>
+    <p><strong>(補充)</strong> σ<sub>1</sub>、σ<sub>2</sub> 異號 → τ<sub>abs max</sub> = (180 + 20)/2 = 100 MPa，等於平面內 τ<sub>max</sub>（圖 5(b)）。</p>
+    <p class="ans">答：(一) σ<sub>1</sub> = 180 MPa（θ<sub>p</sub> = 26.57°），σ<sub>2</sub> = −20 MPa；(二) γ<sub>xy</sub> = 0.004 rad（4 000 μ），ε<sub>xx</sub> = 0.0027（2 700 μ）；τ<sub>abs max</sub> = 100 MPa。</p>
+    <p>檢核：σ<sub>1</sub> + σ<sub>2</sub> = 160 = σ<sub>xx</sub> + σ<sub>yy</sub> ✓。注意 ε<sub>xx</sub> 要扣掉 σ<sub>yy</sub> 造成的蒲松收縮，直接寫 140/E 會被扣分。</p>
+  </details>
+</div>
+
+<h3>應變轉換與應變花</h3>
+<p>實務上應力沒辦法直接量，量得到的是<strong>應變</strong>。應變的轉換公式和應力完全同形，只要把 σ 換成 ε、τ 換成 <strong>γ/2</strong>（注意除以 2）：</p>
+<span class="eq">ε<sub>x′</sub> = (ε<sub>x</sub> + ε<sub>y</sub>)/2 + (ε<sub>x</sub> − ε<sub>y</sub>)/2 · cos2θ + (γ<sub>xy</sub>/2) sin2θ</span>
+<span class="eq">ε<sub>1,2</sub> = (ε<sub>x</sub> + ε<sub>y</sub>)/2 ± √[ ((ε<sub>x</sub> − ε<sub>y</sub>)/2)² + (γ<sub>xy</sub>/2)² ]，　tan 2θ<sub>p</sub> = γ<sub>xy</sub>/(ε<sub>x</sub> − ε<sub>y</sub>)</span>
+<p>一個應變計只能量一個方向的正向應變，所以要三個不同方向一起貼，才湊得出 ε<sub>x</sub>、ε<sub>y</sub>、γ<sub>xy</sub> 三個未知數。最常見的是 0°、45°、90° 的 <strong>45° 應變花</strong>：</p>
+<span class="eq">ε<sub>x</sub> = ε<sub>a</sub>，　ε<sub>y</sub> = ε<sub>c</sub>，　γ<sub>xy</sub> = 2ε<sub>b</sub> − (ε<sub>a</sub> + ε<sub>c</sub>)</span>
+<p>（第三式就是把 θ = 45° 代入上面的 ε<sub>x′</sub> 公式反解。）求得主應變後，對均向材料，主應變方向就是主應力方向，再用平面應力的虎克定律換成主應力：</p>
+<span class="eq">σ<sub>1</sub> = E(ε<sub>1</sub> + νε<sub>2</sub>)/(1 − ν²)，　σ<sub>2</sub> = E(ε<sub>2</sub> + νε<sub>1</sub>)/(1 − ν²)，　ε<sub>3</sub> = −ν(ε<sub>1</sub> + ε<sub>2</sub>)/(1 − ν)</span>
+<div class="box term">
+  <div class="box-title">名詞小框｜應變計（strain gauge）・應變花（strain rosette）</div>
+  <strong>應變計</strong>：貼在構件表面的金屬箔電阻片，被拉長時電阻改變，量出該方向的正向應變，讀數常以 μ（10⁻⁶）表示。<strong>應變花</strong>：把 3 個應變計以固定角度（0°–45°–90° 或 0°–60°–120°）貼在同一點，用來求該點完整的平面應變狀態。<br>易混淆：應變計量不到剪應變 γ，γ<sub>xy</sub> 是由三個正向應變「算」出來的。
+</div>
+
+<figure>
+<svg viewBox="0 0 560 240" role="img" aria-label="45度應變花的三個應變計配置">
+  <line x1="90" y1="200" x2="235" y2="200" class="dim"/>
+  <line x1="90" y1="200" x2="90" y2="50" class="dim"/>
+  <line x1="90" y1="200" x2="190" y2="100" class="dim"/>
+  <rect x="120" y="192" width="80" height="16" class="area"/>
+  <rect x="120" y="192" width="80" height="16" class="thin"/>
+  <line x1="126" y1="196" x2="194" y2="196" class="ld"/><line x1="126" y1="200" x2="194" y2="200" class="ld"/><line x1="126" y1="204" x2="194" y2="204" class="ld"/>
+  <g transform="rotate(-45 90 200)">
+    <rect x="120" y="192" width="80" height="16" class="area"/>
+    <rect x="120" y="192" width="80" height="16" class="thin"/>
+    <line x1="126" y1="196" x2="194" y2="196" class="ld"/><line x1="126" y1="200" x2="194" y2="200" class="ld"/><line x1="126" y1="204" x2="194" y2="204" class="ld"/>
+  </g>
+  <rect x="82" y="90" width="16" height="80" class="area"/>
+  <rect x="82" y="90" width="16" height="80" class="thin"/>
+  <line x1="86" y1="96" x2="86" y2="164" class="ld"/><line x1="90" y1="96" x2="90" y2="164" class="ld"/><line x1="94" y1="96" x2="94" y2="164" class="ld"/>
+  <circle cx="90" cy="200" r="4" class="ldf"/>
+  <path d="M 130 200 A 40 40 0 0 0 118.3 171.7" class="thin"/>
+  <text x="134" y="184" class="mt">45°</text>
+  <text x="206" y="222" class="ldt hd">a（0°）</text>
+  <text x="192" y="96" class="ldt hd">b（45°）</text>
+  <text x="102" y="64" class="ldt hd">c（90°）</text>
+  <text x="240" y="205" class="mt">x</text>
+  <text x="80" y="44" class="mt">y</text>
+  <text x="300" y="50" class="hd">三個讀數 → 三個未知數</text>
+  <text x="300" y="80">ε<tspan dy="4" font-size="11">x</tspan><tspan dy="-4"> = ε</tspan><tspan dy="4" font-size="11">a</tspan></text>
+  <text x="300" y="108">ε<tspan dy="4" font-size="11">y</tspan><tspan dy="-4"> = ε</tspan><tspan dy="4" font-size="11">c</tspan></text>
+  <text x="300" y="136">γ<tspan dy="4" font-size="11">xy</tspan><tspan dy="-4"> = 2ε</tspan><tspan dy="4" font-size="11">b</tspan><tspan dy="-4"> − (ε</tspan><tspan dy="4" font-size="11">a</tspan><tspan dy="-4"> + ε</tspan><tspan dy="4" font-size="11">c</tspan><tspan dy="-4">)</tspan></text>
+  <text x="300" y="170" class="mt">再用應變莫爾圓求 ε₁、ε₂、θp，</text>
+  <text x="300" y="188" class="mt">最後用平面應力虎克定律換成 σ₁、σ₂</text>
+</svg>
+<figcaption>圖 6　45° 應變花：a 沿 x、c 沿 y、b 在兩者中間 45°；三個讀數決定 ε<sub>x</sub>、ε<sub>y</sub>、γ<sub>xy</sub></figcaption>
+</figure>
+
+<!-- ============ 綜合例題 ============ -->
+<h2>綜合例題</h2>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 A　梁腹內一點的主應力（串 Day 12、13 與今天，數字自編）</div>
+  <p>簡支梁 AB 跨度 6 m，距兩端各 2 m 處各受 160 kN 集中載重（自重不計）。斷面為矩形 b × h = 120 × 500 mm。考慮距 A 0.5 m 的斷面 m 上、<strong>中性軸下方 125 mm</strong> 的 K 點。(1) 求 K 點的 σ<sub>x</sub>、τ<sub>xy</sub>；(2) 求 K 點主應力、主方向與最大剪應力；(3) 和同一斷面的下緣、中性軸比較，說明 RC 梁斜裂縫的方向。</p>
+  <figure>
+  <svg viewBox="0 0 620 300" role="img" aria-label="四點彎曲簡支梁、矩形斷面與K點應力元素">
+    <defs>
+      <marker id="a7L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+      <marker id="a7R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+    </defs>
+    <line x1="40" y1="120" x2="400" y2="120" class="st"/>
+    <polygon points="40,120 28,140 52,140" class="sup"/><line x1="22" y1="140" x2="58" y2="140" class="gnd"/>
+    <polygon points="400,120 388,136 412,136" class="sup"/><circle cx="394" cy="141" r="4" class="sup"/><circle cx="406" cy="141" r="4" class="sup"/><line x1="382" y1="146" x2="418" y2="146" class="gnd"/>
+    <line x1="160" y1="52" x2="160" y2="114" class="ld" stroke-width="3" marker-end="url(#a7L)"/>
+    <line x1="280" y1="52" x2="280" y2="114" class="ld" stroke-width="3" marker-end="url(#a7L)"/>
+    <text x="166" y="66" class="ldt">160 kN</text><text x="286" y="66" class="ldt">160 kN</text>
+    <line x1="40" y1="194" x2="40" y2="154" class="rx" marker-end="url(#a7R)"/>
+    <line x1="400" y1="194" x2="400" y2="154" class="rx" marker-end="url(#a7R)"/>
+    <text x="46" y="190" class="rxt">160 kN</text><text x="342" y="190" class="rxt">160 kN</text>
+    <line x1="70" y1="92" x2="70" y2="150" class="ld" stroke-dasharray="4 3"/>
+    <text x="62" y="86" class="ldt">m</text>
+    <text x="34" y="116">A</text><text x="406" y="116">B</text>
+    <line x1="40" y1="222" x2="160" y2="222" class="dim"/><line x1="160" y1="222" x2="280" y2="222" class="dim"/><line x1="280" y1="222" x2="400" y2="222" class="dim"/>
+    <text x="90" y="216" class="mt">2 m</text><text x="210" y="216" class="mt">2 m</text><text x="330" y="216" class="mt">2 m</text>
+    <line x1="40" y1="244" x2="70" y2="244" class="dim"/>
+    <text x="36" y="262" class="mt">0.5 m</text>
+    <text x="100" y="262" class="mt">斷面 m：V = 160 kN，M = 80 kN·m</text>
+    <!-- cross section -->
+    <rect x="440" y="50" width="36" height="150" class="area"/>
+    <rect x="440" y="50" width="36" height="150" class="thin"/>
+    <line x1="430" y1="125" x2="486" y2="125" class="dim"/>
+    <text x="480" y="120" class="mt">N.A.</text>
+    <circle cx="458" cy="162.5" r="4" class="ldf"/>
+    <text x="446" y="182" class="ldt hd">K</text>
+    <text x="428" y="222" class="mt">120 × 500 mm</text>
+    <text x="428" y="240" class="mt">K 在 N.A. 下 125 mm</text>
+    <!-- element at K -->
+    <text x="512" y="96" class="hd">K 點元素</text>
+    <rect x="545" y="130" width="40" height="40" class="area"/>
+    <rect x="545" y="130" width="40" height="40" class="thin"/>
+    <line x1="597" y1="150" x2="616" y2="150" class="ld" marker-end="url(#a7L)"/>
+    <line x1="533" y1="150" x2="514" y2="150" class="ld" marker-end="url(#a7L)"/>
+    <line x1="591" y1="136" x2="591" y2="164" class="rx" marker-end="url(#a7R)"/>
+    <line x1="539" y1="164" x2="539" y2="136" class="rx" marker-end="url(#a7R)"/>
+    <line x1="579" y1="124" x2="551" y2="124" class="rx" marker-end="url(#a7R)"/>
+    <line x1="551" y1="176" x2="579" y2="176" class="rx" marker-end="url(#a7R)"/>
+    <text x="558" y="112" class="ldt">σx = 8</text>
+    <text x="556" y="196" class="rxt">τ = 3</text>
+    <text x="512" y="262" class="mt">右面剪應力向下</text>
+    <text x="512" y="280" class="mt">→ τxy = −3 MPa</text>
+  </svg>
+  <figcaption>圖 7　四點彎曲簡支梁：端部 2 m 內剪力固定 160 kN；K 點同時有彎曲拉應力與剪應力</figcaption>
+  </figure>
+  <details><summary>看解答</summary>
+    <p><strong>(1) 內力與應力</strong>：對稱載重，R<sub>A</sub> = R<sub>B</sub> = 160 kN。斷面 m（x = 0.5 m）：V = 160 kN，M = 160 × 0.5 = 80 kN·m（正彎矩，下緣受拉）。</p>
+    <span class="eq">I = bh³/12 = 120(500)³/12 = 1.25 × 10⁹ mm⁴</span>
+    <span class="eq">σ<sub>x</sub> = My/I = (80 × 10⁶)(125) / (1.25 × 10⁹) = 8.0 MPa（中性軸下方 → 拉）</span>
+    <p>K 點以下的面積對中性軸的一次矩：Q = 120 × 125 × (125 + 62.5) = 2.8125 × 10⁶ mm³。</p>
+    <span class="eq">τ = VQ/(Ib) = (160 × 10³)(2.8125 × 10⁶) / [(1.25 × 10⁹)(120)] = 3.0 MPa</span>
+    <p>方向：取 A 到 m 這一段當自由體，左端反力向上，所以斷面 m 上的剪力向下；元素右面（+x 面）剪應力向下 → τ<sub>xy</sub> = −3.0 MPa。梁內 σ<sub>y</sub> ≈ 0。</p>
+    <p><strong>(2) 主應力</strong>：C = 8/2 = 4，R = √(4² + 3²) = 5。</p>
+    <span class="eq">σ<sub>1</sub> = 4 + 5 = 9 MPa，　σ<sub>2</sub> = 4 − 5 = −1 MPa，　τ<sub>max</sub> = 5 MPa</span>
+    <span class="eq">tan 2θ<sub>p</sub> = 2(−3)/8 = −0.75　→　θ<sub>p</sub> = −18.43°（代回得 9，為 σ<sub>1</sub>）</span>
+    <p class="ans">答：(1) σ<sub>x</sub> = 8.0 MPa（拉），τ<sub>xy</sub> = −3.0 MPa；(2) σ<sub>1</sub> = 9 MPa（x 軸順時針 18.43°），σ<sub>2</sub> = −1 MPa，τ<sub>max</sub> = τ<sub>abs max</sub> = 5 MPa（σ<sub>1</sub>、σ<sub>2</sub> 異號）。</p>
+    <p>檢核：σ<sub>1</sub> + σ<sub>2</sub> = 8 = σ<sub>x</sub> + σ<sub>y</sub> ✓；σ<sub>1</sub>σ<sub>2</sub> = −9 = σ<sub>x</sub>σ<sub>y</sub> − τ<sub>xy</sub>² = 0 − 9 ✓（第二個不變量）。</p>
+    <p><strong>(3) 同一斷面比一比</strong>：</p>
+    <div class="tablewrap"><table>
+    <tr><th>位置</th><th>σ<sub>x</sub></th><th>τ</th><th>σ<sub>1</sub> 與方向</th></tr>
+    <tr><td>下緣（y = 250 mm）</td><td>Mc/I = 16 MPa</td><td>0</td><td>16 MPa，水平</td></tr>
+    <tr><td>K 點（y = 125 mm）</td><td>8 MPa</td><td>3 MPa</td><td>9 MPa，向下傾 18.43°</td></tr>
+    <tr><td>中性軸</td><td>0</td><td>1.5V/A = 4 MPa</td><td>4 MPa，45°（純剪）</td></tr>
+    </table></div>
+    <p>由下緣往上，σ<sub>1</sub> 的方向從水平逐漸轉到 45°。混凝土抗拉很弱，裂縫會<strong>垂直於 σ<sub>1</sub></strong>：下緣是垂直的撓曲裂縫，往上逐漸彎斜，到中性軸附近約 45°——這就是 RC 梁靠近支承處的<strong>撓剪斜裂縫</strong>，朝載重點方向往上斜。斜裂縫要靠箍筋穿過它來承擔拉力，這是結構設計科剪力設計的力學原因。</p>
+  </details>
+</div>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 B　45° 應變花（仿 107 年第 1 題型式，數字自編）</div>
+  <p>鋼構件表面貼一組 45° 應變花（如圖 6），讀數 ε<sub>a</sub> = 300 μ、ε<sub>b</sub> = 250 μ、ε<sub>c</sub> = −100 μ。E = 200 GPa，ν = 0.3。求 (1) 主應變 ε<sub>1</sub>、ε<sub>2</sub> 與主軸方向角 θ<sub>p</sub>；(2) 平面內主應力 σ<sub>1</sub>、σ<sub>2</sub> 與絕對最大剪應力。</p>
+  <details><summary>看解答</summary>
+    <p><strong>(1)</strong> ε<sub>x</sub> = 300 μ，ε<sub>y</sub> = −100 μ，γ<sub>xy</sub> = 2(250) − (300 − 100) = 300 μ。</p>
+    <span class="eq">C = (300 − 100)/2 = 100 μ，　R = √(200² + 150²) = 250 μ</span>
+    <span class="eq">ε<sub>1</sub> = 100 + 250 = 350 μ，　ε<sub>2</sub> = 100 − 250 = −150 μ</span>
+    <span class="eq">tan 2θ<sub>p</sub> = 300/400 = 0.75　→　θ<sub>p</sub> = 18.43°（γ<sub>xy</sub> &gt; 0 且 ε<sub>x</sub> &gt; ε<sub>y</sub>，為 ε<sub>1</sub> 方向）</span>
+    <p><strong>(2)</strong> E/(1 − ν²) = 200 000/0.91 = 219 780 MPa。</p>
+    <span class="eq">σ<sub>1</sub> = 219 780 × (350 + 0.3 × (−150)) × 10⁻⁶ = 219 780 × 305 × 10⁻⁶ = 67.03 MPa</span>
+    <span class="eq">σ<sub>2</sub> = 219 780 × (−150 + 0.3 × 350) × 10⁻⁶ = 219 780 × (−45) × 10⁻⁶ = −9.89 MPa</span>
+    <p>σ<sub>3</sub> = 0，σ<sub>1</sub>、σ<sub>2</sub> 異號，所以絕對最大剪應力就是平面內最大值：</p>
+    <span class="eq">τ<sub>abs max</sub> = (67.03 + 9.89)/2 = 38.46 MPa</span>
+    <p class="ans">答：(1) ε<sub>1</sub> = 350 μ、ε<sub>2</sub> = −150 μ，θ<sub>p</sub> = 18.43°（x 軸逆時針）；(2) σ<sub>1</sub> = 67.03 MPa、σ<sub>2</sub> = −9.89 MPa，τ<sub>abs max</sub> = 38.46 MPa。</p>
+    <p>檢核：G = E/[2(1 + ν)] = 76 923 MPa，最大剪應變 γ<sub>max</sub> = 2R = 500 μ，τ<sub>max</sub> = Gγ<sub>max</sub> = 76 923 × 500 × 10⁻⁶ = 38.46 MPa ✓（兩條路算出同一個值）。另外 ε<sub>b</sub> 驗算：(300 − 100)/2 + 0 + (300/2)(1) = 250 μ ✓。</p>
+    <p>提醒：若 σ<sub>1</sub>、σ<sub>2</sub> 同號，τ<sub>abs max</sub> 要改用 σ<sub>1</sub>/2；107 年原題第 (二) 小題特別問「絕對最大剪應力」，就是要你判斷這一點。</p>
+  </details>
+</div>
+
+<!-- ============ 重點整理 ============ -->
+<h2>重點整理</h2>
+<div class="box key">
+<ol>
+  <li><strong>正負號</strong>：拉為正；+x 面上剪應力向上 τ<sub>xy</sub> 為正；θ 逆時針為正。整題從頭到尾不換規定。</li>
+  <li><strong>轉換公式</strong>：σ<sub>x′</sub> = C + (σ<sub>x</sub> − σ<sub>y</sub>)/2·cos2θ + τ<sub>xy</sub>sin2θ；τ<sub>x′y′</sub> = −(σ<sub>x</sub> − σ<sub>y</sub>)/2·sin2θ + τ<sub>xy</sub>cos2θ。由楔形元素「力」的平衡推得。</li>
+  <li><strong>不變量檢核</strong>：σ<sub>x′</sub> + σ<sub>y′</sub> = σ<sub>x</sub> + σ<sub>y</sub> = σ<sub>1</sub> + σ<sub>2</sub>。</li>
+  <li><strong>主應力</strong>：σ<sub>1,2</sub> = C ± R，R = √[((σ<sub>x</sub> − σ<sub>y</sub>)/2)² + τ<sub>xy</sub>²]；tan2θ<sub>p</sub> = 2τ<sub>xy</sub>/(σ<sub>x</sub> − σ<sub>y</sub>)，主平面上 τ = 0。哪個角是 σ<sub>1</sub>：代回去最保險。</li>
+  <li><strong>平面內最大剪應力</strong>：τ<sub>max</sub> = R，在 θ<sub>p</sub> ± 45°，該面還有正向應力 C。</li>
+  <li><strong>莫爾圓</strong>：X = (σ<sub>x</sub>, τ<sub>xy</sub>)、Y = (σ<sub>y</sub>, −τ<sub>xy</sub>)，τ 向下為正；圓上轉 2θ、元素轉 θ，同方向。</li>
+  <li><strong>絕對最大剪應力</strong>：把 σ<sub>3</sub> = 0 一起比；σ<sub>1</sub>、σ<sub>2</sub> 同號時 τ<sub>abs</sub> = σ<sub>1</sub>/2 &gt; 平面內 τ<sub>max</sub>。</li>
+  <li><strong>應變</strong>：公式同形，τ 換成 γ/2；45° 應變花 γ<sub>xy</sub> = 2ε<sub>b</sub> − (ε<sub>a</sub> + ε<sub>c</sub>)；主應力用 σ<sub>1</sub> = E(ε<sub>1</sub> + νε<sub>2</sub>)/(1 − ν²)。</li>
+</ol>
+</div>
+
+<!-- ============ 歷屆考題關係 ============ -->
+<h2>與歷屆考題的關係</h2>
+<p>以下為專技高考土木工程技師「結構分析（包括材料力學與結構學）」中，考應力轉換、主應力或應變轉換的試題（題號依考選部試題）：</p>
+<div class="tablewrap"><table>
+<tr><th>年度・題號</th><th>題目要點</th><th>用到今天的哪一段</th></tr>
+<tr><td>101 年第 1 題（20 分）</td><td>E = 50 GPa、ν = 0.25，平面應力 σ<sub>xx</sub> = 140、σ<sub>yy</sub> = 20、σ<sub>xy</sub> = 80 MPa；求主應力，及剪應變 γ<sub>xy</sub> 與正應變 ε<sub>xx</sub></td><td>§3 主應力；例題 15-5 即此題完整解</td></tr>
+<tr><td>105 年第 2 題（20 分）</td><td>兩個應力元素 (a)、(b)，應力以 τ 表示；求各元素的主應力 σ<sub>1</sub>、σ<sub>2</sub>，及線彈性等向材料（E、ν）的主應變 ε<sub>1</sub>、ε<sub>2</sub>、ε<sub>3</sub></td><td>§3 主應力（符號運算）、§5 平面應力的 ε<sub>3</sub> = −ν(σ<sub>1</sub> + σ<sub>2</sub>)/E</td></tr>
+<tr><td>107 年第 1 題（20 分）</td><td>45° 應變座讀數 ε<sub>a</sub> = 218 μ、ε<sub>b</sub> = 36 μ、ε<sub>c</sub> = 62 μ，鋼材 E = 200 GPa、ν = 0.3；求主應變、主軸方向角，再求平面內主應力與絕對最大剪應力</td><td>§5 應變花與絕對最大剪應力；綜合例題 B 同型</td></tr>
+<tr><td>111 年第 1 題（20 分）</td><td>平面應力元素逆時針旋轉 20°，E = 25 GPa、ν = 0.2；求 x–y 座標下的 σ<sub>x</sub>、σ<sub>y</sub> 與 ε<sub>x</sub>、ε<sub>y</sub>、γ<sub>xy</sub></td><td>§2 轉換公式的反向使用（代 −θ），再接 Day 8 虎克定律</td></tr>
+</table></div>
+<div class="box tip">
+  <div class="box-title">出題趨勢觀察</div>
+  依法律人（LawPlayer）整理的考選部歷屆結構分析試題，應力（應變）轉換在 101、105、107、111 年各出一題，<strong>都是 20 分、都放在第 1 或第 2 題</strong>，屬於「開場送分題」。但四題考法各不相同：101 年直接求主應力，105 年全部用符號 τ 表示，107 年從應變花反推，111 年反過來從旋轉元素求 x–y 方向。共同點是<strong>一定接著要你把應力換成應變（或反過來）</strong>，所以 Day 8 的 ε = (σ<sub>x</sub> − νσ<sub>y</sub>)/E、G = E/[2(1 + ν)] 要和今天的公式一起熟練。準備策略：① 公式寫出一般式再代數字，部分給分才拿得到；② 主方向一定要「代回驗證」並畫出主應力元素；③ 題目問「絕對最大剪應力」時，記得把 σ<sub>3</sub> = 0 拿來比。結構設計科 RC 梁剪力（斜拉裂縫）、大地工程科三軸試驗的莫爾圓，也都是今天的延伸。
+</div>
+
+<!-- ============ 今日申論 ============ -->
+<h2>今日申論</h2>
+<div class="ex">
+  <div class="ex-title">練習題（自擬，非歷屆原題）</div>
+  <p>試以莫爾圓說明「純剪」應力狀態之主應力大小與方向，並據以說明：(一) 鑄鐵等脆性材料圓軸受扭時之破壞面形狀；(二) 鋼筋混凝土簡支梁於支承附近產生斜向裂縫之原因，及配置箍筋之目的。（20 分）</p>
+  <p>建議作答時間：15 分鐘。先自己在紙上寫，再看參考架構。</p>
+  <details><summary>看答題架構與參考答案</summary>
+    <p><strong>一、純剪的莫爾圓（約 6 分，附圖）</strong></p>
+    <ul>
+      <li>純剪：σ<sub>x</sub> = σ<sub>y</sub> = 0，τ<sub>xy</sub> = τ。X = (0, τ)、Y = (0, −τ)，圓心在原點、半徑 R = τ。</li>
+      <li>主應力 σ<sub>1</sub> = +τ（拉）、σ<sub>2</sub> = −τ（壓），由 X 轉 2θ = 90° 到達，故主平面在 θ = ±45°。</li>
+      <li>結論：純剪等價於「45° 方向受拉、−45° 方向受壓」，大小都等於 τ。</li>
+    </ul>
+    <p><strong>二、脆性材料受扭破壞（約 5 分）</strong></p>
+    <ul>
+      <li>受扭圓軸表面為純剪；脆性材料抗拉強度遠低於抗剪強度，當 σ<sub>1</sub> = τ 達到抗拉強度即破壞。</li>
+      <li>破壞面垂直於 σ<sub>1</sub>，與軸線夾 45°，沿圓周連成<strong>螺旋面</strong>（粉筆扭斷即可觀察）。</li>
+      <li>對照：延性材料（低碳鋼）抗剪較弱，沿最大剪應力面（橫斷面）剪斷，斷口平整。</li>
+    </ul>
+    <p><strong>三、RC 梁斜裂縫與箍筋（約 7 分，附梁與主應力方向圖）</strong></p>
+    <ul>
+      <li>支承附近剪力大：中性軸處 σ = 0、τ 最大，為純剪，σ<sub>1</sub> 在 45°；下緣 σ 最大、τ = 0，σ<sub>1</sub> 水平；中間各點 σ<sub>1</sub> 由水平漸轉為 45°（主應力軌跡）。</li>
+      <li>混凝土抗拉強度約為抗壓強度的 1/10，σ<sub>1</sub> 超過抗拉強度即沿垂直 σ<sub>1</sub> 的方向開裂，形成朝載重點向上傾斜的<strong>斜拉（撓剪）裂縫</strong>。</li>
+      <li>箍筋垂直穿越斜裂縫，承擔裂縫兩側的拉力，防止斜裂縫擴展造成無預警的剪力破壞（脆性）；設計上使梁先發生撓曲破壞（延性）。</li>
+    </ul>
+    <p><strong>四、結語（約 2 分）</strong>：材料依其最弱的強度沿相應方向破壞——抗拉弱者沿垂直 σ<sub>1</sub> 的面破壞，抗剪弱者沿 τ<sub>max</sub> 面破壞；應力轉換與莫爾圓正是找出這些方向的工具。</p>
+    <p><strong>寫作提醒</strong>：這類題目「一圖抵千字」：莫爾圓、扭斷螺旋面、梁的主應力軌跡三張簡圖都要畫，並標出 45°。</p>
+  </details>
+</div>
+
+<!-- ============ 明日預告 ============ -->
+<h2>明日預告</h2>
+<div class="box goal">
+  <div class="box-title">Day 16｜結構分析：柱的挫屈——尤拉公式與有效長度</div>
+  到今天為止，我們檢核的都是「強度」：某一點的應力（包括今天的主應力）有沒有超過材料能承受的值。明天換一種完全不同的破壞——<strong>穩定</strong>：細長柱在應力遠低於降伏強度時，就會突然側向彎曲而失效。我們會推導尤拉臨界載重 P<sub>cr</sub> = π²EI/(KL)²，認識有效長度係數 K 與細長比 KL/r（會用到 Day 11 的迴轉半徑）。107 年第 2 題（剛性桿加彈簧的理想化受壓柱，求臨界載重）就是這個題型。
+</div>
+
+<div class="nav-bottom"><a href="d014.html">← Day 14</a><a href="../index.html">回講義目錄</a><span class="meta">下一講：Day 16（明天中午上架）</span></div>
+
+</div>
+</body>
+</html>
