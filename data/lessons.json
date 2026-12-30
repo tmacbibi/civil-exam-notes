@@ -133,5 +133,14 @@
   "title": "應力轉換與莫爾圓",
   "minutes": 60,
   "file": "lessons/d015.html"
+ },
+ {
+  "id": "d016",
+  "day": 16,
+  "date": "2026-12-30",
+  "subject": "結構分析",
+  "title": "柱的挫屈：尤拉公式與有效長度",
+  "minutes": 60,
+  "file": "lessons/d016.html"
  }
 ]

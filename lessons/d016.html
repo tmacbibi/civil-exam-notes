@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 16 柱的挫屈：尤拉公式與有效長度</title>
+<meta name="description" content="土木技師備考講義 Day 16｜結構分析：穩定的觀念、剛性桿加彈簧模型、尤拉臨界載重推導、有效長度係數 K、強軸與弱軸、細長比與尤拉公式適用範圍">
+<meta name="theme-color" content="#b4532a">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar"><a href="../index.html">← 講義目錄</a><span class="meta">Day 16 / 120</span></div>
+
+<header class="lesson-head">
+  <div class="kicker">DAY 16 · 結構分析 · 第 16 章</div>
+  <h1>柱的挫屈：尤拉公式與有效長度</h1>
+  <div class="meta">約 60 分鐘｜2026-12-30｜對應考科：結構分析（包括材料力學與結構學）</div>
+  <div class="box goal">
+    <div class="box-title">今天學完你要會</div>
+    <ol>
+      <li>說出「強度破壞」與「穩定破壞」的差別，用剛性桿加彈簧的模型求臨界載重。</li>
+      <li>從撓曲微分方程式 EIv″ = M 推導兩端鉸接柱的尤拉載重 P<sub>cr</sub> = π²EI/L²，並說明各挫屈模態。</li>
+      <li>依支承條件寫出有效長度係數 K（2、1、0.7、0.5），並分別檢查強軸、弱軸，找出控制的方向。</li>
+      <li>算細長比 KL/r 與臨界應力 σ<sub>cr</sub>，判斷尤拉公式能不能用。</li>
+      <li>處理「剛性梁＋多根柱」與「桁架壓桿」這類系統挫屈題，求出崩塌載重或容許載重。</li>
+    </ol>
+  </div>
+  <div class="box">
+    <div class="box-title">時間分配（建議）</div>
+    <ul class="timeplan">
+      <li>§1 穩定的觀念：剛性桿加彈簧：10 分鐘</li>
+      <li>§2 尤拉公式的推導：12 分鐘</li>
+      <li>§3 有效長度、強軸與弱軸：12 分鐘</li>
+      <li>§4 細長比與尤拉公式的適用範圍：10 分鐘</li>
+      <li>綜合例題、重點整理、今日申論：16 分鐘</li>
+    </ul>
+  </div>
+</header>
+
+<div class="box tip">
+  <div class="box-title">為什麼學這個</div>
+  Day 8 到 Day 15 我們檢核的都是<strong>強度</strong>：某一點的應力有沒有超過材料能承受的值。今天換成另一種破壞——<strong>穩定</strong>。細長的壓桿在應力遠低於降伏強度時，就會突然側向彎曲而失去承載力（Day 5 已經給過「挫屈」的名詞小框）。土木技師結構分析科大約每隔幾年就出一題挫屈：<strong>95 年第 3 題</strong>（門型構架的彈性臨界載重）、<strong>102 年第 1 題</strong>（三桿結構求第一根挫屈的 P）、<strong>107 年第 2 題</strong>（剛性桿加旋轉彈簧的理想化受壓柱）、<strong>109 年第 1 題</strong>（剛性桿由兩支細長柱支撐，求崩塌載重）、<strong>112 年第 2 題</strong>（桁架壓桿不挫屈的最大 P）。結構設計科的鋼柱設計（KL/r、臨界應力）也直接建立在今天的內容上。
+</div>
+
+<!-- ============ §1 ============ -->
+<h2>§1 穩定的觀念：剛性桿加彈簧</h2>
+
+<p>先忘掉彎曲變形，用一根<strong>剛性桿</strong>來看什麼叫「穩定」。剛性桿 AB 長 L，下端 A 為鉸支承，上端 B 以水平彈簧（勁度 k）連到牆上，頂端受鉛直壓力 P。</p>
+<p>現在輕輕推它一下，讓桿子傾斜一個小角度 θ（頂端水平位移 Δ = Lθ）。對 A 點取矩，有兩個互相拉鋸的力矩：</p>
+<span class="eq">傾倒力矩 = P · Δ = P L θ　　；　　恢復力矩 = (kΔ) · L = k L² θ</span>
+<ul>
+  <li>kL²θ &gt; PLθ，也就是 P &lt; kL：彈簧拉得回來，桿子回到直立 → <strong>穩定平衡</strong>。</li>
+  <li>P &gt; kL：P 的傾倒效果贏，桿子越倒越斜 → <strong>不穩定平衡</strong>。</li>
+  <li>P = kL：任何小傾角都能維持平衡 → <strong>中性平衡</strong>，這個 P 就是臨界載重。</li>
+</ul>
+<span class="eq">P<sub>cr</sub> = kL　（頂端水平彈簧）　　；　　P<sub>cr</sub> = β / L　（底端旋轉彈簧，勁度 β，單位 kN·m/rad）</span>
+<p>旋轉彈簧的情形：恢復力矩改為 βθ，令 PLθ = βθ 即得 β/L。兩種彈簧同時存在時，恢復力矩相加，P<sub>cr</sub> = kL + β/L。</p>
+
+<div class="box term">
+  <div class="box-title">名詞小框｜臨界載重（critical load, P<sub>cr</sub>）・分岔點（bifurcation point）</div>
+  使結構由穩定平衡轉為不穩定平衡的那個載重；達到 P<sub>cr</sub> 時，除了原本「直立」的平衡位置，還出現「彎曲（傾斜）」的平衡位置，兩條平衡路徑在此分岔，稱為分岔點。理想柱的 P<sub>cr</sub> 又叫挫屈載重。
+</div>
+<div class="box term">
+  <div class="box-title">名詞小框｜穩定平衡・中性平衡・不穩定平衡（stable / neutral / unstable equilibrium）</div>
+  受到微小擾動後，能自行回到原位置者為穩定平衡；停在擾動後的新位置者為中性平衡；越偏越遠者為不穩定平衡。比喻：碗底的球、平桌上的球、倒扣的碗頂上的球。<br>易混淆：Day 1 的「不穩定結構」是支承數量或排列不足、一開始就無法平衡；這裡的「不穩定平衡」是結構本身合格，但載重大到平衡失去穩定性。
+</div>
+
+<figure>
+<svg viewBox="0 0 600 300" role="img" aria-label="剛性桿加彈簧的穩定模型與載重轉角分岔圖">
+  <defs>
+    <marker id="f1L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="f1R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+    <marker id="f1M" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="fill:var(--muted)"/></marker>
+  </defs>
+  <text x="20" y="22" class="hd">(a) 原狀</text>
+  <line x1="80" y1="250" x2="80" y2="80" class="st"/>
+  <polygon points="80,250 68,268 92,268" class="sup"/><line x1="60" y1="268" x2="100" y2="268" class="gnd"/>
+  <line x1="80" y1="32" x2="80" y2="74" class="ld" stroke-width="3" marker-end="url(#f1L)"/>
+  <text x="88" y="44" class="ldt hd">P</text>
+  <polyline points="80,80 90,80 95,72 103,88 111,72 119,88 127,72 132,80 140,80" class="thin"/>
+  <line x1="140" y1="60" x2="140" y2="100" class="st"/>
+  <g class="gnd"><line x1="140" y1="64" x2="150" y2="54"/><line x1="140" y1="76" x2="150" y2="66"/><line x1="140" y1="88" x2="150" y2="78"/><line x1="140" y1="100" x2="150" y2="90"/></g>
+  <text x="104" y="66" class="mt">k</text>
+  <text x="62" y="170">L</text>
+  <text x="66" y="290">A</text><text x="64" y="86">B</text>
+
+  <text x="190" y="22" class="hd">(b) 傾斜 θ 後</text>
+  <line x1="240" y1="250" x2="240" y2="80" class="dim"/>
+  <line x1="240" y1="250" x2="277" y2="84" class="st"/>
+  <polygon points="240,250 228,268 252,268" class="sup"/><line x1="220" y1="268" x2="260" y2="268" class="gnd"/>
+  <line x1="277" y1="34" x2="277" y2="78" class="ld" stroke-width="3" marker-end="url(#f1L)"/>
+  <text x="285" y="46" class="ldt hd">P</text>
+  <line x1="274" y1="96" x2="232" y2="96" class="rx" marker-end="url(#f1R)"/>
+  <text x="196" y="112" class="rxt">kΔ</text>
+  <line x1="240" y1="70" x2="277" y2="70" class="dim"/>
+  <text x="286" y="72" class="mt">Δ = Lθ</text>
+  <path d="M 240 210 A 40 40 0 0 1 249 211" class="thin"/>
+  <text x="250" y="206" class="mt">θ</text>
+  <text x="196" y="290" class="mt">對 A 取矩：PΔ 與 kΔ·L 拉鋸</text>
+
+  <text x="380" y="22" class="hd">(c) P–θ 平衡路徑</text>
+  <line x1="390" y1="250" x2="585" y2="250" class="thin" marker-end="url(#f1M)"/>
+  <line x1="480" y1="262" x2="480" y2="44" class="thin" marker-end="url(#f1M)"/>
+  <text x="570" y="270" class="mt">θ</text><text x="488" y="50">P</text>
+  <line x1="480" y1="250" x2="480" y2="130" class="rx" stroke-width="4"/>
+  <line x1="480" y1="130" x2="480" y2="56" class="ld" stroke-width="3" stroke-dasharray="6 4"/>
+  <line x1="400" y1="130" x2="570" y2="130" class="st"/>
+  <circle cx="480" cy="130" r="5" class="ldf"/>
+  <text x="404" y="122" class="mt">P = P<tspan dy="3" font-size="10">cr</tspan></text>
+  <text x="520" y="122" class="mt">中性平衡</text>
+  <text x="486" y="200" class="rxt">穩定</text>
+  <text x="486" y="84" class="ldt">不穩定</text>
+  <text x="404" y="160" class="mt">分岔點</text>
+</svg>
+<figcaption>圖 1　剛性桿加彈簧：(a) 原狀；(b) 傾斜後 P 造成傾倒力矩、彈簧力造成恢復力矩；(c) P &lt; P<sub>cr</sub> 時直立是穩定平衡，到 P<sub>cr</sub> 分岔出中性平衡路徑</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 16-1　剛性桿加兩種彈簧</div>
+  <p>剛性桿 AB 長 L = 2 m，A 端鉸支承並附旋轉彈簧 β = 800 kN·m/rad，B 端以水平彈簧 k = 200 kN/m 支撐，頂端受鉛直壓力 P。求臨界載重 P<sub>cr</sub>。</p>
+  <details><summary>看解答</summary>
+    <p>① 給一個小傾角 θ，頂端位移 Δ = Lθ = 2θ。</p>
+    <p>② 對 A 取矩，令傾倒力矩 = 恢復力矩：</p>
+    <span class="eq">P(2θ) = (200 × 2θ)(2) + 800θ　→　2P = 800 + 800　→　P = 800 kN</span>
+    <p>也可直接套 P<sub>cr</sub> = kL + β/L = 200(2) + 800/2 = 400 + 400 = 800 kN。</p>
+    <p class="ans">答：P<sub>cr</sub> = 800 kN。</p>
+    <p>檢核：單位 kN/m × m = kN、(kN·m/rad) ÷ m = kN ✓。直覺：只有水平彈簧時 400 kN、只有旋轉彈簧時 400 kN，兩者並存時恢復力矩相加，臨界載重相加，合理。</p>
+    <p>考試提醒：107 年第 2 題就是這種「剛性桿＋旋轉彈簧＋線性彈簧」的理想化柱，只是有兩根剛性桿在中間以旋轉彈簧鉸接，自由度變成 2，要寫兩條平衡方程式、令係數行列式 = 0 求 P<sub>cr</sub>。套路相同：<strong>給小變位 → 寫平衡（sin θ ≈ θ）→ 求非零解的條件</strong>。</p>
+  </details>
+</div>
+
+<!-- ============ §2 ============ -->
+<h2>§2 尤拉公式的推導</h2>
+
+<p>真實的柱不是剛性桿，它的「彈簧」就是自己的撓曲剛度 EI（Day 12）。考慮一根長 L、兩端鉸接的<strong>理想柱</strong>，以下端為原點、沿柱軸向上取 x，側向位移為 v(x)。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜理想柱（ideal column）</div>
+  推導尤拉公式時假設的柱：① 完全筆直、無初始彎曲；② 壓力恰好通過斷面形心（無偏心）；③ 材料均質、線彈性（應力不超過比例限度）；④ 兩端為無摩擦鉸接；⑤ 小變形。實際的柱都有初始不直與偏心，所以會在 P<sub>cr</sub> 之前就開始彎曲，P<sub>cr</sub> 是理論上限。
+</div>
+
+<p>柱彎曲到位移 v 時，從下端到斷面 x 切開取自由體：下端的壓力 P 與切口上的壓力 P 錯開了 v，形成力偶，由斷面彎矩平衡：</p>
+<span class="eq">M(x) = −P v　　代入撓曲方程式　EI v″ = M　→　EI v″ + P v = 0</span>
+<p>令 k² = P/EI，得 v″ + k²v = 0，通解與邊界條件：</p>
+<span class="eq">v = C<sub>1</sub> sin kx + C<sub>2</sub> cos kx；　v(0) = 0 → C<sub>2</sub> = 0；　v(L) = 0 → C<sub>1</sub> sin kL = 0</span>
+<p>C<sub>1</sub> = 0 代表柱保持筆直（平凡解）；要有<strong>彎曲的平衡位置</strong>，必須 sin kL = 0，即 kL = nπ：</p>
+<span class="eq">P<sub>cr</sub> = n²π²EI / L²　（n = 1, 2, 3…），最小值 n = 1：　<strong>P<sub>cr</sub> = π²EI / L²</strong></span>
+<p>對應的挫屈形狀 v = C<sub>1</sub> sin(nπx/L)。注意 C<sub>1</sub>（振幅）解不出來——這正是 §1 的「中性平衡」：在 P<sub>cr</sub> 時柱可以停在任何小振幅的彎曲位置。</p>
+<p>三個重點：<strong>(1)</strong> P<sub>cr</sub> 與材料強度 σ<sub>y</sub> 無關，只跟 E、I、L 有關——高強度鋼做的細長柱不會比較不容易挫屈；<strong>(2)</strong> 與 L² 成反比，長度加倍、承載力剩 1/4；<strong>(3)</strong> 柱會繞 <strong>I 最小</strong>的軸彎曲，所以 I 要用 I<sub>min</sub>。</p>
+
+<div class="box term">
+  <div class="box-title">名詞小框｜尤拉載重（Euler load）・挫屈模態（buckling mode）</div>
+  尤拉載重：兩端鉸接理想柱的最低臨界載重 P<sub>E</sub> = π²EI/L²，由瑞士數學家尤拉（Euler）於 1744 年導出。挫屈模態：柱在第 n 個臨界載重下的彎曲形狀 sin(nπx/L)，n = 1 為第一模態（半個正弦波）。高模態只有在中間加側撐、強迫柱在那些點不能側移時才會出現。
+</div>
+
+<figure>
+<svg viewBox="0 0 600 310" role="img" aria-label="兩端鉸接柱的前三個挫屈模態與自由體圖">
+  <defs>
+    <marker id="f2L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="f2R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+  </defs>
+  <!-- mode 1 -->
+  <line x1="110" y1="40" x2="110" y2="240" class="dim"/>
+  <polyline points="110.0,240.0 114.1,230.0 118.0,220.0 121.8,210.0 125.3,200.0 128.4,190.0 131.0,180.0 133.2,170.0 134.7,160.0 135.7,150.0 136.0,140.0 135.7,130.0 134.7,120.0 133.2,110.0 131.0,100.0 128.4,90.0 125.3,80.0 121.8,70.0 118.0,60.0 114.1,50.0 110.0,40.0" class="st"/>
+  <polygon points="110,240 100,256 120,256" class="sup"/><line x1="94" y1="256" x2="126" y2="256" class="gnd"/>
+  <polygon points="110,40 100,26 120,26" class="sup"/>
+  <line x1="110" y1="0" x2="110" y2="22" class="ld" marker-end="url(#f2L)"/>
+  <text x="118" y="14" class="ldt">P</text>
+  <text x="110" y="282" text-anchor="middle" class="hd">n = 1</text>
+  <text x="110" y="300" text-anchor="middle" class="mt">P<tspan dy="3" font-size="10">cr</tspan><tspan dy="-3"> = π²EI/L²</tspan></text>
+  <!-- mode 2 -->
+  <line x1="240" y1="40" x2="240" y2="240" class="dim"/>
+  <polyline points="240.0,240.0 248.0,230.0 255.3,220.0 261.0,210.0 264.7,200.0 266.0,190.0 264.7,180.0 261.0,170.0 255.3,160.0 248.0,150.0 240.0,140.0 232.0,130.0 224.7,120.0 219.0,110.0 215.3,100.0 214.0,90.0 215.3,80.0 219.0,70.0 224.7,60.0 232.0,50.0 240.0,40.0" class="st"/>
+  <polygon points="240,240 230,256 250,256" class="sup"/><line x1="224" y1="256" x2="256" y2="256" class="gnd"/>
+  <polygon points="240,40 230,26 250,26" class="sup"/>
+  <circle cx="240" cy="140" r="5" class="rxf"/>
+  <line x1="200" y1="140" x2="234" y2="140" class="rx" marker-end="url(#f2R)"/>
+  <text x="196" y="134" class="rxt" text-anchor="end">側撐</text>
+  <text x="240" y="282" text-anchor="middle" class="hd">n = 2</text>
+  <text x="240" y="300" text-anchor="middle" class="mt">4π²EI/L²</text>
+  <!-- mode 3 -->
+  <line x1="370" y1="40" x2="370" y2="240" class="dim"/>
+  <polyline points="370.0,240.0 381.8,230.0 391.0,220.0 395.7,210.0 394.7,200.0 388.4,190.0 378.0,180.0 365.9,170.0 354.7,160.0 346.8,150.0 344.0,140.0 346.8,130.0 354.7,120.0 365.9,110.0 378.0,100.0 388.4,90.0 394.7,80.0 395.7,70.0 391.0,60.0 381.8,50.0 370.0,40.0" class="st"/>
+  <polygon points="370,240 360,256 380,256" class="sup"/><line x1="354" y1="256" x2="386" y2="256" class="gnd"/>
+  <polygon points="370,40 360,26 380,26" class="sup"/>
+  <circle cx="370" cy="173.3" r="5" class="rxf"/><circle cx="370" cy="106.7" r="5" class="rxf"/>
+  <text x="370" y="282" text-anchor="middle" class="hd">n = 3</text>
+  <text x="370" y="300" text-anchor="middle" class="mt">9π²EI/L²</text>
+  <!-- FBD -->
+  <text x="440" y="22" class="hd">切開取自由體</text>
+  <polyline points="480,250 484,240 488,230 492,220 495,210 498,200 501,190 503,180 504,170 505,160" class="st"/>
+  <line x1="480" y1="296" x2="480" y2="256" class="rx" marker-end="url(#f2R)"/>
+  <text x="488" y="290" class="rxt">P</text>
+  <line x1="505" y1="118" x2="505" y2="154" class="ld" marker-end="url(#f2L)"/>
+  <text x="512" y="126" class="ldt">P</text>
+  <path d="M 524 176 A 18 18 0 1 0 524 146" class="thin"/>
+  <text x="530" y="168">M</text>
+  <line x1="480" y1="250" x2="480" y2="160" class="dim"/>
+  <line x1="480" y1="162" x2="505" y2="162" class="dim"/>
+  <text x="484" y="156" class="mt">v</text>
+  <line x1="460" y1="250" x2="460" y2="160" class="dim"/>
+  <text x="446" y="210" class="mt">x</text>
+  <text x="440" y="70" class="mt">對切口取矩：</text>
+  <text x="440" y="88" class="mt">M + P·v = 0</text>
+  <text x="440" y="106" class="mt">→ M = −P v</text>
+</svg>
+<figcaption>圖 2　兩端鉸接柱的前三個挫屈模態（藍點為強迫不能側移的側撐點）；右為推導用的自由體圖，壓力錯開 v 產生彎矩 M = −Pv</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 16-2　矩形鋼柱的尤拉載重</div>
+  <p>兩端鉸接的實心矩形鋼柱，斷面 60 mm × 120 mm，長 L = 3 m，E = 200 GPa。求 (1) 尤拉臨界載重與臨界應力；(2) 若柱只能繞強軸彎曲，臨界載重是多少？</p>
+  <details><summary>看解答</summary>
+    <p>① 斷面性質（Day 11）：A = 60 × 120 = 7 200 mm²</p>
+    <span class="eq">I<sub>min</sub> = 120 × 60³ / 12 = 2.16 × 10⁶ mm⁴　；　I<sub>max</sub> = 60 × 120³ / 12 = 8.64 × 10⁶ mm⁴</span>
+    <p>② 柱繞 I 最小的軸挫屈：</p>
+    <span class="eq">P<sub>cr</sub> = π²(200 000)(2.16 × 10⁶) / 3000² = 473 741 N ≈ 473.7 kN</span>
+    <span class="eq">σ<sub>cr</sub> = P<sub>cr</sub> / A = 473 741 / 7 200 = 65.8 MPa</span>
+    <p>③ 繞強軸：I 是 4 倍，P<sub>cr</sub> = 4 × 473.7 = 1 895.0 kN。</p>
+    <p class="ans">答：(1) P<sub>cr</sub> ≈ 473.7 kN（繞弱軸），σ<sub>cr</sub> ≈ 65.8 MPa；(2) 繞強軸 1 895.0 kN。</p>
+    <p>檢核：σ<sub>cr</sub> = 65.8 MPa 遠小於一般鋼材比例限度（約 200～250 MPa），仍在線彈性範圍，尤拉公式適用 ✓。單位：N/mm² × mm⁴ / mm² = N ✓。</p>
+    <p>觀念：同一根柱，換個方向就差 4 倍。這也是為什麼 H 型鋼柱常在弱軸方向加繫梁或斜撐（§3 例題 16-4）。</p>
+  </details>
+</div>
+
+<!-- ============ §3 ============ -->
+<h2>§3 有效長度、強軸與弱軸</h2>
+
+<p>換了支承條件，挫屈形狀就不同。但每一種形狀裡都能找到一段「兩個反曲點（或鉸）之間的半個正弦波」，這段長度就像一根兩端鉸接柱。把它定義為<strong>有效長度 KL</strong>，尤拉公式就能統一寫成：</p>
+<span class="eq">P<sub>cr</sub> = π²EI / (KL)²</span>
+
+<div class="box term">
+  <div class="box-title">名詞小框｜有效長度（effective length, KL）・有效長度係數（effective length factor, K）</div>
+  有效長度：挫屈形狀中兩個彎矩為零的點（反曲點或鉸）之間的距離，相當於等效兩端鉸接柱的長度。K = 有效長度 / 實際長度，由端部的轉動與側移束制決定：束制越強，K 越小、P<sub>cr</sub> 越大。<br>易混淆：K 用的是「無側撐長度」L，不是整根柱的總高；中間有側撐時要分段看。
+</div>
+
+<figure>
+<svg viewBox="0 0 640 340" role="img" aria-label="四種支承條件下柱的挫屈形狀與有效長度">
+  <defs>
+    <marker id="f3L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+  </defs>
+  <!-- fixed-free -->
+  <line x1="80" y1="50" x2="80" y2="250" class="dim"/>
+  <polyline points="80.0,250.0 80.1,240.0 80.3,230.0 80.8,220.0 81.4,210.0 82.1,200.0 83.1,190.0 84.1,180.0 85.3,170.0 86.7,160.0 88.2,150.0 89.8,140.0 91.5,130.0 93.4,120.0 95.3,110.0 97.3,100.0 99.3,90.0 101.5,80.0 103.6,70.0 105.8,60.0 108.0,50.0" class="st"/>
+  <line x1="56" y1="250" x2="104" y2="250" class="st"/>
+  <g class="gnd"><line x1="60" y1="252" x2="52" y2="262"/><line x1="72" y1="252" x2="64" y2="262"/><line x1="84" y1="252" x2="76" y2="262"/><line x1="96" y1="252" x2="88" y2="262"/><line x1="108" y1="252" x2="100" y2="262"/></g>
+  <line x1="108" y1="10" x2="108" y2="44" class="ld" marker-end="url(#f3L)"/>
+  <line x1="40" y1="50" x2="40" y2="250" class="dim"/>
+  <text x="34" y="156" class="mt" text-anchor="end">L</text>
+  <text x="114" y="140" class="ldt">KL = 2L</text>
+  <!-- pin-pin -->
+  <line x1="230" y1="50" x2="230" y2="250" class="dim"/>
+  <polyline points="230.0,250.0 234.4,240.0 238.7,230.0 242.7,220.0 246.5,210.0 249.8,200.0 252.7,190.0 254.9,180.0 256.6,170.0 257.7,160.0 258.0,150.0 257.7,140.0 256.6,130.0 254.9,120.0 252.7,110.0 249.8,100.0 246.5,90.0 242.7,80.0 238.7,70.0 234.4,60.0 230.0,50.0" class="st"/>
+  <polygon points="230,250 220,266 240,266" class="sup"/><line x1="214" y1="266" x2="246" y2="266" class="gnd"/>
+  <polygon points="230,50 220,36 240,36" class="sup"/>
+  <line x1="230" y1="0" x2="230" y2="30" class="ld" marker-end="url(#f3L)"/>
+  <line x1="276" y1="50" x2="276" y2="250" class="dim"/>
+  <text x="280" y="156" class="ldt">KL = L</text>
+  <!-- fixed-pin -->
+  <line x1="380" y1="50" x2="380" y2="250" class="dim"/>
+  <polyline points="380.0,250.0 380.5,240.0 381.9,230.0 384.2,220.0 387.0,210.0 390.4,200.0 393.9,190.0 397.5,180.0 400.9,170.0 403.8,160.0 406.0,150.0 407.5,140.0 408.0,130.0 407.5,120.0 406.0,110.0 403.5,100.0 400.1,90.0 395.8,80.0 390.9,70.0 385.6,60.0 380.0,50.0" class="st"/>
+  <line x1="356" y1="250" x2="404" y2="250" class="st"/>
+  <g class="gnd"><line x1="360" y1="252" x2="352" y2="262"/><line x1="372" y1="252" x2="364" y2="262"/><line x1="384" y1="252" x2="376" y2="262"/><line x1="396" y1="252" x2="388" y2="262"/><line x1="408" y1="252" x2="400" y2="262"/></g>
+  <polygon points="380,50 370,36 390,36" class="sup"/>
+  <line x1="380" y1="0" x2="380" y2="30" class="ld" marker-end="url(#f3L)"/>
+  <circle cx="393.9" cy="189.8" r="4.5" class="ldf"/>
+  <line x1="424" y1="50" x2="424" y2="189.8" class="dim"/>
+  <line x1="398" y1="189.8" x2="430" y2="189.8" class="dim"/>
+  <text x="428" y="124" class="ldt">0.7L</text>
+  <!-- fixed-fixed -->
+  <line x1="530" y1="50" x2="530" y2="250" class="dim"/>
+  <polyline points="530.0,250.0 530.7,240.0 532.7,230.0 535.8,220.0 539.7,210.0 544.0,200.0 548.3,190.0 552.2,180.0 555.3,170.0 557.3,160.0 558.0,150.0 557.3,140.0 555.3,130.0 552.2,120.0 548.3,110.0 544.0,100.0 539.7,90.0 535.8,80.0 532.7,70.0 530.7,60.0 530.0,50.0" class="st"/>
+  <line x1="506" y1="250" x2="554" y2="250" class="st"/>
+  <g class="gnd"><line x1="510" y1="252" x2="502" y2="262"/><line x1="522" y1="252" x2="514" y2="262"/><line x1="534" y1="252" x2="526" y2="262"/><line x1="546" y1="252" x2="538" y2="262"/><line x1="558" y1="252" x2="550" y2="262"/></g>
+  <line x1="506" y1="50" x2="554" y2="50" class="st"/>
+  <g class="gnd"><line x1="510" y1="48" x2="502" y2="38"/><line x1="522" y1="48" x2="514" y2="38"/><line x1="534" y1="48" x2="526" y2="38"/><line x1="546" y1="48" x2="538" y2="38"/><line x1="558" y1="48" x2="550" y2="38"/></g>
+  <line x1="530" y1="0" x2="530" y2="30" class="ld" marker-end="url(#f3L)"/>
+  <circle cx="544" cy="200" r="4.5" class="ldf"/><circle cx="544" cy="100" r="4.5" class="ldf"/>
+  <line x1="576" y1="100" x2="576" y2="200" class="dim"/>
+  <line x1="548" y1="100" x2="582" y2="100" class="dim"/><line x1="548" y1="200" x2="582" y2="200" class="dim"/>
+  <text x="582" y="156" class="ldt">0.5L</text>
+  <!-- labels -->
+  <text x="80" y="290" text-anchor="middle" class="hd">固定－自由</text>
+  <text x="230" y="290" text-anchor="middle" class="hd">鉸－鉸</text>
+  <text x="380" y="290" text-anchor="middle" class="hd">固定－鉸</text>
+  <text x="530" y="290" text-anchor="middle" class="hd">固定－固定</text>
+  <text x="80" y="310" text-anchor="middle" class="mt">K = 2（設計 2.1）</text>
+  <text x="230" y="310" text-anchor="middle" class="mt">K = 1（設計 1.0）</text>
+  <text x="380" y="310" text-anchor="middle" class="mt">K = 0.7（設計 0.8）</text>
+  <text x="530" y="310" text-anchor="middle" class="mt">K = 0.5（設計 0.65）</text>
+  <text x="320" y="334" text-anchor="middle" class="mt">紅點＝反曲點；兩反曲點（或鉸）之間就是「半個正弦波」的有效長度</text>
+</svg>
+<figcaption>圖 3　四種支承條件的挫屈形狀：固定端擋住轉動、使反曲點往內移，有效長度變短；自由端則讓柱像「半根」兩端鉸接柱</figcaption>
+</figure>
+
+<div class="tablewrap"><table>
+<tr><th>端部條件</th><th>理論 K</th><th>設計建議 K</th><th>P<sub>cr</sub>（以鉸－鉸為 1）</th><th>典型例子</th></tr>
+<tr><td>固定－自由（懸臂柱）</td><td>2.0</td><td>2.1</td><td>1/4</td><td>旗桿、單柱招牌、水塔支柱</td></tr>
+<tr><td>鉸－鉸</td><td>1.0</td><td>1.0</td><td>1</td><td>桁架桿件、斜撐</td></tr>
+<tr><td>固定－鉸</td><td>0.7（0.699）</td><td>0.8</td><td>約 2.05</td><td>柱底剛接、柱頂鉸接</td></tr>
+<tr><td>固定－固定</td><td>0.5</td><td>0.65</td><td>4</td><td>兩端剛接、無側移構架柱（理想化）</td></tr>
+</table></div>
+<p>設計建議值比理論值大，是因為實際的「固定端」不可能完全不轉動（鋼構設計規範的解說表即採此類建議值）。考<strong>結構分析</strong>時用理論值；考<strong>結構設計</strong>時依題目或規範的建議值。</p>
+<p><strong>有側移與無側移</strong>：以上四種的柱頂都不能側向移動（固定－自由除外）。構架中的柱若樓層可以水平側移（無斜撐的門型構架），兩端即使都剛接，K 也 ≥ 1（兩端固定但可側移的理論值為 1.0）；有斜撐或剪力牆擋住側移的構架，K ≤ 1。95 年第 3 題「允許側位移之彈性臨界載重」就是有側移構架的挫屈。</p>
+
+<div class="ex">
+  <div class="ex-title">例題 16-3　同一根柱、四種支承</div>
+  <p>一根鋼管柱長 L = 4 m，EI = 1 600 kN·m²。分別求固定－自由、鉸－鉸、固定－鉸、固定－固定四種支承下的 P<sub>cr</sub>（用理論 K），並比較固定－自由柱用設計建議值 K = 2.1 時的結果。</p>
+  <details><summary>看解答</summary>
+    <p>基準（鉸－鉸，K = 1）：</p>
+    <span class="eq">P<sub>cr</sub> = π²(1600) / (1.0 × 4)² = 15 791 / 16 = 987.0 kN</span>
+    <p>其他只要改 KL：</p>
+    <span class="eq">固定－自由：π²(1600)/(2 × 4)² = 246.7 kN　（= 987.0 / 4）</span>
+    <span class="eq">固定－鉸：π²(1600)/(0.7 × 4)² = 2 014.2 kN　（= 987.0 / 0.49）</span>
+    <span class="eq">固定－固定：π²(1600)/(0.5 × 4)² = 3 947.8 kN　（= 987.0 × 4）</span>
+    <span class="eq">固定－自由、K = 2.1：π²(1600)/(2.1 × 4)² = 223.8 kN</span>
+    <p class="ans">答：246.7、987.0、2 014.2、3 947.8 kN；固定－自由用 K = 2.1 時降為 223.8 kN。</p>
+    <p>檢核：比值 1/4 : 1 : 2.04 : 4 與 1/K² 相符 ✓。直覺：同一根柱，懸臂和兩端固定差了 16 倍——支承條件對挫屈的影響比換材料還大。</p>
+  </details>
+</div>
+
+<h3>強軸、弱軸與側撐</h3>
+<p>非圓形斷面兩個主軸的 I 不同，而且兩個方向的支承或側撐也可能不同。所以<strong>兩個方向都要各算一次</strong>，取 P<sub>cr</sub> 較小者：</p>
+<span class="eq">P<sub>cr</sub> = min[ π²EI<sub>x</sub>/(K<sub>x</sub>L<sub>x</sub>)²，π²EI<sub>y</sub>/(K<sub>y</sub>L<sub>y</sub>)² ]</span>
+<div class="box term">
+  <div class="box-title">名詞小框｜強軸・弱軸（strong axis / weak axis）・側撐（lateral bracing）</div>
+  強軸：斷面慣性矩較大的主軸，弱軸：較小的主軸（Day 11 的主軸）。H 型鋼的弱軸在腹板方向，I<sub>y</sub> 常只有 I<sub>x</sub> 的 1/3 以下。側撐：在柱中間某點擋住某一方向側移的構件（繫梁、斜撐、牆），把該方向的無側撐長度切短，P<sub>cr</sub> 隨之按長度平方增加。
+</div>
+
+<div class="ex">
+  <div class="ex-title">例題 16-4　弱軸加側撐</div>
+  <p>例題 16-2 的 60 mm × 120 mm 矩形鋼柱改為 L = 6 m，兩端鉸接（兩方向 K = 1）。(1) 無側撐時 P<sub>cr</sub> 多少？(2) 在柱中點加一道只擋住弱軸方向側移的繫梁，P<sub>cr</sub> 變成多少？由哪個方向控制？</p>
+  <details><summary>看解答</summary>
+    <p>迴轉半徑（Day 11）：r<sub>min</sub> = 60/√12 = 17.32 mm，r<sub>max</sub> = 120/√12 = 34.64 mm。</p>
+    <p>(1) 無側撐：弱軸控制</p>
+    <span class="eq">P<sub>cr</sub> = π²(200 000)(2.16 × 10⁶) / 6000² = 118 435 N ≈ 118.4 kN</span>
+    <p>(2) 弱軸方向無側撐長度變成 3 m，強軸方向仍為 6 m：</p>
+    <span class="eq">弱軸：π²(200 000)(2.16 × 10⁶) / 3000² = 473.7 kN</span>
+    <span class="eq">強軸：π²(200 000)(8.64 × 10⁶) / 6000² = 473.7 kN</span>
+    <p class="ans">答：(1) 118.4 kN；(2) 473.7 kN，兩方向剛好同時挫屈（是原來的 4 倍）。</p>
+    <p>檢核：細長比 K<sub>x</sub>L<sub>x</sub>/r<sub>x</sub> = 6000/34.64 = 173.2，K<sub>y</sub>L<sub>y</sub>/r<sub>y</sub> = 3000/17.32 = 173.2，兩者相等 ✓（r<sub>max</sub>/r<sub>min</sub> = 2，弱軸長度剛好減半）。</p>
+    <p>觀念：這是設計上的「等穩定」：兩個方向的細長比相同，材料不浪費。若側撐裝在別的位置（例如 1/3 點），弱軸要取<strong>最長的那一段</strong>無側撐長度來算。</p>
+  </details>
+</div>
+
+<!-- ============ §4 ============ -->
+<h2>§4 細長比與尤拉公式的適用範圍</h2>
+
+<p>把 I = Ar²（Day 11 迴轉半徑）代入尤拉公式，兩邊除以 A，得到臨界應力：</p>
+<span class="eq">σ<sub>cr</sub> = P<sub>cr</sub> / A = π²E / (KL/r)²</span>
+<div class="box term">
+  <div class="box-title">名詞小框｜細長比（slenderness ratio, KL/r）</div>
+  有效長度除以斷面迴轉半徑，無單位。細長比越大，柱越「細長」，σ<sub>cr</sub> 隨細長比的平方遞減。同時反映長度、支承與斷面形狀，是判斷柱會不會挫屈、以及鋼柱設計查臨界應力的唯一參數；r 須取挫屈方向（通常是最小）的值。
+</div>
+<p>尤拉公式假設材料一直是線彈性，所以 σ<sub>cr</sub> 必須不超過比例限度 σ<sub>pl</sub>（鋼材常近似取 σ<sub>y</sub>）。令 σ<sub>cr</sub> = σ<sub>y</sub>，得到分界細長比：</p>
+<span class="eq">(KL/r)<sub>c</sub> = π √(E / σ<sub>y</sub>)　　；　E = 200 GPa、σ<sub>y</sub> = 250 MPa 時 = π√800 ≈ 88.9</span>
+<ul>
+  <li>KL/r &gt; (KL/r)<sub>c</sub>：<strong>長柱</strong>，彈性挫屈，尤拉公式適用。</li>
+  <li>KL/r 較小但又不是很短：<strong>中長柱</strong>，部分斷面已降伏才挫屈（非彈性挫屈），尤拉公式會高估，要用切線模數理論或規範柱曲線。</li>
+  <li>KL/r 很小：<strong>短柱</strong>（Day 14），由材料壓碎或降伏控制，σ = P/A ≤ σ<sub>y</sub>。</li>
+</ul>
+<div class="box term">
+  <div class="box-title">名詞小框｜長柱・中長柱（long / intermediate column）・非彈性挫屈（inelastic buckling）</div>
+  長柱：細長比大於分界值，在線彈性範圍內挫屈，P<sub>cr</sub> 由尤拉公式決定。中長柱：挫屈前斷面已部分超過比例限度，發生非彈性挫屈；切線模數理論把尤拉公式中的 E 換成應力–應變曲線在該應力的切線斜率 E<sub>t</sub>：σ<sub>cr</sub> = π²E<sub>t</sub>/(KL/r)²。實際鋼柱還受殘留應力與初始不直影響，所以設計規範用經驗的柱曲線。
+</div>
+
+<figure>
+<svg viewBox="0 0 600 300" role="img" aria-label="臨界應力與細長比關係圖">
+  <defs>
+    <marker id="f4M" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="fill:var(--muted)"/></marker>
+  </defs>
+  <line x1="70" y1="260" x2="585" y2="260" class="thin" marker-end="url(#f4M)"/>
+  <line x1="70" y1="260" x2="70" y2="24" class="thin" marker-end="url(#f4M)"/>
+  <text x="520" y="290" class="mt">KL/r</text>
+  <text x="76" y="30" class="mt">σ<tspan dy="3" font-size="10">cr</tspan><tspan dy="-3">（MPa）</tspan></text>
+  <g class="mt">
+    <text x="70" y="278" text-anchor="middle">0</text><text x="195" y="278" text-anchor="middle">50</text><text x="320" y="278" text-anchor="middle">100</text><text x="445" y="278" text-anchor="middle">150</text><text x="570" y="278" text-anchor="middle">200</text>
+    <text x="62" y="229" text-anchor="end">50</text><text x="62" y="194" text-anchor="end">100</text><text x="62" y="159" text-anchor="end">150</text><text x="62" y="124" text-anchor="end">200</text><text x="62" y="89" text-anchor="end">250</text>
+  </g>
+  <line x1="70" y1="85" x2="292.1" y2="85" class="st"/>
+  <polyline points="266.3,36.0 271.3,47.0 276.3,57.2 281.3,66.7 286.3,75.5 291.3,83.7" class="ld" stroke-dasharray="5 4"/>
+  <polyline points="291.3,83.7 296.3,91.4 301.3,98.6 306.3,105.4 311.3,111.7 316.3,117.7 321.3,123.3 326.3,128.6 331.3,133.6 336.3,138.3 341.3,142.7 346.3,146.9 351.3,150.9 356.3,154.7 361.3,158.3 366.3,161.7 371.3,164.9 376.3,168.0 381.3,170.9 386.3,173.7 391.3,176.4 396.3,178.9 401.3,181.3 406.3,183.7 411.3,185.9 416.3,188.0 421.3,190.0 426.3,192.0 431.3,193.9 436.3,195.7 441.3,197.4 446.3,199.0 451.3,200.6 456.3,202.1 461.3,203.6 466.3,205.0 471.3,206.4 476.3,207.7 481.3,209.0 486.3,210.2 491.3,211.4 496.3,212.5 501.3,213.6 506.3,214.6 511.3,215.7 516.3,216.7 521.3,217.6 526.3,218.5 531.3,219.4 536.3,220.3 541.3,221.1 546.3,221.9 551.3,222.7 556.3,223.5 561.3,224.2 566.3,224.9 570.0,225.5" class="ld"/>
+  <polyline points="70.0,85.0 90.0,85.6 110.0,87.4 130.0,90.3 150.0,94.2 170.0,99.2 190.0,105.1 210.0,111.8 230.0,119.2 250.0,127.0 270.0,135.3 290.0,143.9 310.0,152.6 330.0,161.4 350.0,170.0 370.0,178.4 390.0,186.6 410.0,194.5 430.0,201.6 450.0,207.6 470.0,212.7 490.0,217.1 510.0,220.9 530.0,224.2 550.0,227.1 570.0,229.7" class="rx" stroke-dasharray="7 4"/>
+  <line x1="292.1" y1="85" x2="292.1" y2="260" class="dim"/>
+  <text x="296" y="252" class="mt">88.9</text>
+  <text x="80" y="76" class="hd">σ<tspan dy="3" font-size="10">y</tspan><tspan dy="-3"> = 250（降伏）</tspan></text>
+  <text x="340" y="112" class="ldt">尤拉曲線 σ<tspan dy="3" font-size="10">cr</tspan><tspan dy="-3"> = π²E/(KL/r)²</tspan></text>
+  <text x="300" y="44" class="mt">虛線：超過 σy，尤拉不適用</text>
+  <text x="96" y="156" class="rxt">設計柱曲線</text>
+  <text x="96" y="174" class="rxt mt">（AISC 型式，示意）</text>
+  <text x="120" y="244" class="mt">短柱～中長柱</text>
+  <text x="400" y="244" class="mt">長柱（彈性挫屈）</text>
+</svg>
+<figcaption>圖 4　臨界應力 σ<sub>cr</sub> 與細長比的關係（E = 200 GPa、σ<sub>y</sub> = 250 MPa）：尤拉曲線只在 KL/r &gt; 88.9 時有效，左側由降伏與非彈性挫屈控制；規範柱曲線考慮初始不直與殘留應力，處處低於理論值</figcaption>
+</figure>
+
+<div class="box tip">
+  <div class="box-title">跨科連結：鋼結構設計的柱公式（先看一眼）</div>
+  鋼結構設計規範（AISC 360 型式，我國鋼構造規範同一架構）先算彈性挫屈應力 F<sub>e</sub> = π²E/(KL/r)²，再分兩段：KL/r ≤ 4.71√(E/F<sub>y</sub>)（F<sub>y</sub> = 250 MPa 時約 133）用 F<sub>cr</sub> = 0.658<sup>F<sub>y</sub>/F<sub>e</sub></sup> F<sub>y</sub>；超過則用 F<sub>cr</sub> = 0.877F<sub>e</sub>。0.877 就是考慮初始不直的折減。結構設計科考鋼柱時才需要背；結構分析科只要尤拉公式與適用條件。
+</div>
+
+<div class="ex">
+  <div class="ex-title">例題 16-5　圓鋼棒：尤拉公式什麼時候能用？</div>
+  <p>直徑 40 mm 的實心圓鋼棒，兩端鉸接，E = 210 GPa，σ<sub>y</sub> = 250 MPa。(1) 求尤拉公式適用的最短長度；(2) L = 2.5 m 時的 P<sub>cr</sub>；(3) L = 0.6 m 時能不能用尤拉公式？</p>
+  <details><summary>看解答</summary>
+    <p>斷面：A = π(40)²/4 = 1 256.6 mm²，實心圓 r = d/4 = 10 mm。</p>
+    <p>(1) 分界細長比與最短長度：</p>
+    <span class="eq">(KL/r)<sub>c</sub> = π√(210 000 / 250) = π√840 = 91.05　→　L<sub>min</sub> = 91.05 × 10 = 910.5 mm ≈ 0.91 m</span>
+    <p>(2) L = 2.5 m：KL/r = 2500/10 = 250 &gt; 91.05，長柱，尤拉適用。</p>
+    <span class="eq">σ<sub>cr</sub> = π²(210 000) / 250² = 33.16 MPa　→　P<sub>cr</sub> = 33.16 × 1 256.6 = 41 672 N ≈ 41.7 kN</span>
+    <p>(3) L = 0.6 m：KL/r = 60 &lt; 91.05。若硬套尤拉：σ<sub>cr</sub> = π²(210 000)/60² = 575.7 MPa &gt; σ<sub>y</sub>——不合理，材料早就降伏了。此時尤拉公式<strong>不適用</strong>，承載力上限為降伏軸力 P<sub>y</sub> = 250 × 1 256.6 = 314.2 kN（中長柱實際還會再低一些）。</p>
+    <p class="ans">答：(1) L ≥ 0.91 m；(2) P<sub>cr</sub> ≈ 41.7 kN；(3) 不能，尤拉值 575.7 MPa 超過降伏強度，改由降伏（或非彈性挫屈）控制，上限 314.2 kN。</p>
+    <p>檢核：(2) 的 σ<sub>cr</sub> = 33.2 MPa 只有降伏強度的 13%——細長桿「一壓就彎」✓。這組材料與斷面正是 112 年第 2 題的條件（Day 5 綜合例題 A 已用此值算出桁架的容許 P）。考場上算完 σ<sub>cr</sub> 一定要寫一句「σ<sub>cr</sub> &lt; σ<sub>y</sub>，尤拉公式適用」，這是閱卷會找的得分點。</p>
+  </details>
+</div>
+
+<!-- ============ 綜合例題 ============ -->
+<h2>綜合例題</h2>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 A　剛性梁由兩支細長柱支撐的崩塌載重（仿 109 年第 1 題型式，數字自編）</div>
+  <p>剛性梁 ACDB 水平放置，A 端以鉸支承於牆上，AC = CD = DB = 2 m。C、D 兩點各以鉸接連一支相同的鉛直細長柱，柱高 h = 3 m，下端為鉸支承，每柱撓曲剛度 EI = 900 kN·m²、軸向剛度相同。B 端受鉛直向下載重 Q。不計自重。</p>
+  <p>(1) 求第一支柱挫屈時的 Q；(2) 假設柱挫屈後維持 P<sub>cr</sub> 不再增加（理想彈性挫屈），兩柱相繼挫屈使系統崩塌，求崩塌載重 Q<sub>c</sub>；(3) 繪出挫屈後的平衡示意。</p>
+  <figure>
+  <svg viewBox="0 0 540 350" role="img" aria-label="剛性梁由兩支鉸接細長柱支撐">
+    <defs>
+      <marker id="f5L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+      <marker id="f5R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+    </defs>
+    <line x1="50" y1="40" x2="50" y2="300" class="st"/>
+    <g class="gnd"><line x1="50" y1="50" x2="40" y2="60"/><line x1="50" y1="80" x2="40" y2="90"/><line x1="50" y1="110" x2="40" y2="120"/><line x1="50" y1="140" x2="40" y2="150"/><line x1="50" y1="170" x2="40" y2="180"/><line x1="50" y1="200" x2="40" y2="210"/><line x1="50" y1="230" x2="40" y2="240"/><line x1="50" y1="260" x2="40" y2="270"/><line x1="50" y1="290" x2="40" y2="300"/></g>
+    <line x1="60" y1="90" x2="480" y2="90" class="st" stroke-width="7"/>
+    <circle cx="60" cy="90" r="6" class="sup"/>
+    <line x1="200" y1="96" x2="200" y2="300" class="st"/>
+    <polyline points="340,96 351,140 355,198 351,256 340,300" class="ld" stroke-dasharray="5 4"/>
+    <line x1="340" y1="96" x2="340" y2="300" class="st"/>
+    <circle cx="200" cy="96" r="4.5" class="sup"/><circle cx="340" cy="96" r="4.5" class="sup"/>
+    <polygon points="200,300 190,316 210,316" class="sup"/><polygon points="340,300 330,316 350,316" class="sup"/>
+    <line x1="170" y1="316" x2="370" y2="316" class="gnd"/>
+    <line x1="480" y1="22" x2="480" y2="82" class="ld" stroke-width="3" marker-end="url(#f5L)"/>
+    <text x="488" y="38" class="ldt hd">Q</text>
+    <text x="64" y="76">A</text><text x="194" y="76">C</text><text x="334" y="76">D</text><text x="486" y="110">B</text>
+    <text x="206" y="200" class="mt">EI</text><text x="306" y="200" class="mt">EI</text>
+    <line x1="400" y1="96" x2="400" y2="300" class="dim"/>
+    <text x="406" y="204" class="mt">h = 3 m</text>
+    <line x1="60" y1="60" x2="200" y2="60" class="dim"/><line x1="200" y1="60" x2="340" y2="60" class="dim"/><line x1="340" y1="60" x2="480" y2="60" class="dim"/>
+    <text x="116" y="54" class="mt">2 m</text><text x="256" y="54" class="mt">2 m</text><text x="396" y="54" class="mt">2 m</text>
+    <text x="360" y="252" class="ldt mt">D 柱先挫屈</text>
+    <text x="60" y="342" class="mt">剛性梁繞 A 轉動：δ<tspan dy="3" font-size="10">C</tspan><tspan dy="-3"> : δ</tspan><tspan dy="3" font-size="10">D</tspan><tspan dy="-3"> = 2 : 4</tspan></text>
+  </svg>
+  <figcaption>圖 5　剛性梁 ACDB 由兩支鉸接細長柱支撐；剛性梁繞 A 轉動，D 柱縮短量是 C 柱的 2 倍，先達到挫屈（紅虛線）</figcaption>
+  </figure>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　每支柱的臨界載重</strong>（兩端鉸接，K = 1）：</p>
+    <span class="eq">P<sub>cr</sub> = π²(900) / 3² = 100π² = 987.0 kN</span>
+    <p><strong>Step 2　挫屈前：一度靜不定，靠諧合分配</strong>。未知數 A<sub>y</sub>、F<sub>C</sub>、F<sub>D</sub>，只有兩條有用的平衡方程式（Day 9 的剛性桿＋兩吊桿題型）。剛性梁繞 A 轉一個小角度 φ，C、D 下移 2φ、4φ，兩柱的軸向剛度 EA/h 相同，所以柱力與縮短量成正比：</p>
+    <span class="eq">F<sub>D</sub> = 2F<sub>C</sub></span>
+    <span class="eq">ΣM<sub>A</sub> = 0：Q(6) = F<sub>C</sub>(2) + F<sub>D</sub>(4) = 2F<sub>C</sub> + 8F<sub>C</sub> = 10F<sub>C</sub>　→　F<sub>C</sub> = 0.6Q，F<sub>D</sub> = 1.2Q</span>
+    <p><strong>Step 3　第一支柱挫屈</strong>：D 柱受力較大，先到 P<sub>cr</sub>：</p>
+    <span class="eq">1.2Q<sub>1</sub> = 987.0　→　Q<sub>1</sub> = 822.5 kN　（此時 F<sub>C</sub> = 493.5 kN &lt; P<sub>cr</sub>）</span>
+    <p><strong>Step 4　崩塌</strong>：D 柱挫屈後只能維持 P<sub>cr</sub>，多出的載重全由 C 柱承擔（此時系統變靜定），直到 C 柱也達 P<sub>cr</sub>，剛性梁失去支撐而崩塌：</p>
+    <span class="eq">ΣM<sub>A</sub> = 0：Q<sub>c</sub>(6) = P<sub>cr</sub>(2) + P<sub>cr</sub>(4)　→　Q<sub>c</sub> = P<sub>cr</sub> = 987.0 kN</span>
+    <p class="ans">答：(1) Q<sub>1</sub> ≈ 822.5 kN（D 柱先挫屈）；(2) 崩塌載重 Q<sub>c</sub> ≈ 987.0 kN。</p>
+    <p><strong>(3) 挫屈平衡示意</strong>：畫剛性梁 FBD，A 點反力 A<sub>y</sub>、C 點柱力 P<sub>cr</sub>（↑）、D 點柱力 P<sub>cr</sub>（↑）、B 點 Q<sub>c</sub>（↓）；兩柱畫成半個正弦波的彎曲形狀並標 P<sub>cr</sub> = π²EI/h²。</p>
+    <p>檢核：Step 3 對 A 取矩 822.5(6) = 493.5(2) + 987.0(4) = 987.0 + 3 948.0 = 4 935.0 ✓；崩塌時 A<sub>y</sub> = 2(987.0) − 987.0 = 987.0 kN（向下，梁被柱往上頂、A 端拉住），方向合理——Q 在最外側，A 端要提供向下的力才能平衡。</p>
+    <p>觀念：若題目只問「崩塌載重」，用 Step 4 的「全部柱都到 P<sub>cr</sub>」一步就得到答案，不必管誰先挫屈；問「開始挫屈」時才需要 Step 2 的諧合分配。這和塑性分析的「崩塌機構」思路一樣：極限狀態下靜不定結構變靜定。</p>
+  </details>
+</div>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 B　牆上托架：壓桿挫屈與拉桿降伏（仿 112 年第 2 題型式，數字自編）</div>
+  <p>牆上托架由水平壓桿 AB 與斜拉桿 AC 組成，B、C 皆以鉸接固定於牆面，C 在 B 正上方 3 m，AB = 4 m，A 端鉸接並受鉛直載重 W。壓桿 AB 為鋼管（外徑 100 mm、壁厚 5 mm），拉桿 AC 為直徑 40 mm 圓鋼棒，E = 200 GPa，σ<sub>y</sub> = 250 MPa。挫屈與降伏的安全係數均取 2.0。</p>
+  <p>(1) 求容許載重 W；(2) 若在 AB 中點加一道兩方向的側撐，容許 W 變成多少？由誰控制？</p>
+  <figure>
+  <svg viewBox="0 0 520 300" role="img" aria-label="牆上托架壓桿與拉桿">
+    <defs>
+      <marker id="f6L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    </defs>
+    <line x1="70" y1="20" x2="70" y2="290" class="st"/>
+    <g class="gnd"><line x1="70" y1="30" x2="58" y2="42"/><line x1="70" y1="70" x2="58" y2="82"/><line x1="70" y1="110" x2="58" y2="122"/><line x1="70" y1="150" x2="58" y2="162"/><line x1="70" y1="190" x2="58" y2="202"/><line x1="70" y1="230" x2="58" y2="242"/><line x1="70" y1="270" x2="58" y2="282"/></g>
+    <line x1="76" y1="250" x2="350" y2="250" class="st" stroke-width="5"/>
+    <line x1="76" y1="44" x2="350" y2="250" class="st" stroke-width="2"/>
+    <circle cx="76" cy="250" r="5" class="sup"/><circle cx="76" cy="40" r="5" class="sup"/><circle cx="350" cy="250" r="5" class="sup"/>
+    <line x1="350" y1="160" x2="350" y2="240" class="ld" stroke-width="3" marker-end="url(#f6L)"/>
+    <text x="358" y="176" class="ldt hd">W</text>
+    <text x="84" y="272">B</text><text x="84" y="36">C</text><text x="356" y="272">A</text>
+    <circle cx="213" cy="250" r="4" class="rxf"/>
+    <text x="213" y="238" class="rxt" text-anchor="middle">(2) 側撐點</text>
+    <text x="213" y="274" class="mt" text-anchor="middle">壓桿 AB：鋼管 φ100 × 5</text>
+    <text x="210" y="134" class="mt">拉桿 AC：圓鋼棒 φ40</text>
+    <line x1="76" y1="285" x2="350" y2="285" class="dim"/><text x="200" y="298" class="mt">4 m</text>
+    <line x1="44" y1="40" x2="44" y2="250" class="dim"/><text x="38" y="150" class="mt" text-anchor="end">3 m</text>
+    <text x="380" y="80" class="mt">AC = 5 m</text>
+    <text x="380" y="100" class="mt">sin α = 3/5</text>
+    <text x="380" y="120" class="mt">cos α = 4/5</text>
+  </svg>
+  <figcaption>圖 6　牆上托架：AC 受拉、AB 受壓，壓桿兩端鉸接、無側撐長度 4 m</figcaption>
+  </figure>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　節點 A 平衡</strong>（Day 5 節點法）：拉桿力 T 沿 A→C，壓桿力 F 沿 A→B 的反方向（推向 A）。</p>
+    <span class="eq">ΣF<sub>y</sub> = 0：T(3/5) = W　→　T = 5W/3（拉）</span>
+    <span class="eq">ΣF<sub>x</sub> = 0：F = T(4/5) = 4W/3（壓）</span>
+    <p><strong>Step 2　壓桿斷面與挫屈</strong>：</p>
+    <span class="eq">A = π(100² − 90²)/4 = 1 492.3 mm²；　I = π(100⁴ − 90⁴)/64 = 1.688 × 10⁶ mm⁴；　r = √(I/A) = 33.63 mm</span>
+    <span class="eq">KL/r = 4000 / 33.63 = 118.9 &gt; 88.9　→　長柱，尤拉適用</span>
+    <span class="eq">P<sub>cr</sub> = π²(200 000)(1.688 × 10⁶) / 4000² = 208.3 kN　→　容許 208.3 / 2 = 104.1 kN</span>
+    <span class="eq">4W/3 ≤ 104.1　→　W ≤ 78.1 kN</span>
+    <p><strong>Step 3　拉桿降伏</strong>：A<sub>t</sub> = π(40)²/4 = 1 256.6 mm²，容許拉力 = 1 256.6 × 250 / 2 = 157.1 kN。</p>
+    <span class="eq">5W/3 ≤ 157.1　→　W ≤ 94.2 kN</span>
+    <p class="ans">(1) 答：W<sub>容許</sub> = 78.1 kN，由壓桿 AB 挫屈控制。</p>
+    <p><strong>(2) 中點加側撐</strong>：無側撐長度 2 m，KL/r = 2000 / 33.63 = 59.5 &lt; 88.9，<strong>尤拉公式不再適用</strong>（硬套會得 σ = π²E/59.5² = 558 MPa &gt; σ<sub>y</sub>）。壓桿承載力上限改為降伏：1 492.3 × 250 / 2 = 186.5 kN → W ≤ 139.9 kN。即使改用 AISC 型式柱曲線（F<sub>cr</sub> = 0.658<sup>250/558</sup> × 250 = 207.3 MPa），容許軸力 207.3 × 1 492.3 / 2 = 154.6 kN → W ≤ 116.0 kN，仍大於拉桿的 94.2 kN。</p>
+    <p class="ans">(2) 答：W<sub>容許</sub> = 94.2 kN，改由拉桿 AC 降伏控制。</p>
+    <p>檢核：W = 78.1 kN 時 T = 130.2 kN、F = 104.1 kN；節點 A：130.2 × 0.8 = 104.1 ✓、130.2 × 0.6 = 78.1 ✓。</p>
+    <p>觀念：側撐讓壓桿的 P<sub>cr</sub>「理論上」變 4 倍，但細長比掉到分界值以下，尤拉公式失效，承載力不可能超過降伏軸力。<strong>「先算 KL/r、再決定用哪個公式」</strong>是挫屈題的標準第一步。</p>
+  </details>
+</div>
+
+<!-- ============ 重點整理 ============ -->
+<h2>重點整理</h2>
+<div class="box key">
+<ol>
+  <li><strong>穩定破壞 ≠ 強度破壞</strong>：挫屈時應力可能遠低於 σ<sub>y</sub>；P<sub>cr</sub> 與材料強度無關，只與 E、I、KL 有關。</li>
+  <li><strong>剛性桿模型</strong>：給小變位 θ → 寫平衡（sin θ ≈ θ）→ 求非零解；頂端水平彈簧 P<sub>cr</sub> = kL，底端旋轉彈簧 P<sub>cr</sub> = β/L。</li>
+  <li><strong>尤拉推導</strong>：EIv″ + Pv = 0 → sin kL = 0 → P<sub>cr</sub> = n²π²EI/L²；振幅解不出來＝中性平衡。</li>
+  <li><strong>有效長度</strong>：P<sub>cr</sub> = π²EI/(KL)²；K 理論值 固定－自由 2、鉸－鉸 1、固定－鉸 0.7、固定－固定 0.5（設計值 2.1、1.0、0.8、0.65）；可側移構架 K ≥ 1。</li>
+  <li><strong>兩個方向都要算</strong>：各用自己的 I（或 r）與無側撐長度，取較小 P<sub>cr</sub>；側撐把長度切短，P<sub>cr</sub> 按長度平方增加。</li>
+  <li><strong>細長比</strong>：σ<sub>cr</sub> = π²E/(KL/r)²；分界 (KL/r)<sub>c</sub> = π√(E/σ<sub>y</sub>)（鋼約 89～91）。小於分界值不能用尤拉公式，承載力上限為降伏軸力。</li>
+  <li><strong>系統挫屈</strong>：開始挫屈要用諧合條件分配柱力；崩塌載重則令所有柱都達 P<sub>cr</sub>，用平衡一步求得。</li>
+</ol>
+</div>
+
+<!-- ============ 歷屆考題關係 ============ -->
+<h2>與歷屆考題的關係</h2>
+<p>以下為專技高考土木工程技師「結構分析（包括材料力學與結構學）」中考挫屈或臨界載重的試題（題號依考選部試題）：</p>
+<div class="tablewrap"><table>
+<tr><th>年度・題號</th><th>題目要點</th><th>用到今天的哪一段</th></tr>
+<tr><td>95 年第 3 題（20 分）</td><td>剛接門型構架，EI 為常數，忽略梁軸力效應；以結構矩陣法求允許側位移之彈性臨界載重 P<sub>cr</sub></td><td>§3 有側移構架 K ≥ 1 的觀念；矩陣法於 Day 28 之後</td></tr>
+<tr><td>102 年第 1 題（25 分）</td><td>三根桿件組成的結構，B、D 鉸支撐、C 固定支撐、A 為鉸節點，E、A、I 相同，A 點受向上 P；(一) 求 C 點彎矩與各桿軸力（15 分），(二) P 增加時第一根挫屈對應的 P（10 分）</td><td>§3 各桿依端部條件取不同 K、各自算 P<sub>cr</sub> 後取最小；(一) 的靜不定分析於 Day 21</td></tr>
+<tr><td>107 年第 2 題（20 分）</td><td>理想化受壓柱：兩根剛性桿在 C 點以旋轉彈簧 β<sub>R</sub> 鉸接，另有線性彈簧 k 與銷支承；(一) k 為無限大時以 β<sub>R</sub> 表示 P<sub>cr</sub>（10 分），(二) 給定 k 與 β<sub>R</sub> 關係時求 P<sub>cr</sub>（10 分）</td><td>§1 剛性桿加彈簧模型、例題 16-1 的「小變位→平衡→非零解」套路</td></tr>
+<tr><td>109 年第 1 題（20 分）</td><td>剛性桿 ACDB 的 A 端為鉸支承，C、D 銷接兩支相同的細長柱，柱下端鉸支承、撓曲剛度 EI；繪挫屈平衡圖，求使兩柱相繼側潰而崩塌的 B 處載重 Q</td><td>§2 尤拉公式、綜合例題 A 同型</td></tr>
+<tr><td>112 年第 2 題（20 分）</td><td>桁架各桿為直徑 40 mm 的 A-36 鋼實心圓棒（E = 210 GPa、σ<sub>y</sub> = 250 MPa），兩端銷接，求不致產生構件挫屈的最大外力 P</td><td>§4 例題 16-5（同材料與斷面）、綜合例題 B 的「壓桿挫屈＋拉桿降伏」</td></tr>
+</table></div>
+<div class="box tip">
+  <div class="box-title">出題趨勢觀察</div>
+  依法律人（LawPlayer）整理的考選部歷屆結構分析試題，挫屈在 95、102、107、109、112 年各出一題，配分 20～25 分。五題<strong>沒有一題是「代尤拉公式求 P<sub>cr</sub>」的單純題</strong>，都是把挫屈放進一個系統裡：彈簧與剛性桿（107）、剛性梁與多根柱（109）、桁架或多桿結構先求桿力（102、112）、構架整體穩定（95）。所以準備重點是：① 先用前幾天的工具（節點法、諧合變位、FBD）求出每根壓桿的軸力；② 每根壓桿依端部條件取 K、兩個方向各算 P<sub>cr</sub>；③ 檢查 KL/r 是否大於分界值；④ 取最小值並寫出控制構件。另外，施工法科的模板支撐與鷹架穩定、結構設計科的鋼柱與 RC 長柱（細長效應）也都以今天的觀念為基礎。
+</div>
+
+<!-- ============ 今日申論 ============ -->
+<h2>今日申論</h2>
+<div class="ex">
+  <div class="ex-title">練習題（自擬，非歷屆原題）</div>
+  <p>試說明尤拉（Euler）柱挫屈公式之基本假設與適用範圍，並說明「有效長度係數」之意義，及柱端支承條件與構架側移對其之影響。（20 分）</p>
+  <p>建議作答時間：15 分鐘。先自己在紙上寫，再看參考架構。</p>
+  <details><summary>看答題架構與參考答案</summary>
+    <p><strong>一、尤拉公式（約 4 分）</strong></p>
+    <ul>
+      <li>兩端鉸接理想柱的臨界載重 P<sub>cr</sub> = π²EI/L²；由撓曲方程式 EIv″ + Pv = 0 與邊界條件 v(0) = v(L) = 0 求非零解得到。</li>
+      <li>臨界應力 σ<sub>cr</sub> = π²E/(L/r)²，與細長比平方成反比，與材料強度無關。</li>
+    </ul>
+    <p><strong>二、基本假設（約 5 分）</strong></p>
+    <ul>
+      <li>柱完全筆直、無初始彎曲；載重通過斷面形心、無偏心。</li>
+      <li>材料均質、等向、線彈性，應力不超過比例限度。</li>
+      <li>小變形（曲率以 v″ 近似）；兩端無摩擦鉸接；不計剪力變形與自重。</li>
+    </ul>
+    <p><strong>三、適用範圍（約 4 分，附 σ<sub>cr</sub>–KL/r 圖）</strong></p>
+    <ul>
+      <li>σ<sub>cr</sub> ≤ σ<sub>pl</sub>，即 KL/r ≥ π√(E/σ<sub>pl</sub>)（鋼 E = 200 GPa、σ<sub>y</sub> = 250 MPa 時約 89）的長柱。</li>
+      <li>細長比較小的中長柱發生非彈性挫屈，應以切線模數理論或規範柱曲線計算；短柱由材料強度控制。</li>
+      <li>實際柱有初始不直、偏心與殘留應力，尤拉值為理論上限，設計時須折減並取安全係數。</li>
+    </ul>
+    <p><strong>四、有效長度係數（約 7 分，附四種支承挫屈形狀圖）</strong></p>
+    <ul>
+      <li>意義：挫屈形狀中兩反曲點（彎矩為零點）間的距離 KL，即等效兩端鉸接柱長度；P<sub>cr</sub> = π²EI/(KL)²。</li>
+      <li>支承影響（無側移）：固定－自由 K = 2、鉸－鉸 K = 1、固定－鉸 K ≈ 0.7、固定－固定 K = 0.5；端部轉動束制越強，K 越小。設計時因固定端無法完全固接，採 2.1、1.0、0.8、0.65 等建議值。</li>
+      <li>側移影響：無斜撐的抗彎構架可側移，柱 K ≥ 1（兩端固定可側移時理論值 1.0，柱底鉸接時 2.0 以上）；有斜撐或剪力牆的無側移構架 K ≤ 1。實務上依梁柱勁度比以列線圖（alignment chart）求 K。</li>
+      <li>兩主軸方向的 K 與無側撐長度可能不同，應分別計算細長比，取較大者控制。</li>
+    </ul>
+    <p><strong>寫作提醒</strong>：「公式＋假設＋一張 σ<sub>cr</sub>–KL/r 圖＋一張四種支承圖」就是滿分架構。圖上一定要標出反曲點與 KL，閱卷老師一眼就能確認你懂有效長度的物理意義。</p>
+  </details>
+</div>
+
+<!-- ============ 明日預告 ============ -->
+<h2>明日預告</h2>
+<div class="box goal">
+  <div class="box-title">Day 17｜結構分析：梁的變位（一）——雙重積分法</div>
+  今天推導尤拉公式時，已經用過撓曲微分方程式 EIv″ = M，並靠邊界條件決定積分常數。明天把這一套正式用在梁上：寫出 M(x)、積分兩次得到轉角與撓度，用支承與連續條件求積分常數，算出簡支梁、懸臂梁的最大撓度。這是 Day 18 彎矩面積法、Day 21 諧合變位法的基礎。
+</div>
+
+<div class="nav-bottom"><a href="d015.html">← Day 15</a><a href="../index.html">回講義目錄</a><span class="meta">下一講：Day 17（明天中午上架）</span></div>
+
+</div>
+</body>
+</html>
