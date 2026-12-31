@@ -142,5 +142,14 @@
   "title": "柱的挫屈：尤拉公式與有效長度",
   "minutes": 60,
   "file": "lessons/d016.html"
+ },
+ {
+  "id": "d017",
+  "day": 17,
+  "date": "2026-12-31",
+  "subject": "結構分析",
+  "title": "梁的變位（一）：雙重積分法",
+  "minutes": 60,
+  "file": "lessons/d017.html"
  }
 ]

@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 17 梁的變位（一）：雙重積分法</title>
+<meta name="description" content="土木技師備考講義 Day 17｜結構分析：撓度與轉角、撓曲微分方程式 EIv″ = M、雙重積分法、邊界條件與連續條件、簡支梁與懸臂梁最大撓度、常用撓度公式與疊加法">
+<meta name="theme-color" content="#b4532a">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar"><a href="../index.html">← 講義目錄</a><span class="meta">Day 17 / 120</span></div>
+
+<header class="lesson-head">
+  <div class="kicker">DAY 17 · 結構分析 · 第 17 章</div>
+  <h1>梁的變位（一）：雙重積分法</h1>
+  <div class="meta">約 60 分鐘｜2026-12-31｜對應考科：結構分析（包括材料力學與結構學）</div>
+  <div class="box goal">
+    <div class="box-title">今天學完你要會</div>
+    <ol>
+      <li>說出撓度 v、轉角 θ 的意義與正負號，並由 1/ρ = M/EI 推導撓曲微分方程式 EIv″ = M。</li>
+      <li>照固定步驟用雙重積分法求懸臂梁、簡支梁的彈性曲線方程式。</li>
+      <li>寫出固定端、鉸／滾支承的邊界條件，以及載重不連續處的連續條件，解出積分常數。</li>
+      <li>用「θ = 0」找最大撓度的位置，並檢核是否超過撓度限制。</li>
+      <li>背熟 6 個常用撓度公式，會用疊加法處理外伸梁與「梁＋拉桿」的一度靜不定題。</li>
+    </ol>
+  </div>
+  <div class="box">
+    <div class="box-title">時間分配（建議）</div>
+    <ul class="timeplan">
+      <li>§1 撓度、轉角與彈性曲線：9 分鐘</li>
+      <li>§2 撓曲微分方程式與雙重積分法：12 分鐘</li>
+      <li>§3 簡支梁：最大撓度在哪裡：9 分鐘</li>
+      <li>§4 分段積分與連續條件：12 分鐘</li>
+      <li>§5 常用撓度公式與疊加法：7 分鐘</li>
+      <li>綜合例題、重點整理、今日申論：11 分鐘</li>
+    </ul>
+  </div>
+</header>
+
+<div class="box tip">
+  <div class="box-title">為什麼學這個</div>
+  到 Day 16 為止，我們問的都是「梁會不會壞」（應力、挫屈）。今天換一個問題：<strong>梁會彎下去多少？</strong>樓板下垂太多，天花板會裂、門窗會卡、地面會積水，這叫使用性問題。更重要的是，<strong>變位是解靜不定結構的鑰匙</strong>——Day 21 起的諧合變位法、傾角變位法，全都要先會算「某一點的撓度或轉角」。土木技師結構分析科直接考梁變位的題目不少：<strong>96 年第 2 題</strong>直接要求寫出簡支梁的彈性曲線方程式、最大撓度與端點轉角；<strong>95 年第 4 題</strong>求簡支梁最大變位的位置與大小；<strong>99 年第 3 題</strong>是「簡支梁中點加一根圓桿」，要用撓度建立諧合條件；<strong>104 年第 4 題</strong>求支承轉角並附上梁變形公式表。今天先學最根本的雙重積分法，Day 18 再學更快的彎矩面積法與共軛梁法。
+</div>
+
+<!-- ============ §1 ============ -->
+<h2>§1 撓度、轉角與彈性曲線</h2>
+
+<p>梁受載重後，原本直直的中性軸會彎成一條曲線。描述這條曲線只需要兩個量：</p>
+<ul>
+  <li><strong>撓度 v(x)</strong>：斷面形心在垂直梁軸方向的位移。本講義取 <strong>v 向上為正</strong>，所以一般向下彎的梁，v 是負值。</li>
+  <li><strong>轉角 θ(x)</strong>：彎曲後切線與原梁軸的夾角。小變形時 θ ≈ tan θ = dv/dx，<strong>逆時針為正</strong>。</li>
+</ul>
+<span class="eq">θ(x) = dv/dx　　（小變形：θ 很小，單位 rad）</span>
+
+<div class="box term">
+  <div class="box-title">名詞小框｜撓度（deflection）・轉角（slope / angle of rotation）</div>
+  <strong>撓度 v</strong>：梁軸上某點在垂直梁軸方向的位移，單位 mm 或 m；最大值常記為 δ<sub>max</sub>。<strong>轉角 θ</strong>：該點彈性曲線切線的傾角，θ = dv/dx，單位 rad。<br>易混淆：「變位」（displacement）是撓度、轉角、水平位移的總稱；「曲率」（Day 12）是 θ 沿梁長的變化率 dθ/dx，不是轉角本身。
+</div>
+
+<p>把每一點的撓度連起來，就是<strong>彈性曲線</strong>。雙重積分法的目標，就是求出這條曲線的方程式 v(x)，有了它，任何一點的撓度和轉角都能直接代數字。</p>
+
+<div class="box term">
+  <div class="box-title">名詞小框｜彈性曲線（elastic curve / deflection curve）</div>
+  梁在彈性範圍內受載後，中性軸彎曲成的曲線，又叫撓度曲線、撓曲線。其方程式 v(x) 稱為彈性曲線方程式。畫彈性曲線的口訣：<strong>正彎矩段凹面向上（笑臉）、負彎矩段凹面向下（哭臉）、反曲點在 M = 0 處、支承處 v = 0。</strong>
+</div>
+
+<figure>
+<svg viewBox="0 0 600 300" role="img" aria-label="簡支梁受均布載重後的彈性曲線、撓度與轉角的正負號">
+  <defs>
+    <marker id="k1L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="k1M" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="fill:var(--muted)"/></marker>
+  </defs>
+  <line x1="60" y1="66" x2="540" y2="66" class="ld"/>
+  <g class="ld">
+    <line x1="60" y1="66" x2="60" y2="102" marker-end="url(#k1L)"/><line x1="120" y1="66" x2="120" y2="102" marker-end="url(#k1L)"/><line x1="180" y1="66" x2="180" y2="102" marker-end="url(#k1L)"/><line x1="240" y1="66" x2="240" y2="102" marker-end="url(#k1L)"/><line x1="300" y1="66" x2="300" y2="102" marker-end="url(#k1L)"/><line x1="360" y1="66" x2="360" y2="102" marker-end="url(#k1L)"/><line x1="420" y1="66" x2="420" y2="102" marker-end="url(#k1L)"/><line x1="480" y1="66" x2="480" y2="102" marker-end="url(#k1L)"/><line x1="540" y1="66" x2="540" y2="102" marker-end="url(#k1L)"/>
+  </g>
+  <text x="250" y="58" class="ldt">w（均布載重）</text>
+  <line x1="60" y1="110" x2="540" y2="110" class="dim"/>
+  <polyline points="60.0,110.0 72.0,114.0 84.0,118.0 96.0,121.9 108.0,125.7 120.0,129.4 132.0,133.0 144.0,136.4 156.0,139.7 168.0,142.8 180.0,145.6 192.0,148.3 204.0,150.7 216.0,152.8 228.0,154.7 240.0,156.3 252.0,157.6 264.0,158.7 276.0,159.4 288.0,159.9 300.0,160.0 312.0,159.9 324.0,159.4 336.0,158.7 348.0,157.6 360.0,156.3 372.0,154.7 384.0,152.8 396.0,150.7 408.0,148.3 420.0,145.6 432.0,142.8 444.0,139.7 456.0,136.4 468.0,133.0 480.0,129.4 492.0,125.7 504.0,121.9 516.0,118.0 528.0,114.0 540.0,110.0" class="st"/>
+  <polygon points="60,110 48,130 72,130" class="sup"/><line x1="40" y1="130" x2="80" y2="130" class="gnd"/>
+  <polygon points="540,110 528,126 552,126" class="sup"/><circle cx="534" cy="131" r="4" class="sup"/><circle cx="546" cy="131" r="4" class="sup"/><line x1="522" y1="136" x2="558" y2="136" class="gnd"/>
+  <text x="40" y="152">A</text><text x="552" y="158">B</text>
+  <!-- tangent at x = 0.22L -->
+  <line x1="95.6" y1="124.6" x2="255.6" y2="164.7" class="thin" stroke-dasharray="6 3"/>
+  <line x1="165.6" y1="142.2" x2="245" y2="142.2" class="dim"/>
+  <path d="M 215 142.2 A 50 50 0 0 1 214.2 154.5" class="thin"/>
+  <text x="222" y="156" class="mt">θ</text>
+  <line x1="165.6" y1="112" x2="165.6" y2="139" class="thin" marker-end="url(#k1M)"/>
+  <text x="146" y="132">v</text>
+  <!-- delta max -->
+  <line x1="300" y1="112" x2="300" y2="157" class="thin" marker-end="url(#k1M)"/>
+  <text x="306" y="140">δ<tspan dy="4" font-size="11">max</tspan></text>
+  <line x1="60" y1="170" x2="165.6" y2="170" class="dim"/>
+  <text x="108" y="186" class="mt">x</text>
+  <text x="60" y="212" class="mt">切線斜率 θ = dv/dx；跨中切線水平（θ = 0），撓度最大</text>
+  <text x="60" y="238">正彎矩 M &gt; 0 → 彎成凹面向上 → v″ &gt; 0</text>
+  <text x="60" y="262">本講義：v 向上為正、θ 逆時針為正</text>
+  <text x="60" y="284" class="mt">圖中 v、θ 都是負值（向下、順時針）</text>
+  <!-- axes glyph -->
+  <line x1="480" y1="270" x2="560" y2="270" class="thin" marker-end="url(#k1M)"/>
+  <line x1="480" y1="270" x2="480" y2="206" class="thin" marker-end="url(#k1M)"/>
+  <text x="564" y="275">x</text><text x="488" y="214">v</text>
+  <path d="M 512 258 A 24 24 0 0 0 496 236" class="thin" marker-end="url(#k1M)"/>
+  <text x="516" y="246" class="mt">θ +</text>
+</svg>
+<figcaption>圖 1　簡支梁受均布載重後的彈性曲線（變形放大）：撓度 v 向上為正、轉角 θ = dv/dx 逆時針為正；跨中切線水平，撓度最大</figcaption>
+</figure>
+
+<h3>撓度為什麼重要：使用性</h3>
+<p>結構設計除了「強度夠」，還要「用起來沒問題」。規範常以跨度 L 的比例限制撓度，例如樓板活載重撓度 L/360、屋頂 L/240（數值依結構設計規範與構材種類而異，結構設計科會細講）。8 m 的梁，L/360 = 22 mm。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜使用性（serviceability）・撓度限制（deflection limit）</div>
+  使用性：結構在正常使用下不產生過大變形、振動或裂縫，不影響使用功能與外觀。撓度限制：以 L/360、L/240 等比例規定的最大容許撓度。<br>易混淆：強度（strength）檢核的是「會不會壞」；使用性檢核的是「好不好用」。一根梁可能強度足夠，但撓度超過限制而不合格。
+</div>
+
+<div class="ex">
+  <div class="ex-title">例題 17-1　自由端受力偶的懸臂梁（純彎曲）</div>
+  <p>懸臂梁 AB 長 L = 3 m，A 端固定，自由端 B 受逆時針力偶 M<sub>0</sub> = 20 kN·m，EI = 9 000 kN·m²。(1) 求曲率半徑 ρ；(2) 利用「整根梁彎成圓弧」求 B 點撓度與轉角。</p>
+  <details><summary>看解答</summary>
+    <p>① 任何斷面切開，彎矩都等於 M<sub>0</sub> = +20 kN·m（正彎矩，凹面向上）。由 Day 12 的彎矩–曲率關係：</p>
+    <span class="eq">1/ρ = M/EI = 20 / 9 000　→　ρ = 450 m</span>
+    <p>② 曲率處處相同 → 彈性曲線是一段半徑 450 m 的圓弧。A 端切線水平，B 端轉角就是圓弧所對的圓心角：</p>
+    <span class="eq">θ<sub>B</sub> = L/ρ = 3/450 = 0.006 67 rad（逆時針）</span>
+    <span class="eq">δ<sub>B</sub> = ρ(1 − cos θ<sub>B</sub>) ≈ ρθ<sub>B</sub>²/2 = L²/(2ρ) = 9/900 = 0.010 m = 10 mm（向上）</span>
+    <p class="ans">答：(1) ρ = 450 m；(2) δ<sub>B</sub> = 10 mm 向上，θ<sub>B</sub> = 0.006 67 rad 逆時針。</p>
+    <p>檢核：用精確的 ρ(1 − cos θ) 算得 9.999 96 mm，與近似值相差不到萬分之一——這就是「小變形」近似的根據。也可寫成通式 δ<sub>B</sub> = M<sub>0</sub>L²/2EI、θ<sub>B</sub> = M<sub>0</sub>L/EI（§5 公式表第 3 式）。方向：逆時針力偶使梁凹面向上，自由端翹起，合理。</p>
+  </details>
+</div>
+
+<!-- ============ §2 ============ -->
+<h2>§2 撓曲微分方程式與雙重積分法</h2>
+
+<p>Day 12 推導撓曲公式時得到<strong>彎矩–曲率關係</strong> 1/ρ = M/EI。數學上，曲線 v(x) 的曲率是</p>
+<span class="eq">1/ρ = v″ / [1 + (v′)²]<sup>3/2</sup></span>
+<p>梁的轉角通常只有千分之幾 rad，(v′)² 小到可以忽略，於是 1/ρ ≈ v″。代入彎矩–曲率關係，就得到整章的核心：</p>
+<span class="eq"><strong>EI · d²v/dx² = M(x)</strong>　　（v 向上為正、M 以正彎矩為正）</span>
+<p>正負號對得上嗎？正彎矩讓梁凹面向上，凹面向上的曲線 v″ &gt; 0，兩邊同號 ✓。再配合 Day 4 的 dM/dx = V、dV/dx = −w（w 向下為正），還可以寫成三階、四階的形式：</p>
+<span class="eq">EIv″ = M，　EIv‴ = V，　EIv⁗ = −w</span>
+<p>這條方程式成立的前提：材料線彈性、小變形、平面保持平面（Euler–Bernoulli 梁理論，Day 12 的基本假設）、忽略剪力變形（細長梁 L/h 大於約 10 時誤差很小）。</p>
+
+<p>把 EIv″ = M 積分一次得到轉角、再積分一次得到撓度，每積一次多一個積分常數，這就是<strong>雙重積分法</strong>：</p>
+<span class="eq">EI θ = EI v′ = ∫ M dx + C<sub>1</sub>　　；　　EI v = ∬ M dx dx + C<sub>1</sub>x + C<sub>2</sub></span>
+<div class="box term">
+  <div class="box-title">名詞小框｜雙重積分法（double integration method）</div>
+  由撓曲微分方程式 EIv″ = M(x) 出發，將彎矩方程式積分兩次得到轉角 θ(x) 與撓度 v(x)，再以邊界條件、連續條件決定積分常數的變位求法。優點是得到整條彈性曲線的方程式；缺點是載重一複雜就要分段，積分常數變多。
+</div>
+
+<h3>標準步驟（考試照這個順序寫）</h3>
+<ol>
+  <li><strong>求反力</strong>（靜定梁用 Day 1 的平衡方程式）。</li>
+  <li><strong>取座標、寫 M(x)</strong>：原點通常放在左端，x 向右；斷面法（Day 2）寫出彎矩方程式。載重或斷面在某處改變，就要<strong>分段</strong>。</li>
+  <li><strong>積分兩次</strong>：寫出 EIθ 與 EIv，每段各帶兩個常數。</li>
+  <li><strong>代入邊界條件（與連續條件）</strong>解出全部常數。</li>
+  <li><strong>代數字</strong>：求指定點的 v、θ；最大撓度發生在 θ = 0 處（或懸臂梁的自由端）。最後寫方向（↑↓、順逆時針）。</li>
+</ol>
+
+<h3>邊界條件：支承告訴你什麼</h3>
+<p>積分常數要靠「已知的位移」來決定。每一種支承限制了哪些位移，就提供幾個條件——和 Day 1「支承限制什麼運動就提供什麼反力」是同一個道理的另一面：</p>
+<div class="tablewrap"><table>
+<tr><th>位置</th><th>位移條件（雙重積分法用這個）</th><th>力的條件（已用在寫 M(x)）</th></tr>
+<tr><td>固定端</td><td>v = 0、θ = 0（2 個）</td><td>有反力與反力矩</td></tr>
+<tr><td>鉸支承、滾支承</td><td>v = 0（1 個），θ 未知</td><td>M = 0</td></tr>
+<tr><td>自由端</td><td>無（v、θ 正是要求的）</td><td>M = 0、V = 0</td></tr>
+<tr><td>分段點（載重不連續處）</td><td>v<sub>左</sub> = v<sub>右</sub>、θ<sub>左</sub> = θ<sub>右</sub>（連續條件，§4）</td><td>—</td></tr>
+</table></div>
+<div class="box term">
+  <div class="box-title">名詞小框｜邊界條件（boundary condition, B.C.）</div>
+  在梁的端點或支承處已知的撓度或轉角值，用來決定積分常數。例如固定端 v = 0、θ = 0；鉸或滾支承 v = 0。一根單跨靜定梁剛好提供 2 個位移邊界條件，對應 C<sub>1</sub>、C<sub>2</sub> 兩個常數。<br>易混淆：「M = 0、V = 0」是力的邊界條件，用在四階方程式 EIv⁗ = −w 的解法；從 M(x) 出發的雙重積分法用不到它們。
+</div>
+
+<figure>
+<svg viewBox="0 0 640 220" role="img" aria-label="四種位置的邊界條件與連續條件">
+  <defs>
+    <marker id="k2L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+  </defs>
+  <!-- (a) fixed -->
+  <text x="80" y="22" text-anchor="middle" class="hd">(a) 固定端</text>
+  <line x1="24" y1="44" x2="24" y2="110" class="st"/>
+  <g class="gnd"><line x1="24" y1="50" x2="14" y2="60"/><line x1="24" y1="66" x2="14" y2="76"/><line x1="24" y1="82" x2="14" y2="92"/><line x1="24" y1="98" x2="14" y2="108"/></g>
+  <line x1="24" y1="76" x2="140" y2="76" class="dim"/>
+  <polyline points="24,76 50,77 75,80 100,85 120,90 140,96" class="st"/>
+  <line x1="24" y1="76" x2="70" y2="76" class="ld" stroke-width="1.6"/>
+  <text x="80" y="140" text-anchor="middle" class="ldt">v = 0、θ = 0</text>
+  <text x="80" y="162" text-anchor="middle" class="mt">不能移動、切線保持水平</text>
+  <!-- (b) pin/roller -->
+  <text x="240" y="22" text-anchor="middle" class="hd">(b) 鉸／滾支承</text>
+  <line x1="180" y1="76" x2="300" y2="76" class="dim"/>
+  <polyline points="180,76 200,85 220,92 240,94 260,92 280,85 300,76" class="st"/>
+  <polygon points="180,76 170,92 190,92" class="sup"/><line x1="164" y1="92" x2="196" y2="92" class="gnd"/>
+  <polygon points="300,76 290,90 310,90" class="sup"/><circle cx="295" cy="95" r="4" class="sup"/><circle cx="305" cy="95" r="4" class="sup"/><line x1="284" y1="100" x2="316" y2="100" class="gnd"/>
+  <line x1="180" y1="76" x2="214" y2="92" class="ld" stroke-width="1.6"/>
+  <text x="240" y="140" text-anchor="middle" class="ldt">v = 0</text>
+  <text x="240" y="162" text-anchor="middle" class="mt">不能移動、可以轉動（θ ≠ 0）</text>
+  <!-- (c) free end -->
+  <text x="400" y="22" text-anchor="middle" class="hd">(c) 自由端</text>
+  <line x1="344" y1="44" x2="344" y2="110" class="st"/>
+  <g class="gnd"><line x1="344" y1="50" x2="334" y2="60"/><line x1="344" y1="66" x2="334" y2="76"/><line x1="344" y1="82" x2="334" y2="92"/><line x1="344" y1="98" x2="334" y2="108"/></g>
+  <line x1="344" y1="76" x2="460" y2="76" class="dim"/>
+  <polyline points="344,76 370,77 395,80 420,85 440,90 460,96" class="st"/>
+  <circle cx="460" cy="96" r="5" class="ldf"/>
+  <text x="400" y="140" text-anchor="middle" class="ldt">沒有位移條件</text>
+  <text x="400" y="162" text-anchor="middle" class="mt">v、θ 就是要求的答案</text>
+  <!-- (d) continuity -->
+  <text x="560" y="22" text-anchor="middle" class="hd">(d) 分段點</text>
+  <line x1="500" y1="76" x2="620" y2="76" class="dim"/>
+  <polyline points="500,76 520,85 540,92 560,95" class="st"/>
+  <polyline points="560,95 580,92 600,85 620,76" class="ld" stroke-width="3"/>
+  <line x1="560" y1="40" x2="560" y2="88" class="ld" marker-end="url(#k2L)"/>
+  <text x="566" y="50" class="ldt">P</text>
+  <text x="528" y="112" class="mt">段①</text><text x="580" y="112" class="ldt mt">段②</text>
+  <text x="560" y="140" text-anchor="middle" class="ldt">v₁ = v₂、θ₁ = θ₂</text>
+  <text x="560" y="162" text-anchor="middle" class="mt">不能錯開、不能折角</text>
+  <text x="320" y="204" text-anchor="middle" class="mt">固定端給 2 個條件、鉸滾給 1 個、自由端 0 個；每多分一段，分段點補 2 個連續條件</text>
+</svg>
+<figcaption>圖 2　位移邊界條件：(a) 固定端 v = θ = 0；(b) 鉸、滾支承 v = 0；(c) 自由端沒有條件；(d) 載重不連續的分段點要用連續條件（§4）</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 17-2　懸臂梁受均布載重</div>
+  <p>懸臂梁 AB 長 L = 4 m，A 端固定、B 端自由，全長受 w = 5 kN/m 向下均布載重，EI = 20 000 kN·m²。以雙重積分法求彈性曲線方程式、自由端撓度 δ<sub>B</sub> 與轉角 θ<sub>B</sub>。</p>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　M(x)</strong>：原點放在固定端 A，x 向右。取斷面右邊（自由端那一段，長 L − x）來算，不必先求反力：</p>
+    <span class="eq">M(x) = −w(L − x)²/2　（負彎矩，梁上側受拉）</span>
+    <p><strong>Step 2　積分兩次</strong>（注意對 (L − x) 積分會多一個負號）：</p>
+    <span class="eq">EIθ = w(L − x)³/6 + C<sub>1</sub></span>
+    <span class="eq">EIv = −w(L − x)⁴/24 + C<sub>1</sub>x + C<sub>2</sub></span>
+    <p><strong>Step 3　邊界條件</strong>（固定端 A：x = 0 時 θ = 0、v = 0）：</p>
+    <span class="eq">θ(0) = 0：wL³/6 + C<sub>1</sub> = 0　→　C<sub>1</sub> = −wL³/6</span>
+    <span class="eq">v(0) = 0：−wL⁴/24 + C<sub>2</sub> = 0　→　C<sub>2</sub> = wL⁴/24</span>
+    <p>整理得彈性曲線方程式（展開後）：</p>
+    <span class="eq">v(x) = −w x² (6L² − 4Lx + x²) / (24EI)</span>
+    <p><strong>Step 4　代 x = L</strong>：</p>
+    <span class="eq">δ<sub>B</sub> = v(L) = −wL⁴/(8EI) = −5(4)⁴ / (8 × 20 000) = −0.008 m</span>
+    <span class="eq">θ<sub>B</sub> = θ(L) = −wL³/(6EI) = −5(4)³ / (6 × 20 000) = −0.002 67 rad</span>
+    <p class="ans">答：δ<sub>B</sub> = 8.0 mm（向下），θ<sub>B</sub> = 0.002 67 rad（順時針）。</p>
+    <p>檢核：① 代 x = L/2 = 2 m，v = −5(4)(96 − 32 + 4)/(24 × 20 000) = −2.83 mm，只有端點的 17/48 ≈ 35%：靠近固定端彎得少、越往外越大，合理。② 單位：(kN/m)(m⁴)/(kN·m²) = m ✓。③ 自由端 M = 0（Step 1 代 x = L 得 0）✓。</p>
+    <p>技巧：原點也可以放在自由端 B（x 向左），M = −wx²/2 比較好積，但邊界條件就要在 x = L 代入。兩種做法答案相同，挑你最不容易算錯的。</p>
+  </details>
+</div>
+
+<figure>
+<svg viewBox="0 0 600 260" role="img" aria-label="懸臂梁受均布載重的彈性曲線">
+  <defs>
+    <marker id="k3L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="k3M" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="fill:var(--muted)"/></marker>
+  </defs>
+  <line x1="80" y1="50" x2="80" y2="190" class="st"/>
+  <g class="gnd"><line x1="80" y1="58" x2="68" y2="70"/><line x1="80" y1="82" x2="68" y2="94"/><line x1="80" y1="106" x2="68" y2="118"/><line x1="80" y1="130" x2="68" y2="142"/><line x1="80" y1="154" x2="68" y2="166"/><line x1="80" y1="178" x2="68" y2="190"/></g>
+  <line x1="80" y1="74" x2="520" y2="74" class="ld"/>
+  <g class="ld">
+    <line x1="90" y1="74" x2="90" y2="112" marker-end="url(#k3L)"/><line x1="150" y1="74" x2="150" y2="112" marker-end="url(#k3L)"/><line x1="210" y1="74" x2="210" y2="112" marker-end="url(#k3L)"/><line x1="270" y1="74" x2="270" y2="112" marker-end="url(#k3L)"/><line x1="330" y1="74" x2="330" y2="112" marker-end="url(#k3L)"/><line x1="390" y1="74" x2="390" y2="112" marker-end="url(#k3L)"/><line x1="450" y1="74" x2="450" y2="112" marker-end="url(#k3L)"/><line x1="510" y1="74" x2="510" y2="112" marker-end="url(#k3L)"/>
+  </g>
+  <text x="250" y="64" class="ldt">w = 5 kN/m</text>
+  <line x1="80" y1="120" x2="520" y2="120" class="dim"/>
+  <polyline points="80.0,120.0 91.0,120.1 102.0,120.3 113.0,120.6 124.0,121.1 135.0,121.7 146.0,122.4 157.0,123.3 168.0,124.2 179.0,125.2 190.0,126.3 201.0,127.5 212.0,128.8 223.0,130.2 234.0,131.6 245.0,133.1 256.0,134.6 267.0,136.2 278.0,137.8 289.0,139.5 300.0,141.2 311.0,143.0 322.0,144.8 333.0,146.7 344.0,148.5 355.0,150.4 366.0,152.3 377.0,154.2 388.0,156.2 399.0,158.1 410.0,160.1 421.0,162.1 432.0,164.0 443.0,166.0 454.0,168.0 465.0,170.0 476.0,172.0 487.0,174.0 498.0,176.0 509.0,178.0 520.0,180.0" class="st"/>
+  <line x1="420" y1="161.8" x2="575" y2="190" class="thin" stroke-dasharray="6 3"/>
+  <line x1="520" y1="180" x2="580" y2="180" class="dim"/>
+  <text x="560" y="206" class="mt">θ<tspan dy="3" font-size="10">B</tspan></text>
+  <line x1="540" y1="122" x2="540" y2="177" class="thin" marker-end="url(#k3M)"/>
+  <text x="546" y="152">δ<tspan dy="4" font-size="11">B</tspan></text>
+  <text x="62" y="214">A</text><text x="512" y="206">B</text>
+  <text x="100" y="166" class="mt">固定端：v = 0、θ = 0</text>
+  <line x1="80" y1="232" x2="520" y2="232" class="dim"/>
+  <text x="290" y="250" class="mt">L = 4 m，EI = 20 000 kN·m²</text>
+</svg>
+<figcaption>圖 3　懸臂梁受均布載重：固定端切線水平，越往自由端彎得越多；δ<sub>B</sub> = wL⁴/8EI = 8 mm、θ<sub>B</sub> = wL³/6EI</figcaption>
+</figure>
+
+<!-- ============ §3 ============ -->
+<h2>§3 簡支梁：最大撓度在哪裡</h2>
+
+<p>簡支梁兩端只有 v = 0，沒有轉角條件。兩個 v = 0 剛好解出 C<sub>1</sub>、C<sub>2</sub>。求出 v(x) 後，<strong>最大撓度發生在切線水平的地方，也就是 θ = dv/dx = 0</strong>——這和「彎矩最大在 V = 0 處」是同一個微積分道理（Day 4）。</p>
+<ul>
+  <li>對稱載重的簡支梁：θ = 0 在跨中，直接代 x = L/2。</li>
+  <li>不對稱載重：要解 θ(x) = 0 這條方程式，最大撓度位置偏向載重較大的那一側，但<strong>不一定在載重正下方</strong>（§4）。</li>
+</ul>
+
+<div class="ex">
+  <div class="ex-title">例題 17-3　簡支梁受均布載重與撓度檢核</div>
+  <p>簡支鋼梁 AB 跨度 L = 8 m，受 w = 12 kN/m 均布載重，E = 200 GPa，I = 2.0 × 10⁸ mm⁴。(1) 推導彈性曲線方程式；(2) 求 θ<sub>A</sub>、δ<sub>max</sub>；(3) 撓度限制 L/360，是否合格？</p>
+  <details><summary>看解答</summary>
+    <p>① 單位先換好：EI = 200 000 N/mm² × 2.0 × 10⁸ mm⁴ = 4.0 × 10¹³ N·mm² = <strong>40 000 kN·m²</strong>（1 kN·m² = 10⁹ N·mm²）。</p>
+    <p>② 反力 R<sub>A</sub> = R<sub>B</sub> = wL/2 = 48 kN。原點在 A：</p>
+    <span class="eq">M(x) = wLx/2 − wx²/2 = 48x − 6x²</span>
+    <span class="eq">EIθ = 24x² − 2x³ + C<sub>1</sub>　；　EIv = 8x³ − x⁴/2 + C<sub>1</sub>x + C<sub>2</sub></span>
+    <p>③ 邊界條件：v(0) = 0 → C<sub>2</sub> = 0；v(8) = 0 → 4 096 − 2 048 + 8C<sub>1</sub> = 0 → C<sub>1</sub> = −256（通式 C<sub>1</sub> = −wL³/24）。</p>
+    <span class="eq">通式：v(x) = −w x (L³ − 2Lx² + x³) / (24EI)</span>
+    <p>④ 端點轉角與跨中撓度（對稱，θ = 0 在 x = 4 m）：</p>
+    <span class="eq">θ<sub>A</sub> = C<sub>1</sub>/EI = −256 / 40 000 = −0.006 4 rad　（= −wL³/24EI）</span>
+    <span class="eq">δ<sub>max</sub> = v(4) = [8(64) − 256/2 − 256(4)] / 40 000 = −640 / 40 000 = −0.016 m　（= −5wL⁴/384EI）</span>
+    <p>⑤ 撓度限制：L/360 = 8 000/360 = 22.2 mm &gt; 16 mm。</p>
+    <p class="ans">答：(2) θ<sub>A</sub> = 0.006 4 rad（順時針），θ<sub>B</sub> = 0.006 4 rad（逆時針）；δ<sub>max</sub> = 16 mm（向下，跨中）。(3) 16 mm &lt; 22.2 mm，合格。</p>
+    <p>檢核：用公式 5wL⁴/384EI = 5(12)(4 096)/(384 × 40 000) = 0.016 m ✓。對稱性：θ(8) = [24(64) − 2(512) − 256]/40 000 = +0.006 4，與 θ<sub>A</sub> 大小相同、方向相反 ✓。</p>
+    <p>觀念：δ 與 L⁴ 成正比——跨度加 25%（8 m → 10 m），撓度變 2.44 倍；而彎曲應力只與 L² 成正比（1.56 倍）。所以<strong>長跨度的梁常常是撓度控制設計</strong>，不是強度控制。</p>
+  </details>
+</div>
+
+<!-- ============ §4 ============ -->
+<h2>§4 分段積分與連續條件</h2>
+
+<p>集中載重、集中力偶、分布載重的起訖點，都會讓 M(x) 的式子在那裡「換一條」。這時每一段要各寫一組 M(x)，各積分兩次，n 段就有 2n 個常數。支承只提供 2 個邊界條件，不夠的就靠<strong>連續條件</strong>：梁是一整根連著的，分段點左右兩邊的撓度和轉角必須相等。</p>
+<span class="eq">分段點 x = a：　v<sub>1</sub>(a) = v<sub>2</sub>(a)　，　θ<sub>1</sub>(a) = θ<sub>2</sub>(a)</span>
+<div class="box term">
+  <div class="box-title">名詞小框｜連續條件（continuity condition）</div>
+  在彎矩方程式分段的位置，左右兩段的撓度相等（梁沒有斷開）、轉角相等（梁沒有折角）。每多一個分段點，就多 2 個常數，也剛好多 2 個連續條件。<br>例外：<strong>內鉸</strong>（Day 1）處撓度連續、但轉角可以不連續（會折角），只能用 v<sub>左</sub> = v<sub>右</sub>，另一個條件改用該點 M = 0。
+</div>
+
+<figure>
+<svg viewBox="0 0 600 270" role="img" aria-label="簡支梁受偏心集中載重的彈性曲線與最大撓度位置">
+  <defs>
+    <marker id="k4L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+  </defs>
+  <line x1="380" y1="24" x2="380" y2="94" class="ld" stroke-width="3" marker-end="url(#k4L)"/>
+  <text x="388" y="38" class="ldt hd">P = 18 kN</text>
+  <line x1="60" y1="100" x2="540" y2="100" class="dim"/>
+  <polyline points="60.0,100.0 70.0,103.2 80.0,106.3 90.0,109.4 100.0,112.5 110.0,115.6 120.0,118.6 130.0,121.6 140.0,124.5 150.0,127.3 160.0,130.0 170.0,132.7 180.0,135.2 190.0,137.7 200.0,140.0 210.0,142.2 220.0,144.2 230.0,146.1 240.0,147.8 250.0,149.4 260.0,150.8 270.0,152.0 280.0,153.0 290.0,153.9 300.0,154.5 310.0,154.8 320.0,155.0 330.0,154.9 340.0,154.6 350.0,154.0 360.0,153.1 370.0,152.0 380.0,150.5" class="st"/>
+  <polyline points="380.0,150.5 390.0,148.8 400.0,146.8 410.0,144.5 420.0,142.0 430.0,139.3 440.0,136.4 450.0,133.3 460.0,130.0 470.0,126.6 480.0,123.0 490.0,119.3 500.0,115.6 510.0,111.8 520.0,107.9 530.0,103.9 540.0,100.0" class="ld" stroke-width="3"/>
+  <polygon points="60,100 48,120 72,120" class="sup"/><line x1="40" y1="120" x2="80" y2="120" class="gnd"/>
+  <polygon points="540,100 528,116 552,116" class="sup"/><circle cx="534" cy="121" r="4" class="sup"/><circle cx="546" cy="121" r="4" class="sup"/><line x1="522" y1="126" x2="558" y2="126" class="gnd"/>
+  <text x="40" y="142">A</text><text x="552" y="148">B</text>
+  <line x1="321.3" y1="100" x2="321.3" y2="155" class="dim"/>
+  <circle cx="321.3" cy="155" r="4.5" class="rxf"/>
+  <circle cx="380" cy="150.5" r="4.5" class="ldf"/>
+  <line x1="380" y1="100" x2="380" y2="200" class="dim"/>
+  <text x="314" y="182" text-anchor="end" class="rxt">最大 6.97 mm（x = 3.27 m）</text>
+  <text x="388" y="182" class="ldt">載重點 6.40 mm</text>
+  <line x1="60" y1="210" x2="380" y2="210" class="dim"/><line x1="380" y1="210" x2="540" y2="210" class="dim"/>
+  <text x="200" y="226" class="mt">a = 4 m　段①</text><text x="440" y="226" class="ldt mt">b = 2 m　段②</text>
+  <text x="300" y="256" text-anchor="middle" class="mt">分段點 x = 4 m：v₁ = v₂、θ₁ = θ₂（曲線平順接起來，沒有折角）</text>
+</svg>
+<figcaption>圖 4　簡支梁受偏心集中載重：分成兩段積分（黑、紅），在載重點用連續條件接起來；最大撓度（藍點）在 θ = 0 處，偏向載重但不在載重正下方</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 17-4　偏心集中載重的簡支梁</div>
+  <p>簡支梁 AB 跨度 L = 6 m，距 A 端 a = 4 m 處受 P = 18 kN 集中載重，EI = 10 000 kN·m²。求 θ<sub>A</sub>、θ<sub>B</sub>、載重點撓度，以及最大撓度的位置與大小。</p>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　反力</strong>：R<sub>A</sub> = 18(2)/6 = 6 kN，R<sub>B</sub> = 18(4)/6 = 12 kN。</p>
+    <p><strong>Step 2　分段寫 M(x)、積分</strong>：</p>
+    <span class="eq">段①（0 ≤ x ≤ 4）：M<sub>1</sub> = 6x；　EIθ<sub>1</sub> = 3x² + C<sub>1</sub>；　EIv<sub>1</sub> = x³ + C<sub>1</sub>x + C<sub>2</sub></span>
+    <span class="eq">段②（4 ≤ x ≤ 6）：M<sub>2</sub> = 6x − 18(x − 4) = 72 − 12x；　EIθ<sub>2</sub> = 72x − 6x² + C<sub>3</sub>；　EIv<sub>2</sub> = 36x² − 2x³ + C<sub>3</sub>x + C<sub>4</sub></span>
+    <p><strong>Step 3　四個條件</strong>：</p>
+    <span class="eq">v<sub>1</sub>(0) = 0：C<sub>2</sub> = 0</span>
+    <span class="eq">v<sub>2</sub>(6) = 0：1 296 − 432 + 6C<sub>3</sub> + C<sub>4</sub> = 0　→　6C<sub>3</sub> + C<sub>4</sub> = −864</span>
+    <span class="eq">θ<sub>1</sub>(4) = θ<sub>2</sub>(4)：48 + C<sub>1</sub> = 288 − 96 + C<sub>3</sub>　→　C<sub>1</sub> = C<sub>3</sub> + 144</span>
+    <span class="eq">v<sub>1</sub>(4) = v<sub>2</sub>(4)：64 + 4C<sub>1</sub> = 576 − 128 + 4C<sub>3</sub> + C<sub>4</sub>　→　代入 C<sub>1</sub>：C<sub>4</sub> = 192</span>
+    <span class="eq">→　C<sub>3</sub> = (−864 − 192)/6 = −176，　C<sub>1</sub> = −32</span>
+    <p><strong>Step 4　代數字</strong>：</p>
+    <span class="eq">θ<sub>A</sub> = C<sub>1</sub>/EI = −32/10 000 = −0.003 2 rad；　θ<sub>B</sub> = [72(6) − 6(36) − 176]/10 000 = +0.004 0 rad</span>
+    <span class="eq">v(4) = (64 − 128)/10 000 = −0.006 4 m</span>
+    <p>最大撓度：θ<sub>1</sub> = 0 → 3x² = 32 → x = 3.266 m（落在段①內 ✓）：</p>
+    <span class="eq">v<sub>max</sub> = [3.266³ − 32(3.266)]/10 000 = (34.84 − 104.51)/10 000 = −0.006 97 m</span>
+    <p class="ans">答：θ<sub>A</sub> = 0.003 2 rad（順時針），θ<sub>B</sub> = 0.004 0 rad（逆時針）；載重點撓度 6.40 mm ↓；最大撓度 6.97 mm ↓，位於距 A 3.27 m 處。</p>
+    <p>檢核：① 與公式比較：θ<sub>B</sub> = Pab(L + a)/(6EIL) = 18(4)(2)(10)/(6 × 10 000 × 6) = 0.004 ✓；載重點 Pa²b²/(3EIL) = 18(16)(4)/(180 000) = 0.006 4 ✓。② 載重偏向 B，B 端轉角比 A 端大，合理。</p>
+    <p>觀念：最大撓度位置 x = √[(L² − b²)/3]（x 從離載重較遠的支承 A 量起，b 為載重到較近支承 B 的距離，這裡 b = 2 m），一定落在跨中與載重點之間。跨中撓度 v(3) = (27 − 96)/10 000 = 6.90 mm，和最大值只差 1%——所以<strong>簡支梁的最大撓度常可用跨中撓度近似</strong>，但考題問「最大變位位置」時（如 95 年第 4 題），一定要解 θ = 0。</p>
+  </details>
+</div>
+
+<div class="box tip">
+  <div class="box-title">捷徑：奇異函數（麥考利括號）</div>
+  分段很多時，可以用括號 ⟨x − a⟩ 把各段併成一條式子：⟨x − a⟩ⁿ 在 x &lt; a 時為 0、x ≥ a 時為 (x − a)ⁿ。例題 17-4 寫成 M(x) = 6x − 18⟨x − 4⟩，積分時把整個括號當變數：EIθ = 3x² − 9⟨x − 4⟩² + C<sub>1</sub>、EIv = x³ − 3⟨x − 4⟩³ + C<sub>1</sub>x + C<sub>2</sub>。連續條件自動滿足，不管幾段都只剩 2 個常數。代 v(6) = 0：216 − 24 + 6C<sub>1</sub> = 0 → C<sub>1</sub> = −32，和分段法一樣。
+</div>
+<div class="box term">
+  <div class="box-title">名詞小框｜奇異函數（singularity function）・麥考利括號（Macaulay bracket）</div>
+  以 ⟨x − a⟩ⁿ 表示「x 到達 a 之後才開始作用」的函數，用來把分段的載重、剪力、彎矩寫成單一式子，積分規則 ∫⟨x − a⟩ⁿdx = ⟨x − a⟩ⁿ⁺¹/(n + 1)。用在雙重積分法時，又稱麥考利法（Macaulay's method）。
+</div>
+
+<!-- ============ §5 ============ -->
+<h2>§5 常用撓度公式與疊加法</h2>
+
+<p>下面 6 個公式都是用今天的方法推出來的，<strong>請背起來</strong>。104 年第 4 題就直接附公式表讓考生組合；靜不定結構（Day 21 諧合變位法）更是天天用。EI 為常數，δ 為最大撓度大小、θ 為端點轉角大小：</p>
+<div class="tablewrap"><table>
+<tr><th>#</th><th>梁與載重</th><th>最大撓度 δ</th><th>端點轉角 θ</th></tr>
+<tr><td>1</td><td>懸臂梁，自由端集中載重 P</td><td>PL³/3EI（自由端）</td><td>PL²/2EI（自由端）</td></tr>
+<tr><td>2</td><td>懸臂梁，全長均布 w</td><td>wL⁴/8EI（自由端）</td><td>wL³/6EI（自由端）</td></tr>
+<tr><td>3</td><td>懸臂梁，自由端力偶 M<sub>0</sub></td><td>M<sub>0</sub>L²/2EI（自由端）</td><td>M<sub>0</sub>L/EI（自由端）</td></tr>
+<tr><td>4</td><td>簡支梁，跨中集中載重 P</td><td>PL³/48EI（跨中）</td><td>PL²/16EI（兩端）</td></tr>
+<tr><td>5</td><td>簡支梁，全跨均布 w</td><td>5wL⁴/384EI（跨中）</td><td>wL³/24EI（兩端）</td></tr>
+<tr><td>6</td><td>簡支梁，B 端力偶 M<sub>0</sub></td><td>跨中 M<sub>0</sub>L²/16EI</td><td>θ<sub>B</sub> = M<sub>0</sub>L/3EI，θ<sub>A</sub> = M<sub>0</sub>L/6EI</td></tr>
+</table></div>
+<p>第 6 式推導（30 秒）：M(x) = M<sub>0</sub>x/L，EIv = M<sub>0</sub>x³/(6L) + C<sub>1</sub>x，v(L) = 0 → C<sub>1</sub> = −M<sub>0</sub>L/6；所以 EIθ<sub>A</sub> = −M<sub>0</sub>L/6、EIθ<sub>B</sub> = M<sub>0</sub>L/2 − M<sub>0</sub>L/6 = M<sub>0</sub>L/3。<strong>力偶作用端的轉角是遠端的 2 倍</strong>——Day 23 傾角變位法、Day 25 彎矩分配法推導桿端彎矩與轉角的關係時，都會再用到這組結果。</p>
+<p>記憶法：分母 3、8、2（懸臂）與 48、384、16（簡支）；懸臂梁的 θ 是 δ 的「L 次方少一、分母配合」：PL³/3 ↔ PL²/2、wL⁴/8 ↔ wL³/6。</p>
+<p>線彈性、小變形時，Day 4 的<strong>疊加原理</strong>對變位一樣成立：複雜載重拆成表中的基本情形，各自的撓度、轉角<strong>同一點、同方向相加</strong>即可。</p>
+
+<figure>
+<svg viewBox="0 0 600 330" role="img" aria-label="外伸梁自由端受集中載重的彈性曲線與疊加分解">
+  <defs>
+    <marker id="k5L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="k5M" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="fill:var(--muted)"/></marker>
+  </defs>
+  <text x="20" y="22" class="hd">(a) 原結構與彈性曲線</text>
+  <line x1="540" y1="34" x2="540" y2="104" class="ld" stroke-width="3" marker-end="url(#k5L)"/>
+  <text x="532" y="44" text-anchor="end" class="ldt hd">P = 15 kN</text>
+  <line x1="60" y1="110" x2="540" y2="110" class="dim"/>
+  <polyline points="60.0,110.0 70.0,108.3 80.0,106.5 90.0,104.8 100.0,103.1 110.0,101.4 120.0,99.8 130.0,98.2 140.0,96.7 150.0,95.2 160.0,93.9 170.0,92.5 180.0,91.3 190.0,90.2 200.0,89.2 210.0,88.3 220.0,87.5 230.0,86.9 240.0,86.4 250.0,86.0 260.0,85.8 270.0,85.8 280.0,85.9 290.0,86.2 300.0,86.7 310.0,87.3 320.0,88.2 330.0,89.3 340.0,90.6 350.0,92.2 360.0,94.0 370.0,96.0 380.0,98.2 390.0,100.8 400.0,103.6 410.0,106.6 420.0,110.0 430.0,113.6 440.0,117.6 450.0,121.7 460.0,126.1 470.0,130.6 480.0,135.4 490.0,140.3 500.0,145.3 510.0,150.4 520.0,155.5 530.0,160.8 540.0,166.0" class="st"/>
+  <polygon points="60,110 48,130 72,130" class="sup"/><line x1="40" y1="130" x2="80" y2="130" class="gnd"/>
+  <polygon points="420,110 408,126 432,126" class="sup"/><circle cx="414" cy="131" r="4" class="sup"/><circle cx="426" cy="131" r="4" class="sup"/><line x1="402" y1="136" x2="438" y2="136" class="gnd"/>
+  <text x="40" y="152">A</text><text x="440" y="152">B</text><text x="548" y="172">C</text>
+  <line x1="240" y1="108" x2="240" y2="90" class="thin" marker-end="url(#k5M)"/>
+  <text x="240" y="70" text-anchor="middle" class="rxt">跨中上拱 6.75 mm</text>
+  <text x="530" y="196" text-anchor="end" class="ldt">δ<tspan dy="4" font-size="11">C</tspan><tspan dy="-4"> = 16 mm ↓</tspan></text>
+  <line x1="60" y1="210" x2="420" y2="210" class="dim"/><line x1="420" y1="210" x2="540" y2="210" class="dim"/>
+  <text x="230" y="226" class="mt">L = 6 m</text><text x="470" y="226" class="mt">a = 2 m</text>
+  <text x="20" y="252" class="hd">(b) 疊加</text>
+  <line x1="60" y1="282" x2="300" y2="282" class="st"/>
+  <polygon points="60,282 50,298 70,298" class="sup"/><line x1="44" y1="298" x2="76" y2="298" class="gnd"/>
+  <polygon points="300,282 290,296 310,296" class="sup"/><circle cx="295" cy="301" r="4" class="sup"/><circle cx="305" cy="301" r="4" class="sup"/>
+  <path d="M 280 266 A 22 22 0 1 1 322 270" class="ld" marker-end="url(#k5L)"/>
+  <text x="272" y="262" text-anchor="end" class="ldt">M<tspan dy="3" font-size="10">0</tspan><tspan dy="-3"> = Pa = 30 kN·m</tspan></text>
+  <text x="180" y="322" text-anchor="middle" class="mt">AB 當簡支梁：θ<tspan dy="3" font-size="10">B</tspan><tspan dy="-3"> = M</tspan><tspan dy="3" font-size="10">0</tspan><tspan dy="-3">L/3EI</tspan></text>
+  <text x="340" y="288" class="hd">+</text>
+  <line x1="380" y1="276" x2="500" y2="276" class="dim"/>
+  <line x1="380" y1="276" x2="500" y2="292" class="thin" stroke-dasharray="6 3"/>
+  <polyline points="380,276 410,280.5 440,285.5 470,292 500,300" class="st"/>
+  <text x="440" y="322" text-anchor="middle" class="mt">BC：θ<tspan dy="3" font-size="10">B</tspan><tspan dy="-3">·a ＋ Pa³/3EI</tspan></text>
+</svg>
+<figcaption>圖 5　外伸梁：外伸段的載重讓 AB 段承受負彎矩、跨中反而上拱；C 點撓度 = B 點轉角帶動的剛體轉動 θ<sub>B</sub>·a（虛線）＋ BC 當懸臂梁的彎曲 Pa³/3EI</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 17-5　外伸梁自由端撓度（疊加法）</div>
+  <p>外伸梁 ABC，A 為鉸支承、B 為滾支承，AB = L = 6 m，外伸段 BC = a = 2 m，C 端受 P = 15 kN 向下集中載重，EI = 10 000 kN·m²（全梁相同）。求 θ<sub>A</sub>、θ<sub>B</sub>、C 點撓度及 AB 跨中撓度。</p>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　拆成兩部分</strong>（圖 5b）：</p>
+    <ul>
+      <li>AB 段：把 BC 切掉，切口的作用換成 B 端的力偶 M<sub>0</sub> = Pa = 15 × 2 = 30 kN·m（負彎矩）與一個直接壓在支承 B 上的 15 kN（不造成 AB 彎曲）。</li>
+      <li>BC 段：當作「固定在 B」的懸臂梁，但 B 本身會轉 θ<sub>B</sub>，BC 跟著剛體轉動。</li>
+    </ul>
+    <p><strong>Step 2　AB 段（公式第 6 式）</strong>：</p>
+    <span class="eq">θ<sub>B</sub> = M<sub>0</sub>L/3EI = 30(6)/(3 × 10 000) = 0.006 rad（順時針）</span>
+    <span class="eq">θ<sub>A</sub> = M<sub>0</sub>L/6EI = 0.003 rad（逆時針）；　跨中 δ = M<sub>0</sub>L²/16EI = 30(36)/160 000 = 0.006 75 m（向上）</span>
+    <p><strong>Step 3　C 點</strong>：</p>
+    <span class="eq">δ<sub>C</sub> = θ<sub>B</sub> · a + Pa³/3EI = 0.006(2) + 15(8)/(3 × 10 000) = 0.012 + 0.004 = 0.016 m（向下）</span>
+    <p class="ans">答：θ<sub>A</sub> = 0.003 rad 逆時針，θ<sub>B</sub> = 0.006 rad 順時針；δ<sub>C</sub> = 16 mm ↓；AB 跨中 6.75 mm ↑。</p>
+    <p>檢核：我用雙重積分法對整根梁分兩段重算（R<sub>A</sub> = 5 kN 向下、R<sub>B</sub> = 20 kN 向上，B 點用 v = 0 與轉角連續），得到 θ<sub>A</sub> = +0.003、θ<sub>B</sub> = −0.006、v<sub>C</sub> = −0.016 m、v(3) = +0.006 75 m，完全一致 ✓。注意 δ<sub>C</sub> 中有 3/4 來自 θ<sub>B</sub>·a——<strong>外伸段的撓度主要是「被內跨帶著轉」</strong>，只算 Pa³/3EI 會嚴重低估。</p>
+    <p>考試連結：109 年第 1 題的兩端外伸鋼梁，外伸段受均布載重，求「梁中央向上撓度」，就是這個上拱現象（兩端都有負彎矩，跨中上拱 = 兩個端力偶各自疊加）。</p>
+  </details>
+</div>
+
+<!-- ============ 綜合例題 ============ -->
+<h2>綜合例題</h2>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 A　三角形載重簡支梁的彈性曲線（仿 96 年第 2 題型式，數字自編）</div>
+  <p>簡支梁 AB 跨度 L = 6 m（A 鉸、B 滾），受三角形分布載重，A 端為 0、線性增加到 B 端 w<sub>0</sub> = 30 kN/m，EI = 50 000 kN·m²。(1) 求彈性曲線方程式；(2) 求 θ<sub>A</sub>、θ<sub>B</sub>；(3) 求最大撓度及其位置。</p>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　反力</strong>（Day 1）：合力 W = ½(30)(6) = 90 kN，作用在距 A 4 m。R<sub>B</sub> = 90(4)/6 = 60 kN，R<sub>A</sub> = 30 kN。</p>
+    <p><strong>Step 2　M(x)</strong>：斷面 x 左側的三角形載重，強度 w<sub>0</sub>x/L = 5x，合力 ½(5x)(x) = 2.5x²，作用在距斷面 x/3 處（Day 4）：</p>
+    <span class="eq">M(x) = 30x − 2.5x² · (x/3) = 30x − 5x³/6</span>
+    <p><strong>Step 3　積分</strong>：</p>
+    <span class="eq">EIθ = 15x² − 5x⁴/24 + C<sub>1</sub>　；　EIv = 5x³ − x⁵/24 + C<sub>1</sub>x + C<sub>2</sub></span>
+    <p><strong>Step 4　邊界條件</strong>：v(0) = 0 → C<sub>2</sub> = 0；v(6) = 0 → 1 080 − 324 + 6C<sub>1</sub> = 0 → C<sub>1</sub> = −126。</p>
+    <span class="eq">(1)　EIv = −x⁵/24 + 5x³ − 126x　（通式：v = −w<sub>0</sub>x(7L⁴ − 10L²x² + 3x⁴)/(360 L EI)）</span>
+    <p><strong>Step 5　端點轉角</strong>：</p>
+    <span class="eq">θ<sub>A</sub> = −126/50 000 = −0.002 52 rad　（= −7w<sub>0</sub>L³/360EI）</span>
+    <span class="eq">θ<sub>B</sub> = [15(36) − 5(1 296)/24 − 126]/50 000 = (540 − 270 − 126)/50 000 = +0.002 88 rad　（= w<sub>0</sub>L³/45EI）</span>
+    <p><strong>Step 6　最大撓度</strong>：令 θ = 0：15x² − 5x⁴/24 − 126 = 0，乘以 −24/5 得 x⁴ − 72x² + 604.8 = 0：</p>
+    <span class="eq">x² = [72 − √(72² − 4 × 604.8)]/2 = (72 − 52.58)/2 = 9.709　→　x = 3.116 m（另一根 x² = 62.3 超出梁長，不合）</span>
+    <span class="eq">EIv<sub>max</sub> = −(3.116)⁵/24 + 5(3.116)³ − 126(3.116) = −12.24 + 151.27 − 392.61 = −253.6　→　v<sub>max</sub> = −0.005 07 m</span>
+    <p class="ans">答：(1) EIv = −x⁵/24 + 5x³ − 126x（kN·m³，x 以 m 計）；(2) θ<sub>A</sub> = 0.002 52 rad 順時針、θ<sub>B</sub> = 0.002 88 rad 逆時針；(3) δ<sub>max</sub> = 5.07 mm ↓，位於距 A 3.116 m（= 0.519L）。</p>
+    <p>檢核：① 驗 M(6) = 180 − 180 = 0 ✓（B 端是滾支承）。② 最大撓度位置 0.519L 略偏向載重大的 B 端，θ<sub>B</sub> &gt; θ<sub>A</sub>，方向一致 ✓。③ 跨中 v(3) = (−10.125 + 135 − 378)/50 000 = −5.06 mm，與最大值只差 0.2%，再次印證「簡支梁跨中撓度 ≈ 最大撓度」。④ 通式係數 δ<sub>max</sub> = 0.006 52 w<sub>0</sub>L⁴/EI = 0.006 52(30)(1 296)/50 000 = 5.07 mm ✓。</p>
+    <p>答題提醒：96 年第 2 題問「AB 段彈性曲線方程式」是 10 分，最大撓度與 A 端轉角另 10 分。方程式寫出來後<strong>一定要寫明座標原點、正方向與單位</strong>，閱卷才看得懂你的 v 是正是負。</p>
+  </details>
+</div>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 B　簡支梁中點加吊桿（仿 99 年第 3 題型式，數字自編）</div>
+  <p>簡支鋼梁 AB 跨度 L = 8 m，矩形斷面寬 100 mm、高 200 mm。跨中 C 點以兩端鉸接的鋼吊桿 CD 吊在上方樓板，吊桿長 h = 5 m、斷面積 A = 125 mm²；梁與吊桿 E = 200 GPa。安裝時吊桿剛好拉直、沒有內力。梁受 w = 5 kN/m 均布載重。</p>
+  <p>(1) 求吊桿拉力 R；(2) 求 C 點撓度；(3) 求梁的最大彎曲應力與吊桿應力，並與「沒有吊桿」比較。</p>
+  <figure>
+  <svg viewBox="0 0 600 300" role="img" aria-label="簡支梁跨中以鋼吊桿吊住">
+    <defs>
+      <marker id="k6L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    </defs>
+    <line x1="220" y1="30" x2="380" y2="30" class="st"/>
+    <g class="gnd"><line x1="230" y1="30" x2="240" y2="18"/><line x1="255" y1="30" x2="265" y2="18"/><line x1="280" y1="30" x2="290" y2="18"/><line x1="305" y1="30" x2="315" y2="18"/><line x1="330" y1="30" x2="340" y2="18"/><line x1="355" y1="30" x2="365" y2="18"/></g>
+    <line x1="300" y1="30" x2="300" y2="170" class="st" stroke-width="2"/>
+    <circle cx="300" cy="34" r="4" class="sup"/><circle cx="300" cy="170" r="4" class="sup"/>
+    <line x1="60" y1="128" x2="540" y2="128" class="ld"/>
+    <g class="ld">
+      <line x1="60" y1="128" x2="60" y2="164" marker-end="url(#k6L)"/><line x1="105" y1="128" x2="105" y2="164" marker-end="url(#k6L)"/><line x1="150" y1="128" x2="150" y2="164" marker-end="url(#k6L)"/><line x1="195" y1="128" x2="195" y2="164" marker-end="url(#k6L)"/><line x1="240" y1="128" x2="240" y2="164" marker-end="url(#k6L)"/><line x1="360" y1="128" x2="360" y2="164" marker-end="url(#k6L)"/><line x1="405" y1="128" x2="405" y2="164" marker-end="url(#k6L)"/><line x1="450" y1="128" x2="450" y2="164" marker-end="url(#k6L)"/><line x1="495" y1="128" x2="495" y2="164" marker-end="url(#k6L)"/><line x1="540" y1="128" x2="540" y2="164" marker-end="url(#k6L)"/>
+    </g>
+    <text x="120" y="120" class="ldt">w = 5 kN/m</text>
+    <line x1="60" y1="170" x2="540" y2="170" class="st"/>
+    <polyline points="60.0,170.0 70.0,172.0 80.0,174.0 90.0,175.9 100.0,177.8 110.0,179.6 120.0,181.3 130.0,183.0 140.0,184.5 150.0,185.9 160.0,187.3 170.0,188.4 180.0,189.5 190.0,190.4 200.0,191.3 210.0,191.9 220.0,192.5 230.0,193.0 240.0,193.3 250.0,193.6 260.0,193.8 270.0,193.9 280.0,194.0 290.0,194.0 300.0,194.0 310.0,194.0 320.0,194.0 330.0,193.9 340.0,193.8 350.0,193.6 360.0,193.3 370.0,193.0 380.0,192.5 390.0,191.9 400.0,191.3 410.0,190.4 420.0,189.5 430.0,188.4 440.0,187.3 450.0,185.9 460.0,184.5 470.0,183.0 480.0,181.3 490.0,179.6 500.0,177.8 510.0,175.9 520.0,174.0 530.0,172.0 540.0,170.0" class="thin" stroke-dasharray="5 4"/>
+    <polygon points="60,170 48,190 72,190" class="sup"/><line x1="40" y1="190" x2="80" y2="190" class="gnd"/>
+    <polygon points="540,170 528,186 552,186" class="sup"/><circle cx="534" cy="191" r="4" class="sup"/><circle cx="546" cy="191" r="4" class="sup"/><line x1="522" y1="196" x2="558" y2="196" class="gnd"/>
+    <text x="40" y="212">A</text><text x="552" y="218">B</text><text x="308" y="50">D</text><text x="308" y="214">C</text>
+    <line x1="270" y1="34" x2="270" y2="120" class="dim"/>
+    <text x="264" y="84" text-anchor="end" class="mt">h = 5 m</text>
+    <text x="310" y="84" class="mt">鋼吊桿 A = 125 mm²</text>
+    <text x="380" y="232" class="mt">鋼梁 100 × 200 mm</text>
+    <line x1="60" y1="248" x2="300" y2="248" class="dim"/><line x1="300" y1="248" x2="540" y2="248" class="dim"/>
+    <text x="170" y="264" class="mt">4 m</text><text x="410" y="264" class="mt">4 m</text>
+    <text x="300" y="290" text-anchor="middle" class="mt">諧合條件：梁在 C 的下陷量 ＝ 吊桿的伸長量</text>
+  </svg>
+  <figcaption>圖 6　簡支梁跨中以鋼吊桿吊住：一度靜不定；虛線為變形後的梁（放大），C 點下陷等於吊桿伸長</figcaption>
+  </figure>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　剛度</strong>：I = 100(200)³/12 = 6.667 × 10⁷ mm⁴，EI = 200 000 × 6.667 × 10⁷ / 10⁹ = 13 333 kN·m²；吊桿 EA = 200 × 125 = 25 000 kN（200 GPa = 200 kN/mm²）。</p>
+    <p><strong>Step 2　判別</strong>：反力 R<sub>A</sub>、R<sub>B</sub>、吊桿力 R 共 3 個未知數，垂直方向只有 2 條有用的平衡方程式 → <strong>一度靜不定</strong>，取吊桿力 R 為贅餘力（Day 9）。</p>
+    <p><strong>Step 3　拿掉吊桿，梁在 C 的撓度</strong>（公式第 5 式，向下）：</p>
+    <span class="eq">δ<sub>w</sub> = 5wL⁴/384EI = 5(5)(4 096)/(384 × 13 333) = 0.020 m</span>
+    <p><strong>Step 4　R 單獨作用（向上，公式第 4 式）</strong>：δ<sub>R</sub> = RL³/48EI = R(512)/(640 000) = 0.000 8R（m，R 以 kN 計）。</p>
+    <p><strong>Step 5　諧合條件</strong>：C 點實際下陷 = 吊桿伸長 Rh/EA = 5R/25 000 = 0.000 2R：</p>
+    <span class="eq">0.020 − 0.000 8R = 0.000 2R　→　R = 0.020/0.001 = 20 kN（拉）</span>
+    <p class="ans">(1) 答：吊桿拉力 R = 20 kN。</p>
+    <span class="eq">δ<sub>C</sub> = Rh/EA = 20(5)/25 000 = 0.004 m</span>
+    <p class="ans">(2) 答：δ<sub>C</sub> = 4 mm（向下）。</p>
+    <p><strong>Step 6　應力</strong>：R<sub>A</sub> = R<sub>B</sub> = (5 × 8 − 20)/2 = 10 kN。0 ≤ x ≤ 4：M = 10x − 2.5x²，V = 0 在 x = 2 m，M<sub>max</sub> = 20 − 10 = 10 kN·m；C 點 M = 40 − 40 = 0。斷面模數 S = 100(200)²/6 = 6.667 × 10⁵ mm³：</p>
+    <span class="eq">σ<sub>梁</sub> = M/S = 10 × 10⁶ / 6.667 × 10⁵ = 15 MPa　；　σ<sub>桿</sub> = 20 000/125 = 160 MPa</span>
+    <p>沒有吊桿時：M<sub>max</sub> = wL²/8 = 40 kN·m → σ = 60 MPa，δ = 20 mm。</p>
+    <p class="ans">(3) 答：梁最大彎曲應力 15 MPa（x = 2 m 與 6 m 處），吊桿應力 160 MPa（拉）。加了吊桿，梁的撓度降為 1/5（20 → 4 mm）、最大彎矩降為 1/4（40 → 10 kN·m）。</p>
+    <p>檢核：① 從梁這邊算 C 點撓度：0.020 − 0.000 8(20) = 0.004 m，與吊桿伸長相同 ✓。② 平衡：10 + 10 + 20 = 40 = 5 × 8 ✓。</p>
+    <p>觀念：① 若吊桿無限剛（EA → ∞），R = 5wL/8 = 25 kN，就是兩跨連續梁中間支承的反力（Day 21 會再推一次）；吊桿有彈性，分到的力變少（20 kN）。② 本題 R 剛好等於 wL/2，使 M<sub>C</sub> = 0，梁的行為等於兩根 4 m 簡支梁——這是數字設計的巧合，不是通則。③ 99 年第 3 題還要求「容許載重」：分別用梁的容許彎曲應力與桿的容許應力反推 w，<strong>取較小者</strong>；本題的吊桿若容許應力 160 MPa，w = 5 kN/m 就已經到上限，由吊桿控制。</p>
+  </details>
+</div>
+
+<!-- ============ 重點整理 ============ -->
+<h2>重點整理</h2>
+<div class="box key">
+<ol>
+  <li><strong>撓曲微分方程式</strong>：EIv″ = M（v 向上為正、正彎矩為正），由 1/ρ = M/EI 加上小變形 1/ρ ≈ v″ 得到；延伸 EIv‴ = V、EIv⁗ = −w。</li>
+  <li><strong>雙重積分法五步</strong>：反力 → 寫 M(x)（必要時分段）→ 積分兩次得 EIθ、EIv → 邊界條件與連續條件解常數 → 代數字並寫方向。</li>
+  <li><strong>邊界條件</strong>：固定端 v = 0、θ = 0；鉸、滾支承 v = 0；自由端沒有位移條件。</li>
+  <li><strong>連續條件</strong>：分段點 v、θ 左右相等（內鉸處只有 v 連續）；n 段 2n 個常數。奇異函數 ⟨x − a⟩ 可把常數減回 2 個。</li>
+  <li><strong>最大撓度</strong>：在 θ = 0 處；對稱簡支梁在跨中，不對稱時偏向載重側但不在載重正下方；簡支梁跨中撓度與最大值通常差不到幾 %。</li>
+  <li><strong>六個公式</strong>：懸臂 PL³/3EI、wL⁴/8EI、M<sub>0</sub>L²/2EI；簡支 PL³/48EI、5wL⁴/384EI；端力偶 θ<sub>近</sub> = M<sub>0</sub>L/3EI、θ<sub>遠</sub> = M<sub>0</sub>L/6EI。</li>
+  <li><strong>疊加法</strong>：外伸段撓度 = θ<sub>B</sub>·a（被內跨帶著轉）＋ 懸臂彎曲；靜不定題用「拿掉贅餘力的撓度 ＝ 贅餘力造成的反向撓度 ＋ 支撐的變形」。</li>
+  <li><strong>單位</strong>：EI 以 kN·m² 計（1 kN·m² = 10⁹ N·mm²），撓度算出來是 m，記得換成 mm 再和 L/360 比。</li>
+</ol>
+</div>
+
+<!-- ============ 歷屆考題關係 ============ -->
+<h2>與歷屆考題的關係</h2>
+<p>以下為專技高考土木工程技師「結構分析（包括材料力學與結構學）」中求梁撓度、轉角或彈性曲線的試題（題號依考選部試題）：</p>
+<div class="tablewrap"><table>
+<tr><th>年度・題號</th><th>題目要點</th><th>用到今天的哪一段</th></tr>
+<tr><td>96 年第 2 題（20 分）</td><td>簡支梁（EI 為常數）承受分佈載重，最大強度 w<sub>0</sub> = 120 kN/m；(一) 求 AB 段彈性曲線方程式（10 分），(二) 求最大撓度及 A 端支承轉角（10 分）</td><td>§2 步驟、§3 θ = 0 找最大撓度；綜合例題 A 同型</td></tr>
+<tr><td>95 年第 4 題（20 分）</td><td>長度 L 的簡支梁，一端承受集中力 P、另一端承受集中彎矩 M，EI 為常數；(一) 求最大變位的位置（10 分），(二) 求最大變位（10 分）</td><td>§4 解 θ = 0 求位置、§5 第 6 式端力偶與疊加</td></tr>
+<tr><td>99 年第 3 題（25 分）</td><td>8 m 簡支矩形斷面梁受均布載重 w，中點 C 以兩端鉸接圓桿 CD（長 5 m、直徑 10 mm）支撐，E = 200 GPa；(1) 求容許載重 w（20 分），(2) 求該載重下 C 點垂直位移（5 分）</td><td>§5 公式第 4、5 式與諧合條件；綜合例題 B 同型</td></tr>
+<tr><td>104 年第 4 題（25 分）</td><td>梁 A 為鉸支承、C、D 為滾支承，B 點受 30 kN 集中載重、CD 段受 1 kN/m 均布載重，求支承 A 的轉角；解法不拘，可利用所附梁變形公式</td><td>§5 公式表與疊加法（多跨梁要先處理靜不定，Day 21）</td></tr>
+<tr><td>93 年第 1 題（25 分）</td><td>兩種金屬緊密接合的矩形斷面懸臂梁，自由端受集中載重；(1) 最大彎矩應力與最大剪力流，(2) 忽略剪力變形，求自由端轉角 θ<sub>B</sub></td><td>§5 第 1 式 θ = PL²/2EI，EI 用 Day 12 轉換斷面求得</td></tr>
+<tr><td>109 年第 1 題（20 分）</td><td>兩端外伸鋼梁，兩外伸段各受 q = 150 kN/m 均布載重；求梁內最大正向應力與梁中央向上撓度</td><td>§5 例題 17-5 端彎矩使跨中上拱（M<sub>0</sub>L²/16EI）</td></tr>
+<tr><td>95 年第 2 題、101 年第 2 題</td><td>指定以共軛梁法求梁上某點的轉角與變位</td><td>明天 Day 18；雙重積分法可用來驗算</td></tr>
+<tr><td>96 年第 5 題（25 分）</td><td>懸臂梁以卡氏第二定理求總應變能及 B、C 兩點垂直變位、柔度矩陣</td><td>Day 19；答案可用 §5 公式交叉檢核</td></tr>
+</table></div>
+<div class="box tip">
+  <div class="box-title">出題趨勢觀察</div>
+  依法律人（LawPlayer）整理的考選部歷屆試題（109 年題號參考志光土木的試題整理），梁的變位幾乎每隔一兩年就會出現，型式有三種：① <strong>直接考雙重積分法</strong>：要彈性曲線方程式、最大撓度位置（95、96 年）；② <strong>變位當工具</strong>：靜不定梁加桿件、組合梁轉角、外伸梁上拱（93、99、109 年），變位只是其中一步，前後還要接應力或諧合條件；③ <strong>限定方法</strong>：101 年限定共軛梁法、96 年第 5 題限定卡氏定理，<strong>沒用指定方法不給分</strong>。所以今天的雙重積分法要練到能完整寫出過程，§5 的六個公式要背到能用來驗算任何方法的答案。結構設計科的 RC 梁撓度檢核（有效慣性矩 I<sub>e</sub>）也是 5wL⁴/384EI 換個 I 而已。
+</div>
+
+<!-- ============ 今日申論 ============ -->
+<h2>今日申論</h2>
+<div class="ex">
+  <div class="ex-title">練習題（自擬，非歷屆原題）</div>
+  <p>試推導梁之撓曲微分方程式 EI d²v/dx² = M(x)，說明其基本假設與適用限制；並說明以雙重積分法求梁撓度時，積分常數如何決定（請列出常見支承之邊界條件，及載重不連續處之連續條件）。（20 分）</p>
+  <p>建議作答時間：15 分鐘。先自己在紙上寫，再看參考架構。</p>
+  <details><summary>看答題架構與參考答案</summary>
+    <p><strong>一、推導（約 6 分，附梁段變形簡圖）</strong></p>
+    <ul>
+      <li>由純彎曲幾何（平面保持平面）得 ε = −y/ρ；代入虎克定律 σ = Eε，再由 ∫σ dA = 0（中性軸過形心）與 ∫−yσ dA = M，得 1/ρ = M/EI。</li>
+      <li>曲線 v(x) 的曲率 1/ρ = v″/[1 + (v′)²]<sup>3/2</sup>；小變形 (v′)² ≪ 1，故 1/ρ ≈ v″。</li>
+      <li>合併得 EIv″ = M(x)；正負號約定：v 向上為正、正彎矩（凹面向上）為正。再由 dM/dx = V、dV/dx = −w 得 EIv‴ = V、EIv⁗ = −w。</li>
+    </ul>
+    <p><strong>二、基本假設與適用限制（約 6 分）</strong></p>
+    <ul>
+      <li>材料均質、等向、線彈性，應力不超過比例限度。</li>
+      <li>平面斷面變形後仍為平面且垂直中性軸（Euler–Bernoulli 梁理論），忽略剪力變形——適用於細長梁（跨深比約大於 10）；深梁須加剪力變形修正（Timoshenko 梁理論）。</li>
+      <li>小變形：轉角很小，曲率以 v″ 近似；大撓度時（如細長纜索、柔性構件）不適用。</li>
+      <li>EI 若沿梁長變化，須寫成 [EI(x)v″] = M 或分段處理。</li>
+    </ul>
+    <p><strong>三、積分常數的決定（約 8 分，附四種情形簡圖）</strong></p>
+    <ul>
+      <li>EIθ = ∫M dx + C<sub>1</sub>，EIv = ∬M dx dx + C<sub>1</sub>x + C<sub>2</sub>；每段 2 個常數。</li>
+      <li>邊界條件：固定端 v = 0、θ = 0；鉸支承、滾支承 v = 0；自由端無位移條件（其 M = 0、V = 0 已反映於 M(x)）；彈簧支承 v = −R/k。</li>
+      <li>連續條件：M(x) 分段處（集中載重、集中力偶、分布載重起訖點、斷面改變處）左右兩段 v 相等、θ 相等；內鉸處僅 v 連續。</li>
+      <li>常數總數 = 2 × 段數 = 邊界條件數 + 連續條件數，可唯一求解；亦可用奇異函數將各段合為一式，只剩 2 個常數。</li>
+    </ul>
+    <p><strong>寫作提醒</strong>：推導題閱卷看的是「邏輯鏈」：幾何（ε = −y/ρ）→ 材料（σ = Eε）→ 平衡（∫yσ dA = M）→ 小變形近似。每一步寫出用到哪個假設，再畫一張四種邊界條件的小圖，就是滿分架構。</p>
+  </details>
+</div>
+
+<!-- ============ 明日預告 ============ -->
+<h2>明日預告</h2>
+<div class="box goal">
+  <div class="box-title">Day 18｜結構分析：梁的變位（二）——彎矩面積法與共軛梁法</div>
+  今天每題都要寫 M(x)、積分兩次、解常數，載重一複雜就要分段、常數一大堆。明天換一個角度：既然 θ 是 M/EI 的積分、v 又是 θ 的積分，那就直接用 M/EI 圖的<strong>面積</strong>和<strong>形心</strong>算轉角差與切線偏距（彎矩面積法），或把 M/EI 圖當成一根虛擬梁的載重、用它的剪力與彎矩代表 θ 與 v（共軛梁法）。95 年第 2 題、101 年第 2 題都限定用共軛梁法，今天的六個公式正好拿來驗算。
+</div>
+
+<div class="nav-bottom"><a href="d016.html">← Day 16</a><a href="../index.html">回講義目錄</a><span class="meta">下一講：Day 18（明天中午上架）</span></div>
+
+</div>
+</body>
+</html>
