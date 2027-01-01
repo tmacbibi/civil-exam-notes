@@ -151,5 +151,14 @@
   "title": "梁的變位（一）：雙重積分法",
   "minutes": 60,
   "file": "lessons/d017.html"
+ },
+ {
+  "id": "d018",
+  "day": 18,
+  "date": "2027-01-01",
+  "subject": "結構分析",
+  "title": "梁的變位（二）：彎矩面積法與共軛梁法",
+  "minutes": 60,
+  "file": "lessons/d018.html"
  }
 ]
