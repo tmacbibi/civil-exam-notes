@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 19 能量法（一）：應變能與卡氏定理</title>
+<meta name="description" content="土木技師備考講義 Day 19｜結構分析：外力功與應變能、實功法、軸力／彎矩／剪力／扭矩的應變能、卡氏第二定理、虛擬載重、梁／剛架／桁架的變位、柔度矩陣">
+<meta name="theme-color" content="#b4532a">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar"><a href="../index.html">← 講義目錄</a><span class="meta">Day 19 / 120</span></div>
+
+<header class="lesson-head">
+  <div class="kicker">DAY 19 · 結構分析 · 第 19 章</div>
+  <h1>能量法（一）：應變能與卡氏定理</h1>
+  <div class="meta">約 60 分鐘｜2027-01-02｜對應考科：結構分析（包括材料力學與結構學）</div>
+  <div class="box goal">
+    <div class="box-title">今天學完你要會</div>
+    <ol>
+      <li>說出外力功 W = ½PΔ 的來由，會用「W = U」（實功法）求單一載重作用點的位移，並知道它的限制。</li>
+      <li>寫出軸力、彎矩、剪力、扭矩四種應變能公式，會分段積分算出梁、剛架、桁架的總應變能。</li>
+      <li>推導並使用卡氏第二定理 Δ<sub>i</sub> = ∂U/∂P<sub>i</sub>，會用「先微分、再積分」的寫法減少計算量。</li>
+      <li>在沒有載重的地方加虛擬載重 Q（或虛擬力偶 M<sub>0</sub>），求任一點的撓度與轉角，最後令 Q = 0。</li>
+      <li>由總應變能求多點變位與柔度矩陣，並用 W = ½ΣPΔ 與馬克士威互易定理檢核。</li>
+    </ol>
+  </div>
+  <div class="box">
+    <div class="box-title">時間分配（建議）</div>
+    <ul class="timeplan">
+      <li>§1 外力功、應變能與實功法：10 分鐘</li>
+      <li>§2 四種內力的應變能：10 分鐘</li>
+      <li>§3 卡氏第二定理與虛擬載重：10 分鐘</li>
+      <li>§4 用卡氏定理求梁的撓度與轉角：10 分鐘</li>
+      <li>§5 剛架與桁架：8 分鐘</li>
+      <li>綜合例題、重點整理、今日申論：12 分鐘</li>
+    </ul>
+  </div>
+</header>
+
+<div class="box tip">
+  <div class="box-title">為什麼學這個</div>
+  Day 17、18 的變位方法都靠「幾何」：彈性曲線、切線、M/EI 圖，碰到剛架（有轉角的構架）或桁架就很難用。能量法完全不管形狀，只要把每根構件的內力寫出來、平方、積分，就能求任何一點的變位，所以是<strong>剛架、桁架求變位的主力方法</strong>，也是 Day 21 起靜不定結構「諧合變位法」的計算工具。考試上，<strong>96 年第 5 題限定用卡氏第二定理</strong>求懸臂梁的總應變能、兩點變位與柔度矩陣；<strong>106 年第 4 題</strong>要先算桁架總應變能、再由應變能求節點位移；<strong>110、111 年</strong>連續兩年都要求剛架的「撓曲應變能」。今天和明天（單位載重法）合起來，是結構分析科每隔一兩年就會出現的一塊。
+</div>
+
+<!-- ============ §1 ============ -->
+<h2>§1 外力功、應變能與實功法</h2>
+
+<p>力沿著它的方向移動一段距離就作了<strong>功</strong>：大小不變的力 P 移動 Δ，功 = PΔ。但結構上的載重是<strong>從 0 慢慢加到 P</strong>（靜載重），位移也跟著從 0 長到 Δ。線彈性材料的 P 與 Δ 成正比，畫成 P–Δ 圖是一條直線，功就是直線下方三角形的面積：</p>
+<span class="eq">W = ∫<sub>0</sub><sup>Δ</sup> P dΔ = ½ P Δ　（線彈性、載重由 0 漸增）</span>
+<p>那個 ½ 很重要：它來自「載重邊加邊變形」。同樣的道理，集中力偶 M 作用處轉了 θ，功 = ½Mθ。</p>
+<p>外力作的功跑到哪裡去了？彈性構件沒有發熱、沒有動能（靜載重），功全部<strong>以變形的形式儲存在構件裡</strong>，卸載時會完整還回來，像壓縮的彈簧一樣。這份儲存的能量叫<strong>應變能 U</strong>。於是有能量守恆：</p>
+<span class="eq">W<sub>e</sub> = U　（外力功 = 內部應變能）</span>
+<div class="box term">
+  <div class="box-title">名詞小框｜外力功（work of external forces）・應變能（strain energy）</div>
+  <strong>外力功</strong> W<sub>e</sub>：載重在其作用點、沿其方向的位移上所作的功；線彈性且由 0 漸增時 W<sub>e</sub> = ½PΔ（力偶為 ½Mθ），即 P–Δ 圖下的面積。<br><strong>應變能</strong> U：構件因變形而儲存的能量，單位 N·m = J（或 kN·m）。線彈性時 U 恆為正，與載重方向無關，因為它是內力的「平方」。
+</div>
+
+<figure>
+<svg viewBox="0 0 620 270" role="img" aria-label="線彈性載重位移曲線下的三角形面積即外力功；右側為階梯形斷面軸力桿">
+  <defs>
+    <marker id="e1M" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="fill:var(--muted)"/></marker>
+    <marker id="e1L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+  </defs>
+  <text x="20" y="22" class="hd">(a) P–Δ 圖</text>
+  <line x1="50" y1="230" x2="285" y2="230" class="thin" marker-end="url(#e1M)"/>
+  <line x1="50" y1="240" x2="50" y2="40" class="thin" marker-end="url(#e1M)"/>
+  <text x="290" y="235">Δ</text><text x="40" y="34">P</text>
+  <polygon points="50,230 240,80 240,230" class="area"/>
+  <line x1="50" y1="230" x2="250" y2="72" class="ld"/>
+  <line x1="50" y1="80" x2="240" y2="80" class="dim"/>
+  <line x1="240" y1="80" x2="240" y2="230" class="dim"/>
+  <circle cx="240" cy="80" r="4" class="ldf"/>
+  <text x="28" y="85" class="ldt">P</text>
+  <text x="234" y="250" class="ldt">Δ</text>
+  <text x="168" y="200" text-anchor="middle" class="ldt hd">W = ½PΔ</text>
+  <text x="60" y="110" class="mt">斜率 = 勁度 k</text>
+  <text x="150" y="266" text-anchor="middle" class="mt">三角形面積 = 外力功 = 應變能</text>
+
+  <text x="330" y="22" class="hd">(b) 例題 19-1 階梯桿</text>
+  <line x1="340" y1="90" x2="340" y2="170" class="st"/>
+  <g class="gnd"><line x1="340" y1="95" x2="330" y2="105"/><line x1="340" y1="110" x2="330" y2="120"/><line x1="340" y1="125" x2="330" y2="135"/><line x1="340" y1="140" x2="330" y2="150"/><line x1="340" y1="155" x2="330" y2="165"/></g>
+  <rect x="340" y="116" width="150" height="28" class="sup"/>
+  <rect x="490" y="123" width="75" height="14" class="sup"/>
+  <line x1="568" y1="130" x2="612" y2="130" class="ld" stroke-width="3" marker-end="url(#e1L)"/>
+  <text x="612" y="112" text-anchor="end" class="ldt hd">P = 50 kN</text>
+  <text x="346" y="108">A</text><text x="484" y="108">B</text><text x="558" y="160">C</text>
+  <text x="415" y="134" text-anchor="middle" class="mt">1000 mm²</text>
+  <text x="527" y="158" text-anchor="middle" class="mt">500 mm²</text>
+  <line x1="340" y1="190" x2="490" y2="190" class="dim"/><line x1="490" y1="190" x2="565" y2="190" class="dim"/>
+  <line x1="340" y1="183" x2="340" y2="197" class="thin"/><line x1="490" y1="183" x2="490" y2="197" class="thin"/><line x1="565" y1="183" x2="565" y2="197" class="thin"/>
+  <text x="415" y="210" text-anchor="middle" class="mt">2 m</text><text x="527" y="210" text-anchor="middle" class="mt">1 m</text>
+  <text x="470" y="245" text-anchor="middle" class="mt">E = 200 GPa；U = ΣN²L/(2EA)</text>
+</svg>
+<figcaption>圖 1　(a) 線彈性構件載重由 0 漸增時，外力功是 P–Δ 直線下的三角形面積 ½PΔ；(b) 例題 19-1 的階梯形斷面軸力桿</figcaption>
+</figure>
+
+<h3>實功法：W = U 求位移</h3>
+<p>如果結構上<strong>只有一個</strong>集中載重 P，而且要求的正是「P 作用點、沿 P 方向」的位移 Δ，那麼先算出 U，再用 ½PΔ = U 就得到 Δ = 2U/P。這叫<strong>實功法</strong>。它的限制很明顯：</p>
+<ul>
+  <li>只能有一個載重（兩個載重時，一條方程式有兩個未知位移）。</li>
+  <li>只能求該載重作用點、沿載重方向的位移；別點的位移、轉角都求不到。</li>
+</ul>
+<p>這兩個限制正是 §3 卡氏定理要解決的問題。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜實功法（real work method）</div>
+  又稱功能守恆法：令外力實際作的功等於結構的應變能（W<sub>e</sub> = U），解出載重作用點的位移。僅適用於<strong>單一</strong>集中力（或單一力偶），且只能求該載重作用點、沿其方向的位移（或轉角）。<br>易混淆：明天的「虛功法」（單位載重法）用的是假想的虛擬力作功，沒有這個限制。
+</div>
+
+<h3>應變能密度</h3>
+<p>把 U 除以體積，就是每單位體積儲存的能量。軸力桿內應力均勻時：</p>
+<span class="eq">u = U/V = ½σε = σ²/(2E)　（單位 N·mm/mm³ = MPa）</span>
+<p>應力加到降伏強度 σ<sub>y</sub> 時的 u 稱為回彈模數，代表材料「還能完全彈回來」的最大儲能。例如鋼 σ<sub>y</sub> = 250 MPa、E = 200 GPa，u<sub>r</sub> = 250²/(2 × 200 000) = 0.156 MPa。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜應變能密度（strain energy density）・回彈模數（modulus of resilience）</div>
+  <strong>應變能密度</strong> u：單位體積的應變能，等於應力–應變曲線下的面積；線彈性時 u = σ²/2E。<br><strong>回彈模數</strong> u<sub>r</sub> = σ<sub>y</sub>²/2E（嚴格說用比例限度）：應力–應變曲線彈性段下的面積，表示材料不產生永久變形所能吸收的最大能量。<br>易混淆：<strong>韌性模數</strong>（modulus of toughness）是整條曲線到斷裂為止的面積，代表材料破壞前能吸收的總能量；延性材料的韌性模數遠大於回彈模數。
+</div>
+
+<div class="ex">
+  <div class="ex-title">例題 19-1　階梯桿的應變能與實功法</div>
+  <p>如圖 1(b)，鋼桿 A 端固定，AB 段長 2 m、斷面積 1000 mm²；BC 段長 1 m、斷面積 500 mm²；E = 200 GPa。C 端受軸向拉力 P = 50 kN。(1) 求總應變能 U 與 C 點位移。(2) 求兩段的應變能密度，說明哪一段「每單位體積」儲能較多。</p>
+  <details><summary>看解答</summary>
+    <p>(1) 兩段軸力都是 N = P = 50 kN = 50 000 N。軸力桿 U = N²L/(2EA)（§2 推導），分段相加：</p>
+    <span class="eq">U = (50 000)²/(2 × 200 000) × (2000/1000 + 1000/500) = 6250 × 4 = 25 000 N·mm = 25 J</span>
+    <p>只有一個載重，要求的又是它作用點、沿它方向的位移 → 實功法：</p>
+    <span class="eq">½ P δ<sub>C</sub> = U　→　δ<sub>C</sub> = 2(25 000)/50 000 = 1.0 mm</span>
+    <p>(2) σ<sub>AB</sub> = 50 000/1000 = 50 MPa，σ<sub>BC</sub> = 50 000/500 = 100 MPa：</p>
+    <span class="eq">u<sub>AB</sub> = 50²/(2 × 200 000) = 0.006 25 MPa，　u<sub>BC</sub> = 100²/(2 × 200 000) = 0.025 MPa</span>
+    <p>BC 段應力是 2 倍，應變能密度是 <strong>4 倍</strong>（平方關係）；但 BC 體積只有 AB 的 1/4（0.5 × 10⁶ 對 2 × 10⁶ mm³），所以兩段各存 12 500 N·mm，合計 25 000 ✓。</p>
+    <p class="ans">答：(1) U = 25 J，δ<sub>C</sub> = 1.0 mm（伸長，向右）；(2) u<sub>AB</sub> = 0.006 25 MPa，u<sub>BC</sub> = 0.025 MPa，細段每單位體積儲能為粗段的 4 倍。</p>
+    <p>檢核：直接用 Day 8 的 δ = ΣNL/EA = 50 000(2000)/(200 000 × 1000) + 50 000(1000)/(200 000 × 500) = 0.5 + 0.5 = 1.0 mm ✓。觀念延伸：承受衝擊的螺栓常把桿身車細到和螺紋根部一樣，就是為了讓整根桿一起吸收能量，而不是集中在最細的一段。</p>
+  </details>
+</div>
+
+<!-- ============ §2 ============ -->
+<h2>§2 四種內力的應變能</h2>
+
+<p>構件內部可能同時有軸力 N、彎矩 M、剪力 V、扭矩 T。做法都一樣：取長 dx 的一小段，它兩端的內力在自己造成的相對變形上作功 ½ × 內力 × 變形，再沿長度積分。</p>
+<div class="tablewrap"><table>
+<tr><th>內力</th><th>微小段的變形</th><th>應變能</th><th>等斷面、內力為常數時</th></tr>
+<tr><td>軸力 N</td><td>dδ = N dx/EA</td><td>U = ∫ N²/(2EA) dx</td><td>N²L/(2EA)</td></tr>
+<tr><td>彎矩 M</td><td>dθ = M dx/EI</td><td>U = ∫ M²/(2EI) dx</td><td>M²L/(2EI)</td></tr>
+<tr><td>剪力 V</td><td>dλ = f<sub>s</sub>V dx/GA</td><td>U = ∫ f<sub>s</sub>V²/(2GA) dx</td><td>f<sub>s</sub>V²L/(2GA)</td></tr>
+<tr><td>扭矩 T</td><td>dφ = T dx/GJ</td><td>U = ∫ T²/(2GJ) dx</td><td>T²L/(2GJ)</td></tr>
+</table></div>
+<p>四個公式長得一模一樣：<strong>（內力）² ÷（2 × 對應的剛度）</strong>。EA、EI、GJ 分別是 Day 8、Day 12、Day 10 的軸向、撓曲、扭轉剛度。總應變能就是所有構件、所有內力的應變能相加。</p>
+<p>剪力那一項多了一個係數 f<sub>s</sub>，因為剪應力在斷面上不是均勻分布（Day 13 的拋物線分布），用平均剪應力 V/A 算會低估儲能，要乘上修正係數：</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜剪力形狀係數（form factor for shear, f<sub>s</sub>）</div>
+  計算剪力應變能 U = ∫f<sub>s</sub>V²/(2GA) dx 時的修正係數，反映剪應力在斷面上分布不均的程度。矩形斷面 f<sub>s</sub> = 6/5 = 1.2；實心圓 10/9；薄壁圓管 2.0；I 形斷面約 A/A<sub>web</sub>（全斷面積 ÷ 腹板面積）。<br>易混淆：有些教科書用倒數，稱「剪力修正係數 k」（矩形 k = 5/6），寫成 V²/(2kGA)，兩者意思相同。
+</div>
+<p>實務上，<strong>細長梁的剪力應變能通常只有彎曲的幾個百分比</strong>，除非題目特別要求，一般梁與剛架只算彎矩項，桁架只算軸力項。下面的例題讓你看到差多少。</p>
+
+<div class="ex">
+  <div class="ex-title">例題 19-2　懸臂梁的彎曲與剪力應變能</div>
+  <p>矩形斷面懸臂梁 b × h = 200 mm × 400 mm，長 L = 2 m，自由端受 P = 24 kN 向下載重。E = 24 GPa、G = 10 GPa。(1) 分別求彎曲與剪力應變能。(2) 用實功法求自由端撓度，並比較剪力變形占多少。</p>
+  <details><summary>看解答</summary>
+    <p>斷面性質：I = 200 × 400³/12 = 1.067 × 10⁹ mm⁴ → EI = 24 000 × 1.067 × 10⁹ N·mm² = 25 600 kN·m²；A = 80 000 mm² → GA = 10 000 × 80 000 N = 800 000 kN。</p>
+    <p>(1) 由自由端量 x：M = −Px、V = P（常數）。</p>
+    <span class="eq">U<sub>b</sub> = ∫<sub>0</sub><sup>L</sup> (Px)²/(2EI) dx = P²L³/(6EI) = 24²(8)/(6 × 25 600) = 0.030 kN·m = 30 J</span>
+    <span class="eq">U<sub>s</sub> = f<sub>s</sub>P²L/(2GA) = 1.2(24²)(2)/(2 × 800 000) = 0.000 864 kN·m = 0.864 J</span>
+    <p>(2) 只有一個載重 → ½Pδ = U<sub>b</sub> + U<sub>s</sub>：</p>
+    <span class="eq">δ<sub>b</sub> = 2U<sub>b</sub>/P = PL³/(3EI) = 2.5 mm，　δ<sub>s</sub> = 2U<sub>s</sub>/P = f<sub>s</sub>PL/(GA) = 0.072 mm</span>
+    <p class="ans">答：(1) U<sub>b</sub> = 30 J，U<sub>s</sub> = 0.864 J；(2) δ = 2.5 + 0.072 = 2.572 mm（向下），剪力變形只占彎曲變形的 2.9%。</p>
+    <p>檢核：δ<sub>b</sub> = PL³/3EI 與 Day 17 公式表第 1 式相同 ✓。比值 δ<sub>s</sub>/δ<sub>b</sub> = 3f<sub>s</sub>EI/(GAL²) 與 (h/L)² 成正比：這根梁 L/h = 5 已經算短粗，剪力變形仍不到 3%；L/h 到 10 以上就不到 1%，所以一般題目都忽略剪力變形。深梁（L/h &lt; 4）、短懸臂托架才需要考慮。</p>
+  </details>
+</div>
+
+<!-- ============ §3 ============ -->
+<h2>§3 卡氏第二定理與虛擬載重</h2>
+
+<p>結構上同時作用 P<sub>1</sub>、P<sub>2</sub>、…、P<sub>n</sub>，總應變能 U 就是這些載重的函數 U(P<sub>1</sub>, …, P<sub>n</sub>)。卡氏第二定理說：</p>
+<span class="eq">Δ<sub>i</sub> = ∂U/∂P<sub>i</sub>　　θ<sub>i</sub> = ∂U/∂M<sub>i</sub></span>
+<p>意思是：<strong>總應變能對某個載重偏微分，就得到該載重作用點、沿該載重方向的位移</strong>（對力偶偏微分得轉角）。</p>
+
+<h3>推導（申論常考，要會寫）</h3>
+<ol>
+  <li><strong>順序一</strong>：先加全部載重，應變能為 U；再把 P<sub>i</sub> 增加一點點 dP<sub>i</sub>，應變能變成 U + (∂U/∂P<sub>i</sub>)dP<sub>i</sub>。</li>
+  <li><strong>順序二</strong>：先單獨加 dP<sub>i</sub>（它作的功 ½dP<sub>i</sub>dΔ<sub>i</sub> 是二階小量，可忽略）；再加全部載重，它們作功 U；這時 dP<sub>i</sub> 早已在位，它跟著 P<sub>i</sub> 的作用點移動了整整 Δ<sub>i</sub>，而且大小不變，作功 dP<sub>i</sub>·Δ<sub>i</sub>（沒有 ½）。總能量 = U + dP<sub>i</sub>Δ<sub>i</sub>。</li>
+  <li>線彈性結構的最終狀態與加載順序無關，兩種順序的應變能相等：(∂U/∂P<sub>i</sub>)dP<sub>i</sub> = dP<sub>i</sub>Δ<sub>i</sub> → <strong>Δ<sub>i</sub> = ∂U/∂P<sub>i</sub></strong>。</li>
+</ol>
+<p>適用條件：線彈性、小變形、支承不動、沒有溫度變化（有溫度或支承沉陷時，明天的單位載重法比較好處理）。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜卡氏第二定理（Castigliano's second theorem）</div>
+  線彈性結構的總應變能 U 對某一外力 P<sub>i</sub> 的偏導數，等於 P<sub>i</sub> 作用點沿 P<sub>i</sub> 方向的位移：Δ<sub>i</sub> = ∂U/∂P<sub>i</sub>；對力偶 M<sub>i</sub> 的偏導數等於該處轉角。結果為正，表示位移與該力同方向。<br>易混淆：<strong>卡氏第一定理</strong>是反過來 P<sub>i</sub> = ∂U/∂Δ<sub>i</sub>（U 寫成位移的函數），用於勁度法，不限線彈性；考題說「卡氏定理」求變位時，幾乎都是指第二定理。
+</div>
+
+<h3>實用寫法：先微分、再積分</h3>
+<p>直接把 U 積出來再微分很累。因為 ∂/∂P 可以搬進積分號裡，而 ∂(M²/2)/∂P = M(∂M/∂P)，所以實際上這樣寫：</p>
+<span class="eq">Δ = ∫ (M/EI)(∂M/∂P) dx ＋ Σ (N ∂N/∂P) L/EA ＋ ⋯</span>
+<p>梁、剛架只寫第一項；桁架只寫第二項（每根桿 N 為常數）。<strong>「先偏微分、再代數值、最後積分」</strong>，計算量少一半以上。</p>
+
+<h3>虛擬載重：要求的點沒有載重怎麼辦？</h3>
+<p>卡氏定理只能對「存在的載重」微分。要求某點的位移，但那裡沒有載重（或方向不對），就在那一點、沿要求的方向<strong>假想加一個力 Q</strong>；要求轉角，就加一個<strong>力偶 M<sub>0</sub></strong>。把 Q 一起寫進彎矩式，對 Q 偏微分後再<strong>令 Q = 0</strong>：</p>
+<span class="eq">Δ = ∫ (M/EI)(∂M/∂Q) dx |<sub>Q = 0</sub></span>
+<p>因為最後 Q = 0，所以 M 可以直接用真實載重的彎矩，只有 ∂M/∂Q 需要把 Q 考慮進去。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜虛擬載重（fictitious load / dummy load）</div>
+  為了用卡氏定理求「沒有載重之處」的位移（或轉角），在該點沿所求方向假想施加的力 Q（或力偶 M<sub>0</sub>）。寫出含 Q 的內力式、對 Q 偏微分後再令 Q = 0，真實結構並未改變。<br>易混淆：明天的單位載重法等於把 Q 設成 1，∂M/∂Q 就是單位載重造成的彎矩 m，兩法算式完全相同。
+</div>
+
+<h3>解題步驟（考試照這樣寫）</h3>
+<ol>
+  <li>在要求的點、沿要求的方向確認有載重 P，沒有就加 Q（轉角加 M<sub>0</sub>）。</li>
+  <li>求反力（以 P、Q 表示），分段寫出 M(x)；每段自己選最方便的座標原點。</li>
+  <li>對 P（或 Q）偏微分得 ∂M/∂P；令 Q = 0。</li>
+  <li>逐段積分 ∫M(∂M/∂P)dx/EI 相加。</li>
+  <li>結果為正 → 與 P（或 Q）同方向；為負 → 相反方向。</li>
+</ol>
+
+<div class="ex">
+  <div class="ex-title">例題 19-3　用卡氏定理重新推導懸臂梁公式</div>
+  <p>懸臂梁長 L、EI 為常數，自由端受向下集中載重 P。以卡氏第二定理求自由端撓度。</p>
+  <details><summary>看解答</summary>
+    <p>P 就在要求的點、方向也對，不必加 Q。由自由端量 x：</p>
+    <span class="eq">M = −Px，　∂M/∂P = −x</span>
+    <span class="eq">δ = ∫<sub>0</sub><sup>L</sup> (−Px)(−x)/EI dx = (P/EI)(L³/3) = PL³/(3EI)</span>
+    <p class="ans">答：δ = PL³/3EI，正號 → 與 P 同向（向下）。</p>
+    <p>檢核：與例題 19-2 的實功法、Day 17 公式表完全相同 ✓。注意 M 的正負號約定可以任選，但<strong>同一段的 M 與 ∂M/∂P 必須用同一套約定</strong>，兩者相乘後符號自動正確——這是能量法比幾何法輕鬆的地方。</p>
+  </details>
+</div>
+
+<!-- ============ §4 ============ -->
+<h2>§4 用卡氏定理求梁的撓度與轉角</h2>
+
+<p>梁的題目多半是「均布載重，求跨中撓度或端點轉角」，而跨中、端點剛好沒有集中力，正是虛擬載重出場的時候。</p>
+
+<figure>
+<svg viewBox="0 0 560 250" role="img" aria-label="簡支梁受均布載重，並在跨中加上虛擬載重 Q">
+  <defs>
+    <marker id="e2L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    <marker id="e2R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+  </defs>
+  <line x1="60" y1="80" x2="500" y2="80" class="ld"/>
+  <g class="ld">
+    <line x1="60" y1="80" x2="60" y2="112" marker-end="url(#e2L)"/><line x1="115" y1="80" x2="115" y2="112" marker-end="url(#e2L)"/><line x1="170" y1="80" x2="170" y2="112" marker-end="url(#e2L)"/><line x1="225" y1="80" x2="225" y2="112" marker-end="url(#e2L)"/><line x1="335" y1="80" x2="335" y2="112" marker-end="url(#e2L)"/><line x1="390" y1="80" x2="390" y2="112" marker-end="url(#e2L)"/><line x1="445" y1="80" x2="445" y2="112" marker-end="url(#e2L)"/><line x1="500" y1="80" x2="500" y2="112" marker-end="url(#e2L)"/>
+  </g>
+  <text x="70" y="72" class="ldt">w = 12 kN/m</text>
+  <line x1="280" y1="22" x2="280" y2="112" class="ld" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#e2L)"/>
+  <text x="290" y="36" class="ldt hd">Q（虛擬，最後令 Q = 0）</text>
+  <line x1="60" y1="116" x2="500" y2="116" class="st"/>
+  <polygon points="60,116 48,136 72,136" class="sup"/><line x1="40" y1="136" x2="80" y2="136" class="gnd"/>
+  <polygon points="500,116 488,134 512,134" class="sup"/><circle cx="493" cy="139" r="4" class="sup"/><circle cx="507" cy="139" r="4" class="sup"/><line x1="480" y1="144" x2="520" y2="144" class="gnd"/>
+  <line x1="60" y1="190" x2="60" y2="150" class="rx" marker-end="url(#e2R)"/>
+  <line x1="500" y1="190" x2="500" y2="152" class="rx" marker-end="url(#e2R)"/>
+  <text x="68" y="186" class="rxt">wL/2 + Q/2</text>
+  <text x="492" y="186" text-anchor="end" class="rxt">wL/2 + Q/2</text>
+  <text x="34" y="112">A</text><text x="514" y="112">B</text><text x="286" y="134">C</text>
+  <line x1="60" y1="208" x2="280" y2="208" class="dim"/><line x1="280" y1="208" x2="500" y2="208" class="dim"/>
+  <line x1="60" y1="201" x2="60" y2="215" class="thin"/><line x1="280" y1="201" x2="280" y2="215" class="thin"/><line x1="500" y1="201" x2="500" y2="215" class="thin"/>
+  <text x="170" y="228" text-anchor="middle" class="mt">L/2 = 4 m</text><text x="390" y="228" text-anchor="middle" class="mt">L/2 = 4 m</text>
+  <text x="280" y="246" text-anchor="middle" class="mt">AC 段（0 ≤ x ≤ L/2）：M = (wL/2 + Q/2)x − wx²/2，∂M/∂Q = x/2</text>
+</svg>
+<figcaption>圖 2　跨中沒有集中力，就在 C 點加一個向下的虛擬載重 Q；它只改變反力與 ∂M/∂Q，算完令 Q = 0</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 19-4　簡支梁均布載重：跨中撓度與端點轉角</div>
+  <p>如圖 2，簡支梁 L = 8 m，全跨受 w = 12 kN/m，EI = 64 000 kN·m²。以卡氏第二定理求 (1) 跨中撓度 δ<sub>C</sub>；(2) A 端轉角 θ<sub>A</sub>。</p>
+  <details><summary>看解答</summary>
+    <p><strong>(1)</strong> 在 C 加向下 Q。反力各 wL/2 + Q/2。左右對稱，只積 AC 段再乘 2（x 由 A 量）：</p>
+    <span class="eq">M = (wL/2 + Q/2)x − wx²/2，　∂M/∂Q = x/2；令 Q = 0：M = wLx/2 − wx²/2</span>
+    <span class="eq">δ<sub>C</sub> = 2 ∫<sub>0</sub><sup>L/2</sup> (wLx/2 − wx²/2)(x/2) dx / EI = (wL⁴/EI)(1/48 − 1/128) = 5wL⁴/(384EI)</span>
+    <span class="eq">δ<sub>C</sub> = 5(12)(8⁴)/(384 × 64 000) = 245 760/24 576 000 = 0.010 m</span>
+    <p><strong>(2)</strong> 在 A 加順時針虛擬力偶 M<sub>0</sub>。它使 A 端產生正彎矩 M<sub>0</sub>、B 端為 0，沿全長線性遞減：</p>
+    <span class="eq">M = wLx/2 − wx²/2 + M<sub>0</sub>(1 − x/L)，　∂M/∂M<sub>0</sub> = 1 − x/L</span>
+    <span class="eq">θ<sub>A</sub> = ∫<sub>0</sub><sup>L</sup> (wLx/2 − wx²/2)(1 − x/L) dx / EI = wL³/(24EI) = 12(512)/(24 × 64 000) = 0.004 rad</span>
+    <p class="ans">答：(1) δ<sub>C</sub> = 10 mm（向下）；(2) θ<sub>A</sub> = 0.004 rad（順時針，與 M<sub>0</sub> 同向）。</p>
+    <p>檢核：兩個結果都和 Day 17 公式表（5wL⁴/384EI、wL³/24EI）一致 ✓。方向直覺：梁向下彎，A 端切線往右下傾 → 順時針 ✓。第 (2) 題因為 M<sub>0</sub> 的影響不對稱，不能用「一半乘 2」，要積全跨。</p>
+  </details>
+</div>
+
+<div class="ex">
+  <div class="ex-title">例題 19-5　懸臂梁均布載重：自由端的轉角與撓度</div>
+  <p>懸臂梁長 L = 3 m，A 端固定、B 端自由，全長受 w = 8 kN/m，EI = 36 000 kN·m²。以卡氏第二定理求 B 端轉角 θ<sub>B</sub> 與撓度 δ<sub>B</sub>。</p>
+  <details><summary>看解答</summary>
+    <p>B 端沒有集中力也沒有力偶 → 同時加向下虛擬力 Q 與順時針虛擬力偶 M<sub>0</sub>（兩者都使梁產生負彎矩，和 w 同一個方向彎）。由自由端 B 量 x：</p>
+    <span class="eq">M = −wx²/2 − Qx − M<sub>0</sub>，　∂M/∂Q = −x，　∂M/∂M<sub>0</sub> = −1</span>
+    <p>令 Q = M<sub>0</sub> = 0，M = −wx²/2：</p>
+    <span class="eq">θ<sub>B</sub> = ∫<sub>0</sub><sup>L</sup> (−wx²/2)(−1) dx / EI = wL³/(6EI) = 8(27)/(6 × 36 000) = 0.001 rad</span>
+    <span class="eq">δ<sub>B</sub> = ∫<sub>0</sub><sup>L</sup> (−wx²/2)(−x) dx / EI = wL⁴/(8EI) = 8(81)/(8 × 36 000) = 0.002 25 m</span>
+    <p class="ans">答：θ<sub>B</sub> = 0.001 rad（順時針），δ<sub>B</sub> = 2.25 mm（向下）。</p>
+    <p>檢核：與公式 wL³/6EI、wL⁴/8EI 一致 ✓；單位 (kN/m)(m⁴)/(kN·m²) = m ✓。寫法提醒：懸臂梁<strong>從自由端量 x</strong>，不必先求固定端反力，M 式最短。</p>
+  </details>
+</div>
+
+<!-- ============ §5 ============ -->
+<h2>§5 剛架與桁架</h2>
+
+<h3>剛架：每根桿件自己選座標</h3>
+<p>剛架由梁與柱剛接而成，節點可以傳遞彎矩。幾何法在這裡很難用（柱的轉角會帶動梁整根轉動），能量法卻一點也不怕：<strong>每根桿件自己選一個方便的座標原點</strong>，寫出 M 與 ∂M/∂P，各自積分再相加。一般只計彎曲應變能，忽略軸力與剪力。</p>
+<div class="box term">
+  <div class="box-title">名詞小框｜剛架（rigid frame）</div>
+  梁與柱在節點處剛性連接（剛接，rigid joint）的構架。變形時剛接節點處各桿件的夾角保持不變，因此節點能傳遞彎矩，梁與柱同時承受彎矩、剪力與軸力。<br>易混淆：桁架的節點為鉸接、桿件只受軸力；剛架的節點為剛接、以受彎為主。Day 23、24 的傾角變位法會再分成「無側移」與「有側移」剛架。
+</div>
+
+<figure>
+<svg viewBox="0 0 520 340" role="img" aria-label="L 形剛架，柱底固定，梁端受垂直載重 P，並加水平虛擬載重 Q">
+  <defs>
+    <marker id="e3L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+  </defs>
+  <!-- fixed base -->
+  <line x1="90" y1="300" x2="150" y2="300" class="gnd"/>
+  <g class="gnd"><line x1="96" y1="300" x2="88" y2="310"/><line x1="108" y1="300" x2="100" y2="310"/><line x1="120" y1="300" x2="112" y2="310"/><line x1="132" y1="300" x2="124" y2="310"/><line x1="144" y1="300" x2="136" y2="310"/></g>
+  <!-- frame -->
+  <polyline points="120,300 120,80 285,80" class="st"/>
+  <!-- deformed -->
+  <path d="M120,300 Q120,180 142,84 Q210,76 300,122" class="thin" stroke-dasharray="5 4"/>
+  <text x="306" y="136" class="mt">變形示意（誇大）</text>
+  <!-- load P -->
+  <line x1="285" y1="18" x2="285" y2="74" class="ld" stroke-width="3" marker-end="url(#e3L)"/>
+  <text x="294" y="34" class="ldt hd">P = 10 kN</text>
+  <!-- dummy Q -->
+  <line x1="290" y1="80" x2="350" y2="80" class="ld" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#e3L)"/>
+  <text x="356" y="84" class="ldt">Q（虛擬）</text>
+  <text x="100" y="324">A</text><text x="104" y="76">B</text><text x="276" y="100">C</text>
+  <!-- coordinates -->
+  <text x="200" y="66" text-anchor="middle" class="mt">← x（由 C 量）</text>
+  <text x="150" y="220" class="mt">s（由 B 往下量）↓</text>
+  <!-- dims -->
+  <line x1="120" y1="50" x2="285" y2="50" class="dim"/>
+  <text x="202" y="44" text-anchor="middle" class="mt">3 m</text>
+  <line x1="60" y1="80" x2="60" y2="300" class="dim"/>
+  <line x1="53" y1="80" x2="67" y2="80" class="thin"/><line x1="53" y1="300" x2="67" y2="300" class="thin"/>
+  <text x="48" y="196" text-anchor="end" class="mt">4 m</text>
+  <text x="330" y="230" class="mt">EI 為常數 = 20 000 kN·m²</text>
+  <text x="330" y="250" class="mt">BC：M = −Px</text>
+  <text x="330" y="270" class="mt">AB：M = −(3P + Qs)</text>
+</svg>
+<figcaption>圖 3　L 形剛架：P 使柱受固定彎矩 3P；要求 C 點水平位移，就在 C 加水平虛擬力 Q。C 點實際往右下移動</figcaption>
+</figure>
+
+<div class="ex">
+  <div class="ex-title">例題 19-6　L 形剛架自由端的垂直與水平位移（110 年第 3 題同類觀念，數字自編）</div>
+  <p>如圖 3，柱 AB 高 4 m、A 端固定；梁 BC 長 3 m 與柱剛接於 B；C 端受向下 P = 10 kN。EI = 20 000 kN·m²（全部構件相同），只計彎曲變形。求 (1) 總應變能；(2) C 點垂直位移；(3) C 點水平位移。</p>
+  <details><summary>看解答</summary>
+    <p>在 C 加水平向右虛擬力 Q。彎矩以「使剛架外側受拉」為負，統一一套約定即可。</p>
+    <ul>
+      <li>梁 BC（x 由 C 量，0～3 m）：M = −Px。Q 沿梁軸作用、對梁不產生彎矩 → ∂M/∂P = −x，∂M/∂Q = 0。</li>
+      <li>柱 AB（s 由 B 往下量，0～4 m）：P 對柱的力臂固定 3 m，Q 的力臂為 s → M = −(3P + Qs)，∂M/∂P = −3，∂M/∂Q = −s。</li>
+    </ul>
+    <p><strong>(1)</strong> 令 Q = 0：</p>
+    <span class="eq">U = [∫<sub>0</sub><sup>3</sup> (Px)² dx + ∫<sub>0</sub><sup>4</sup> (3P)² ds] / (2EI) = P²(9 + 36)/(2EI) = 45P²/(2EI) = 45(100)/40 000 = 0.1125 kN·m</span>
+    <p><strong>(2)</strong> P 就在 C、方向向下：</p>
+    <span class="eq">δ<sub>v</sub> = [∫<sub>0</sub><sup>3</sup> (−Px)(−x) dx + ∫<sub>0</sub><sup>4</sup> (−3P)(−3) ds] / EI = P(9 + 36)/EI = 450/20 000 = 0.0225 m</span>
+    <p><strong>(3)</strong> 只有柱段的 ∂M/∂Q 不為 0：</p>
+    <span class="eq">δ<sub>h</sub> = ∫<sub>0</sub><sup>4</sup> (−3P)(−s) ds / EI = 3P(8)/EI = 240/20 000 = 0.012 m</span>
+    <p class="ans">答：(1) U = 0.1125 kN·m = 112.5 J；(2) δ<sub>v</sub> = 22.5 mm（向下）；(3) δ<sub>h</sub> = 12 mm（向右，與 Q 同向）。</p>
+    <p>檢核：① 實功法 ½Pδ<sub>v</sub> = ½(10)(0.0225) = 0.1125 = U ✓。② 垂直位移中柱貢獻 36 份、梁只有 9 份：柱整根受 30 kN·m 的彎矩而轉動，把梁整根「甩」下去，這就是幾何法難算的部分。③ 方向：柱頂受順時針力偶，柱向右彎，C 點往右 ✓。110 年第 3 題也是這種靜定剛架，先求撓曲應變能、再求兩點水平變位的比值，做法相同，只是桿件 EI 不同時每段要除以各自的 EI。</p>
+  </details>
+</div>
+
+<h3>桁架：每根桿一行的表格</h3>
+<p>桁架桿件只受軸力，而且每根桿內 N 為常數，積分變成加總：</p>
+<span class="eq">U = Σ N²L/(2EA)，　Δ = Σ N (∂N/∂P) L/(EA)</span>
+<p>考試時一定要<strong>列表</strong>：桿件｜L｜N（以 P、Q 表示）｜∂N/∂P｜N(∂N/∂P)L，最後一欄加總除以 EA。拉力為正、壓力為負，正負號要跟著 N 一起進表。綜合例題 B 示範完整寫法。</p>
+
+<div class="ex">
+  <div class="ex-title">例題 19-7　虛擬載重只改變部分桿件</div>
+  <p>（接綜合例題 B 的桁架，圖 5）若要求滾支承 B 的水平位移，虛擬載重 Q 應加在哪裡、哪些桿件的 ∂N/∂Q 不為 0？已知 AD、DB 軸力皆為 +4 kN、長 4 m，EA = 30 000 kN。</p>
+  <details><summary>看解答</summary>
+    <p>在 B 加水平向右的 Q。Q 由 A 的水平反力平衡（A<sub>x</sub> = Q 向左），只沿下弦 A–D–B 傳遞：AD、DB 各增加拉力 Q（∂N/∂Q = 1），斜桿與豎桿不受影響（∂N/∂Q = 0）。</p>
+    <span class="eq">δ<sub>Bh</sub> = [4(1)(4) + 4(1)(4)]/30 000 = 32/30 000 = 0.001 07 m</span>
+    <p class="ans">答：δ<sub>Bh</sub> ≈ 1.07 mm（向右）。</p>
+    <p>檢核：結果正好是 AD、DB 兩桿伸長量之和 2 × 4(4)/30 000——滾支承往外滑的量就是下弦的總伸長，直覺完全吻合 ✓。</p>
+  </details>
+</div>
+
+<!-- ============ 綜合例題 ============ -->
+<h2>綜合例題</h2>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 A　懸臂梁兩點變位與柔度矩陣（仿 96 年第 5 題型式，數字自編）</div>
+  <p>懸臂梁 AC 長 6 m，A 端固定，EI = 45 000 kN·m² 為常數。中點 B 受向下 P<sub>1</sub> = 20 kN，自由端 C 受向下 P<sub>2</sub> = 10 kN。限用卡氏第二定理，只考慮彎曲效應：(1) 以 P<sub>1</sub>、P<sub>2</sub> 表示總應變能 U，並求其數值；(2) 求 B、C 兩點垂直變位 Δ<sub>B</sub>、Δ<sub>C</sub> 及對應的柔度矩陣。</p>
+  <figure>
+  <svg viewBox="0 0 560 210" role="img" aria-label="懸臂梁中點與自由端各受一集中載重">
+    <defs>
+      <marker id="e4L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+    </defs>
+    <line x1="60" y1="60" x2="60" y2="150" class="st"/>
+    <g class="gnd"><line x1="60" y1="65" x2="48" y2="77"/><line x1="60" y1="85" x2="48" y2="97"/><line x1="60" y1="105" x2="48" y2="117"/><line x1="60" y1="125" x2="48" y2="137"/><line x1="60" y1="145" x2="48" y2="157"/></g>
+    <line x1="60" y1="105" x2="480" y2="105" class="st"/>
+    <line x1="270" y1="30" x2="270" y2="99" class="ld" stroke-width="3" marker-end="url(#e4L)"/>
+    <line x1="480" y1="50" x2="480" y2="99" class="ld" stroke-width="3" marker-end="url(#e4L)"/>
+    <text x="278" y="44" class="ldt hd">P₁ = 20 kN</text>
+    <text x="400" y="44" class="ldt hd">P₂ = 10 kN</text>
+    <path d="M60,105 Q270,118 480,160" class="thin" stroke-dasharray="5 4"/>
+    <text x="40" y="100">A</text><text x="248" y="98">B</text><text x="488" y="110">C</text>
+    <text x="488" y="168" class="mt">Δ<tspan dy="4" font-size="10">C</tspan></text>
+    <line x1="60" y1="180" x2="270" y2="180" class="dim"/><line x1="270" y1="180" x2="480" y2="180" class="dim"/>
+    <line x1="60" y1="173" x2="60" y2="187" class="thin"/><line x1="270" y1="173" x2="270" y2="187" class="thin"/><line x1="480" y1="173" x2="480" y2="187" class="thin"/>
+    <text x="165" y="200" text-anchor="middle" class="mt">a = 3 m</text><text x="375" y="200" text-anchor="middle" class="mt">a = 3 m</text>
+  </svg>
+  <figcaption>圖 4　懸臂梁兩點受載：B、C 都有實際載重，直接對 P<sub>1</sub>、P<sub>2</sub> 偏微分，不必加虛擬載重</figcaption>
+  </figure>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　分段彎矩</strong>（x 由 C 量，a = 3 m）：</p>
+    <span class="eq">CB 段（0 ≤ x ≤ a）：M = −P<sub>2</sub>x</span>
+    <span class="eq">BA 段（a ≤ x ≤ 2a）：M = −P<sub>2</sub>x − P<sub>1</sub>(x − a)</span>
+    <p><strong>Step 2　總應變能</strong>（題目要 U，所以這題要真的把 U 積出來）：</p>
+    <span class="eq">U = (1/2EI)[P<sub>2</sub>²∫<sub>0</sub><sup>2a</sup>x²dx + 2P<sub>1</sub>P<sub>2</sub>∫<sub>a</sub><sup>2a</sup>x(x − a)dx + P<sub>1</sub>²∫<sub>a</sub><sup>2a</sup>(x − a)²dx]</span>
+    <p>三個積分分別為 8a³/3、5a³/6、a³/3，整理得</p>
+    <span class="eq">U = a³/(6EI) × (P<sub>1</sub>² + 5P<sub>1</sub>P<sub>2</sub> + 8P<sub>2</sub>²)</span>
+    <p>代入 a³/(6EI) = 27/270 000 = 1 × 10⁻⁴ m/kN：</p>
+    <span class="eq">U = 10⁻⁴ × (400 + 1000 + 800) = 0.22 kN·m = 220 J</span>
+    <p><strong>Step 3　卡氏第二定理</strong>：</p>
+    <span class="eq">Δ<sub>B</sub> = ∂U/∂P<sub>1</sub> = a³/(6EI) × (2P<sub>1</sub> + 5P<sub>2</sub>) = 10⁻⁴ × (40 + 50) = 0.009 m</span>
+    <span class="eq">Δ<sub>C</sub> = ∂U/∂P<sub>2</sub> = a³/(6EI) × (5P<sub>1</sub> + 16P<sub>2</sub>) = 10⁻⁴ × (100 + 160) = 0.026 m</span>
+    <p><strong>Step 4　柔度矩陣</strong>：把 {Δ} = [f]{P} 的係數排出來，f<sub>ij</sub> = ∂Δ<sub>i</sub>/∂P<sub>j</sub> = ∂²U/∂P<sub>i</sub>∂P<sub>j</sub>：</p>
+    <span class="eq">[f] = a³/(6EI) × [ 2　5 ; 5　16 ] = [ a³/3EI　5a³/6EI ; 5a³/6EI　8a³/3EI ] = [ 0.2　0.5 ; 0.5　1.6 ] mm/kN</span>
+    <p class="ans">答：(1) U = a³(P<sub>1</sub>² + 5P<sub>1</sub>P<sub>2</sub> + 8P<sub>2</sub>²)/(6EI) = 220 J；(2) Δ<sub>B</sub> = 9 mm ↓，Δ<sub>C</sub> = 26 mm ↓；[f] = [0.2 0.5; 0.5 1.6] mm/kN（對稱）。</p>
+    <p><strong>檢核</strong>：① 克拉珀隆（多載重的實功）：½(P<sub>1</sub>Δ<sub>B</sub> + P<sub>2</sub>Δ<sub>C</sub>) = ½(20 × 0.009 + 10 × 0.026) = 0.22 = U ✓。② 公式表疊加：P<sub>2</sub>(6)³/3EI + P<sub>1</sub>(3)²(3 × 6 − 3)/6EI = 0.016 + 0.010 = 0.026 m ✓。③ f<sub>22</sub> = (2a)³/3EI 就是整根懸臂梁的端點公式 ✓；f<sub>12</sub> = f<sub>21</sub>，滿足互易定理 ✓。</p>
+  </details>
+</div>
+<div class="box term">
+  <div class="box-title">名詞小框｜柔度矩陣（flexibility matrix）・馬克士威互易定理（Maxwell's reciprocal theorem）</div>
+  <strong>柔度矩陣</strong> [f]：{Δ} = [f]{P} 的係數矩陣，f<sub>ij</sub> 為「j 點單位載重在 i 點造成的位移」，也等於 ∂²U/∂P<sub>i</sub>∂P<sub>j</sub>；它的反矩陣是勁度矩陣 [K]（Day 28）。<br><strong>馬克士威互易定理</strong>：線彈性結構中 f<sub>ij</sub> = f<sub>ji</sub>，即 j 點單位力在 i 點造成的位移，等於 i 點單位力在 j 點造成的位移，所以柔度矩陣一定對稱。算出不對稱的柔度矩陣，就知道哪裡算錯了。
+</div>
+
+<div class="ex">
+  <div class="ex-title">綜合例題 B　桁架總應變能與節點位移（仿 106 年第 4 題型式，數字自編）</div>
+  <p>如圖 5，桁架 A 為鉸支承、B 為滾支承，下弦 A–D–B 全長 8 m，頂點 C 在 D 正上方 3 m。各桿 E = 200 GPa、斷面積 150 mm²。D 點受向下 P = 6 kN。(1) 求桁架總應變能 U；(2) 由應變能求 D 點垂直位移；(3) 以卡氏第二定理求 C 點垂直位移。</p>
+  <figure>
+  <svg viewBox="0 0 580 310" role="img" aria-label="三角形桁架，下弦中點 D 受向下載重，頂點 C 加虛擬載重">
+    <defs>
+      <marker id="e5L" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ldf"/></marker>
+      <marker id="e5R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="rxf"/></marker>
+    </defs>
+    <polygon points="60,220 280,55 500,220" class="st"/>
+    <line x1="280" y1="55" x2="280" y2="220" class="st"/>
+    <circle cx="60" cy="220" r="5" class="sup"/><circle cx="280" cy="220" r="5" class="sup"/><circle cx="500" cy="220" r="5" class="sup"/><circle cx="280" cy="55" r="5" class="sup"/>
+    <polygon points="60,225 48,243 72,243" class="sup"/><line x1="40" y1="243" x2="80" y2="243" class="gnd"/>
+    <polygon points="500,225 488,241 512,241" class="sup"/><circle cx="493" cy="246" r="4" class="sup"/><circle cx="507" cy="246" r="4" class="sup"/><line x1="480" y1="251" x2="520" y2="251" class="gnd"/>
+    <line x1="280" y1="226" x2="280" y2="272" class="ld" stroke-width="3" marker-end="url(#e5L)"/>
+    <text x="290" y="266" class="ldt hd">P = 6 kN</text>
+    <line x1="280" y1="6" x2="280" y2="48" class="ld" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#e5L)"/>
+    <text x="290" y="22" class="ldt">Q（虛擬，第 (3) 小題）</text>
+    <text x="40" y="214">A</text><text x="508" y="214">B</text><text x="262" y="50">C</text><text x="262" y="240">D</text>
+    <text x="150" y="128" class="rxt">−5</text><text x="396" y="128" class="rxt">−5</text>
+    <text x="286" y="150" class="ldt">+6</text>
+    <text x="160" y="214" class="ldt">+4</text><text x="386" y="214" class="ldt">+4</text>
+    <line x1="60" y1="292" x2="280" y2="292" class="dim"/><line x1="280" y1="292" x2="500" y2="292" class="dim"/>
+    <text x="170" y="286" text-anchor="middle" class="mt">4 m</text><text x="390" y="286" text-anchor="middle" class="mt">4 m</text>
+    <line x1="540" y1="55" x2="540" y2="220" class="dim"/>
+    <text x="548" y="142" class="mt">3 m</text>
+    <text x="60" y="30" class="mt">桿力（kN，拉 + 壓 −）</text>
+  </svg>
+  <figcaption>圖 5　三角形桁架：斜桿長 5 m（3-4-5 三角形）。P = 6 kN 作用下的桿力：紅字為拉力（+）、藍字為壓力（−）</figcaption>
+  </figure>
+  <details><summary>看解答</summary>
+    <p><strong>Step 1　桿力</strong>（第 (3) 小題需要，先把 Q 一起放進去）。C 點加向下 Q，反力 A<sub>y</sub> = B<sub>y</sub> = (P + Q)/2。</p>
+    <ul>
+      <li>節點 D：豎桿 CD 必須把 P 吊住 → N<sub>CD</sub> = +P（Q 在 C 點，不影響 D 的垂直平衡）。</li>
+      <li>節點 A：垂直 N<sub>AC</sub>(3/5) + (P + Q)/2 = 0 → N<sub>AC</sub> = −5(P + Q)/6；水平 N<sub>AD</sub> + N<sub>AC</sub>(4/5) = 0 → N<sub>AD</sub> = +2(P + Q)/3。</li>
+      <li>對稱：N<sub>CB</sub> = N<sub>AC</sub>，N<sub>DB</sub> = N<sub>AD</sub>。</li>
+    </ul>
+    <p>P = 6、Q = 0 時：N<sub>AD</sub> = N<sub>DB</sub> = +4，N<sub>AC</sub> = N<sub>CB</sub> = −5，N<sub>CD</sub> = +6 kN。節點 C 檢核：2 × 5 × (3/5) − 6 = 0 ✓。</p>
+    <p><strong>Step 2　列表</strong>（EA = 200 kN/mm² × 150 mm² = 30 000 kN）：</p>
+    <div class="tablewrap"><table>
+    <tr><th>桿件</th><th>L (m)</th><th>N (kN)</th><th>N²L</th><th>∂N/∂P</th><th>N(∂N/∂P)L</th><th>∂N/∂Q</th><th>N(∂N/∂Q)L</th></tr>
+    <tr><td>AD、DB（各）</td><td>4</td><td>+4</td><td>64</td><td>2/3</td><td>10.667</td><td>2/3</td><td>10.667</td></tr>
+    <tr><td>AC、CB（各）</td><td>5</td><td>−5</td><td>125</td><td>−5/6</td><td>20.833</td><td>−5/6</td><td>20.833</td></tr>
+    <tr><td>CD</td><td>3</td><td>+6</td><td>108</td><td>1</td><td>18</td><td>0</td><td>0</td></tr>
+    <tr><td><strong>合計</strong>（兩桿者 × 2）</td><td></td><td></td><td><strong>486</strong></td><td></td><td><strong>81</strong></td><td></td><td><strong>63</strong></td></tr>
+    </table></div>
+    <p><strong>(1)</strong> U = ΣN²L/(2EA) = 486/(2 × 30 000) = 0.0081 kN·m = 8.1 J。</p>
+    <p><strong>(2)</strong> 只有一個真實載重，且求它作用點、沿它方向的位移 → 實功法：</p>
+    <span class="eq">½Pδ<sub>D</sub> = U　→　δ<sub>D</sub> = 2(0.0081)/6 = 0.0027 m = 2.7 mm</span>
+    <p>（用卡氏定理：ΣN(∂N/∂P)L/EA = 81/30 000 = 0.0027 m，相同 ✓）</p>
+    <p><strong>(3)</strong> C 點沒有真實載重 → 用 Q 欄：</p>
+    <span class="eq">δ<sub>C</sub> = ΣN(∂N/∂Q)L/EA |<sub>Q = 0</sub> = 63/30 000 = 0.0021 m = 2.1 mm</span>
+    <p class="ans">答：(1) U = 8.1 J；(2) δ<sub>D</sub> = 2.7 mm ↓；(3) δ<sub>C</sub> = 2.1 mm ↓。</p>
+    <p><strong>檢核</strong>：C、D 兩點只隔一根豎桿，δ<sub>D</sub> − δ<sub>C</sub> 應等於 CD 的伸長量 = 6(3)/30 000 = 0.0006 m = 0.6 mm；2.7 − 2.1 = 0.6 ✓。壓桿 AC 的 N 與 ∂N/∂Q 同為負，乘積為正，代表它的縮短也讓 C 點下降——正負號跟著表格走就不會錯。</p>
+    <p>106 年第 4 題只問到 (2)：先求 U，再「由應變能」求載重點位移，正是實功法。如果題目改問沒有載重的節點、或水平位移，實功法就不夠用，要像 (3) 一樣加 Q。</p>
+  </details>
+</div>
+
+<!-- ============ 重點整理 ============ -->
+<h2>重點整理</h2>
+<div class="box key">
+<ol>
+  <li><strong>外力功</strong>：線彈性、載重由 0 漸增 → W = ½PΔ（力偶 ½Mθ）；多個載重 W = ½ΣP<sub>i</sub>Δ<sub>i</sub>。功全部存成應變能：W<sub>e</sub> = U。</li>
+  <li><strong>四種應變能</strong>：∫N²/2EA、∫M²/2EI、∫f<sub>s</sub>V²/2GA、∫T²/2GJ——內力平方除以兩倍剛度。梁、剛架只計彎矩；桁架只計軸力；剪力項細長梁只占幾 %（矩形 f<sub>s</sub> = 1.2）。</li>
+  <li><strong>實功法</strong> Δ = 2U/P：只限單一載重、只能求該載重點沿其方向的位移。</li>
+  <li><strong>卡氏第二定理</strong>：Δ<sub>i</sub> = ∂U/∂P<sub>i</sub>、θ<sub>i</sub> = ∂U/∂M<sub>i</sub>；推導靠「兩種加載順序的應變能相等」；限線彈性、支承不動。</li>
+  <li><strong>實用式</strong>：Δ = ∫M(∂M/∂P)dx/EI + ΣN(∂N/∂P)L/EA，先微分、再代數值、最後積分。</li>
+  <li><strong>虛擬載重</strong>：沒載重的點加 Q（求轉角加 M<sub>0</sub>），偏微分後令 Q = 0；結果為正即與 Q 同向。</li>
+  <li><strong>座標</strong>：懸臂梁由自由端量；剛架每根桿自選原點；桁架一定列表（L、N、∂N/∂P、乘積）。</li>
+  <li><strong>檢核</strong>：½ΣPΔ = U；柔度矩陣必對稱（互易定理）；再用 Day 17 公式表驗算。</li>
+</ol>
+</div>
+
+<!-- ============ 歷屆考題關係 ============ -->
+<h2>與歷屆考題的關係</h2>
+<p>以下為專技高考土木工程技師「結構分析（包括材料力學與結構學）」中與應變能、卡氏定理有關的試題（題號依考選部試題）：</p>
+<div class="tablewrap"><table>
+<tr><th>年度・題號</th><th>題目要點</th><th>用到今天的哪一段</th></tr>
+<tr><td>96 年第 5 題（25 分）</td><td>懸臂梁 EI 為常數，<strong>以卡氏第二定理</strong>求解、只考慮彎曲效應；(一) 求總應變能（10 分），(二) 求 B、C 兩點垂直變位 Δ<sub>B</sub>、Δ<sub>C</sub> 及對應的柔度矩陣（15 分）</td><td>§3、§4；綜合例題 A 同型</td></tr>
+<tr><td>106 年第 4 題（25 分）</td><td>桁架 E = 200 GPa、各桿斷面積 150 mm²，D 點受 4 kN；求桁架總應變能 U，並由應變能求 D 點垂直位移 δ<sub>D</sub>（mm）</td><td>§1 實功法、§2 軸力應變能、§5 列表；綜合例題 B 同型</td></tr>
+<tr><td>110 年第 3 題（25 分）</td><td>靜定剛架 ABCD（A 鉸、D 滾），AB、CD 長 4 m 為 2EI，BC 長 6 m 為 EI；B 點受 30 kN 水平力、BC 受 10 kN/m；(一) 求撓曲應變能，(二) 求 C 節點與 D 端點水平變位比值，可用單位載重法或其他方法</td><td>§2 分段積分 ∫M²/2EI、§5 剛架（例題 19-6）；(二) 明天的單位載重法也可</td></tr>
+<tr><td>111 年第 3 題（30 分）</td><td>平面剛架含鉸接點，EI = 250 000 kN·m²、忽略軸向變形；求 ab 桿端彎矩、全結構撓曲應變能，以及 b、c 點垂直變位</td><td>§2 撓曲應變能、§3～§5 虛擬載重求變位</td></tr>
+<tr><td>105 年第 1 題（25 分）</td><td>桿件 ad（斷面積 A、彈性模數 E、總長 3L）右端與固定端間有間隙 Δ，b、c 點施加軸向力 P；求 b 點位移及作用於 b 點的 P 力所作的功</td><td>§1 外力功 = P–δ 曲線下面積；若加載過程中接觸固定端，勁度改變、曲線成折線，功要分段算，不能直接套 ½Pδ（Day 9 間隙問題）</td></tr>
+</table></div>
+<div class="box tip">
+  <div class="box-title">出題趨勢觀察</div>
+  依法律人（LawPlayer）整理的考選部歷屆試題：能量法在結構分析科有兩種出題方式。① <strong>點名方法</strong>：96 年限定卡氏第二定理，沒照指定方法寫不給分；② <strong>先問應變能、再問變位</strong>：106 年（桁架）、110 年與 111 年（剛架）都先要「總應變能」或「撓曲應變能」，接著才問變位，等於把今天的 U 和卡氏定理串成一題。110 年題目明講「可用單位載重法或其他方法」，代表能量法與虛功法在閱卷上是互通的——明天學完單位載重法，兩種寫法要都能交卷。準備策略：① 四種應變能公式與推導背熟；② 剛架、桁架的分段／列表格式練到順手；③ 每題都用 ½ΣPΔ = U 或公式表驗算。Day 21 起的靜不定結構（諧合變位法、最小功法）還會再用到卡氏定理。
+</div>
+
+<!-- ============ 今日申論 ============ -->
+<h2>今日申論</h2>
+<div class="ex">
+  <div class="ex-title">練習題（自擬，非歷屆原題）</div>
+  <p>試說明線彈性結構之應變能（strain energy）及外力功之關係，列出軸力、彎矩、剪力與扭矩所對應之應變能表示式；並推導卡氏第二定理（Castigliano's second theorem），說明其適用條件，以及欲求無載重作用點之變位時應如何處理。（20 分）</p>
+  <p>建議作答時間：15 分鐘。先自己在紙上寫，再看參考架構。</p>
+  <details><summary>看答題架構與參考答案</summary>
+    <p><strong>一、應變能與外力功（約 5 分，附 P–Δ 圖）</strong></p>
+    <ul>
+      <li>線彈性結構承受由 0 漸增之靜載重，P 與 Δ 成正比，外力功 W<sub>e</sub> = ∫P dΔ = ½PΔ（P–Δ 圖下三角形面積）；力偶為 ½Mθ。</li>
+      <li>不計能量損失時，外力功全部以應變能形式儲存於構件內，卸載後可完全釋放：W<sub>e</sub> = U（能量守恆）。</li>
+      <li>據此可由 Δ = 2U/P 求單一載重作用點之位移（實功法），但僅限單一載重且僅能求該點沿載重方向之位移。</li>
+    </ul>
+    <p><strong>二、各內力之應變能（約 5 分，可列表）</strong></p>
+    <ul>
+      <li>軸力 U = ∫N²/(2EA)dx；彎矩 U = ∫M²/(2EI)dx；剪力 U = ∫f<sub>s</sub>V²/(2GA)dx（f<sub>s</sub> 為剪力形狀係數，矩形 1.2）；扭矩 U = ∫T²/(2GJ)dx。</li>
+      <li>總應變能為各構件、各內力之和；細長梁與剛架通常只計彎矩項，桁架只計軸力項。</li>
+    </ul>
+    <p><strong>三、卡氏第二定理推導（約 6 分）</strong></p>
+    <ul>
+      <li>結構受 P<sub>1</sub>…P<sub>n</sub>，總應變能 U(P<sub>1</sub>…P<sub>n</sub>)。先加全部載重再加 dP<sub>i</sub>，應變能為 U + (∂U/∂P<sub>i</sub>)dP<sub>i</sub>。</li>
+      <li>改為先加 dP<sub>i</sub>（作功 ½dP<sub>i</sub>dΔ<sub>i</sub> 為高階小量），再加全部載重（作功 U），期間 dP<sub>i</sub> 以定值移動 Δ<sub>i</sub>，作功 dP<sub>i</sub>Δ<sub>i</sub>；總應變能 U + dP<sub>i</sub>Δ<sub>i</sub>。</li>
+      <li>線彈性結構最終狀態與加載順序無關，兩者相等 → Δ<sub>i</sub> = ∂U/∂P<sub>i</sub>；同理 θ<sub>i</sub> = ∂U/∂M<sub>i</sub>。</li>
+      <li>實用式：Δ = ∫M(∂M/∂P)dx/EI + ΣN(∂N/∂P)L/EA。</li>
+      <li>適用條件：材料線彈性、小變形（疊加原理成立）、支承無沉陷、無溫度變化。</li>
+    </ul>
+    <p><strong>四、無載重點之處理（約 4 分）</strong></p>
+    <ul>
+      <li>於所求點沿所求方向施加虛擬載重 Q（求轉角則加虛擬力偶 M<sub>0</sub>），寫出含 Q 之內力式，對 Q 偏微分後令 Q = 0 再積分。</li>
+      <li>結果為正表示位移與 Q 同向，為負則反向。此法與單位載重法（令 Q = 1）之計算式相同。</li>
+    </ul>
+    <p><strong>寫作提醒</strong>：推導題的分數在「兩種加載順序」這個邏輯，要把 dP<sub>i</sub> 作功「沒有 ½」的理由寫出來（它在主要載重施加期間大小不變）。最後附一句適用條件與虛擬載重的處理，整題就完整了。</p>
+  </details>
+</div>
+
+<!-- ============ 明日預告 ============ -->
+<h2>明日預告</h2>
+<div class="box goal">
+  <div class="box-title">Day 20｜結構分析：能量法（二）——單位載重法（虛功法）</div>
+  今天的虛擬載重 Q 最後都令 Q = 0，其實只是借用它的 ∂M/∂Q。明天直接在要求的點加一個「單位載重 1」，由虛功原理得到 Δ = ∫Mm dx/EI + ΣNnL/EA，算式和今天一模一樣，但觀念更乾淨，而且能處理卡氏定理不方便的溫度變化、支承沉陷與製造誤差。110 年第 3 題明講可用單位載重法，今天的例題 19-6 明天會用新方法再算一次。
+</div>
+
+<div class="nav-bottom"><a href="d018.html">← Day 18</a><a href="../index.html">回講義目錄</a><span class="meta">下一講：Day 20（明天中午上架）</span></div>
+
+</div>
+</body>
+</html>

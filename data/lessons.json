@@ -160,5 +160,14 @@
   "title": "梁的變位（二）：彎矩面積法與共軛梁法",
   "minutes": 60,
   "file": "lessons/d018.html"
+ },
+ {
+  "id": "d019",
+  "day": 19,
+  "date": "2027-01-02",
+  "subject": "結構分析",
+  "title": "能量法（一）：應變能與卡氏定理",
+  "minutes": 60,
+  "file": "lessons/d019.html"
  }
 ]
